@@ -1,6 +1,7 @@
 """Resize the project's Paper fixture on a private X display, not a publisher app."""
 import json, os, subprocess as sp, sys, time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from snap import frame
 from wm_control import close
 
