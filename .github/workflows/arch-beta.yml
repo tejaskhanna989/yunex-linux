@@ -90,8 +90,8 @@ jobs:
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
-                      parts.append('### ' + name + '\n```\n' + text[-12000:] + '\n```')
-          summary = ('\n\n'.join(parts) or 'No logs available.')[-60000:]
+                      parts.append('### ' + name + '\n```\n' + text[:5000] + '\n```')
+          summary = ('\n\n'.join(parts) or 'No logs available.')[:60000]
           data = json.dumps({'name':'Arch partial transcripts', 'head_sha':os.environ['HEAD_SHA'], 'status':'completed', 'conclusion':'neutral', 'output':{'title':'Partial build and test transcripts; see job conclusions', 'summary':summary}}).encode()
           request = urllib.request.Request('https://api.github.com/repos/' + os.environ['GH_REPOSITORY'] + '/check-runs', data=data, headers={'Authorization':'Bearer ' + os.environ['GH_TOKEN'], 'Accept':'application/vnd.github+json', 'Content-Type':'application/json'})
           with urllib.request.urlopen(request) as response:
@@ -221,7 +221,8 @@ jobs:
               report=out/'firefox.json'
               if report.exists():
                   d=json.loads(report.read_text())
-                  print(json.dumps({'firefox_diagnostics':{k:d.get(k) for k in ('memory_stop','write_faults','native_execution','last_rejected_abi')}}),file=f)
+                  n=d.get('native_execution',{})
+                  print(json.dumps({'firefox_diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}}),file=f)
           PYSUMMARY
           exit "$status"
           SCRIPT
@@ -281,7 +282,9 @@ jobs:
           out=pathlib.Path(os.environ['LOGDIR'])
           t=json.loads((out/'tier2.json').read_text())
           d=json.loads((out/'firefox.json').read_text()) if (out/'firefox.json').exists() else {}
-          (out/'baseline-summary.txt').write_text(json.dumps({'scope':'0.10.0 source rebuilt on a GitHub runner, not exact-archive replay','suite_exit':int(os.environ['FIREFOX_STATUS']),'browser':t,'diagnostics':{k:d.get(k) for k in ('memory_stop','write_faults','native_execution','last_rejected_abi')}},indent=2))
+          n=d.get('native_execution',{})
+          compact={k:t.get(k) for k in ('passed','launcher_exit','new_journal_rows','runtime_stop','failure','renderer_ipc_verified','html_rendered','link_navigated')}
+          (out/'baseline-summary.txt').write_text(json.dumps({'scope':'0.10.0 source rebuilt on a GitHub runner, not exact-archive replay','suite_exit':int(os.environ['FIREFOX_STATUS']),'browser':compact,'diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}},indent=2))
           PYSUMMARY
           exit "$status"
           SCRIPT
