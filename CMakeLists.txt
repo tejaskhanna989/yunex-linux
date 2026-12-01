@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(YunX VERSION 0.10.0 LANGUAGES CXX ASM)
+project(YunX VERSION 0.1.1 LANGUAGES CXX ASM)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64)$")
   message(FATAL_ERROR "YunX requires x86-64 Linux")
 endif()

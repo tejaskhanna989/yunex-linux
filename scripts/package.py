@@ -1,7 +1,7 @@
 """Package an already verified tree. Does not build or change test results."""
 from pathlib import Path as P
 import tarfile,gzip,sys,os,hashlib
-root=P(__file__).resolve().parents[1];target=P(sys.argv[1]).resolve();top='YunX-0.10.0';exclude={'.cache','.git','__pycache__','build','proofs','local'}
+root=P(__file__).resolve().parents[1];target=P(sys.argv[1]).resolve();top='YunX-0.1.1';exclude={'.cache','.git','__pycache__','build','proofs','local'}
 def files(p):
     for f in sorted(p.iterdir(),key=lambda x:x.name):
         if f.name in exclude or f.name.startswith(('.yunx-test-','build-')):continue

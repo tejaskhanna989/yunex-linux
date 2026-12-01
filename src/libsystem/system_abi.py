@@ -332,11 +332,13 @@ class ABI:
 
     def _mutex(self, p):
         if p not in self.mutex:
-            need(
-                self.c.q(p) in (0x32AAABA7, 0x32AAABA1, 0x32AAABA2, 0x32AAABA3),
-                "Uninitialized pthread mutex",
-            )
-            self.mutex[p] = (0, 0)
+            # Apple's Intel static mutex signatures identify recursive and
+            # error-checking initializers as well as ordinary/first-fit locks.
+            kinds = {0x32AAABA7: 0, 0x32AAABA1: 1,
+                     0x32AAABA2: 2, 0x32AAABA3: 0}
+            signature = self.c.q(p)
+            need(signature in kinds, "Uninitialized pthread mutex")
+            self.mutex[p] = (kinds[signature], 0)
         return self.mutex[p]
 
     def sys__pthread_mutex_lock(self, p, *_):
@@ -353,12 +355,24 @@ class ABI:
         self.mutex[p] = (t, n + 1)
         return 0
 
+    def sys__pthread_mutex_trylock(self, p, *_):
+        p = self.null_mutex.resolve(p)
+        if not p:
+            return 22  # Darwin EINVAL
+        t, n = self._mutex(p)
+        if n and not (t == 2 and self.owners.get(p) == self.th):
+            return 16  # Darwin EBUSY; no ownership change
+        self.owners[p] = self.th
+        self.mutex[p] = (t, n + 1)
+        return 0
+
     def sys__pthread_mutex_unlock(self, p, *_):
         p = self.null_mutex.resolve(p)
         if not p:
             return 22
         t, n = self._mutex(p)
-        need(n and self.owners.get(p) == self.th, "Unlock of unowned mutex")
+        if not n or self.owners.get(p) != self.th:
+            return 1  # Darwin EPERM; do not release another thread's lock
         self.mutex[p] = (t, n - 1)
         if n == 1:
             self.owners.pop(p)

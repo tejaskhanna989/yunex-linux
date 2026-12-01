@@ -9,7 +9,7 @@ from appinput import Application
 from image import Unsupported, Image
 from kit import Session, GLOBALS, OBJC, NS_LIB, C_LIB
 from startup import Startup
-from version import VERSION
+from version import VERSION, RELEASE_CHANNEL
 
 
 def write_new(p, data):
@@ -25,7 +25,7 @@ def main():
         prog="yunx",
         description="Execute a supported Intel Mac app locally. No input opens a graphical file chooser. Unsupported operations stop.",
     )
-    cmd.add_argument("--version", action="version", version="%(prog)s " + VERSION)
+    cmd.add_argument("--version", action="version", version="%(prog)s " + VERSION + " (" + RELEASE_CHANNEL + ")")
     cmd.add_argument("input", type=Path, nargs="?")
     cmd.add_argument("--member")
     cmd.add_argument("--extract-only", action="store_true")
@@ -63,6 +63,7 @@ def main():
     r = {
         "input": p.name,
         "runtime_version": VERSION,
+        "release_channel": RELEASE_CHANNEL,
         "host_supervisor_pid": os.getpid(),
         "backend": "native x86-64 / filtered process",
         "stopped": None,
