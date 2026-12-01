@@ -1,0 +1,11 @@
+--- installed
++++ observed
+@@ -119,6 +119,8 @@
+ 
+             self.hooks.stubs(m)
+             self.setup_tls(m)
++            from frame_sample import attach as observe
++            observe(self,m)
+ 
+     def dynamic(self, path, mode):
+         rel = self.files.local(path)

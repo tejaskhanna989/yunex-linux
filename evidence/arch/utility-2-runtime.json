@@ -1,0 +1,1141 @@
+{
+  "input": "Hex-Fiend.dmg",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1633657,
+  "backend": "native x86-64 / filtered process",
+  "stopped": null,
+  "dmg_sha256": "4291a6a710e9752fac26db0db69d1548077d5895da6622931f8c83b032bc1529",
+  "bundle": {
+    "CFBundleExecutable": "Hex Fiend",
+    "CFBundleIdentifier": "com.ridiculousfish.HexFiend",
+    "CFBundleShortVersionString": "2.17.1",
+    "LSMinimumSystemVersion": "10.14.6",
+    "NSHighResolutionCapable": null,
+    "NSMainNibFile": "MainMenu",
+    "NSPrincipalClass": "NSApplication"
+  },
+  "application": "Hex Fiend",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 16384,
+    "slice_bytes": 639392,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 311296
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4295278592,
+        "vmsize": 81920
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4295360512,
+        "vmsize": 262144
+      },
+      {
+        "cmd": 2147483682
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 27
+      },
+      {
+        "cmd": 50
+      },
+      {
+        "cmd": 42
+      },
+      {
+        "cmd": 2147483688,
+        "entryoff": 20720
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/Sparkle.framework/Versions/A/Sparkle"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libz.1.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Tcl.framework/Versions/8.5/Tcl"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa"
+      },
+      {
+        "cmd": 12,
+        "name": "@loader_path/../Frameworks/HexFiend.framework/Versions/A/HexFiend"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libc++.1.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftOSLog.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/libswiftCore.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftCoreFoundation.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftCoreImage.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftDarwin.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftDispatch.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftIOKit.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftMetal.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/libswiftObjectiveC.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftQuartzCore.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftXPC.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftos.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/libswiftFoundation.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "@rpath/libswiftCoreGraphics.dylib"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "/usr/lib/swift"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "@executable_path/../Frameworks"
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      },
+      {
+        "cmd": 29
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "main returned",
+  "memory_stop": null,
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": null,
+  "compatibility_guards": {
+    "NSArray index misses": 1
+  },
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {},
+      "unique": 0,
+      "samples": [],
+      "decoded_bytes": 29703,
+      "installed_sites": 471
+    },
+    "weak_services": [],
+    "cxx_allocations": [],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {},
+      "samples": []
+    },
+    "os_log": {
+      "counts": {},
+      "samples": []
+    }
+  },
+  "runloop_items": {},
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 7015,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 6380,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 20,
+    "hardware_faults": 19,
+    "vector_state_restarts": 0,
+    "vector_restart_samples": []
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "libobjc.A.dylib:_objc_getClass": 13,
+    "libobjc.A.dylib:_class_respondsToSelector": 5,
+    "deferred /usr/lib/libobjc.A.dylib!_protocol_getMethodDescription": 4,
+    "deferred /usr/lib/libobjc.A.dylib!_class_addMethod": 3,
+    "deferred /usr/lib/libobjc.A.dylib!_class_replaceMethod": 1,
+    "libSystem.B.dylib:__dyld_register_func_for_add_image": 2,
+    "AppKit:_NSApplicationMain": 1,
+    "libobjc.A.dylib:_objc_msgSendSuper2": 154,
+    "libobjc.A.dylib:_objc_alloc_init": 4,
+    "libswiftCore.dylib:_swift_getInitializedObjCClass": 5,
+    "libobjc.A.dylib:_objc_release": 2196,
+    "libobjc.A.dylib:_objc_msgSend": 1975,
+    "libobjc.A.dylib:_objc_retainAutoreleasedReturnValue": 853,
+    "libobjc.A.dylib:_objc_retain": 1202,
+    "libobjc.A.dylib:_objc_setProperty_atomic": 5,
+    "libobjc.A.dylib:_objc_getProperty": 19,
+    "libobjc.A.dylib:_objc_autoreleaseReturnValue": 9,
+    "libobjc.A.dylib:_objc_setProperty_atomic_copy": 2,
+    "libobjc.A.dylib:_objc_unsafeClaimAutoreleasedReturnValue": 5,
+    "libSystem.B.dylib:_dispatch_once": 1,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFStringConvertEncodingToNSStringEncoding": 148,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFStringGetNameOfEncoding": 148,
+    "libobjc.A.dylib:_objc_alloc": 149,
+    "libobjc.A.dylib:_objc_retainAutoreleaseReturnValue": 2,
+    "deferred /usr/lib/swift/libswiftFoundation.dylib!_$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF": 1,
+    "libswiftCore.dylib:_swift_getTypeByMangledNameInContext": 3,
+    "swift witness ypSg:initTake": 1,
+    "swift witness ypSg:destroy": 1,
+    "libswiftCore.dylib:_swift_retain": 3,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_$ss26_stdlib_isOSVersionAtLeastyBi1_Bw_BwBwtF": 1,
+    "libswiftCore.dylib:_swift_allocObject": 7,
+    "libSystem.B.dylib:_malloc_size": 1,
+    "libswiftCore.dylib:_swift_getObjCClassMetadata": 2,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_arrayInitWithCopy": 2,
+    "libswiftCore.dylib:_swift_release": 8,
+    "deferred /usr/lib/swift/libswiftFoundation.dylib!_$sSu10FoundationE19_bridgeToObjectiveCSo8NSNumberCyF": 6,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_bridgeObjectRetain": 2,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_$ss11_StringGutsV4growyySiF": 6,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_bridgeObjectRelease": 16,
+    "deferred /usr/lib/swift/libswiftFoundation.dylib!_$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ": 6,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_$sSS6appendyySSF": 6,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_$ss5print_9separator10terminatoryypd_S2StF": 6,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_isUniquelyReferenced_nonNull_native": 1,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_$ss22_minimumMergeRunLengthyS2iF": 1,
+    "deferred /usr/lib/swift/libswiftFoundation.dylib!_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF": 1,
+    "Foundation:_NSSearchPathForDirectoriesInDomains": 1,
+    "libobjc.A.dylib:_objc_initWeak": 1,
+    "libobjc.A.dylib:_objc_copyWeak": 3,
+    "libobjc.A.dylib:_objc_destroyWeak": 4
+  },
+  "nib_archive": {
+    "format": "NIBArchive",
+    "objects": 1030,
+    "phase": "complete",
+    "instantiated": 153,
+    "outlets": 13,
+    "actions": 88,
+    "skipped": 0,
+    "details": [],
+    "awake": 1
+  },
+  "objective_c": {
+    "images": {
+      "Contents/Frameworks/Sparkle.framework/Versions/A/Sparkle": {
+        "classes": 48,
+        "categories": 1,
+        "guest_methods": 710,
+        "ivars": 159,
+        "constant_strings": 492,
+        "protocols": 18,
+        "selector_references": 874
+      },
+      "Contents/Frameworks/HexFiend.framework/Versions/A/HexFiend": {
+        "classes": 80,
+        "categories": 0,
+        "guest_methods": 1174,
+        "ivars": 272,
+        "constant_strings": 358,
+        "protocols": 6,
+        "selector_references": 943
+      },
+      "Contents/MacOS/Hex Fiend": {
+        "classes": 44,
+        "categories": 1,
+        "guest_methods": 685,
+        "ivars": 200,
+        "constant_strings": 266,
+        "protocols": 15,
+        "selector_references": 1024
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [
+        {
+          "image": "Contents/Frameworks/HexFiend.framework/Versions/A/HexFiend",
+          "name": "_TtC8HexFiend11HFByteTheme",
+          "segment": "__DATA",
+          "section": "__objc_classlist",
+          "list_slot": "0x204060280",
+          "cls": "0x2040716b8",
+          "meta": "0x2040719d8",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "NSObject",
+          "super_slot": "0x2040716c0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Hex Fiend",
+          "name": "_TtC9Hex_Fiend9Encodings",
+          "segment": "__DATA",
+          "section": "__objc_classlist",
+          "list_slot": "0x10004f530",
+          "cls": "0x10005c7d0",
+          "meta": "0x10005d838",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 16,
+          "superclass": "NSObject",
+          "super_slot": "0x10005c7d8",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Hex Fiend",
+          "name": "_TtC9Hex_FiendP33_97198331F8A631921E3BAC4649B2E0F916HFEncodingChoice",
+          "segment": "__DATA",
+          "section": "__objc_classlist",
+          "list_slot": "0x10004f538",
+          "cls": "0x10005d910",
+          "meta": "0x10005d8d0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 40,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x10005d918",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Hex Fiend",
+          "name": "_TtC9Hex_Fiend36ChooseStringEncodingWindowController",
+          "segment": "__DATA",
+          "section": "__objc_classlist",
+          "list_slot": "0x10004f540",
+          "cls": "0x10005c8d0",
+          "meta": "0x10005d978",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 48,
+          "superclass": "NSWindowController",
+          "super_slot": "0x10005c8d8",
+          "super_ptr": "0x4000068d0",
+          "meta_super_ptr": "0x400006900"
+        }
+      ],
+      "initialized_calls": 5,
+      "once_initializers": 0,
+      "array_storage": {
+        "specialization lookups": 1,
+        "allocations": 1
+      },
+      "set_storage": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": [],
+        "live_sample": []
+      },
+      "incomplete_heap": {
+        "counts": {
+          "generic identities": 1,
+          "allocations": 6,
+          "releases": 6
+        },
+        "live_bytes": 0,
+        "samples": [
+          {
+            "metadata": "0x400015ff0",
+            "bytes": 64,
+            "align_mask": 7
+          },
+          {
+            "metadata": "0x400015ff0",
+            "bytes": 64,
+            "align_mask": 7
+          },
+          {
+            "metadata": "0x400015ff0",
+            "bytes": 64,
+            "align_mask": 7
+          },
+          {
+            "metadata": "0x400015ff0",
+            "bytes": 64,
+            "align_mask": 7
+          },
+          {
+            "metadata": "0x400015ff0",
+            "bytes": 64,
+            "align_mask": 7
+          },
+          {
+            "metadata": "0x400015ff0",
+            "bytes": 64,
+            "align_mask": 7
+          }
+        ]
+      },
+      "foreign_wrappers": 2,
+      "value_witnesses": {
+        "ypSg:lookup": 1,
+        "ypSg:initTake": 1,
+        "ypSg:destroy": 1
+      },
+      "rejected_manglings": []
+    },
+    "optional_metadata_skipped": [],
+    "selector_defaults": [
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSThread detachNewThreadSelector:toTarget:withObject:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[SUUpdater performSelector:withObject:afterDelay:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[MyDocumentController sharedDocumentController]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMenu indexOfItemWithTitle:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMenuItem keyEquivalentModifierMask]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMenuItem setKeyEquivalent:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMenu removeAllItems]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSMutableSet set]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSConstantString substringFromIndex:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSFileManager enumeratorAtPath:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMutableArray addObjectsFromArray:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSMutableIndexSet indexSet]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSUserDefaults integerForKey:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMenu addItemWithTitle:action:keyEquivalent:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSBundle URLsForResourcesWithExtension:subdirectory:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSFileManager enumeratorAtURL:includingPropertiesForKeys:options:errorHandler:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSDictionary enumerateKeysAndObjectsUsingBlock:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMutableArray sortUsingDescriptors:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSProcessInfo arguments]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSDistributedNotificationCenter addObserverForName:object:queue:usingBlock:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      }
+    ],
+    "kvo": {
+      "registered": 2,
+      "active": 2
+    },
+    "dispatch_detail": {
+      "receiver_init_fallbacks": 1
+    },
+    "opaque_external_classes": [
+      "NSAppleScript",
+      "NSArchiver",
+      "NSAssertionHandler",
+      "NSByteCountFormatter",
+      "NSCharacterSet",
+      "NSClickGestureRecognizer",
+      "NSColorPanel",
+      "NSDate",
+      "NSDateFormatter",
+      "NSFileCoordinator",
+      "NSFileHandle",
+      "NSFontPanel",
+      "NSGradient",
+      "NSHashTable",
+      "NSIndexSet",
+      "NSInputStream",
+      "NSInvocation",
+      "NSInvocationOperation",
+      "NSJSONSerialization",
+      "NSKeyedArchiver",
+      "NSKeyedUnarchiver",
+      "NSLayoutConstraint",
+      "NSMachBootstrapServer",
+      "NSMachPort",
+      "NSMapTable",
+      "NSMutableCharacterSet",
+      "NSMutableIndexSet",
+      "NSMutableURLRequest",
+      "NSOperationQueue",
+      "NSParagraphStyle",
+      "NSPipe",
+      "NSPopover",
+      "NSPredicate",
+      "NSPropertyListSerialization",
+      "NSScanner",
+      "NSTask",
+      "NSURLRequest",
+      "NSURLSession",
+      "NSURLSessionConfiguration",
+      "NSUUID",
+      "NSUnarchiver",
+      "NSXMLDocument",
+      "NSXMLElement",
+      "WebView"
+    ],
+    "load_methods_returned": [
+      {
+        "member": "Contents/Frameworks/Sparkle.framework/Versions/A/Sparkle",
+        "class": "__ARCLite__",
+        "imp_offset": "0x38ad8"
+      }
+    ],
+    "unique_selectors": 2657,
+    "uncaught_handler": "0x0",
+    "messages": {
+      "AppDelegate init": 1,
+      "_TtC9Hex_Fiend9Encodings init": 1,
+      "OpenDriveWindowController initWithWindowNibName:": 1,
+      "NSThread detachNewThreadSelector:toTarget:withObject:": 2,
+      "NSBundle mainBundle": 8,
+      "SUUpdater initForBundle:": 1,
+      "SUUpdater init": 1,
+      "SUUpdater class": 1,
+      "NSBundle bundleForClass:": 1,
+      "SUUpdater setSparkleBundle:": 1,
+      "SUUpdater sparkleBundle": 1,
+      "SUUpdater registerAsObserver": 1,
+      "NSNotificationCenter defaultCenter": 1,
+      "NSNotificationCenter addObserver:selector:name:object:": 3,
+      "NSUserDefaultsController sharedUserDefaultsController": 2,
+      "NSConstantString stringByAppendingString:": 2,
+      "NSUserDefaultsController addObserver:forKeyPath:options:context:": 2,
+      "NSWorkspace sharedWorkspace": 2,
+      "NSWorkspace notificationCenter": 2,
+      "NSValue valueWithNonretainedObject:": 2,
+      "NSMutableDictionary alloc": 1,
+      "NSMutableDictionary init": 1,
+      "NSMutableDictionary setObject:forKey:": 1,
+      "SUHost alloc": 1,
+      "SUHost initWithBundle:": 1,
+      "SUHost init": 1,
+      "SUHost setBundle:": 1,
+      "SUHost bundle": 3,
+      "NSBundle bundleIdentifier": 5,
+      "NSBundle isEqualTo:": 1,
+      "SUHost objectForInfoDictionaryKey:": 1,
+      "SUHost isMainBundle": 1,
+      "NSBundle objectForInfoDictionaryKey:": 1,
+      "SUHost setDefaultsDomain:": 2,
+      "SUHost defaultsDomain": 3,
+      "NSString isEqualToString:": 1,
+      "SUUpdater performSelector:withObject:afterDelay:": 1,
+      "MyDocumentController sharedDocumentController": 1,
+      "NSUserDefaults standardUserDefaults": 3,
+      "NSUserDefaults boolForKey:": 1,
+      "NSApplication mainMenu": 1,
+      "NSMenu indexOfItemWithTitle:": 1,
+      "NSMenu removeItemAtIndex:": 1,
+      "NSMenuItem keyEquivalentModifierMask": 1,
+      "NSMenuItem setKeyEquivalentModifierMask:": 1,
+      "NSMenuItem setKeyEquivalent:": 1,
+      "AppDelegate buildEncodingMenu": 1,
+      "NSMenu removeAllItems": 1,
+      "AppDelegate encodings": 2,
+      "_TtC9Hex_Fiend9Encodings menuSystemEncodings": 1,
+      "HFEncodingManager shared": 2,
+      "HFEncodingManager init": 1,
+      "HFEncodingManager loadEncodings": 1,
+      "NSMutableArray array": 6,
+      "NSMutableSet set": 1,
+      "NSMutableDictionary dictionary": 2,
+      "NSNumber numberWithUnsignedInteger:": 450,
+      "NSConstantString hasPrefix:": 148,
+      "NSConstantString length": 296,
+      "NSConstantString substringFromIndex:": 148,
+      "HFNSStringEncoding initWithEncoding:name:identifier:": 148,
+      "HFNSStringEncoding init": 148,
+      "NSMutableArray addObject:": 148,
+      "NSMutableDictionary setObject:forKeyedSubscript:": 148,
+      "HFEncodingManager setSystemEncodings:": 1,
+      "HFEncodingManager setSystemEncodingsByType:": 1,
+      "NSUserDefaults objectForKey:": 1,
+      "HFEncodingManager systemEncoding:": 6,
+      "HFEncodingManager systemEncodingsByType": 6,
+      "NSMutableDictionary objectForKeyedSubscript:": 6,
+      "NSArray firstObject": 1,
+      "HFEncodingManager loadCustomEncodingsFromDirectory:": 1,
+      "NSFileManager defaultManager": 2,
+      "NSFileManager enumeratorAtPath:": 1,
+      "NSMutableArray addObjectsFromArray:": 1,
+      "NSMutableArray count": 1,
+      "NSMenuItem separatorItem": 2,
+      "NSMenu addItem:": 3,
+      "NSBundle localizedStringForKey:value:table:": 2,
+      "NSMenuItem initWithTitle:action:keyEquivalent:": 1,
+      "NSMenuItem setTarget:": 1,
+      "AppDelegate buildByteGroupingMenu": 1,
+      "NSMutableIndexSet indexSet": 1,
+      "NSUserDefaults integerForKey:": 1,
+      "NSMenu addItemWithTitle:action:keyEquivalent:": 1,
+      "NSMenuItem setSubmenu:": 1,
+      "AppDelegate buildByteThemeMenu": 1,
+      "AppDelegate loadByteThemes": 1,
+      "NSBundle URLsForResourcesWithExtension:subdirectory:": 1,
+      "NSFileManager URLsForDirectory:inDomains:": 1,
+      "NSArray objectAtIndexedSubscript:": 1,
+      "NSFileManager enumeratorAtURL:includingPropertiesForKeys:options:errorHandler:": 1,
+      "NSMutableDictionary copy": 1,
+      "AppDelegate byteThemes": 1,
+      "NSDictionary enumerateKeysAndObjectsUsingBlock:": 1,
+      "NSSortDescriptor sortDescriptorWithKey:ascending:": 1,
+      "NSArray arrayWithObjects:count:": 1,
+      "NSMutableArray sortUsingDescriptors:": 1,
+      "NSMutableArray countByEnumeratingWithState:objects:count:": 2,
+      "AppDelegate processCommandLineArguments": 1,
+      "AppDelegate parseCommandLineArguments": 1,
+      "AppDelegate parsedCommandLineArgs": 1,
+      "NSProcessInfo processInfo": 1,
+      "NSProcessInfo arguments": 1,
+      "AppDelegate setFilesToOpen:": 1,
+      "AppDelegate setParsedCommandLineArgs:": 1,
+      "AppDelegate filesToOpen": 1,
+      "AppDelegate diffLeftFile": 1,
+      "AppDelegate dataToOpen": 1,
+      "NSDistributedNotificationCenter defaultCenter": 1,
+      "NSDistributedNotificationCenter addObserverForName:object:queue:usingBlock:": 3
+    }
+  },
+  "deferred_strong_symbols": 466,
+  "missing_first_use": [
+    {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "_protocol_getMethodDescription",
+      "first_access": "call",
+      "pc": "0x380006b0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "_class_addMethod",
+      "first_access": "call",
+      "pc": "0x38000460000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_kCFCoreFoundationVersionNumber",
+      "first_access": "read",
+      "pc": "0x200038c99",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "_class_replaceMethod",
+      "first_access": "call",
+      "pc": "0x380004c0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFStringConvertEncodingToNSStringEncoding",
+      "first_access": "call",
+      "pc": "0x38000cc0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFStringGetNameOfEncoding",
+      "first_access": "call",
+      "pc": "0x38000ce0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftFoundation.dylib",
+      "symbol": "_$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF",
+      "first_access": "call",
+      "pc": "0x38001640000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_$ss26_stdlib_isOSVersionAtLeastyBi1_Bw_BwBwtF",
+      "first_access": "call",
+      "pc": "0x38000b60000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_arrayInitWithCopy",
+      "first_access": "call",
+      "pc": "0x38001c40000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftFoundation.dylib",
+      "symbol": "_$sSu10FoundationE19_bridgeToObjectiveCSo8NSNumberCyF",
+      "first_access": "call",
+      "pc": "0x380016a0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_bridgeObjectRetain",
+      "first_access": "call",
+      "pc": "0x380013f0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_$ss11_StringGutsV4growyySiF",
+      "first_access": "call",
+      "pc": "0x38000af0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_bridgeObjectRelease",
+      "first_access": "call",
+      "pc": "0x380013d0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftFoundation.dylib",
+      "symbol": "_$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ",
+      "first_access": "call",
+      "pc": "0x38000a90000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_$sSS6appendyySSF",
+      "first_access": "call",
+      "pc": "0x38000ab0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_$ss5print_9separator10terminatoryypd_S2StF",
+      "first_access": "call",
+      "pc": "0x38000ba0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_isUniquelyReferenced_nonNull_native",
+      "first_access": "call",
+      "pc": "0x380014b0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_$ss22_minimumMergeRunLengthyS2iF",
+      "first_access": "call",
+      "pc": "0x38001710000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftFoundation.dylib",
+      "symbol": "_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF",
+      "first_access": "call",
+      "pc": "0x38001660000",
+      "result": "RAX=0"
+    }
+  ],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+    "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+    "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+    "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+    "/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+    "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+    "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+    "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+    "/System/Library/Frameworks/Tcl.framework/Versions/8.5/Tcl",
+    "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit",
+    "/usr/lib/libbz2.1.0.dylib",
+    "/usr/lib/libobjc.A.dylib",
+    "/usr/lib/libxar.1.dylib",
+    "/usr/lib/libz.1.dylib",
+    "/usr/lib/swift/libswiftOSLog.dylib",
+    "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 0,
+    "resident": 0,
+    "faults": 0
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 0,
+    "files": []
+  },
+  "file_lock_operations": {},
+  "distributed_notifications": {},
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {
+    "com.apple.cfprefsd.xpc.agent:get": 1
+  },
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 0
+  },
+  "task_port_operations": {},
+  "exception_actions": [],
+  "helper_processes": [],
+  "view_service": [
+    {
+      "application_class": "NSApplication"
+    },
+    {
+      "nib_init": "AppDelegate",
+      "receiver": "0x400010990",
+      "result": "0x400010990",
+      "result_class": "AppDelegate"
+    },
+    {
+      "nib_init": "OpenDriveWindowController",
+      "receiver": "0x400011020",
+      "result": "0x400011020",
+      "result_class": "OpenDriveWindowController"
+    },
+    {
+      "nib_init": "SUUpdater",
+      "receiver": "0x400011080",
+      "result": "0x400011080",
+      "result_class": "SUUpdater"
+    },
+    {
+      "main_nib": "MainMenu",
+      "archive_objects": 1030,
+      "window_templates": 0
+    },
+    {
+      "event_loop_stop": true
+    }
+  ],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {},
+    "samples": [],
+    "work": {},
+    "pending": 0,
+    "live": 1
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 3,
+    "capacity": 48,
+    "bytes": 2048000,
+    "byte_limit": 419430400,
+    "dlopen_returns": []
+  },
+  "ownership_dispatch": {},
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 0,
+    "lines_drawn": 0,
+    "lines_measured": 0
+  },
+  "enumerated_urls": [],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 0,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    }
+  ],
+  "ipc_bytes": {
+    "read": 0,
+    "write": 0
+  },
+  "kevents": {
+    "created": 0,
+    "changes": 0,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/Frameworks/Sparkle.framework/Versions/A/Sparkle",
+      "build_platform": 1,
+      "universal_sha256": "75b2e1848f00206c224f4b34f5a88ae5589d59a13ddbd03d25b39bfafc3a81ab",
+      "slice_sha256": "434b4a4f432ad890fc0aef8b26dc5e27e8c375b55cbcd181ecfad3d14d476506",
+      "base": "0x200000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x200000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 7192,
+        "bind": 844,
+        "weak": 0,
+        "lazy": 179
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/Frameworks/HexFiend.framework/Versions/A/HexFiend",
+      "build_platform": 1,
+      "universal_sha256": "4ef8cde181c7d1ef397288c8927fdf6e63dcec97e7bc566ca89515bd5a6395b1",
+      "slice_sha256": "376dec4982f03c152d80fa665b26e48447fed52264318a6a20d50e1419bd3e07",
+      "base": "0x204000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x204000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 7394,
+        "bind": 831,
+        "weak": 2,
+        "lazy": 297
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/MacOS/Hex Fiend",
+      "build_platform": 1,
+      "universal_sha256": "75357b509ba940916eb21031a83c1292bba1fcc0a2378ea0dedadfa90029c8db",
+      "slice_sha256": "87bf74e0a8df6ac5c63fbc8ca72dd3387b1fa030269b3d272fddd51e0b45c125",
+      "base": "0x100000000",
+      "entry": "0x1000050f0",
+      "entry_convention": "LC_MAIN",
+      "slide": "0x0",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 6073,
+        "bind": 663,
+        "weak": 2,
+        "lazy": 256
+      },
+      "bindings_to_bundled_exports": 54
+    }
+  ],
+  "events": [],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [],
+    "pages_read": 0,
+    "peak_touched_pages": 0
+  },
+  "anonymous_vm": {
+    "lease_counts": {},
+    "samples": [],
+    "reserved_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "peak_touched_pages": 0,
+    "page_faults": 0
+  },
+  "guest_output": "",
+  "guest_returncode": 0,
+  "launcher_exit": 0
+}

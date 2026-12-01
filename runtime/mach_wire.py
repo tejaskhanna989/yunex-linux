@@ -1,0 +1,173 @@
+"""A native UNIX datagram per guest message. Port names NEVER cross task
+boundaries. Transfer only connected AF_UNIX datagram send capabilities. A
+receiver allocates fresh guest-local names. No generic host FD import, OOL
+memory, voucher, guarded or receive-right descriptors in this protocol.
+"""
+
+import array, os, socket, struct
+
+MAX = 8
+COMPLEX = 1 << 31
+INVALID = 0x1000000A
+
+
+def layout(b):
+    if len(b) < 24:
+        return None
+    bits, size, _, local, voucher, _ = struct.unpack_from("<6I", b)
+    if size != len(b) or voucher or bits & ~(COMPLEX | 0xFFFF):
+        return None
+    slots = []
+    ld = (bits >> 8) & 255
+    if ld:
+        slots.append((12, ld))
+    elif local:
+        return None
+    if bits & COMPLEX:
+        if len(b) < 28:
+            return None
+        n = struct.unpack_from("<I", b, 24)[0]
+        if n + len(slots) > MAX or 28 + 12 * n > len(b):
+            return None
+        for i in range(n):
+            o = 28 + 12 * i
+            if b[o + 11] != 0:
+                return None
+            slots.append((o, b[o + 10]))
+    return slots
+
+
+def endpoint(t, n):
+    if n not in t.tx:
+        if n not in t.names or not t.names[n].recv:
+            return None
+        rx, tx = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
+        rx.setblocking(False)
+        tx.setblocking(False)
+        t.rx[n] = rx
+        t.tx[n] = tx
+    return t.tx[n]
+
+
+def send(t, at, n):
+    if not 24 <= n <= 65536:
+        return 0x10000002
+    b = bytearray(t.k.c.rd(at, n))
+    slots = layout(b)
+    if slots is None:
+        return INVALID
+    bits, _, remote = struct.unpack_from("<III", b)
+    rd = bits & 255
+    needs = {}
+    moves = []
+    fds = []
+    for off, disp in [(8, rd), *slots]:
+        name = struct.unpack_from("<I", b, off)[0]
+        p = t.names.get(name)
+        if not p or disp not in (17, 18, 19, 20, 21):
+            return INVALID
+        if disp in (20, 21):
+            if not p.recv:
+                return INVALID
+        else:
+            kind = 2 if disp == 18 else 0
+            count = p.once if kind else p.send
+            key = name, kind
+            if count <= needs.get(key, 0):
+                return INVALID
+            if disp in (17, 18):
+                needs[key] = needs.get(key, 0) + 1
+                moves.append(key)
+        target = endpoint(t, name)
+        if target is None:
+            return INVALID
+        if off == 8:
+            dest = target
+        else:
+            fds.append(target.fileno())
+        struct.pack_into("<I", b, off, 0)
+    anc = [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array("i", fds))] if fds else []
+    try:
+        dest.sendmsg([b], anc, socket.MSG_DONTWAIT | socket.MSG_NOSIGNAL)
+    except BlockingIOError:
+        return 0x10000004
+    except OSError:
+        return 0x10000003
+    for name, kind in moves:
+        t.api_mach_port_mod_refs(1, name, kind, -1)
+    t.stats["sent"] += 1
+    t.stats["rights_sent"] += len(fds)
+    return 0
+
+
+def receive(t, rcv, capacity, large):
+    from machports import Port
+
+    sock = t.rx[rcv]
+    if large:
+        # No ancillary buffer on MSG_PEEK: kernel discards the unrequested
+        # duplicates; the rights on the actual queued message remain intact.
+        probe = sock.recv(65536, socket.MSG_PEEK | socket.MSG_DONTWAIT)
+        if ((len(probe) + 3) & ~3) + 8 > capacity:
+            return None, len(probe)
+    raw, anc, flags, _ = sock.recvmsg(
+        65536, socket.CMSG_SPACE(MAX * 4), socket.MSG_CMSG_CLOEXEC | socket.MSG_DONTWAIT
+    )
+    b = bytearray(raw)
+    fds = []
+    socks = []
+    try:
+        for lvl, typ, data in anc:
+            if (lvl, typ) == (socket.SOL_SOCKET, socket.SCM_RIGHTS):
+                a = array.array("i")
+                a.frombytes(data[: len(data) // 4 * 4])
+                fds.extend(a)
+        slots = layout(b)
+        if (
+            flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC)
+            or slots is None
+            or len(fds) != len(slots)
+            or len(t.names) + len(fds) > 512
+        ):
+            return None, 0
+        if ((len(b) + 3) & ~3) + 8 > capacity:
+            return None, len(b)
+        for off, d in slots:
+            if d not in (17, 18, 19, 20, 21):
+                return None, 0
+        while fds:
+            s = socket.socket(fileno=fds[0])
+            fds.pop(0)
+            socks.append(s)
+            if (
+                s.family != socket.AF_UNIX
+                or s.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) != socket.SOCK_DGRAM
+            ):
+                return None, 0
+            s.getpeername()
+        bits = struct.unpack_from("<I", b)[0]
+        rd = 18 if bits & 255 in (18, 21) else 17
+        outbits = bits & COMPLEX | rd << 8
+        reply = 0
+        for off, disp in slots:
+            t.serial += 0x101
+            name = t.serial
+            kind = 18 if disp in (18, 21) else 17
+            t.tx[name] = socks.pop(0)
+            t.names[name] = Port(recv=False, send=int(kind == 17), once=int(kind == 18))
+            if off == 12:
+                reply = name
+                outbits |= kind
+            else:
+                struct.pack_into("<I", b, off, name)
+                b[off + 10] = kind
+        struct.pack_into("<4I", b, 0, outbits, len(b), reply, rcv)
+        t.stats["rights_received"] += len(slots)
+        return bytes(b), len(b)
+    except (ValueError, OSError):
+        return None, 0
+    finally:
+        for fd in fds:
+            os.close(fd)
+        for s in socks:
+            s.close()

@@ -1,0 +1,10 @@
+--- current
++++ legacy
+@@ -189,6 +189,7 @@
+             ordinary += 1
+             if not self.p:
+                 self.spawn()
++                self.fx[416:] = bytes(len(self.fx)-416)  # comparison: only omit extended vector handoff to a NEW worker
+                 live = struct.unpack_from("<Q", self.fx, 416)[0]
+                 if live:
+                     self.vector_restarts += 1

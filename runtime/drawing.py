@@ -1,0 +1,356 @@
+"""CoreGraphics/CoreText subset. Cairo owns its pixels; Pango shapes plain UTF-8 into real glyphs. No guest pointer or renderer command is passed to host code."""
+
+import ctypes as T, math, struct
+from macho import need, Unsupported
+from cpu import SP
+
+CG = "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"
+CT = "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+P = T.c_void_p
+I = T.c_int
+D = T.c_double
+S = T.c_char_p
+
+
+class Native:
+    def __init__(self):
+        def lib(n, spec):
+            try:
+                l = T.CDLL(n)
+            except OSError as e:
+                raise Unsupported("Drawing dependency unavailable: " + n) from e
+            for name, out, types in spec:
+                f = getattr(l, name)
+                f.restype = out
+                f.argtypes = types
+                setattr(self, name, f)
+
+        lib(
+            "libcairo.so.2",
+            [
+                (n, r, t)
+                for n, r, t in [
+                    ("cairo_image_surface_create_for_data", P, [P, I, I, I, I]),
+                    ("cairo_image_surface_create", P, [I, I, I]),
+                    ("cairo_surface_status", I, [P]),
+                    ("cairo_create", P, [P]),
+                    ("cairo_status", I, [P]),
+                    ("cairo_destroy", None, [P]),
+                    ("cairo_surface_destroy", None, [P]),
+                    ("cairo_set_source_rgba", None, [P, D, D, D, D]),
+                    ("cairo_rectangle", None, [P, D, D, D, D]),
+                    ("cairo_fill", None, [P]),
+                    ("cairo_new_path", None, [P]),
+                    ("cairo_close_path", None, [P]),
+                    ("cairo_stroke", None, [P]),
+                    ("cairo_line_to", None, [P, D, D]),
+                    ("cairo_arc", None, [P, D, D, D, D, D]),
+                    ("cairo_set_line_width", None, [P, D]),
+                    ("cairo_set_line_cap", None, [P, I]),
+                    ("cairo_set_antialias", None, [P, I]),
+                    ("cairo_set_source_surface", None, [P, P, D, D]),
+                    ("cairo_set_operator", None, [P, I]),
+                    ("cairo_paint_with_alpha", None, [P, D]),
+                    ("cairo_save", None, [P]),
+                    ("cairo_restore", None, [P]),
+                    ("cairo_clip", None, [P]),
+                    ("cairo_translate", None, [P, D, D]),
+                    ("cairo_scale", None, [P, D, D]),
+                    ("cairo_move_to", None, [P, D, D]),
+                    ("cairo_surface_flush", None, [P]),
+                    ("cairo_surface_mark_dirty", None, [P]),
+                    ("cairo_image_surface_get_data", P, [P]),
+                    ("cairo_image_surface_get_stride", I, [P]),
+                ]
+            ],
+        )
+        lib(
+            "libpangocairo-1.0.so.0",
+            [
+                ("pango_cairo_create_layout", P, [P]),
+                ("pango_cairo_show_layout", None, [P, P]),
+            ],
+        )
+        lib(
+            "libpango-1.0.so.0",
+            [
+                ("pango_font_description_new", P, []),
+                ("pango_font_description_set_absolute_size", None, [P, D]),
+                ("pango_font_description_set_family", None, [P, S]),
+                ("pango_font_description_free", None, [P]),
+                ("pango_layout_set_font_description", None, [P, P]),
+                ("pango_layout_set_text", None, [P, S, I]),
+                ("pango_layout_get_baseline", I, [P]),
+                ("pango_layout_get_size", None, [P, T.POINTER(I), T.POINTER(I)]),
+            ],
+        )
+        lib("libgobject-2.0.so.0", [("g_object_unref", None, [P])])
+
+
+class Pixels:
+    def __init__(self, n, w, h):
+        self.n = n
+        self.w = w
+        self.h = h
+        self.surface = n.cairo_image_surface_create(0, w, h)
+        need(
+            self.surface and not n.cairo_surface_status(self.surface),
+            "Could not allocate bitmap",
+        )
+        self.cr = n.cairo_create(self.surface)
+        need(
+            self.cr and not n.cairo_status(self.cr), "Could not create drawing context"
+        )
+        n.cairo_translate(self.cr, 0, h)
+        n.cairo_scale(self.cr, 1, -1)
+        self.depth = 0
+        self.pos = (0, 0)
+        self.guest = 0
+        self.stride = w * 4
+        self.positions = []
+
+    def data(self):
+        n = self.n
+        n.cairo_surface_flush(self.surface)
+        stride = n.cairo_image_surface_get_stride(self.surface)
+        need(stride == 4 * self.w, "Unexpected raster stride")
+        return T.string_at(
+            n.cairo_image_surface_get_data(self.surface), stride * self.h
+        )
+
+    def rgb(self):
+        from libs import gui
+
+        v = self.data()
+        out = T.create_string_buffer(self.w * self.h * 3)
+        need(
+            gui.yx_rgb(v, len(v), self.w, self.h, self.w * 4, out, len(out)) == 0,
+            "Invalid guest surface",
+        )
+        return out.raw
+
+    def layout(self, text, font):
+        n = self.n
+        cr = self.cr
+        n.cairo_save(cr)
+        n.cairo_scale(cr, 1, -1)
+        p = n.pango_cairo_create_layout(cr)
+        n.cairo_restore(cr)
+        f = n.pango_font_description_new()
+        n.pango_font_description_set_family(f, font[0].encode())
+        n.pango_font_description_set_absolute_size(f, font[1] * 1024)
+        n.pango_layout_set_font_description(p, f)
+        n.pango_font_description_free(f)
+        b = text.encode()
+        n.pango_layout_set_text(p, b, len(b))
+        w = I()
+        h = I()
+        n.pango_layout_get_size(p, T.byref(w), T.byref(h))
+        base = n.pango_layout_get_baseline(p) / 1024
+        return p, w.value / 1024, h.value / 1024, base
+
+    def close(self):
+        self.n.cairo_destroy(self.cr)
+        self.n.cairo_surface_destroy(self.surface)
+
+
+class Drawing:
+    def __init__(self, o):
+        self.o = o
+        self.c = o.c
+        self.surfaces = {}
+        self.backend = None
+        self.area = 0
+        self.metrics = {"fills": 0, "lines_drawn": 0, "lines_measured": 0}
+        self.probe = 0
+        for n in dir(self):
+            if n.startswith("CG") or n.startswith("CT"):
+                o.g.abi.functions[CG if n.startswith("CG") else CT, "_" + n] = getattr(
+                    self, n
+                )
+        for s, v in {
+            "_kCTFontAttributeName": "NSFont",
+            "_kCTForegroundColorFromContextAttributeName": "CTForegroundColorFromContext",
+            "_kCTFontFamilyNameAttribute": "NSFontFamilyAttribute",
+        }.items():
+            p = o.c.alloc(8)
+            o.c.pq(p, o.string(v))
+            o.g.abi.globals[CT, s] = p
+
+    def make(self, w, h):
+        need(
+            1 <= w <= 2048
+            and 1 <= h <= 2048
+            and self.area + w * h <= 4 << 20
+            and len(self.surfaces) < 32,
+            "Pixel surface budget",
+        )
+        self.backend = self.backend or Native()
+        s = Pixels(self.backend, w, h)
+        p = self.o.create(self.o.names["NSObject"], context=True)
+        self.surfaces[p] = s
+        self.area += w * h
+        return p
+
+    def surface(self, p):
+        need(p in self.surfaces, "Unknown graphics context")
+        return self.surfaces[p]
+
+    def close(self):
+        for s in self.surfaces.values():
+            s.close()
+        self.surfaces.clear()
+
+    def flush(self, s):
+        if s.guest:
+            self.c.wr(s.guest, s.data())
+
+    def sync_in(self, s):
+        if s.guest:
+            s.n.cairo_surface_flush(s.surface)
+            b = self.c.rd(s.guest, s.w * s.h * 4)
+            T.memmove(s.n.cairo_image_surface_get_data(s.surface), b, len(b))
+            s.n.cairo_surface_mark_dirty(s.surface)
+
+    def rect(self):
+        v = struct.unpack("<4d", self.c.rd(self.c.r(SP) + 8, 32))
+        need(
+            all(math.isfinite(z) and abs(z) <= 1 << 20 for z in v), "Invalid rectangle"
+        )
+        return v
+
+    def num(self, i):
+        v = self.c.fp(i)
+        need(math.isfinite(v) and abs(v) <= 1 << 20, "Nonfinite drawing coordinate")
+        return v
+
+    def CGContextSetRGBFillColor(self, p, *_):
+        s = self.surface(p)
+        s.n.cairo_set_source_rgba(
+            s.cr, *[max(0, min(1, self.num(i))) for i in range(4)]
+        )
+
+    def CGContextFillRect(self, p, *_):
+        s = self.surface(p)
+        self.sync_in(s)
+        s.n.cairo_rectangle(s.cr, *self.rect())
+        s.n.cairo_fill(s.cr)
+        self.flush(s)
+        self.metrics["fills"] += 1
+
+    def CGContextClipToRect(self, p, *_):
+        s = self.surface(p)
+        s.n.cairo_rectangle(s.cr, *self.rect())
+        s.n.cairo_clip(s.cr)
+
+    def CGContextTranslateCTM(self, p, *_):
+        s = self.surface(p)
+        s.n.cairo_translate(s.cr, self.num(0), self.num(1))
+
+    def CGContextScaleCTM(self, p, *_):
+        s = self.surface(p)
+        x, y = self.num(0), self.num(1)
+        need(x * y, "Singular transform")
+        s.n.cairo_scale(s.cr, x, y)
+
+    def CGContextSaveGState(self, p, *_):
+        s = self.surface(p)
+        need(s.depth < 64, "Graphics state depth")
+        s.n.cairo_save(s.cr)
+        s.positions.append(s.pos)
+        s.depth += 1
+
+    def CGContextRestoreGState(self, p, *_):
+        s = self.surface(p)
+        need(s.depth > 0, "Unbalanced graphics state")
+        s.n.cairo_restore(s.cr)
+        s.pos = s.positions.pop()
+        s.depth -= 1
+
+    def CGContextSetTextPosition(self, p, *_):
+        self.surface(p).pos = self.num(0), self.num(1)
+
+    def CGColorSpaceCreateDeviceRGB(self, *_):
+        return self.o.create(self.o.names["NSObject"], colorspace="RGB")
+
+    def CGColorSpaceRelease(self, p, *_):
+        self.o.o__objc_release(p)
+
+    def CGBitmapContextCreate(self, data, w, h, bpc, stride, cs):
+        flags = self.c.arg(6)
+        need(
+            bpc == 8
+            and flags == 0x2002
+            and stride in (0, w * 4)
+            and self.o.obj.get(cs, {}).get("colorspace") == "RGB",
+            "Only premultiplied-first 32-bit little-endian RGB bitmaps",
+        )
+        p = self.make(w, h)
+        s = self.surface(p)
+        size = w * h * 4
+        s.guest = data or self.c.alloc(size)
+        self.c.check(s.guest, size, 3)
+        T.memmove(
+            s.n.cairo_image_surface_get_data(s.surface), self.c.rd(s.guest, size), size
+        )
+        s.n.cairo_surface_mark_dirty(s.surface)
+        return p
+
+    def CGBitmapContextGetData(self, p, *_):
+        s = self.surface(p)
+        return s.guest
+
+    def CGContextFlush(self, p, *_):
+        self.sync_in(self.surface(p))
+
+    def CGContextRelease(self, p, *_):
+        s = self.surface(p)
+        s.close()
+        del self.surfaces[p]
+        self.area -= s.w * s.h
+        self.o.o__objc_release(p)
+
+    def CTFontCreateWithName(self, name, mat, *_):
+        size = self.num(0)
+        need(0 < size <= 512 and not mat, "Only untransformed CTFont supported")
+        fm = self.o.text(name)
+        need(len(fm.encode()) <= 255, "Font family length")
+        return self.o.create(self.o.names["NSFont"], font=(fm, size))
+
+    def CTLineCreateWithAttributedString(self, p, *_):
+        d = self.o.obj[p]
+        need(
+            "text" in d
+            and len(d["text"].encode()) <= 16384
+            and set(d["style"]) <= {"NSFont", "CTForegroundColorFromContext"},
+            "Unsupported attributed line",
+        )
+        font = self.o.obj.get(d["style"].get("NSFont"), {}).get("font", ("Sans", 12))
+        return self.o.create(self.o.names["NSObject"], line=(d["text"], font))
+
+    def CTLineGetTypographicBounds(self, p, asc, desc, lead, *_):
+        self.probe = self.probe or self.make(1, 1)
+        s = self.surface(self.probe)
+        l, w, h, b = s.layout(*self.o.obj[p]["line"])
+        s.n.g_object_unref(l)
+        for q, v in ((asc, b), (desc, h - b), (lead, 0)):
+            if q:
+                self.c.wr(q, struct.pack("<d", v))
+        self.metrics["lines_measured"] += 1
+        self.c.fpret(w)
+
+    def CTLineDraw(self, p, ctx, *_):
+        s = self.surface(ctx)
+        self.sync_in(s)
+        n = s.n
+        l, w, h, b = s.layout(*self.o.obj[p]["line"])
+        n.cairo_save(s.cr)
+        n.cairo_translate(s.cr, *s.pos)
+        n.cairo_scale(s.cr, 1, -1)
+        n.cairo_move_to(s.cr, 0, -b)
+        n.pango_cairo_show_layout(s.cr, l)
+        n.g_object_unref(l)
+        n.cairo_restore(s.cr)
+        s.pos = (s.pos[0] + w, s.pos[1])
+        self.flush(s)
+        self.metrics["lines_drawn"] += 1

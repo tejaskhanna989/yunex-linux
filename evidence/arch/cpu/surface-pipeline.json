@@ -1,0 +1,50 @@
+{
+  "faulted_spawn_pids": [
+    102,
+    103
+  ],
+  "second_fault_during_mouse_event": true,
+  "mapped_window": "0x600007",
+  "owner": 1633401,
+  "guest_exit": 0,
+  "launcher_exit": 0,
+  "frame_size": [
+    160,
+    96
+  ],
+  "guest_size": [
+    80,
+    48
+  ],
+  "guest_stride": 336,
+  "matched_pixels_per_frame": 15360,
+  "changed_pixels": 15360,
+  "rgb_sha256": [
+    "b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7",
+    "48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a"
+  ],
+  "compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 2,
+    "commits": 1,
+    "backend": "CPU / explicit"
+  },
+  "metal": {
+    "device_requests": 2,
+    "command_commits": 5,
+    "render_encoders": 3,
+    "compute_encoders": 3,
+    "buffer_copies": 1,
+    "drawable_requests": 2,
+    "drawable_presents": 2,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 2,
+    "vk_compute": 0,
+    "cpu_compute": 1,
+    "render_clears": 1,
+    "requested_backend": "cpu"
+  },
+  "expected_backend": "cpu",
+  "scope": "guest conformance fixture, not a third-party app"
+}

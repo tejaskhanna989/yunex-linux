@@ -1,0 +1,160 @@
+"""Observe untouched third-party apps on a disposable display. No substitution,
+no guessed title or synthetic window. Distinguish shim menus from app windows."""
+
+import os, sys, subprocess as sp, re, time, json, signal
+from pathlib import Path as P
+
+sys.path.insert(0, str(P(__file__).resolve().parent))
+from snap import frame
+from wm_control import close
+
+out = P(os.environ["YUNX_OUT"])
+exe = P(os.environ["YUNX_BIN"]) / "yunx"
+results = []
+
+
+def cmd(*a):
+    return sp.run(
+        [str(x) for x in a], text=True, capture_output=True, timeout=3
+    ).stdout.strip()
+
+
+def clients():
+    return set(re.findall(r"0x[0-9a-f]+", cmd("xprop", "-root", "_NET_CLIENT_LIST")))
+
+
+for i, name in enumerate(sys.argv[1:], 1):
+    before = clients()
+    tag = "utility-" + str(i)
+    report = out / (tag + "-runtime.json")
+    journal = P(os.environ["XDG_RUNTIME_DIR"]) / "yunx/missing_symbols.log"
+    before_bytes = journal.stat().st_size if journal.exists() else 0
+    seen = {}
+    started = time.monotonic()
+    timed = False
+    sent = set()
+    captured = set()
+    close_sent = False
+    observation_error = None
+    p = sp.Popen([exe, "--report", report, name], start_new_session=True)
+    try:
+        while time.monotonic() - started < 180:
+            for w in clients() - before:
+                if w not in seen:
+                    pid = cmd("xdotool", "getwindowpid", w)
+                    title = cmd("xdotool", "getwindowname", w)
+                    if pid != str(p.pid):
+                        continue
+                    if "IsViewable" not in cmd("xwininfo", "-id", w):
+                        continue
+                    seen[w] = dict(
+                        mapped=True,
+                        recovery=title.endswith(" — YunX partial interface"),
+                        guest_alert=title.endswith(" — Alert"),
+                        title=title,
+                        wm_class=cmd("xprop", "-id", w, "WM_CLASS"),
+                        owner_pid=pid,
+                        elapsed=round(time.monotonic() - started, 3),
+                        shim_menu=title.endswith(" — Application menu"),
+                    )
+            # Snapshot before any gesture. A modal close can legitimately
+            # destroy several clients at once; rescan before the next gesture.
+            live = clients() - before
+            eligible = sorted(
+                (
+                    w
+                    for w in live & seen.keys()
+                    if time.monotonic() - started - seen[w]["elapsed"] > 0.55
+                ),
+                key=lambda w: (not seen[w]["guest_alert"], seen[w]["shim_menu"], w),
+            )
+
+            def operate(act, w):
+                q = sp.run(
+                    [
+                        sys.executable,
+                        "-IB",
+                        P(__file__).with_name("owned_client.py"),
+                        act,
+                        w,
+                        str(p.pid),
+                        out / (tag + "-" + w + ".png"),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=5,
+                )
+                if q.returncode == 0:
+                    return True
+                absent = (
+                    w not in clients()
+                    or p.poll() is not None
+                    or cmd("xdotool", "getwindowpid", w) != str(p.pid)
+                    or "IsViewable" not in cmd("xwininfo", "-id", w)
+                )
+                if absent and (
+                    q.returncode == 3
+                    or "BadWindow" in q.stderr
+                    or "BadDrawable" in q.stderr
+                    or "BadMatch" in q.stderr
+                ):
+                    seen[w]["vanished_before_" + act] = True
+                    return False
+                raise RuntimeError(f"{act} {w}: {q.returncode} {q.stderr[:300]}")
+
+            for w in eligible:
+                if w not in captured:
+                    operate("capture", w)
+                    captured.add(w)
+            for w in eligible:
+                if (
+                    w not in sent
+                    and time.monotonic() - started - seen[w]["elapsed"] > 2
+                ):
+                    close_sent = operate("close", w) or close_sent
+                    sent.add(w)
+                    break
+            if p.poll() is not None:
+                break
+            time.sleep(0.035)
+        else:
+            timed = True
+    except Exception as e:
+        observation_error = str(e)
+    finally:
+        if p.poll() is None:
+            os.killpg(p.pid, signal.SIGTERM)
+            try:
+                p.wait(timeout=4)
+            except sp.TimeoutExpired:
+                os.killpg(p.pid, signal.SIGKILL)
+                p.wait()
+    r = json.loads(report.read_text()) if report.exists() else {}
+    tail = journal.read_bytes()[before_bytes:] if journal.exists() else b""
+    (out / (tag + "-journal.log")).write_bytes(tail)
+    result = dict(
+        new_journal_rows=len(tail.splitlines()),
+        graphics=r.get("metal"),
+        input=P(name).name,
+        nib_format=r.get("nib_archive", {}).get("format"),
+        first_selector_default=next(
+            iter(r.get("objective_c", {}).get("selector_defaults", [])), None
+        ),
+        active_stage=r.get("active_stage"),
+        host_pid=p.pid,
+        launcher_exit=p.returncode,
+        observed_owned_clients=seen,
+        timed_out=timed,
+        close_gesture=close_sent,
+        observation_error=observation_error,
+        runtime_stop=r.get("stopped"),
+        guest_alerts=[
+            q for q in r.get("view_service", []) if q.get("origin") == "guest alert"
+        ],
+        memory_stop=r.get("memory_stop"),
+        guest_exit=r.get("guest_returncode"),
+        elapsed=round(time.monotonic() - started, 3),
+    )
+    results.append(result)
+    print(json.dumps(result), flush=True)
+(out / "utilities.json").write_text(json.dumps(results, indent=2) + "\n")

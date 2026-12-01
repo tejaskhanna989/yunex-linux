@@ -1,0 +1,6 @@
+18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83  /qa/Firefox-161.0.dmg
+5d074d50770d567605afa5e5f6ffeb13747c66e123233cd336fdf08e1b4ce3c8  /qa/diag-inputs-070/Firefox.app/Contents/MacOS/XUL
+baseline launcher=69
+current launcher=69
+legacy-handoff launcher=69
+Same embedded input in three real DMG launches. Transferring vector lanes restores every byte and a non-null compile result. Omitting just the extended state on worker replacement reproduces the 0.9.0 corrupt digest, NULL compile result and original write.

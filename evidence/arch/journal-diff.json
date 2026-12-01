@@ -1,0 +1,220 @@
+{
+  "definition": "First-use [library,symbol] rows appended after preceding launches in the ordinary ordered X11 session. Not all calls, unresolved imports, or a crash backtrace.",
+  "baseline_rows": 217,
+  "current_rows": 238,
+  "bytes": 17773,
+  "baseline_sha256": "90a4e3906242ba38b47dc092e6c1e36fe8e91d58a317f7af2612e72f18e69e2d",
+  "current_sha256": "a76e5e6a8fccdabff6a42e0b3e37379d5422cc93c106f868104f17087048b397",
+  "added": [
+    [
+      "/usr/lib/libc++.1.dylib",
+      "__ZNSt3__113random_deviceC1ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE"
+    ],
+    [
+      "/usr/lib/libc++.1.dylib",
+      "__ZNSt3__113random_deviceclEv"
+    ],
+    [
+      "/usr/lib/libc++.1.dylib",
+      "__ZNSt3__113random_deviceD1Ev"
+    ],
+    [
+      "/usr/lib/libc++.1.dylib",
+      "__ZNSt3__16locale7classicEv"
+    ],
+    [
+      "/usr/lib/libc++.1.dylib",
+      "__ZNSt3__16localeC1ERKS0_"
+    ],
+    [
+      "/usr/lib/swift/libswiftCore.dylib",
+      "_swift_getSingletonMetadata"
+    ],
+    [
+      "/usr/lib/swift/libswiftCore.dylib",
+      "_swift_getWitnessTable"
+    ],
+    [
+      "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "_$s7SwiftUI3AppPAAE4mainyyFZ"
+    ],
+    [
+      "/usr/lib/libc++.1.dylib",
+      "__ZNSt3__114error_categoryD2Ev"
+    ],
+    [
+      "/usr/lib/libc++.1.dylib",
+      "__ZNSt3__16localeD1Ev"
+    ],
+    [
+      "/usr/lib/libobjc.A.dylib",
+      "+[NSData dataWithBytes:length:]"
+    ],
+    [
+      "/usr/lib/libobjc.A.dylib",
+      "+[NSJSONSerialization JSONObjectWithData:options:error:]"
+    ],
+    [
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "_CFPreferencesSynchronize"
+    ],
+    [
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "_CFPreferencesCopyKeyList"
+    ],
+    [
+      "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+      "_CGImageSourceCopyTypeIdentifiers"
+    ],
+    [
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "_CFArrayContainsValue"
+    ],
+    [
+      "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+      "_CGImageDestinationCopyTypeIdentifiers"
+    ],
+    [
+      "/usr/lib/libSystem.B.dylib",
+      "_setjmp"
+    ],
+    [
+      "/usr/lib/libz.1.dylib",
+      "_crc32"
+    ],
+    [
+      "/usr/lib/libSystem.B.dylib",
+      "_longjmp"
+    ],
+    [
+      "/usr/lib/libSystem.B.dylib",
+      "_pthread_mutex_trylock"
+    ]
+  ],
+  "removed": [],
+  "per_launch": [
+    {
+      "input": "Bean 3.1.1",
+      "added": [],
+      "removed": []
+    },
+    {
+      "input": "Hex Fiend 2.17.1",
+      "added": [],
+      "removed": []
+    },
+    {
+      "input": "Sloth 3.6",
+      "added": [],
+      "removed": []
+    },
+    {
+      "input": "Clipy 1.4.2",
+      "added": [
+        [
+          "/usr/lib/libc++.1.dylib",
+          "__ZNSt3__113random_deviceC1ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE"
+        ],
+        [
+          "/usr/lib/libc++.1.dylib",
+          "__ZNSt3__113random_deviceclEv"
+        ],
+        [
+          "/usr/lib/libc++.1.dylib",
+          "__ZNSt3__113random_deviceD1Ev"
+        ],
+        [
+          "/usr/lib/libc++.1.dylib",
+          "__ZNSt3__16locale7classicEv"
+        ],
+        [
+          "/usr/lib/libc++.1.dylib",
+          "__ZNSt3__16localeC1ERKS0_"
+        ],
+        [
+          "/usr/lib/swift/libswiftCore.dylib",
+          "_swift_getSingletonMetadata"
+        ],
+        [
+          "/usr/lib/swift/libswiftCore.dylib",
+          "_swift_getWitnessTable"
+        ],
+        [
+          "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+          "_$s7SwiftUI3AppPAAE4mainyyFZ"
+        ],
+        [
+          "/usr/lib/libc++.1.dylib",
+          "__ZNSt3__114error_categoryD2Ev"
+        ],
+        [
+          "/usr/lib/libc++.1.dylib",
+          "__ZNSt3__16localeD1Ev"
+        ]
+      ],
+      "removed": []
+    },
+    {
+      "input": "HandBrake 1.8.2",
+      "added": [
+        [
+          "/usr/lib/libobjc.A.dylib",
+          "+[NSData dataWithBytes:length:]"
+        ],
+        [
+          "/usr/lib/libobjc.A.dylib",
+          "+[NSJSONSerialization JSONObjectWithData:options:error:]"
+        ]
+      ],
+      "removed": []
+    },
+    {
+      "input": "Drawpile 2.2.2 (Qt 5 Intel)",
+      "added": [
+        [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "_CFPreferencesSynchronize"
+        ],
+        [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "_CFPreferencesCopyKeyList"
+        ],
+        [
+          "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+          "_CGImageSourceCopyTypeIdentifiers"
+        ],
+        [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "_CFArrayContainsValue"
+        ],
+        [
+          "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+          "_CGImageDestinationCopyTypeIdentifiers"
+        ],
+        [
+          "/usr/lib/libSystem.B.dylib",
+          "_setjmp"
+        ],
+        [
+          "/usr/lib/libz.1.dylib",
+          "_crc32"
+        ],
+        [
+          "/usr/lib/libSystem.B.dylib",
+          "_longjmp"
+        ]
+      ],
+      "removed": []
+    },
+    {
+      "input": "Firefox 161.0",
+      "added": [
+        [
+          "/usr/lib/libSystem.B.dylib",
+          "_pthread_mutex_trylock"
+        ]
+      ],
+      "removed": []
+    }
+  ]
+}

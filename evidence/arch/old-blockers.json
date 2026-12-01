@@ -1,0 +1,80 @@
+{
+  "version": "0.10.0",
+  "scope": "old blocker regression checks, NOT application compatibility",
+  "Firefox": {
+    "passed_old_stop": true,
+    "successful_broker_registrations": 3,
+    "next_stop": "Unlock of unowned mutex",
+    "browser_gate_passed": false
+  },
+  "Bean": {
+    "passed_old_stop": true,
+    "legacy_sends": {
+      "legacy_sends": 136,
+      "legacy_super2_sends": 7,
+      "receiver_init_fallbacks": 1
+    },
+    "guest_initializer": {
+      "nib_init": "AppDelegate",
+      "receiver": "0x4000104b0",
+      "result": "0x4000104b0",
+      "result_class": "AppDelegate"
+    },
+    "next_stop": null,
+    "owned_clients": {
+      "0x40000b": {
+        "mapped": true,
+        "recovery": false,
+        "guest_alert": false,
+        "title": "Bean \u2014 Application menu",
+        "wm_class": "WM_CLASS(STRING) = \"yunex\", \"Yunex\"",
+        "owner_pid": "1633503",
+        "elapsed": 0.488,
+        "shim_menu": true
+      },
+      "0x400007": {
+        "mapped": true,
+        "recovery": true,
+        "guest_alert": false,
+        "title": "Bean \u2014 YunX partial interface",
+        "wm_class": "WM_CLASS(STRING) = \"!toplevel\", \"Bean\"",
+        "owner_pid": "1633503",
+        "elapsed": 0.506,
+        "shim_menu": false
+      }
+    }
+  },
+  "Hex Fiend": {
+    "passed_old_stop": true,
+    "verified_classlist_edge": {
+      "image": "Contents/MacOS/Hex Fiend",
+      "name": "_TtC9Hex_FiendP33_97198331F8A631921E3BAC4649B2E0F916HFEncodingChoice",
+      "segment": "__DATA",
+      "section": "__objc_classlist",
+      "list_slot": "0x10004f538",
+      "cls": "0x10005d910",
+      "meta": "0x10005d8d0",
+      "meta_isa": "0x40000b730",
+      "instance_start": 16,
+      "instance_size": 40,
+      "superclass": "_TtCs12_SwiftObject",
+      "super_slot": "0x10005d918",
+      "super_ptr": "0x40000b700",
+      "meta_super_ptr": "0x40000b730"
+    },
+    "comparison_parent": "NSWindowController",
+    "next_stop": null,
+    "owned_clients": {
+      "0x400067": {
+        "mapped": true,
+        "recovery": false,
+        "guest_alert": false,
+        "title": "Hex Fiend \u2014 Application menu",
+        "wm_class": "WM_CLASS(STRING) = \"yunex\", \"Yunex\"",
+        "owner_pid": "1633657",
+        "elapsed": 12.207,
+        "shim_menu": true
+      }
+    }
+  }
+}

@@ -1,0 +1,544 @@
+{
+  "input": "Surface.app",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1633232,
+  "backend": "native x86-64 / filtered process",
+  "stopped": null,
+  "bundle": {
+    "CFBundleExecutable": "Panel",
+    "CFBundleIdentifier": "org.yunex.conformance.Surface",
+    "CFBundleShortVersionString": null,
+    "LSMinimumSystemVersion": null,
+    "NSHighResolutionCapable": null,
+    "NSMainNibFile": null,
+    "NSPrincipalClass": null
+  },
+  "application": "Surface conformance",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 0,
+    "slice_bytes": 25840,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 12288
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA_CONST",
+        "vmaddr": 4294979584,
+        "vmsize": 4096
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4294983680,
+        "vmsize": 4096
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4294987776,
+        "vmsize": 5360
+      },
+      {
+        "cmd": 2147483682
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 2147483676,
+        "name": "@executable_path"
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 50
+      },
+      {
+        "cmd": 2147483688,
+        "entryoff": 5152
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/libInk.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "main returned",
+  "memory_stop": null,
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": null,
+  "compatibility_guards": {},
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {},
+      "unique": 0,
+      "samples": [],
+      "decoded_bytes": 2832,
+      "installed_sites": 23
+    },
+    "weak_services": [],
+    "cxx_allocations": [],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {},
+      "samples": []
+    },
+    "os_log": {
+      "counts": {},
+      "samples": []
+    }
+  },
+  "runloop_items": {},
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 192,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 46,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 1,
+    "hardware_faults": 0,
+    "vector_state_restarts": 0,
+    "vector_restart_samples": []
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "CoreGraphics:_CGColorSpaceCreateDeviceRGB": 1,
+    "CoreGraphics:_CGBitmapContextCreate": 1,
+    "CoreGraphics:_CGContextSetRGBFillColor": 15,
+    "CoreGraphics:_CGContextFillRect": 12,
+    "CoreGraphics:_CGBitmapContextGetData": 1,
+    "CoreGraphics:_CGContextRelease": 1,
+    "CoreGraphics:_CGColorSpaceRelease": 1,
+    "libSystem.B.dylib:_mach_port_allocate": 1,
+    "libSystem.B.dylib:_bootstrap_register": 1,
+    "libobjc.A.dylib:_objc_msgSend": 28,
+    "libobjc.A.dylib:_objc_alloc": 2,
+    "CoreText:_CTFontCreateWithName": 9,
+    "CoreFoundation:_CFDictionaryCreate": 9,
+    "CoreFoundation:_CFAttributedStringCreate": 9,
+    "CoreText:_CTLineCreateWithAttributedString": 9,
+    "CoreText:_CTLineGetTypographicBounds": 9,
+    "CoreGraphics:_CGContextSetTextPosition": 9,
+    "CoreText:_CTLineDraw": 9,
+    "CoreFoundation:_CFRelease": 36,
+    "libobjc.A.dylib:_objc_msgSendSuper2": 1,
+    "libSystem.B.dylib:_pipe": 2,
+    "libSystem.B.dylib:_posix_spawn_file_actions_init": 1,
+    "libSystem.B.dylib:_posix_spawn_file_actions_adddup2": 2,
+    "libSystem.B.dylib:_posix_spawn_file_actions_addclose": 4,
+    "libSystem.B.dylib:_posix_spawn": 1,
+    "libSystem.B.dylib:_posix_spawn_file_actions_destroy": 1,
+    "libSystem.B.dylib:_close": 4,
+    "libSystem.B.dylib:_write": 1,
+    "libSystem.B.dylib:_read": 1,
+    "libSystem.B.dylib:_waitpid": 1,
+    "libSystem.B.dylib:_mach_msg": 1
+  },
+  "nib_archive": {},
+  "objective_c": {
+    "images": {
+      "Contents/MacOS/libInk.dylib": {
+        "classes": 1,
+        "categories": 1,
+        "guest_methods": 4,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/MacOS/Panel": {
+        "classes": 1,
+        "categories": 0,
+        "guest_methods": 5,
+        "ivars": 0,
+        "constant_strings": 7,
+        "protocols": 0,
+        "selector_references": 20
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [],
+      "initialized_calls": 0,
+      "once_initializers": 0,
+      "array_storage": {},
+      "set_storage": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": [],
+        "live_sample": []
+      },
+      "incomplete_heap": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": []
+      },
+      "foreign_wrappers": 0,
+      "value_witnesses": {},
+      "rejected_manglings": []
+    },
+    "optional_metadata_skipped": [],
+    "selector_defaults": [],
+    "kvo": {
+      "active": 0
+    },
+    "dispatch_detail": {},
+    "opaque_external_classes": [],
+    "load_methods_returned": [
+      {
+        "member": "Contents/MacOS/libInk.dylib",
+        "class": "InkBase",
+        "imp_offset": "0x740"
+      },
+      {
+        "member": "Contents/MacOS/libInk.dylib",
+        "category": "Badge"
+      },
+      {
+        "member": "Contents/MacOS/Panel",
+        "class": "InkView",
+        "imp_offset": "0xc40"
+      }
+    ],
+    "unique_selectors": 24,
+    "uncaught_handler": "0x0",
+    "messages": {
+      "NSBundle mainBundle": 1,
+      "NSBundle executablePath": 1,
+      "NSString stringByAppendingString:": 1,
+      "NSString UTF8String": 2,
+      "NSApplication sharedApplication": 1,
+      "InkView initWithFrame:": 1,
+      "NSWindow initWithContentRect:styleMask:backing:defer:": 1,
+      "NSWindow setContentView:": 1,
+      "NSWindow makeFirstResponder:": 1,
+      "NSWindow setTitle:": 2,
+      "NSWindow makeKeyAndOrderFront:": 1,
+      "NSApplication run": 1,
+      "NSGraphicsContext currentContext": 3,
+      "NSGraphicsContext CGContext": 3,
+      "NSEvent locationInWindow": 1,
+      "InkView setNeedsDisplay:": 2,
+      "NSEvent characters": 1,
+      "InkView scaleValue:": 2,
+      "InkView accent:": 1,
+      "NSString stringWithUTF8String:": 2
+    }
+  },
+  "deferred_strong_symbols": 1,
+  "missing_first_use": [],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+    "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+    "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/usr/lib/libobjc.A.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 0,
+    "resident": 0,
+    "faults": 0
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 0,
+    "files": []
+  },
+  "file_lock_operations": {},
+  "distributed_notifications": {},
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {},
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 0
+  },
+  "task_port_operations": {
+    "allocated": 1,
+    "services_registered": 1,
+    "rights_received": 0,
+    "received": 1
+  },
+  "exception_actions": [],
+  "helper_processes": [
+    {
+      "spawned": "Contents/MacOS/Panel.worker",
+      "host_supervisor_pid": 1633248,
+      "pid": 101,
+      "cpu": "x86_64",
+      "inherited_guest_fds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "pid": 101,
+      "host_supervisor_pid": 1633248,
+      "member": "Contents/MacOS/Panel.worker",
+      "guest_status": 7,
+      "stop": null,
+      "helper_processes": [],
+      "missing_first_use": [],
+      "memory_stop": null,
+      "write_faults": {
+        "events": [],
+        "journal": null
+      },
+      "phase": "main returned",
+      "task_ports": {
+        "service_lookups": 1,
+        "sent": 1,
+        "rights_sent": 0
+      },
+      "xpc_sync_replies": {},
+      "service_endpoint_calls": {},
+      "distributed_notifications": {},
+      "native_dispatch_returns": 7,
+      "exe_sha256": "25e3009805ce91dc2c92c4131a0f1463a990d685c245f108fe1508ca15e6ace5",
+      "ipc_bytes": {
+        "read": 2,
+        "write": 1
+      },
+      "output": ""
+    }
+  ],
+  "view_service": [
+    {
+      "application_class": "NSApplication"
+    },
+    {
+      "origin": "guest order",
+      "window_class": "NSWindow",
+      "content_class": "InkView",
+      "size": [
+        352,
+        174
+      ]
+    },
+    {
+      "dispatched": "mouseDown:"
+    },
+    {
+      "dispatched": "keyDown:"
+    },
+    {
+      "window_closed": true
+    }
+  ],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {},
+    "samples": [],
+    "work": {},
+    "pending": 0,
+    "live": 1
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 2,
+    "capacity": 48,
+    "bytes": 49152,
+    "byte_limit": 419430400,
+    "dlopen_returns": []
+  },
+  "ownership_dispatch": {},
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 12,
+    "lines_drawn": 9,
+    "lines_measured": 9
+  },
+  "enumerated_urls": [],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 0,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    }
+  ],
+  "ipc_bytes": {
+    "read": 1,
+    "write": 2
+  },
+  "kevents": {
+    "created": 0,
+    "changes": 0,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/MacOS/libInk.dylib",
+      "build_platform": 1,
+      "universal_sha256": "42dc0f910905015627e3f3ee0df83dd0925a4c39da8c8d542586893ee45881ce",
+      "slice_sha256": "42dc0f910905015627e3f3ee0df83dd0925a4c39da8c8d542586893ee45881ce",
+      "base": "0x200000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x200000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 27,
+        "bind": 5,
+        "weak": 0,
+        "lazy": 0
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/MacOS/Panel",
+      "build_platform": 1,
+      "universal_sha256": "49bf4b43b02c91c203dfddf6594da372ed836f53abd2983418c9ebe7a29859a4",
+      "slice_sha256": "49bf4b43b02c91c203dfddf6594da372ed836f53abd2983418c9ebe7a29859a4",
+      "base": "0x100000000",
+      "entry": "0x100001420",
+      "entry_convention": "LC_MAIN",
+      "slide": "0x0",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 83,
+        "bind": 23,
+        "weak": 0,
+        "lazy": 30
+      },
+      "bindings_to_bundled_exports": 3
+    }
+  ],
+  "events": [],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [],
+    "pages_read": 0,
+    "peak_touched_pages": 0
+  },
+  "anonymous_vm": {
+    "lease_counts": {},
+    "samples": [],
+    "reserved_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "peak_touched_pages": 0,
+    "page_faults": 0
+  },
+  "guest_output": "",
+  "guest_returncode": 0,
+  "launcher_exit": 0
+}

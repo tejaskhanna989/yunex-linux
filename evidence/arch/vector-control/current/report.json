@@ -1,0 +1,2174 @@
+{
+  "input": "Firefox-161.0.dmg",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1675477,
+  "backend": "native x86-64 / filtered process",
+  "stopped": "Unlock of unowned mutex",
+  "dmg_sha256": "18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83",
+  "bundle": {
+    "CFBundleExecutable": "firefox",
+    "CFBundleIdentifier": "org.mozilla.firefox",
+    "CFBundleShortVersionString": "161.0",
+    "LSMinimumSystemVersion": "10.15.0",
+    "NSHighResolutionCapable": null,
+    "NSMainNibFile": null,
+    "NSPrincipalClass": "GeckoNSApplication"
+  },
+  "application": "Firefox",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 16384,
+    "slice_bytes": 64176,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 28672
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA_CONST",
+        "vmaddr": 4294995968,
+        "vmsize": 4096
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4295000064,
+        "vmsize": 4096
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4295004160,
+        "vmsize": 32768
+      },
+      {
+        "cmd": 2147483682
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 27
+      },
+      {
+        "cmd": 50
+      },
+      {
+        "cmd": 42
+      },
+      {
+        "cmd": 2147483688,
+        "entryoff": 4400
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/libmozglue.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libc++.1.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "@executable_path"
+      },
+      {
+        "cmd": 39
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      },
+      {
+        "cmd": 29
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "LC_MAIN",
+  "memory_stop": null,
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": {
+    "reason": "Unlock of unowned mutex",
+    "call": {
+      "seq": 52062,
+      "entry": "libSystem.B.dylib:_pthread_mutex_unlock",
+      "arguments": [
+        "0x8082adc60",
+        "0x1",
+        "0x3",
+        "0x5",
+        "0x10",
+        "0x808218658"
+      ],
+      "return_site": {
+        "address": "0x20003cc2b",
+        "image": "Contents/MacOS/libmozglue.dylib",
+        "offset": "0x3cc2b",
+        "segment": "__TEXT",
+        "function": "0x20003cc20",
+        "in_function": "0xb",
+        "symbol": "__ZN7mozilla6detail9MutexImpl6unlockEv"
+      }
+    },
+    "enclosing": []
+  },
+  "compatibility_guards": {},
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {},
+      "unique": 0,
+      "samples": [],
+      "decoded_bytes": 1014162,
+      "installed_sites": 2140
+    },
+    "weak_services": [],
+    "cxx_allocations": [],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {
+        "EPERM": 1,
+        "ENOENT": 12,
+        "ok": 3
+      },
+      "samples": [
+        {
+          "mib": [
+            1,
+            14,
+            1,
+            1
+          ],
+          "name": null,
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 1,
+          "return_site": {
+            "address": "0x200040491",
+            "image": "Contents/MacOS/libmozglue.dylib",
+            "offset": "0x40491",
+            "segment": "__TEXT",
+            "function": "0x200040410",
+            "in_function": "0x81",
+            "symbol": "__ZN7mozilla9TimeStamp20ComputeProcessUptimeEv"
+          }
+        },
+        {
+          "mib": null,
+          "name": "sysctl.proc_translated",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2113ac2fc",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x13ac2fc",
+            "segment": "__TEXT",
+            "function": "0x2113ac2c0",
+            "in_function": "0x3c"
+          }
+        },
+        {
+          "mib": null,
+          "name": "kern.osproductversion",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x212db5646",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x2db5646",
+            "segment": "__TEXT",
+            "function": "0x212db5600",
+            "in_function": "0x46"
+          }
+        },
+        {
+          "mib": null,
+          "name": "kern.memorystatus_vm_pressure_level",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2133a7a8c",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x33a7a8c",
+            "segment": "__TEXT",
+            "function": "0x2133a7a50",
+            "in_function": "0x3c"
+          }
+        },
+        {
+          "mib": null,
+          "name": "kern.memorystatus_level",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2133a7aba",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x33a7aba",
+            "segment": "__TEXT",
+            "function": "0x2133a7a50",
+            "in_function": "0x6a"
+          }
+        },
+        {
+          "mib": null,
+          "name": "hw.cpufrequency_max",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2104b5c25",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5c25",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x95"
+          }
+        },
+        {
+          "mib": null,
+          "name": "hw.physicalcpu_max",
+          "cap": 4,
+          "bytes": 4,
+          "needed": 4,
+          "wire_hex": "02000000",
+          "errno": 0,
+          "return_site": {
+            "address": "0x2104b5c7d",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5c7d",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0xed"
+          }
+        },
+        {
+          "mib": null,
+          "name": "hw.logicalcpu_max",
+          "cap": 4,
+          "bytes": 4,
+          "needed": 4,
+          "wire_hex": "02000000",
+          "errno": 0,
+          "return_site": {
+            "address": "0x2104b5caa",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5caa",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x11a"
+          }
+        },
+        {
+          "mib": null,
+          "name": "hw.l2cachesize",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2104b5ce3",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5ce3",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x153"
+          }
+        },
+        {
+          "mib": null,
+          "name": "hw.l3cachesize",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2104b5d17",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5d17",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x187"
+          }
+        },
+        {
+          "mib": null,
+          "name": "machdep.cpu.vendor",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2104b5d36",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5d36",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x1a6"
+          }
+        },
+        {
+          "mib": null,
+          "name": "machdep.cpu.brand_string",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2104b5daf",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5daf",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x21f"
+          }
+        },
+        {
+          "mib": null,
+          "name": "machdep.cpu.family",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2104b5e4b",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5e4b",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x2bb"
+          }
+        },
+        {
+          "mib": null,
+          "name": "machdep.cpu.model",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2104b5e72",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5e72",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x2e2"
+          }
+        },
+        {
+          "mib": null,
+          "name": "machdep.cpu.stepping",
+          "cap": null,
+          "bytes": 0,
+          "needed": null,
+          "wire_hex": null,
+          "errno": 2,
+          "return_site": {
+            "address": "0x2104b5e9b",
+            "image": "Contents/MacOS/XUL",
+            "offset": "0x4b5e9b",
+            "segment": "__TEXT",
+            "function": "0x2104b5b90",
+            "in_function": "0x30b"
+          }
+        },
+        {
+          "mib": [
+            6,
+            3
+          ],
+          "name": "hw.ncpu",
+          "cap": 4,
+          "bytes": 4,
+          "needed": 4,
+          "wire_hex": "02000000",
+          "errno": 0,
+          "return_site": {
+            "address": "0x2040ee236",
+            "image": "Contents/MacOS/libnss3.dylib",
+            "offset": "0xee236",
+            "segment": "__TEXT",
+            "function": "0x2040ee1f0",
+            "in_function": "0x46",
+            "symbol": "_PR_GetNumberOfProcessors"
+          }
+        }
+      ]
+    },
+    "os_log": {
+      "counts": {},
+      "samples": []
+    }
+  },
+  "runloop_items": {
+    "Source created": 1,
+    "Source scheduled": 1,
+    "Observer created": 1,
+    "Observer scheduled": 1
+  },
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 52229,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 27737,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 2427,
+    "hardware_faults": 2353,
+    "vector_state_restarts": 38,
+    "vector_restart_samples": [
+      {
+        "pc": "0x212d93680",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4fa2",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4fa2",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4fa2",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4fa2",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e4f7a",
+        "live": "0x4"
+      },
+      {
+        "pc": "0x2125e50ee",
+        "live": "0x4"
+      }
+    ]
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "libSystem.B.dylib:_malloc_get_all_zones": 2,
+    "libSystem.B.dylib:_malloc_default_purgeable_zone": 1,
+    "libSystem.B.dylib:_malloc_zone_register": 3,
+    "libSystem.B.dylib:_malloc_zone_unregister": 2,
+    "libSystem.B.dylib:_sysconf": 6,
+    "libSystem.B.dylib:_pthread_mutexattr_init": 225,
+    "libSystem.B.dylib:_pthread_mutexattr_setpolicy_np": 215,
+    "libSystem.B.dylib:_pthread_mutex_init": 260,
+    "libSystem.B.dylib:_pthread_mutexattr_destroy": 224,
+    "libSystem.B.dylib:___cxa_atexit": 186,
+    "libSystem.B.dylib:_mach_timebase_info": 2,
+    "libSystem.B.dylib:_mach_absolute_time": 98,
+    "libSystem.B.dylib:_clock_gettime_nsec_np": 2,
+    "libSystem.B.dylib:_open": 29,
+    "libSystem.B.dylib:_dup": 2,
+    "libc++.1.dylib:___cxa_guard_acquire": 36,
+    "libSystem.B.dylib:_getenv": 210,
+    "libc++.1.dylib:___cxa_guard_release": 36,
+    "libSystem.B.dylib:_pthread_threadid_np": 88,
+    "libSystem.B.dylib:_getpid": 13,
+    "libSystem.B.dylib:_clock_gettime": 2,
+    "libSystem.B.dylib:_pthread_key_create": 7,
+    "libSystem.B.dylib:_mmap": 74,
+    "libc++.1.dylib:__ZNSt3__16chrono12steady_clock3nowEv": 155,
+    "libSystem.B.dylib:_strncpy": 1447,
+    "libSystem.B.dylib:_pthread_atfork": 1,
+    "libSystem.B.dylib:_arc4random_buf": 53,
+    "libSystem.B.dylib:__dyld_register_func_for_add_image": 2,
+    "libSystem.B.dylib:_dladdr": 14,
+    "libSystem.B.dylib:_pthread_mutex_lock": 2038,
+    "libSystem.B.dylib:_pthread_mutex_unlock": 2023,
+    "libSystem.B.dylib:__dyld_register_func_for_remove_image": 2,
+    "libSystem.B.dylib:_gettimeofday": 9776,
+    "libSystem.B.dylib:_sysctl": 2,
+    "libSystem.B.dylib:_mach_thread_self": 20,
+    "libSystem.B.dylib:_pthread_self": 3503,
+    "libSystem.B.dylib:_pthread_get_stackaddr_np": 12,
+    "libSystem.B.dylib:__tlv_bootstrap": 7000,
+    "CoreFoundation:_CFBundleGetMainBundle": 9,
+    "CoreFoundation:_CFBundleCopyExecutableURL": 9,
+    "CoreFoundation:_CFURLGetFileSystemRepresentation": 14,
+    "CoreFoundation:_CFRelease": 30,
+    "libSystem.B.dylib:_strrchr": 28,
+    "libSystem.B.dylib:_fopen": 1,
+    "libSystem.B.dylib:_fgets": 6,
+    "libSystem.B.dylib:_strcpy": 5,
+    "libSystem.B.dylib:_fstat$INODE64": 8,
+    "libSystem.B.dylib:_fcntl": 19,
+    "libSystem.B.dylib:_munmap": 33,
+    "libSystem.B.dylib:_close": 15,
+    "libSystem.B.dylib:_dlopen": 8,
+    "libSystem.B.dylib:_atexit": 2,
+    "libc++.1.dylib:__ZNSt3__118shared_timed_mutexC1Ev": 2,
+    "Foundation:_NSSetUncaughtExceptionHandler": 1,
+    "libc++.1.dylib:__ZNSt3__115recursive_mutexC1Ev": 1,
+    "libc++.1.dylib:__ZNSt3__112__next_primeEm": 3,
+    "libobjc.A.dylib:_objc_autoreleasePoolPush": 1,
+    "libobjc.A.dylib:_objc_msgSend": 1344,
+    "libobjc.A.dylib:_objc_retainAutoreleasedReturnValue": 1,
+    "libobjc.A.dylib:_objc_autoreleasePoolPop": 1,
+    "libSystem.B.dylib:_pthread_rwlock_init": 521,
+    "libSystem.B.dylib:_os_log_create": 1,
+    "libSystem.B.dylib:_fclose": 1,
+    "libSystem.B.dylib:_dlsym": 36,
+    "libSystem.B.dylib:_malloc_size": 6,
+    "libSystem.B.dylib:_pthread_mutexattr_settype": 9,
+    "libSystem.B.dylib:_pthread_mutex_destroy": 3,
+    "libSystem.B.dylib:_dlclose": 2,
+    "libSystem.B.dylib:_getpagesize": 1,
+    "libSystem.B.dylib:_pthread_condattr_init": 1,
+    "libSystem.B.dylib:_pthread_cond_init": 54,
+    "libSystem.B.dylib:_pthread_equal": 111,
+    "libSystem.B.dylib:_socket": 1,
+    "libSystem.B.dylib:_pthread_cond_signal": 84,
+    "libSystem.B.dylib:_sigaction": 6,
+    "libSystem.B.dylib:_pthread_setname_np": 22,
+    "libSystem.B.dylib:_pthread_rwlock_wrlock": 2784,
+    "libSystem.B.dylib:_pthread_rwlock_unlock": 3127,
+    "libSystem.B.dylib:_pthread_rwlock_rdlock": 343,
+    "libSystem.B.dylib:_pipe": 3,
+    "libSystem.B.dylib:_pthread_create": 12,
+    "libSystem.B.dylib:_read": 8,
+    "libSystem.B.dylib:_pthread_attr_init": 11,
+    "libSystem.B.dylib:_pthread_attr_setdetachstate": 8,
+    "libobjc.A.dylib:_objc_alloc_init": 37,
+    "CoreFoundation:_CFURLCreateFromFileSystemRepresentation": 4,
+    "CoreFoundation:_CFURLEnumeratorCreateForDirectoryURL": 2,
+    "libobjc.A.dylib:_objc_release": 21,
+    "libSystem.B.dylib:_mach_port_deallocate": 13,
+    "libSystem.B.dylib:_pthread_cond_broadcast": 29,
+    "libSystem.B.dylib:_pthread_attr_destroy": 11,
+    "libSystem.B.dylib:_geteuid": 2,
+    "libSystem.B.dylib:_getrlimit": 4,
+    "libSystem.B.dylib:_setbuf": 1,
+    "libSystem.B.dylib:_getpwuid": 1,
+    "libSystem.B.dylib:_strnlen": 46,
+    "libSystem.B.dylib:_strchr": 47,
+    "libSystem.B.dylib:_putenv": 6,
+    "libSystem.B.dylib:___error": 149,
+    "libSystem.B.dylib:_strtol": 34,
+    "CoreServices:_FSFindFolder": 5,
+    "CoreServices:_FSRefMakePath": 2,
+    "libc++.1.dylib:__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEmmmmmmPKc": 4,
+    "libSystem.B.dylib:_mach_port_allocate": 5,
+    "libSystem.B.dylib:_mach_port_insert_right": 3,
+    "libSystem.B.dylib:_mach_port_request_notification": 2,
+    "libSystem.B.dylib:_getentropy": 1,
+    "libSystem.B.dylib:_bootstrap_register": 1,
+    "libSystem.B.dylib:_dispatch_semaphore_create": 4,
+    "libSystem.B.dylib:__tlv_atexit": 4,
+    "libSystem.B.dylib:_pthread_attr_setstacksize": 9,
+    "libSystem.B.dylib:_mach_msg": 4,
+    "libSystem.B.dylib:_pthread_detach": 1,
+    "libSystem.B.dylib:_posix_spawn_file_actions_init": 1,
+    "libSystem.B.dylib:_posix_spawn_file_actions_addclose": 2,
+    "libSystem.B.dylib:_posix_spawn_file_actions_adddup2": 1,
+    "libSystem.B.dylib:_posix_spawnattr_init": 1,
+    "libSystem.B.dylib:__NSGetEnviron": 1,
+    "libSystem.B.dylib:_posix_spawn": 1,
+    "libSystem.B.dylib:_posix_spawnattr_destroy": 1,
+    "libSystem.B.dylib:_posix_spawn_file_actions_destroy": 1,
+    "libSystem.B.dylib:_close$NOCANCEL": 3,
+    "libSystem.B.dylib:_mach_port_mod_refs": 2,
+    "libc++.1.dylib:__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_": 8,
+    "CoreFoundation:_CFUUIDCreate": 2,
+    "CoreFoundation:_CFUUIDCreateString": 2,
+    "CoreFoundation:_CFStringGetLength": 5,
+    "CoreFoundation:_CFStringGetMaximumSizeForEncoding": 4,
+    "CoreFoundation:_CFStringGetBytes": 4,
+    "libc++.1.dylib:__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm": 4,
+    "CoreFoundation:_CFURLCreateWithFileSystemPath": 1,
+    "CoreFoundation:_CFReadStreamCreateWithFile": 1,
+    "CoreFoundation:_CFReadStreamOpen": 1,
+    "CoreFoundation:_CFReadStreamRead": 2,
+    "CoreFoundation:_CFDataCreateMutable": 1,
+    "CoreFoundation:_CFDataAppendBytes": 1,
+    "CoreFoundation:_CFReadStreamClose": 1,
+    "CoreFoundation:_CFPropertyListCreateWithData": 2,
+    "CoreFoundation:_CFDictionaryGetValue": 3,
+    "libSystem.B.dylib:_strlcpy": 1,
+    "libSystem.B.dylib:_atoi": 3,
+    "libSystem.B.dylib:_task_get_exception_ports": 1,
+    "libSystem.B.dylib:_task_set_exception_ports": 1,
+    "libSystem.B.dylib:_time": 3,
+    "libc++.1.dylib:__ZSt13set_terminatePFvvE": 1,
+    "CoreFoundation:_CFURLCreateFromFSRef": 5,
+    "libSystem.B.dylib:_mkdir": 30,
+    "libSystem.B.dylib:_setenv": 4,
+    "libSystem.B.dylib:_uname": 2,
+    "libSystem.B.dylib:__NSGetExecutablePath": 2,
+    "libSystem.B.dylib:_stat$INODE64": 18,
+    "libSystem.B.dylib:_getuid": 1,
+    "libSystem.B.dylib:_access": 20,
+    "libobjc.A.dylib:_objc_msgSendSuper2": 2,
+    "libobjc.A.dylib:_objc_alloc": 4,
+    "ApplicationServices:_GetProcessInformation": 2,
+    "Carbon:_GetCurrentEventKeyModifiers": 1,
+    "Foundation:_NSTemporaryDirectory": 1,
+    "libSystem.B.dylib:_strpbrk": 38,
+    "CoreFoundation:_CFURLGetFSRef": 2,
+    "libSystem.B.dylib:_snprintf": 4,
+    "libSystem.B.dylib:_srand": 2,
+    "libSystem.B.dylib:_rand": 16,
+    "libSystem.B.dylib:_strncmp": 11429,
+    "libSystem.B.dylib:_lstat$INODE64": 8,
+    "libSystem.B.dylib:_realpath$DARWIN_EXTSN": 2,
+    "libSystem.B.dylib:_write": 17,
+    "libSystem.B.dylib:_fsync": 4,
+    "libSystem.B.dylib:_rename": 2,
+    "CoreFoundation:_CFMessagePortCreateRemote": 2,
+    "libSystem.B.dylib:_chflags": 1,
+    "libc++.1.dylib:__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEmc": 1,
+    "libSystem.B.dylib:_sysctlbyname": 14,
+    "libSystem.B.dylib:_CCRandomGenerateBytes": 2,
+    "libSystem.B.dylib:_dispatch_release": 1,
+    "libSystem.B.dylib:_sched_yield": 4,
+    "libSystem.B.dylib:_dispatch_semaphore_wait": 1,
+    "libSystem.B.dylib:_umask": 2,
+    "libSystem.B.dylib:_kqueue": 2,
+    "libSystem.B.dylib:_kevent64": 6,
+    "libSystem.B.dylib:_setlocale": 2,
+    "libSystem.B.dylib:_lseek": 6,
+    "libSystem.B.dylib:_madvise": 5,
+    "libSystem.B.dylib:_opendir$INODE64": 1,
+    "libSystem.B.dylib:_pthread_cond_wait": 13,
+    "libSystem.B.dylib:_pthread_cond_timedwait_relative_np": 5,
+    "libSystem.B.dylib:_inet_pton": 1,
+    "SystemConfiguration:_SCNetworkReachabilityCreateWithAddress": 1,
+    "SystemConfiguration:_SCNetworkReachabilitySetCallback": 1,
+    "deferred /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit!_SCDynamicStoreCreate": 1,
+    "deferred /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit!_SCError": 1,
+    "libSystem.B.dylib:_setrlimit": 1,
+    "libSystem.B.dylib:_select$DARWIN_EXTSN": 8,
+    "libSystem.B.dylib:_mach_msg_send": 2,
+    "CoreFoundation:_CFDataCreateWithBytesNoCopy": 1,
+    "CoreFoundation:_CFGetTypeID": 2,
+    "CoreFoundation:_CFDictionaryGetTypeID": 1,
+    "CoreFoundation:_CFStringCreateWithCStringNoCopy": 1,
+    "CoreFoundation:_CFStringGetTypeID": 1,
+    "CoreFoundation:_CFStringGetCString": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_powf": 54,
+    "libc++.1.dylib:__ZNSt3__111__call_onceERVmPvPFvS2_E": 2,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFNotificationCenterGetLocalCenter": 1,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFNotificationCenterAddObserver": 1,
+    "CoreFoundation:_CFLocaleCopyPreferredLanguages": 1,
+    "CoreFoundation:_CFArrayGetCount": 2,
+    "CoreFoundation:_CFArrayGetValueAtIndex": 1,
+    "CoreFoundation:_CFStringGetCharacters": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_strstr": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_mach_host_self": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_host_info": 1,
+    "CoreFoundation:_CFArrayCreateMutable": 1,
+    "CoreFoundation:_CFRetain": 1,
+    "CoreFoundation:_CFRunLoopSourceCreate": 1,
+    "CoreFoundation:_CFRunLoopAddSource": 1,
+    "CoreFoundation:_CFRunLoopObserverCreate": 1,
+    "CoreFoundation:_CFRunLoopAddObserver": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_dispatch_source_create": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_dispatch_source_set_event_handler": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_dispatch_resume": 1,
+    "deferred /usr/lib/libobjc.A.dylib!_class_getInstanceMethod": 2,
+    "libSystem.B.dylib:_mprotect": 1,
+    "libc++.1.dylib:__ZNSt3__15mutex4lockEv": 14,
+    "libc++.1.dylib:__ZNSt3__15mutex6unlockEv": 14,
+    "deferred /usr/lib/libc++.1.dylib!__ZNSt3__118condition_variable10notify_allEv": 3,
+    "deferred /usr/lib/libSystem.B.dylib!_pthread_cond_timedwait": 3256,
+    "libSystem.B.dylib:_memset_pattern16": 2,
+    "CoreFoundation:_CFRunLoopSourceSignal": 1,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFRunLoopWakeUp": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_pthread_mutex_trylock": 1
+  },
+  "nib_archive": {},
+  "objective_c": {
+    "images": {
+      "Contents/MacOS/libmozglue.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/MacOS/firefox": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/MacOS/libnss3.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/MacOS/libgkcodecs.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/MacOS/liblgpllibs.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/ChannelPrefs.framework/ChannelPrefs": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 1
+      },
+      "Contents/MacOS/XUL": {
+        "classes": 120,
+        "categories": 7,
+        "guest_methods": 1208,
+        "ivars": 238,
+        "constant_strings": 835,
+        "protocols": 46,
+        "selector_references": 1834
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [],
+      "initialized_calls": 0,
+      "once_initializers": 0,
+      "array_storage": {},
+      "set_storage": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": [],
+        "live_sample": []
+      },
+      "incomplete_heap": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": []
+      },
+      "foreign_wrappers": 0,
+      "value_witnesses": {},
+      "rejected_manglings": []
+    },
+    "optional_metadata_skipped": [],
+    "selector_defaults": [
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSScroller preferredScrollerStyle]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSEvent isSwipeTrackingFromScrollEventsEnabled]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[GeckoNSApplication isFullKeyboardAccessEnabled]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSUserDefaults floatForKey:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor windowBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColorSpace sRGBColorSpace]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor controlColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor controlBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor selectedControlColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor controlTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor labelColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor disabledControlTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor selectedTextBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor scrollBarColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor highlightColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor windowFrameColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor secondarySelectedControlColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor selectedContentBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor selectedMenuItemTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor controlAlternatingRowBackgroundColors]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor keyboardFocusIndicatorColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor controlAccentColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor linkColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor systemPurpleColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor headerTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor unemphasizedSelectedContentBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor underPageBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSFont fontDescriptor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSFont controlContentFontOfSize:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSFont smallSystemFontSize]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSFont menuBarFontOfSize:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[GeckoNSApplication isRunning]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSBundle loadNibNamed:owner:topLevelObjects:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSScreen deviceDescription]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      }
+    ],
+    "kvo": {
+      "registered": 1,
+      "active": 1
+    },
+    "dispatch_detail": {
+      "receiver_init_fallbacks": 1
+    },
+    "opaque_external_classes": [
+      "ASAuthorizationSingleSignOnCredential",
+      "ASAuthorizationSingleSignOnProvider",
+      "ASWebAuthenticationSessionRequest",
+      "AVAssetReader",
+      "AVAssetReaderTrackOutput",
+      "AVCaptureDevice",
+      "AVCaptureDeviceDiscoverySession",
+      "AVCaptureDeviceInput",
+      "AVCaptureVideoDataOutput",
+      "AVSampleBufferDisplayLayer",
+      "AVSpeechSynthesisVoice",
+      "AVSpeechSynthesizer",
+      "AVSpeechUtterance",
+      "AVURLAsset",
+      "CARenderer",
+      "CLLocationManager",
+      "IOBluetoothDevice",
+      "LAContext",
+      "MPMediaItemArtwork",
+      "MPNowPlayingInfoCenter",
+      "MPRemoteCommandCenter",
+      "NSAccessibilityCustomAction",
+      "NSAnimationContext",
+      "NSAppleEventManager",
+      "NSAssertionHandler",
+      "NSBitmapImageRep",
+      "NSCharacterSet",
+      "NSColorPanel",
+      "NSColorSpace",
+      "NSComboBoxCell",
+      "NSCondition",
+      "NSConnection",
+      "NSCustomTouchBarItem",
+      "NSDate",
+      "NSDraggingItem",
+      "NSHapticFeedbackManager",
+      "NSJSONSerialization",
+      "NSKeyedArchiver",
+      "NSKeyedUnarchiver",
+      "NSLayoutConstraint",
+      "NSMutableOrderedSet",
+      "NSMutableParagraphStyle",
+      "NSMutableURLRequest",
+      "NSOpenGLContext",
+      "NSOpenGLPixelFormat",
+      "NSOperationQueue",
+      "NSPageLayout",
+      "NSPasteboardItem",
+      "NSPopUpButtonCell",
+      "NSPopover",
+      "NSPopoverTouchBarItem",
+      "NSPredicate",
+      "NSPrintInfo",
+      "NSPrintOperation",
+      "NSPrintPanel",
+      "NSPrinter",
+      "NSProgress",
+      "NSScanner",
+      "NSSharingService",
+      "NSSharingServicePicker",
+      "NSSharingServicePickerTouchBarItem",
+      "NSSocketPortNameServer",
+      "NSSpellChecker",
+      "NSStatusBar",
+      "NSTask",
+      "NSTextCheckingResult",
+      "NSTextInputContext",
+      "NSTrackingArea",
+      "NSURLFileTypeMappings",
+      "NSURLQueryItem",
+      "NSURLSession",
+      "NSUserActivity",
+      "NSUserNotificationAction",
+      "NSViewAnimation",
+      "NSWorkspaceOpenConfiguration",
+      "NSXPCConnection",
+      "NSXPCInterface",
+      "VNImageRequestHandler",
+      "VNRecognizeTextRequest"
+    ],
+    "load_methods_returned": [
+      {
+        "member": "Contents/MacOS/XUL",
+        "class": "GeckoNSApplication",
+        "imp_offset": "0x2b00"
+      }
+    ],
+    "unique_selectors": 2167,
+    "uncaught_handler": "0x215ac5a30",
+    "messages": {
+      "NSArray arrayWithObjects:count:": 3,
+      "NSArray arrayWithObjects:": 1,
+      "NSUserDefaults standardUserDefaults": 3,
+      "NSNumber numberWithBool:": 1,
+      "NSDictionary dictionaryWithObjects:forKeys:count:": 1,
+      "NSUserDefaults registerDefaults:": 1,
+      "GeckoNSApplication sharedApplication": 4,
+      "NSUserDefaults setObject:forKey:": 1,
+      "MacApplicationDelegate init": 1,
+      "GeckoNSApplication windowsMenu": 1,
+      "GeckoNSMenu initWithTitle:": 1,
+      "GeckoNSApplication setWindowsMenu:": 1,
+      "GeckoNSApplication setDelegate:": 1,
+      "ASWebAuthenticationSessionWebBrowserSessionManager sharedManager": 1,
+      "ASWebAuthenticationSessionWebBrowserSessionManager setSessionHandler:": 1,
+      "NSString UTF8String": 1,
+      "NSDictionary dictionaryWithContentsOfFile:": 2,
+      "NSDictionary objectForKey:": 2,
+      "NSString componentsSeparatedByString:": 2,
+      "NSArray count": 2,
+      "NSArray objectAtIndex:": 6,
+      "NSString intValue": 6,
+      "NSString stringWithCharacters:length:": 2,
+      "NSString stringWithCString:encoding:": 1,
+      "NSString length": 1,
+      "NSString getCharacters:range:": 1,
+      "NSThread isMultiThreaded": 1,
+      "NSAutoreleasePool drain": 8,
+      "MOZLookAndFeelDynamicChangeObserver startObserving": 1,
+      "MOZLookAndFeelDynamicChangeObserver init": 1,
+      "NSNotificationCenter defaultCenter": 7,
+      "NSNotificationCenter addObserver:selector:name:object:": 8,
+      "NSWorkspace sharedWorkspace": 7,
+      "NSWorkspace notificationCenter": 1,
+      "NSDistributedNotificationCenter defaultCenter": 3,
+      "NSDistributedNotificationCenter addObserver:selector:name:object:suspensionBehavior:": 3,
+      "GeckoNSApplication addObserver:forKeyPath:options:context:": 1,
+      "GeckoNSApplication effectiveAppearance": 2,
+      "NSAppearance bestMatchFromAppearancesWithNames:": 2,
+      "NSString isEqualToString:": 2,
+      "NSWorkspace respondsToSelector:": 1,
+      "NSWorkspace accessibilityDisplayShouldInvertColors": 2,
+      "NSScroller preferredScrollerStyle": 2,
+      "NSWorkspace accessibilityDisplayShouldIncreaseContrast": 1,
+      "NSUserDefaults boolForKey:": 1,
+      "NSEvent isSwipeTrackingFromScrollEventsEnabled": 1,
+      "NSWorkspace accessibilityDisplayShouldReduceMotion": 1,
+      "NSWorkspace accessibilityDisplayShouldReduceTransparency": 1,
+      "GeckoNSApplication isFullKeyboardAccessEnabled": 1,
+      "NSUserDefaults initWithSuiteName:": 1,
+      "NSUserDefaults floatForKey:": 1,
+      "NSAppearance appearanceNamed:": 198,
+      "NSAppearance setCurrentAppearance:": 198,
+      "NSColor windowBackgroundColor": 11,
+      "NSColorSpace sRGBColorSpace": 111,
+      "NSColor controlColor": 8,
+      "NSColor controlBackgroundColor": 12,
+      "NSColor selectedControlColor": 2,
+      "NSColor controlTextColor": 16,
+      "NSColor labelColor": 12,
+      "NSColor disabledControlTextColor": 4,
+      "NSColor selectedTextBackgroundColor": 2,
+      "NSColor scrollBarColor": 2,
+      "NSColor highlightColor": 2,
+      "NSColor windowFrameColor": 2,
+      "NSColor secondarySelectedControlColor": 4,
+      "NSColor selectedContentBackgroundColor": 4,
+      "NSColor selectedMenuItemTextColor": 6,
+      "NSColor controlAlternatingRowBackgroundColors": 6,
+      "NSColor keyboardFocusIndicatorColor": 2,
+      "NSColor controlAccentColor": 2,
+      "NSColor linkColor": 2,
+      "NSColor systemPurpleColor": 2,
+      "NSColor headerTextColor": 6,
+      "NSColor unemphasizedSelectedContentBackgroundColor": 2,
+      "NSColor underPageBackgroundColor": 2,
+      "NSFont systemFontOfSize:": 7,
+      "NSFont fontDescriptor": 8,
+      "NSFont pointSize": 8,
+      "NSFont controlContentFontOfSize:": 1,
+      "NSFont smallSystemFontSize": 6,
+      "NSFont boldSystemFontOfSize:": 1,
+      "NSFont menuBarFontOfSize:": 1,
+      "GeckoNSApplication isRunning": 1,
+      "NSBundle mainBundle": 1,
+      "NSBundle loadNibNamed:owner:topLevelObjects:": 1,
+      "AppShellDelegate initWithAppShell:": 1,
+      "AppShellDelegate init": 1,
+      "NSRunLoop currentRunLoop": 1,
+      "NSRunLoop getCFRunLoop": 1,
+      "ScreenHelperDelegate initWithScreenHelper:": 1,
+      "ScreenHelperDelegate init": 1,
+      "NSScreen screens": 1,
+      "NSArray countByEnumeratingWithState:objects:count:": 2,
+      "NSScreen deviceDescription": 1,
+      "NSApplication class": 1
+    }
+  },
+  "deferred_strong_symbols": 1458,
+  "missing_first_use": [
+    {
+      "library": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+      "symbol": "_SCDynamicStoreCreate",
+      "first_access": "call",
+      "pc": "0x38004300000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+      "symbol": "_SCError",
+      "first_access": "call",
+      "pc": "0x38004360000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_powf",
+      "first_access": "call",
+      "pc": "0x38005690000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFNotificationCenterGetLocalCenter",
+      "first_access": "call",
+      "pc": "0x38002460000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_kCFLocaleCurrentLocaleDidChangeNotification",
+      "first_access": "read",
+      "pc": "0x2101de416",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFNotificationCenterAddObserver",
+      "first_access": "call",
+      "pc": "0x38002440000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_strstr",
+      "first_access": "call",
+      "pc": "0x38000970000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_mach_host_self",
+      "first_access": "call",
+      "pc": "0x380007d0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_host_info",
+      "first_access": "call",
+      "pc": "0x38000750000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_NSSystemTimeZoneDidChangeNotification",
+      "first_access": "read",
+      "pc": "0x210002cf6",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "symbol": "_NSDeviceIsScreen",
+      "first_access": "read",
+      "pc": "0x2113a510f",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_dispatch_source_create",
+      "first_access": "call",
+      "pc": "0x38005030000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_dispatch_source_set_event_handler",
+      "first_access": "call",
+      "pc": "0x38005050000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_dispatch_resume",
+      "first_access": "call",
+      "pc": "0x38004fe0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "_class_getInstanceMethod",
+      "first_access": "call",
+      "pc": "0x38004e00000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__ZNSt3__118condition_variable10notify_allEv",
+      "first_access": "call",
+      "pc": "0x38004a00000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_pthread_cond_timedwait",
+      "first_access": "call",
+      "pc": "0x38000840000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFRunLoopWakeUp",
+      "first_access": "call",
+      "pc": "0x38002570000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_pthread_mutex_trylock",
+      "first_access": "call",
+      "pc": "0x38000380000",
+      "result": "RAX=0"
+    }
+  ],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation",
+    "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility",
+    "/System/Library/Frameworks/AddressBook.framework/Versions/A/AddressBook",
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+    "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+    "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+    "/System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit",
+    "/System/Library/Frameworks/AuthenticationServices.framework/Versions/A/AuthenticationServices",
+    "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+    "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio",
+    "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+    "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation",
+    "/System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI",
+    "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+    "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+    "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth",
+    "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+    "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+    "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+    "/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication",
+    "/System/Library/Frameworks/MediaPlayer.framework/Versions/A/MediaPlayer",
+    "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+    "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+    "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+    "/System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit",
+    "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+    "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+    "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+    "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers",
+    "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+    "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+    "/usr/lib/libbsm.0.dylib",
+    "/usr/lib/libcups.2.dylib",
+    "/usr/lib/libobjc.A.dylib",
+    "/usr/lib/libresolv.9.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 177180672,
+    "resident": 14598144,
+    "faults": 837
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 4,
+    "files": [
+      {
+        "guest_path": "/private/tmp/firefox/.parentlock",
+        "bytes": 0
+      },
+      {
+        "guest_path": "/Users/guest/Library/Application Support/Firefox/Profiles/hio629v9.default-release/times.json",
+        "bytes": 88
+      },
+      {
+        "guest_path": "/Users/guest/Library/Application Support/Firefox/Profiles/07cv1dun.default/times.json",
+        "bytes": 70
+      },
+      {
+        "guest_path": "/Users/guest/Library/Application Support/Firefox/installs.ini",
+        "bytes": 71
+      },
+      {
+        "guest_path": "/Users/guest/Library/Application Support/Firefox/profiles.ini",
+        "bytes": 286
+      },
+      {
+        "guest_path": "/Users/guest/Library/Application Support/Firefox/Profiles/hio629v9.default-release/.parentlock",
+        "bytes": 0
+      },
+      {
+        "guest_path": "/Users/guest/Library/Caches/Firefox/Profiles/hio629v9.default-release/.startup-incomplete",
+        "bytes": 0
+      },
+      {
+        "guest_path": "/Users/guest/Library/Application Support/Firefox/Profiles/hio629v9.default-release/compatibility.ini",
+        "bytes": 218
+      }
+    ]
+  },
+  "file_lock_operations": {
+    "queried": 2,
+    "set": 2
+  },
+  "distributed_notifications": {
+    "subscriptions": 3
+  },
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {
+    "com.apple.cfprefsd.xpc.agent:set": 1,
+    "org.yunx.distributed-notifications:subscribe": 3,
+    "com.apple.cfprefsd.xpc.agent:get": 6
+  },
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 1
+  },
+  "task_port_operations": {
+    "allocated": 5,
+    "inserted": 3,
+    "notifications_armed": 2,
+    "services_registered": 1,
+    "notifications_delivered": 1,
+    "rights_received": 1,
+    "received": 1,
+    "sent": 2,
+    "rights_sent": 0
+  },
+  "exception_actions": [
+    {
+      "operation": "get",
+      "mask": "0x1c4e",
+      "groups": 1,
+      "returned": [
+        {
+          "mask": "0x1c4e",
+          "port": "0x0",
+          "behavior": "0x0",
+          "flavor": 0
+        }
+      ]
+    },
+    {
+      "operation": "set",
+      "mask": "0x1c4e",
+      "port": "0x2404",
+      "behavior": "0x80000001",
+      "flavor": 13
+    }
+  ],
+  "helper_processes": [
+    {
+      "spawned": "Contents/MacOS/crashhelper",
+      "host_supervisor_pid": 1675869,
+      "pid": 101,
+      "cpu": "x86_64",
+      "inherited_guest_fds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "pid": 101,
+      "host_supervisor_pid": 1675869,
+      "member": "Contents/MacOS/crashhelper",
+      "guest_status": 0,
+      "stop": null,
+      "helper_processes": [
+        {
+          "forked": "Contents/MacOS/crashhelper",
+          "pid": 10101,
+          "host_supervisor_pid": 1675938,
+          "snapshot_bytes": 1413120,
+          "inherited_guest_fds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inherited_send_names": []
+        },
+        {
+          "pid": 10101,
+          "member": "Contents/MacOS/crashhelper",
+          "host_supervisor_pid": 1675938,
+          "fork_child": true,
+          "exe_sha256": "527a4811ee3e11a327f08df169dbab32c3250139f98cf51638fa7ffe865d52bd",
+          "guest_status": 255,
+          "stop": null,
+          "memory_stop": null,
+          "write_faults": {
+            "events": [],
+            "journal": null
+          },
+          "task_ports": {
+            "service_lookups": 1,
+            "allocated": 1,
+            "sent": 1,
+            "rights_sent": 1
+          },
+          "xpc_sync_replies": {},
+          "service_endpoint_calls": {},
+          "distributed_notifications": {},
+          "ipc_bytes": {
+            "read": 0,
+            "write": 0
+          },
+          "output": ""
+        }
+      ],
+      "missing_first_use": [],
+      "memory_stop": null,
+      "write_faults": {
+        "events": [],
+        "journal": null
+      },
+      "phase": "guest exit",
+      "task_ports": {},
+      "xpc_sync_replies": {},
+      "service_endpoint_calls": {},
+      "distributed_notifications": {},
+      "native_dispatch_returns": 62,
+      "exe_sha256": "527a4811ee3e11a327f08df169dbab32c3250139f98cf51638fa7ffe865d52bd",
+      "ipc_bytes": {
+        "read": 0,
+        "write": 4
+      },
+      "output": ""
+    }
+  ],
+  "view_service": [
+    {
+      "application_class": "GeckoNSApplication"
+    }
+  ],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {},
+    "samples": [],
+    "work": {},
+    "pending": 0,
+    "live": 1
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 7,
+    "capacity": 48,
+    "bytes": 197828608,
+    "byte_limit": 419430400,
+    "dlopen_returns": [
+      {
+        "image": "Contents/MacOS/libmozglue.dylib",
+        "mode": 265,
+        "handle": "0x40000d840",
+        "images": 2,
+        "return_site": {
+          "address": "0x1000027f9",
+          "image": "Contents/MacOS/firefox",
+          "offset": "0x27f9",
+          "segment": "__TEXT",
+          "function": "0x1000025c0",
+          "in_function": "0x239"
+        }
+      },
+      {
+        "image": "Contents/MacOS/libnss3.dylib",
+        "mode": 265,
+        "handle": "0x40000d890",
+        "images": 3,
+        "return_site": {
+          "address": "0x1000027f9",
+          "image": "Contents/MacOS/firefox",
+          "offset": "0x27f9",
+          "segment": "__TEXT",
+          "function": "0x1000025c0",
+          "in_function": "0x239"
+        }
+      },
+      {
+        "image": "Contents/MacOS/libgkcodecs.dylib",
+        "mode": 265,
+        "handle": "0x40000d8e0",
+        "images": 4,
+        "return_site": {
+          "address": "0x1000027f9",
+          "image": "Contents/MacOS/firefox",
+          "offset": "0x27f9",
+          "segment": "__TEXT",
+          "function": "0x1000025c0",
+          "in_function": "0x239"
+        }
+      },
+      {
+        "image": "Contents/MacOS/liblgpllibs.dylib",
+        "mode": 265,
+        "handle": "0x40000d940",
+        "images": 5,
+        "return_site": {
+          "address": "0x1000027f9",
+          "image": "Contents/MacOS/firefox",
+          "offset": "0x27f9",
+          "segment": "__TEXT",
+          "function": "0x1000025c0",
+          "in_function": "0x239"
+        }
+      },
+      {
+        "image": "Contents/MacOS/XUL",
+        "mode": 265,
+        "handle": "0x400014f50",
+        "images": 7,
+        "return_site": {
+          "address": "0x1000027f9",
+          "image": "Contents/MacOS/firefox",
+          "offset": "0x27f9",
+          "segment": "__TEXT",
+          "function": "0x1000025c0",
+          "in_function": "0x239"
+        }
+      },
+      {
+        "image": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "mode": 5,
+        "handle": "0x400036be0",
+        "images": 7,
+        "return_site": {
+          "address": "0x212db56fd",
+          "image": "Contents/MacOS/XUL",
+          "offset": "0x2db56fd",
+          "segment": "__TEXT",
+          "function": "0x212db5600",
+          "in_function": "0xfd"
+        }
+      }
+    ]
+  },
+  "ownership_dispatch": {},
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 0,
+    "lines_drawn": 0,
+    "lines_measured": 0
+  },
+  "enumerated_urls": [
+    {
+      "directory": "/Library/Application Support/Apple/Fonts/Language Support",
+      "result": "not present in guest volume"
+    },
+    {
+      "directory": "/System/Library/Fonts/Supplemental",
+      "result": "not present in guest volume"
+    }
+  ],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 2,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "MainThread",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    },
+    {
+      "id": 2,
+      "name": "AsyncSignalControlThread",
+      "entry": "0x211816d10",
+      "state": "parked",
+      "dispatches": 1
+    },
+    {
+      "id": 3,
+      "name": "RegisterFonts",
+      "entry": "0x2040f46e0",
+      "state": "returned",
+      "dispatches": 1
+    },
+    {
+      "id": 4,
+      "name": "",
+      "entry": "0x21014ecd0",
+      "state": "returned",
+      "dispatches": 2
+    },
+    {
+      "id": 5,
+      "name": "Breakpad ExceptionHandler",
+      "entry": "0x2118f7500",
+      "state": "parked",
+      "dispatches": 1
+    },
+    {
+      "id": 6,
+      "name": "glean.dispatcher",
+      "entry": "0x21014ecd0",
+      "state": "parked",
+      "dispatches": 1
+    },
+    {
+      "id": 7,
+      "name": "IPC I/O Parent",
+      "entry": "0x210563440",
+      "state": "parked",
+      "dispatches": 1
+    },
+    {
+      "id": 8,
+      "name": "BackgroundThreadPool #1",
+      "entry": "0x2040f46e0",
+      "state": "parked",
+      "dispatches": 7
+    },
+    {
+      "id": 9,
+      "name": "Timer",
+      "entry": "0x2040f46e0",
+      "state": "parked",
+      "dispatches": 4
+    },
+    {
+      "id": 10,
+      "name": "Socket Thread",
+      "entry": "0x2040f46e0",
+      "state": "parked",
+      "dispatches": 9
+    },
+    {
+      "id": 11,
+      "name": "IPDL Background",
+      "entry": "0x2040f46e0",
+      "state": "parked",
+      "dispatches": 4
+    },
+    {
+      "id": 12,
+      "name": "HTML5 Parser",
+      "entry": "0x2040f46e0",
+      "state": "parked",
+      "dispatches": 2
+    },
+    {
+      "id": 13,
+      "name": "JS Watchdog",
+      "entry": "0x2040f46e0",
+      "state": "parked",
+      "dispatches": 2
+    }
+  ],
+  "ipc_bytes": {
+    "read": 4,
+    "write": 4
+  },
+  "kevents": {
+    "created": 2,
+    "changes": 1,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/MacOS/libmozglue.dylib",
+      "build_platform": 1,
+      "universal_sha256": "63a9956b20881c1ad01788e37a2853477410b6d0b7999b4c29f91b24a686ff9c",
+      "slice_sha256": "d6008581c6b0f0b8adfce00f07e7894e35cb24a1cfb1e1081f19679c3fdf9718",
+      "base": "0x200000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x200000000",
+      "inits_completed": 5,
+      "fixup_slots": {
+        "rebase": 557,
+        "bind": 30,
+        "weak": 3,
+        "lazy": 147
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/MacOS/firefox",
+      "build_platform": 1,
+      "universal_sha256": "25c76eab2a47c589ef8baaf83539a3f958004490be0d424ffe5bad2617b24109",
+      "slice_sha256": "ee8d0c4eec44af47106012382617617d0e32f2df7fc4cf0f00626c8687443041",
+      "base": "0x100000000",
+      "entry": "0x100001130",
+      "entry_convention": "LC_MAIN",
+      "slide": "0x0",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 106,
+        "bind": 5,
+        "weak": 0,
+        "lazy": 63
+      },
+      "bindings_to_bundled_exports": 29
+    },
+    {
+      "member": "Contents/MacOS/libnss3.dylib",
+      "build_platform": 1,
+      "universal_sha256": "3085133054771a7d7b4d647ab229209c533608f3b18e1ec3df4a202ebf4ef013",
+      "slice_sha256": "5e18dd51b6265f150d70af176cdb0d704ed183cdfbbd04e509292143d2ff4630",
+      "base": "0x204000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x204000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 5151,
+        "bind": 55,
+        "weak": 0,
+        "lazy": 207
+      },
+      "bindings_to_bundled_exports": 6
+    },
+    {
+      "member": "Contents/MacOS/libgkcodecs.dylib",
+      "build_platform": 1,
+      "universal_sha256": "714c4f005a523f7b0bd5e2e89d43be6b65a1fc03f27d97d2081b98d95819c813",
+      "slice_sha256": "4568a7c8ab0ddacf35efb5f9b61f98a1fcebca333e47cfe77b0a9b11ef58cde7",
+      "base": "0x208000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x208000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 8366,
+        "bind": 8,
+        "weak": 0,
+        "lazy": 83
+      },
+      "bindings_to_bundled_exports": 9
+    },
+    {
+      "member": "Contents/MacOS/liblgpllibs.dylib",
+      "build_platform": 1,
+      "universal_sha256": "4c42f0df9cb6f803cacb38628eba266c723230ab0f3d3bbbe4b0be19cec15083",
+      "slice_sha256": "3001471dfa8882baabd325014717e024e5268267964ac10adb41d45103ed6679",
+      "base": "0x20c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x20c000000",
+      "inits_completed": 3,
+      "fixup_slots": {
+        "rebase": 318,
+        "bind": 7,
+        "weak": 1,
+        "lazy": 32
+      },
+      "bindings_to_bundled_exports": 9
+    },
+    {
+      "member": "Contents/Frameworks/ChannelPrefs.framework/ChannelPrefs",
+      "build_platform": 1,
+      "universal_sha256": "edd0779520eac5e852c9f98a0bc1cb6123ff23734209ca8f1b3c0864c53556a3",
+      "slice_sha256": "392dd626f1a700fe1d4306377d3476120db8c4b298bfab32067f2b45d71291cf",
+      "base": "0x21c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x21c000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 1,
+        "bind": 2,
+        "weak": 0,
+        "lazy": 0
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/MacOS/XUL",
+      "build_platform": 1,
+      "universal_sha256": "5d074d50770d567605afa5e5f6ffeb13747c66e123233cd336fdf08e1b4ce3c8",
+      "slice_sha256": "be24a0e02453b408c67004786b72bf2a27316651d1b0c1ff3e32ae1819d2cb60",
+      "base": "0x210000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x210000000",
+      "inits_completed": 117,
+      "fixup_slots": {
+        "rebase": 529849,
+        "bind": 2547,
+        "weak": 0,
+        "lazy": 2344
+      },
+      "bindings_to_bundled_exports": 919
+    }
+  ],
+  "events": [
+    {
+      "denied": "process-table access",
+      "errno": "EPERM"
+    },
+    {
+      "fopen": "Contents/Resources/dependentlibs.list"
+    },
+    {
+      "dlopen": "Contents/MacOS/libmozglue.dylib",
+      "mode": {
+        "raw": 265,
+        "binding": "lazy",
+        "scope": "global",
+        "noload": false,
+        "nodelete": false,
+        "first": true
+      }
+    },
+    {
+      "dlopen": "Contents/MacOS/libnss3.dylib",
+      "mode": {
+        "raw": 265,
+        "binding": "lazy",
+        "scope": "global",
+        "noload": false,
+        "nodelete": false,
+        "first": true
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/MacOS/libnss3.dylib"
+    },
+    {
+      "dlopen": "Contents/MacOS/libgkcodecs.dylib",
+      "mode": {
+        "raw": 265,
+        "binding": "lazy",
+        "scope": "global",
+        "noload": false,
+        "nodelete": false,
+        "first": true
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/MacOS/libgkcodecs.dylib"
+    },
+    {
+      "dlopen": "Contents/MacOS/liblgpllibs.dylib",
+      "mode": {
+        "raw": 265,
+        "binding": "lazy",
+        "scope": "global",
+        "noload": false,
+        "nodelete": false,
+        "first": true
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/MacOS/liblgpllibs.dylib"
+    },
+    {
+      "dlopen": "Contents/MacOS/XUL",
+      "mode": {
+        "raw": 265,
+        "binding": "lazy",
+        "scope": "global",
+        "noload": false,
+        "nodelete": false,
+        "first": true
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/MacOS/XUL"
+    },
+    {
+      "denied": "guest network socket",
+      "family": 30,
+      "errno": "EACCES"
+    },
+    {
+      "dlopen_namespace": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "mode": {
+        "raw": 5,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": false,
+        "first": false
+      }
+    }
+  ],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [
+      {
+        "member": "Contents/MacOS/libmozglue.dylib",
+        "offset": 0,
+        "bytes": 1222128,
+        "shared_readonly": false
+      },
+      {
+        "member": "Contents/MacOS/libnss3.dylib",
+        "offset": 0,
+        "bytes": 5581136,
+        "shared_readonly": false
+      },
+      {
+        "member": "Contents/MacOS/libgkcodecs.dylib",
+        "offset": 0,
+        "bytes": 15897920,
+        "shared_readonly": false
+      },
+      {
+        "member": "Contents/MacOS/liblgpllibs.dylib",
+        "offset": 0,
+        "bytes": 335952,
+        "shared_readonly": false
+      },
+      {
+        "member": "Contents/MacOS/XUL",
+        "offset": 0,
+        "bytes": 355612400,
+        "shared_readonly": false
+      },
+      {
+        "member": "Contents/Resources/omni.ja",
+        "offset": 0,
+        "bytes": 50273088,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/Resources/browser/omni.ja",
+        "offset": 0,
+        "bytes": 57012399,
+        "shared_readonly": true
+      }
+    ],
+    "pages_read": 288,
+    "peak_touched_pages": 278
+  },
+  "anonymous_vm": {
+    "lease_counts": {
+      "host_reservations": 40,
+      "fixed_lease_reuses": 27,
+      "unmaps": 28,
+      "protects": 1
+    },
+    "samples": [
+      {
+        "bytes": 2143289344,
+        "hint": "0x14d423883000",
+        "guest_address": "0x14d423883000",
+        "protection": 0,
+        "host_vsize_delta_kib": 2093056,
+        "host_rss_delta_kib": 0,
+        "darwin_flags": "0x1842",
+        "resident_pages": 620,
+        "result": "reserved",
+        "rlimit_as_soft": -1,
+        "overcommit_memory": 0,
+        "return_site": {
+          "address": "0x211e329a6",
+          "image": "Contents/MacOS/XUL",
+          "offset": "0x1e329a6",
+          "segment": "__TEXT",
+          "function": "0x211e32920",
+          "in_function": "0x86"
+        }
+      }
+    ],
+    "reserved_bytes": 2421161984,
+    "peak_reserved_bytes": 2421161984,
+    "peak_touched_pages": 1255,
+    "page_faults": 1209
+  },
+  "guest_output": "",
+  "launcher_exit": 69
+}

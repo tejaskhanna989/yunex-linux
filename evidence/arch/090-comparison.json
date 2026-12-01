@@ -1,0 +1,137 @@
+[
+  {
+    "input": "Bean 3.1.1",
+    "report": "utility-1-runtime.json",
+    "main_intel_slice": "fabc0799777ad6a7ebbda679581b9afbe8693cbe5c22c5b0e566e5555323568a",
+    "prior_launcher": 0,
+    "launcher": 0,
+    "guest": 0,
+    "prior_rows": 22,
+    "new_rows": 22,
+    "change": 0,
+    "phase": "guest exit",
+    "prior_stop": null,
+    "stop": null,
+    "prior_windows": [
+      "Bean — Application menu",
+      "Bean — YunX partial interface"
+    ],
+    "window_titles": [
+      "Bean — Application menu",
+      "Bean — YunX partial interface"
+    ],
+    "specific_090_stop_cleared": null
+  },
+  {
+    "input": "Hex Fiend 2.17.1",
+    "report": "utility-2-runtime.json",
+    "main_intel_slice": "87bf74e0a8df6ac5c63fbc8ca72dd3387b1fa030269b3d272fddd51e0b45c125",
+    "prior_launcher": 0,
+    "launcher": 0,
+    "guest": 0,
+    "prior_rows": 39,
+    "new_rows": 39,
+    "change": 0,
+    "phase": "main returned",
+    "prior_stop": null,
+    "stop": null,
+    "prior_windows": [
+      "Hex Fiend — Application menu"
+    ],
+    "window_titles": [
+      "Hex Fiend — Application menu"
+    ],
+    "specific_090_stop_cleared": null
+  },
+  {
+    "input": "Sloth 3.6",
+    "report": "utility-3-runtime.json",
+    "main_intel_slice": "5ea61fb008ace9d76ee31d09ab51fa416c6b563357d01d96ea3abf0f4ecb15de",
+    "prior_launcher": 0,
+    "launcher": 0,
+    "guest": 0,
+    "prior_rows": 38,
+    "new_rows": 38,
+    "change": 0,
+    "phase": "main returned",
+    "prior_stop": null,
+    "stop": null,
+    "prior_windows": [
+      "Sloth",
+      "Sloth — Alert"
+    ],
+    "window_titles": [
+      "Sloth",
+      "Sloth — Alert"
+    ],
+    "specific_090_stop_cleared": null
+  },
+  {
+    "input": "Clipy 1.4.2",
+    "report": "utility-4-runtime.json",
+    "main_intel_slice": "41f8152837b84f5a3cdbb50fe9e9d23a8ad32cdefbbe5a8667c14a88cfaebdd1",
+    "prior_launcher": 69,
+    "launcher": 0,
+    "guest": 0,
+    "prior_rows": 15,
+    "new_rows": 25,
+    "change": 10,
+    "phase": "main returned",
+    "prior_stop": "Only serial dispatch queues are modeled",
+    "stop": null,
+    "prior_windows": [],
+    "window_titles": [],
+    "specific_090_stop_cleared": true
+  },
+  {
+    "input": "HandBrake 1.8.2",
+    "report": "utility-5-runtime.json",
+    "main_intel_slice": "79947cc26b2178f3ca614692b3bf2a01e39d0a1b0fe9303f9c3bb15a8b275de1",
+    "prior_launcher": 69,
+    "launcher": 69,
+    "guest": null,
+    "prior_rows": 10,
+    "new_rows": 12,
+    "change": 2,
+    "phase": "LC_MAIN",
+    "prior_stop": "Expected NSString",
+    "stop": "Unmodeled Objective-C receiver 0x6000ffbf8",
+    "prior_windows": [],
+    "window_titles": [],
+    "specific_090_stop_cleared": true
+  },
+  {
+    "input": "Drawpile 2.2.2 (Qt 5 Intel)",
+    "report": "utility-6-runtime.json",
+    "main_intel_slice": "93dbcb4bb45ac304157929d9479a7f1575068af5987a7ef03c937e9d3f647766",
+    "prior_launcher": 69,
+    "launcher": 69,
+    "guest": null,
+    "prior_rows": 56,
+    "new_rows": 64,
+    "change": 8,
+    "phase": "LC_MAIN",
+    "prior_stop": "Dynamic module budget",
+    "stop": "Guest stopped at 0x38001040000: Native guest execute fault at 0x38001040000",
+    "prior_windows": [],
+    "window_titles": [],
+    "specific_090_stop_cleared": true
+  },
+  {
+    "input": "Firefox 161.0",
+    "report": "firefox.json",
+    "main_intel_slice": "ee8d0c4eec44af47106012382617617d0e32f2df7fc4cf0f00626c8687443041",
+    "prior_launcher": 69,
+    "launcher": 69,
+    "guest": null,
+    "prior_rows": 37,
+    "new_rows": 38,
+    "change": 1,
+    "phase": "LC_MAIN",
+    "prior_stop": "Guest stopped at 0x2133a48f6: Native guest write fault at 0x0",
+    "stop": "Unlock of unowned mutex",
+    "prior_windows": [],
+    "window_titles": [],
+    "specific_090_stop_cleared": true
+  }
+]

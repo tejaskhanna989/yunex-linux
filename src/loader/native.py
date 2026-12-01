@@ -1,0 +1,260 @@
+"""A private native x86-64 worker; no CPU emulation, no external PID access.
+Mapped bytes are shared. Only the worker has RX views, and its Linux system
+calls are filtered. A fresh worker is started when the virtual map changes.
+The supervisor checks all guest pointers used by hosted services.
+"""
+
+import time, os, struct, signal, socket, subprocess as sp, stat, sys, atexit, bisect, weakref
+from pathlib import Path
+
+R, W, X = 1, 2, 4
+AX, CX, DX, SI, DI, SP, IP, X0 = 0, 2, 3, 4, 5, 7, 16, 18
+
+
+class NativeError(ValueError):
+    pass
+
+
+# Linux-only loader protocol: 416 legacy FP/XMM bytes, 8 byte vector
+# presence mask, YMMH, K0..7, ZMM0..15 high halves, ZMM16..31.
+FP_BYTES = 416 + 8 + 1856
+RUN = struct.Struct(f"<18Q{FP_BYTES}s")
+WIRE = struct.Struct(f"<3Q18Q{FP_BYTES}s")
+M = struct.Struct("<4Q")
+live = weakref.WeakSet()
+
+
+@atexit.register
+def cleanup():
+    for s in list(live):
+        s.close()
+
+
+class Space:
+    def __init__(self):
+        self.reg = [0] * 18
+        self.reg[17] = 0x202
+        self.fx = bytearray(FP_BYTES)
+        self.vector_restarts = 0
+        self.vector_samples = []
+        struct.pack_into("<H", self.fx, 0, 0x37F)
+        struct.pack_into("<I", self.fx, 24, 0x1F80)
+        self.fd = os.memfd_create("yunx-guest-pages", os.MFD_CLOEXEC)
+        self.end = 0
+        self.maps = {}
+        self.starts = []
+        self.p = None
+        self.sock = None
+        self.trips = 0
+        self.restarts = 0
+        self.faults = 0
+        self.onfault = self.onsyscall = None
+        live.add(self)
+
+    def drop(self):
+        if self.p:
+            self.sock.close()
+            try:
+                self.p.wait(timeout=0.25)
+            except sp.TimeoutExpired:
+                self.p.kill()
+                self.p.wait()
+            self.p = None
+            self.sock = None
+
+    def close(self):
+        self.drop()
+        if self.fd >= 0:
+            os.close(self.fd)
+            self.fd = -1
+
+    def mem_map(self, a, n, pm):
+        if not (
+            0x10000 <= a < a + n <= 1 << 47
+            and (a | n) % 4096 == 0
+            and pm in (0, 1, 3, 4, 5)
+            and self.end + n <= 768 << 20
+        ):
+            raise NativeError("Invalid native map")
+        i = bisect.bisect_left(self.starts, a)
+        if (i < len(self.starts) and self.starts[i] < a + n) or (
+            i and self.starts[i - 1] + self.maps[self.starts[i - 1]][0] > a
+        ):
+            raise NativeError("Native map overlap")
+        self.drop()
+        off = self.end
+        self.end += n
+        os.ftruncate(self.fd, self.end)
+        self.maps[a] = (n, off, pm)
+        self.starts.insert(i, a)
+
+    def mem_protect(self, a, n, pm):
+        if a not in self.maps or self.maps[a][0] != n or pm not in (0, 1, 3, 4, 5):
+            raise NativeError("Unsupported protection change")
+        self.drop()
+        self.maps[a] = (n, self.maps[a][1], pm)
+
+    def mem_unmap(self, a, n):
+        if self.maps[a][0] != n:
+            raise NativeError("Unsupported partial unmap")
+        self.drop()
+        del self.maps[a]
+        self.starts.remove(a)
+
+    def chunks(self, a, n):
+        if not 0 <= n <= 64 << 20:
+            raise NativeError("Native transfer limit")
+        while n:
+            i = bisect.bisect_right(self.starts, a) - 1
+            if i < 0:
+                raise NativeError(f"Unmapped service address {a:#x}")
+            s = self.starts[i]
+            size, off, pm = self.maps[s]
+            j = a - s
+            l = min(n, size - j)
+            if l <= 0:
+                raise NativeError(f"Unmapped service address {a:#x}")
+            yield off + j, l
+            n -= l
+            a += l
+
+    def mem_write(self, a, b):
+        i = 0
+        v = memoryview(b)
+        for off, l in self.chunks(a, len(b)):
+            if os.pwrite(self.fd, v[i : i + l], off) != l:
+                raise NativeError("Short native memory write")
+            i += l
+
+    def mem_read(self, a, n):
+        return b"".join(os.pread(self.fd, l, off) for off, l in self.chunks(a, n))
+
+    def reg_read(self, i):
+        return (
+            self.reg[i]
+            if i < 18
+            else int.from_bytes(
+                self.fx[160 + (i - 18) * 16 : 176 + (i - 18) * 16], "little"
+            )
+        )
+
+    def reg_write(self, i, v):
+        if i < 18:
+            self.reg[i] = v & 0xFFFFFFFFFFFFFFFF
+        elif i < 34:
+            self.fx[160 + (i - 18) * 16 : 176 + (i - 18) * 16] = (
+                v % 2**128
+            ).to_bytes(16, "little")
+        else:
+            raise NativeError("Unknown register")
+
+    def context_save(self):
+        return (self.reg[:], self.fx[:])
+
+    def context_restore(self, ctx):
+        self.reg, self.fx = ctx[0][:], ctx[1][:]
+
+    def spawn(self):
+        fd = os.memfd_create("yunx-guest-layout", os.MFD_CLOEXEC)
+        s, t = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+        s.settimeout(3)
+        try:
+            data = b"".join(
+                M.pack(a, n, o, p) for a in self.starts for n, o, p in (self.maps[a],)
+            )
+            assert os.write(fd, data) == len(data)
+            exe = Path(os.environ["YUNX_BINDIR"]) / "yunx-loader"
+            self.p = sp.Popen(
+                [str(exe), "--cpu", str(t.fileno()), str(self.fd), str(fd)],
+                pass_fds=(t.fileno(), fd, self.fd),
+                stdin=sp.DEVNULL,
+                stdout=sp.DEVNULL,
+                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
+            )
+            self.sock = s
+            self.restarts += 1
+        finally:
+            os.close(fd)
+            t.close()
+        h = s.recv(WIRE.size + 1)
+        if len(h) != WIRE.size or WIRE.unpack(h)[0]:
+            raise NativeError(
+                "Native worker did not initialize (check seccomp and guest map)"
+            )
+
+    def step(self):
+        ordinary = guarded = 0
+        start = time.monotonic()
+        while ordinary < 1024:
+            ordinary += 1
+            if not self.p:
+                self.spawn()
+                live = struct.unpack_from("<Q", self.fx, 416)[0]
+                if live:
+                    self.vector_restarts += 1
+                    if len(self.vector_samples) < 16:
+                        self.vector_samples.append(
+                            {"pc": hex(self.reg[IP]), "live": hex(live)}
+                        )
+            try:
+                self.sock.sendall(RUN.pack(*self.reg, bytes(self.fx)))
+                b = self.sock.recv(WIRE.size + 1)
+            except TimeoutError:
+                self.drop()
+                raise NativeError("Native instruction slice exceeded wall budget")
+            if len(b) != WIRE.size:
+                raise NativeError("Native worker exited without a return frame")
+            sig, at, err, *vals = WIRE.unpack(b)
+            self.reg = vals[:-1]
+            self.fx = bytearray(vals[-1])
+            self.trips += 1
+            if sig == signal.SIGTRAP:
+                self.reg[IP] -= 1
+                before = getattr(self, "before_indirect", None)
+                if before and before(self.reg[IP]):
+                    ordinary -= 1
+                    guarded += 1
+                    if guarded > 32768 or (
+                        guarded % 128 == 0 and time.monotonic() - start > 3
+                    ):
+                        raise NativeError("Guest indirect-call slice budget")
+                    continue
+                return self.reg[IP]
+            if sig in (signal.SIGBUS, signal.SIGSEGV):
+                kind = X if err & 16 else W if err & 2 else R
+                self.faults += 1
+                handled = False
+                try:
+                    handled = bool(
+                        self.onfault and self.onfault(None, kind, at, 1, 0, None)
+                    )
+                finally:
+                    if (
+                        not handled
+                        and kind == W
+                        and (log := getattr(self, "blocked_write", None))
+                    ):
+                        log(at)
+                if handled:
+                    continue
+                raise NativeError(
+                    f'Native guest {"execute" if kind==X else "write" if kind==W else "read"} fault at {at:#x}'
+                )
+            if sig == signal.SIGSYS:
+                pc = self.reg[IP]
+                i = bisect.bisect_right(self.starts, pc - 2) - 1
+                if (
+                    self.onsyscall
+                    and err >> 24 in (1, 2)
+                    and i >= 0
+                    and self.maps[self.starts[i]][2] & X
+                    and pc <= self.starts[i] + self.maps[self.starts[i]][0]
+                    and self.mem_read(pc - 2, 2) == b"\x0f\x05"
+                ):
+                    self.onsyscall(err)
+                    continue
+                raise NativeError(
+                    f"Untranslated system call {err:#x} blocked in native worker"
+                )
+            raise NativeError(f"Native guest signal {sig} at {at:#x}")
+        raise NativeError("Native demand-fault budget")

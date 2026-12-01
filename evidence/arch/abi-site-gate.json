@@ -1,0 +1,183 @@
+{
+  "Clipy": {
+    "weak_symbol": {
+      "module": "Contents/MacOS/Clipy",
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__Znwm",
+      "target": "0x500001040"
+    },
+    "allocation": {
+      "bytes": 64,
+      "result": "0x400014b10",
+      "return_site": {
+        "address": "0x10079d546",
+        "image": "Contents/MacOS/Clipy",
+        "offset": "0x79d546",
+        "segment": "__TEXT",
+        "function": "0x10079d4f1",
+        "in_function": "0x55"
+      }
+    },
+    "main_initializers_completed": 149,
+    "launcher_exit": 0,
+    "guest_returncode": 0,
+    "phase": "main returned",
+    "next_stop": null,
+    "next_abi": null,
+    "next_memory_stop": null
+  },
+  "HandBrake": {
+    "block_copy": {
+      "receiver": "0x100071b80",
+      "source_module": "Contents/MacOS/HandBrake",
+      "offset": "0x71b80",
+      "flags": "0x50000000",
+      "descriptor": "0x100071b60",
+      "invoke": "0x100035920",
+      "result": "0x100071b80",
+      "return_site": {
+        "address": "0x20400a534",
+        "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+        "offset": "0xa534",
+        "segment": "__TEXT",
+        "function": "0x20400a520",
+        "in_function": "0x14"
+      }
+    },
+    "launcher_exit": 69,
+    "guest_returncode": null,
+    "phase": "LC_MAIN",
+    "next_stop": "Unmodeled Objective-C receiver 0x6000ffbf8",
+    "next_abi": {
+      "reason": "Unmodeled Objective-C receiver 0x6000ffbf8",
+      "call": {
+        "seq": 239810,
+        "entry": "libobjc.A.dylib:_objc_retain",
+        "arguments": [
+          "0x6000ffbf8",
+          "0x2076b930f",
+          "0x6000ffbf8",
+          "0x0",
+          "0x0",
+          "0xe8cba592"
+        ],
+        "return_site": {
+          "address": "0x2040071e2",
+          "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+          "offset": "0x71e2",
+          "segment": "__TEXT",
+          "function": "0x2040071b0",
+          "in_function": "0x32"
+        }
+      },
+      "enclosing": [
+        {
+          "seq": 11,
+          "entry": "AppKit:_NSApplicationMain",
+          "arguments": [
+            "0x1",
+            "0x400011980",
+            "0x0",
+            "0x400000420",
+            "0x0",
+            "0x0"
+          ],
+          "return_site": {
+            "address": "0x100002d72",
+            "image": "Contents/MacOS/HandBrake",
+            "offset": "0x2d72",
+            "segment": "__TEXT",
+            "function": "0x100002d00",
+            "in_function": "0x72",
+            "symbol": "_main"
+          }
+        }
+      ]
+    },
+    "next_memory_stop": null
+  },
+  "Drawpile": {
+    "default_stream": {
+      "handle": "0x400000510",
+      "type": 0,
+      "enabled": true,
+      "return_site": {
+        "address": "0x20c2da5a6",
+        "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+        "offset": "0x2da5a6",
+        "segment": "__TEXT",
+        "function": "0x20c2da440",
+        "in_function": "0x166",
+        "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+      }
+    },
+    "emissions": 58,
+    "launcher_exit": 69,
+    "guest_returncode": null,
+    "phase": "LC_MAIN",
+    "next_stop": "Guest stopped at 0x38001040000: Native guest execute fault at 0x38001040000",
+    "next_abi": null,
+    "next_memory_stop": {
+      "address": "0x38001040000",
+      "pc": "0x38001040000",
+      "kind": 4,
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_longjmp",
+      "stack_word": "0x20849cbc3"
+    }
+  },
+  "Firefox": {
+    "query": {
+      "mib": [
+        6,
+        3
+      ],
+      "name": "hw.ncpu",
+      "cap": 4,
+      "bytes": 4,
+      "needed": 4,
+      "wire_hex": "02000000",
+      "errno": 0,
+      "return_site": {
+        "address": "0x2040ee236",
+        "image": "Contents/MacOS/libnss3.dylib",
+        "offset": "0xee236",
+        "segment": "__TEXT",
+        "function": "0x2040ee1f0",
+        "in_function": "0x46",
+        "symbol": "_PR_GetNumberOfProcessors"
+      }
+    },
+    "logical_cpus": 2,
+    "launcher_exit": 69,
+    "guest_returncode": null,
+    "phase": "LC_MAIN",
+    "next_stop": "Unlock of unowned mutex",
+    "next_abi": {
+      "reason": "Unlock of unowned mutex",
+      "call": {
+        "seq": 53900,
+        "entry": "libSystem.B.dylib:_pthread_mutex_unlock",
+        "arguments": [
+          "0x8082af940",
+          "0x1",
+          "0x3",
+          "0x5",
+          "0x100000",
+          "0x808218518"
+        ],
+        "return_site": {
+          "address": "0x20003cc2b",
+          "image": "Contents/MacOS/libmozglue.dylib",
+          "offset": "0x3cc2b",
+          "segment": "__TEXT",
+          "function": "0x20003cc20",
+          "in_function": "0xb",
+          "symbol": "__ZN7mozilla6detail9MutexImpl6unlockEv"
+        }
+      },
+      "enclosing": []
+    },
+    "next_memory_stop": null
+  }
+}

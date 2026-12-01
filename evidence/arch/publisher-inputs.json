@@ -1,0 +1,126 @@
+{
+  "Bean": {
+    "publisher_download": "https://www.bean-osx.com/releases/Bean-Install-3-1-1.zip",
+    "original_container_sha256": "a6714c28d523809c871d900951fd8bb92beefdd4bd7905fa47dc8322bbae6240",
+    "container_bytes": 3689643,
+    "bundle": "Bean.app",
+    "Info_plist": {
+      "CFBundleIdentifier": "com.bean-osx.Bean",
+      "CFBundleExecutable": "Bean",
+      "CFBundleShortVersionString": "3.1.1",
+      "NSMainNibFile": "MainMenu",
+      "NSPrincipalClass": "NSApplication",
+      "LSMinimumSystemVersion": "10.5"
+    },
+    "main_bytes": 3923536,
+    "main_sha256": "44a26645c701b9c82f9e049db9ce3ff79d384b6d6ad2bd8e370d2c81dc328359",
+    "x86_64_slice": {
+      "bytes": 1580624,
+      "offset": 2342912,
+      "sha256": "fabc0799777ad6a7ebbda679581b9afbe8693cbe5c22c5b0e566e5555323568a"
+    }
+  },
+  "Hex Fiend": {
+    "publisher_download": "https://github.com/HexFiend/HexFiend/releases/download/v2.17.1/Hex_Fiend_2.17.1.dmg",
+    "original_container_sha256": "4291a6a710e9752fac26db0db69d1548077d5895da6622931f8c83b032bc1529",
+    "container_bytes": 3464430,
+    "bundle": "Hex Fiend.app",
+    "Info_plist": {
+      "CFBundleIdentifier": "com.ridiculousfish.HexFiend",
+      "CFBundleExecutable": "Hex Fiend",
+      "CFBundleShortVersionString": "2.17.1",
+      "NSMainNibFile": "MainMenu",
+      "NSPrincipalClass": "NSApplication",
+      "LSMinimumSystemVersion": "10.14.6"
+    },
+    "main_bytes": 1339552,
+    "main_sha256": "75357b509ba940916eb21031a83c1292bba1fcc0a2378ea0dedadfa90029c8db",
+    "x86_64_slice": {
+      "bytes": 639392,
+      "offset": 16384,
+      "sha256": "87bf74e0a8df6ac5c63fbc8ca72dd3387b1fa030269b3d272fddd51e0b45c125"
+    }
+  },
+  "Sloth": {
+    "publisher_download": "https://github.com/sveinbjornt/Sloth/releases/download/3.6/sloth-3.6.zip",
+    "original_container_sha256": "d3997c364c0b5f58e8676d336b78943cfcbc54e6c78cab348bd1580c29332da6",
+    "container_bytes": 1343658,
+    "bundle": "Sloth.app",
+    "Info_plist": {
+      "CFBundleIdentifier": "org.sveinbjorn.Sloth",
+      "CFBundleExecutable": "Sloth",
+      "CFBundleShortVersionString": "3.6",
+      "NSMainNibFile": "MainMenu",
+      "NSPrincipalClass": "NSApplication",
+      "LSMinimumSystemVersion": "11.5",
+      "LSUIElement": null
+    },
+    "main_bytes": 424048,
+    "main_sha256": "361227f3ee8c500136f2c3a4c2fee48f0016ef585303a1ea569c7ca689c8669b",
+    "x86_64_slice": {
+      "bytes": 200320,
+      "offset": 16384,
+      "sha256": "5ea61fb008ace9d76ee31d09ab51fa416c6b563357d01d96ea3abf0f4ecb15de"
+    }
+  },
+  "Clipy": {
+    "publisher_download": "https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg",
+    "original_container_sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+    "container_bytes": 14790546,
+    "bundle": "Clipy.app",
+    "Info_plist": {
+      "CFBundleIdentifier": "com.clipy-app.Clipy",
+      "CFBundleExecutable": "Clipy",
+      "CFBundleShortVersionString": "1.4.2",
+      "NSMainNibFile": null,
+      "NSPrincipalClass": "NSApplication",
+      "LSMinimumSystemVersion": "13.0",
+      "LSUIElement": true
+    },
+    "main_bytes": 33997920,
+    "main_sha256": "605613b80462f470b17f8fb4ff925b7d028d835541d27bff19c188e8d82a41aa",
+    "x86_64_slice": {
+      "bytes": 17416672,
+      "offset": 16384,
+      "sha256": "41f8152837b84f5a3cdbb50fe9e9d23a8ad32cdefbbe5a8667c14a88cfaebdd1"
+    }
+  },
+  "HandBrake": {
+    "publisher_download": "https://github.com/HandBrake/HandBrake/releases/download/1.8.2/HandBrake-1.8.2.dmg",
+    "original_container_sha256": "a59dc16b6aa6ce5041672620b3eebe2e51bb3205e4bd0a562359cbf1323b2d84",
+    "container_bytes": 41384435,
+    "bundle": "HandBrake-1.8.2/HandBrake.app",
+    "Info_plist": {
+      "CFBundleIdentifier": "fr.handbrake.HandBrake",
+      "CFBundleExecutable": "HandBrake",
+      "CFBundleShortVersionString": "1.8.2",
+      "CFBundleVersion": "2024081000"
+    },
+    "main_bytes": 2265904,
+    "main_sha256": "db7bc3fa449da884ac80c825a84b8e385fb9edd4df2b51f32ccf97415ceb1e42",
+    "x86_64_slice": {
+      "offset": 16384,
+      "bytes": 1099584,
+      "sha256": "79947cc26b2178f3ca614692b3bf2a01e39d0a1b0fe9303f9c3bb15a8b275de1"
+    }
+  },
+  "Drawpile": {
+    "publisher_download": "https://github.com/drawpile/Drawpile/releases/download/2.2.2/Drawpile-2.2.2-Qt5-x86_64.dmg",
+    "original_container_sha256": "84cc8d151849934dfa59d70deb4a64e907cc7c7ece86783af093dd8be41d27b7",
+    "container_bytes": 23121079,
+    "bundle": "Drawpile-2.2.2/Drawpile.app",
+    "Info_plist": {
+      "CFBundleIdentifier": "net.drawpile.DrawpileClient",
+      "CFBundleExecutable": "Drawpile",
+      "CFBundleShortVersionString": "2.2.2",
+      "CFBundleVersion": "2.2.2"
+    },
+    "main_bytes": 14982208,
+    "main_sha256": "93dbcb4bb45ac304157929d9479a7f1575068af5987a7ef03c937e9d3f647766",
+    "x86_64_slice": {
+      "offset": 0,
+      "bytes": 14982208,
+      "sha256": "93dbcb4bb45ac304157929d9479a7f1575068af5987a7ef03c937e9d3f647766"
+    }
+  }
+}

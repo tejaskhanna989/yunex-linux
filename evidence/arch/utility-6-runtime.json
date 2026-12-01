@@ -1,0 +1,2899 @@
+{
+  "input": "Drawpile-2.2.2-Qt5-x86_64.dmg",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1646108,
+  "backend": "native x86-64 / filtered process",
+  "stopped": "Guest stopped at 0x38001040000: Native guest execute fault at 0x38001040000",
+  "dmg_sha256": "84cc8d151849934dfa59d70deb4a64e907cc7c7ece86783af093dd8be41d27b7",
+  "bundle": {
+    "CFBundleExecutable": "Drawpile",
+    "CFBundleIdentifier": "net.drawpile.DrawpileClient",
+    "CFBundleShortVersionString": "2.2.2",
+    "LSMinimumSystemVersion": "10.13.0",
+    "NSHighResolutionCapable": true,
+    "NSMainNibFile": null,
+    "NSPrincipalClass": null
+  },
+  "application": "Drawpile",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 0,
+    "slice_bytes": 14982208,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 10387456
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4305354752,
+        "vmsize": 2408448
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4307763200,
+        "vmsize": 3899392
+      },
+      {
+        "cmd": 2147483682
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 27
+      },
+      {
+        "cmd": 36
+      },
+      {
+        "cmd": 42
+      },
+      {
+        "cmd": 2147483688,
+        "entryoff": 299056
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtOpenGL.framework/Versions/5/QtOpenGL"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtSql.framework/Versions/5/QtSql"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtSvg.framework/Versions/5/QtSvg"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtXml.framework/Versions/5/QtXml"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtMultimedia.framework/Versions/5/QtMultimedia"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa"
+      },
+      {
+        "cmd": 12,
+        "name": "@executable_path/../Frameworks/libqt5keychain.1.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtGui.framework/Versions/5/QtGui"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia"
+      },
+      {
+        "cmd": 12,
+        "name": "@executable_path/../Frameworks/libKF5Archive.5.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libz.1.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "@executable_path/../Frameworks/libsodium.26.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtWebSockets.framework/Versions/5/QtWebSockets"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtNetwork.framework/Versions/5/QtNetwork"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtWidgets.framework/Versions/5/QtWidgets"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/QtCore.framework/Versions/5/QtCore"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libc++.1.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "@loader_path/../"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "@executable_path/../"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "@executable_path/../Frameworks"
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "LC_MAIN",
+  "memory_stop": {
+    "address": "0x38001040000",
+    "pc": "0x38001040000",
+    "kind": 4,
+    "library": "/usr/lib/libSystem.B.dylib",
+    "symbol": "_longjmp",
+    "stack_word": "0x20849cbc3"
+  },
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": null,
+  "compatibility_guards": {},
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {},
+      "unique": 0,
+      "samples": [],
+      "decoded_bytes": 581987,
+      "installed_sites": 474
+    },
+    "weak_services": [],
+    "cxx_allocations": [
+      {
+        "bytes": 120,
+        "result": "0x40000e800",
+        "return_site": {
+          "address": "0x20c0385b8",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x385b8",
+          "segment": "__TEXT",
+          "function": "0x20c038590",
+          "in_function": "0x28",
+          "symbol": "__ZN14QWaitConditionC2Ev"
+        }
+      },
+      {
+        "bytes": 24,
+        "result": "0x40000e880",
+        "return_site": {
+          "address": "0x20c1961d4",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x1961d4",
+          "segment": "__TEXT",
+          "function": "0x20c196180",
+          "in_function": "0x54"
+        }
+      },
+      {
+        "bytes": 32,
+        "result": "0x40000e8a0",
+        "return_site": {
+          "address": "0x20c1961f8",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x1961f8",
+          "segment": "__TEXT",
+          "function": "0x20c196180",
+          "in_function": "0x78"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x40000e8c0",
+        "return_site": {
+          "address": "0x20c193544",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x193544",
+          "segment": "__TEXT",
+          "function": "0x20c193470",
+          "in_function": "0xd4",
+          "symbol": "__Z21qRegisterResourceDataiPKhS0_S0_"
+        }
+      },
+      {
+        "bytes": 8,
+        "result": "0x40000e910",
+        "return_site": {
+          "address": "0x20c0107c9",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x107c9",
+          "segment": "__TEXT",
+          "function": "0x20c010760",
+          "in_function": "0x69"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x400010690",
+        "return_site": {
+          "address": "0x20c193544",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x193544",
+          "segment": "__TEXT",
+          "function": "0x20c193470",
+          "in_function": "0xd4",
+          "symbol": "__Z21qRegisterResourceDataiPKhS0_S0_"
+        }
+      },
+      {
+        "bytes": 8,
+        "result": "0x4000106f0",
+        "return_site": {
+          "address": "0x20c280dd9",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x280dd9",
+          "segment": "__TEXT",
+          "function": "0x20c280d70",
+          "in_function": "0x69"
+        }
+      },
+      {
+        "bytes": 8,
+        "result": "0x400010700",
+        "return_site": {
+          "address": "0x20c280ef9",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x280ef9",
+          "segment": "__TEXT",
+          "function": "0x20c280e90",
+          "in_function": "0x69"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x400010780",
+        "return_site": {
+          "address": "0x20c193544",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x193544",
+          "segment": "__TEXT",
+          "function": "0x20c193470",
+          "in_function": "0xd4",
+          "symbol": "__Z21qRegisterResourceDataiPKhS0_S0_"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x4000107f0",
+        "return_site": {
+          "address": "0x20c193544",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x193544",
+          "segment": "__TEXT",
+          "function": "0x20c193470",
+          "in_function": "0xd4",
+          "symbol": "__Z21qRegisterResourceDataiPKhS0_S0_"
+        }
+      },
+      {
+        "bytes": 8,
+        "result": "0x400010820",
+        "return_site": {
+          "address": "0x20c0377f9",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x377f9",
+          "segment": "__TEXT",
+          "function": "0x20c037790",
+          "in_function": "0x69"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x400010870",
+        "return_site": {
+          "address": "0x20c07500e",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x7500e",
+          "segment": "__TEXT",
+          "function": "0x20c075000",
+          "in_function": "0xe",
+          "symbol": "__ZN12QMapDataBase10createDataEv"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x4000109f0",
+        "return_site": {
+          "address": "0x20c07500e",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x7500e",
+          "segment": "__TEXT",
+          "function": "0x20c075000",
+          "in_function": "0xe",
+          "symbol": "__ZN12QMapDataBase10createDataEv"
+        }
+      },
+      {
+        "bytes": 16,
+        "result": "0x400013370",
+        "return_site": {
+          "address": "0x20c27f959",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x27f959",
+          "segment": "__TEXT",
+          "function": "0x20c27f8f0",
+          "in_function": "0x69"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400013380",
+        "return_site": {
+          "address": "0x20c07167c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x7167c",
+          "segment": "__TEXT",
+          "function": "0x20c071620",
+          "in_function": "0x5c",
+          "symbol": "__ZN9QHashData13detach_helperEPFvPNS_4NodeEPvEPFvS1_Eii"
+        }
+      },
+      {
+        "bytes": 136,
+        "result": "0x4000133b0",
+        "return_site": {
+          "address": "0x20c071c6c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x71c6c",
+          "segment": "__TEXT",
+          "function": "0x20c071b50",
+          "in_function": "0x11c",
+          "symbol": "__ZN9QHashData6rehashEi"
+        }
+      },
+      {
+        "bytes": 8,
+        "result": "0x4000158c0",
+        "return_site": {
+          "address": "0x20c272bf5",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x272bf5",
+          "segment": "__TEXT",
+          "function": "0x20c272ba0",
+          "in_function": "0x55"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x4000160b0",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x4000160e0",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400016c40",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400016ce0",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400016da0",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x400016f20",
+        "return_site": {
+          "address": "0x20c193544",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x193544",
+          "segment": "__TEXT",
+          "function": "0x20c193470",
+          "in_function": "0xd4",
+          "symbol": "__Z21qRegisterResourceDataiPKhS0_S0_"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x400016f50",
+        "return_site": {
+          "address": "0x20c193544",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x193544",
+          "segment": "__TEXT",
+          "function": "0x20c193470",
+          "in_function": "0xd4",
+          "symbol": "__Z21qRegisterResourceDataiPKhS0_S0_"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400016f80",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400016fb0",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400016fe0",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400017010",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400017040",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x400017070",
+        "return_site": {
+          "address": "0x20c193544",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x193544",
+          "segment": "__TEXT",
+          "function": "0x20c193470",
+          "in_function": "0xd4",
+          "symbol": "__Z21qRegisterResourceDataiPKhS0_S0_"
+        }
+      },
+      {
+        "bytes": 48,
+        "result": "0x400017210",
+        "return_site": {
+          "address": "0x20c0fd8ee",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0xfd8ee",
+          "segment": "__TEXT",
+          "function": "0x20c0fd8d0",
+          "in_function": "0x1e",
+          "symbol": "__ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOptionEE"
+        }
+      },
+      {
+        "bytes": 8,
+        "result": "0x400017980",
+        "return_site": {
+          "address": "0x1008dc0ee",
+          "image": "Contents/MacOS/Drawpile",
+          "offset": "0x8dc0ee",
+          "segment": "__TEXT",
+          "function": "0x1008dc0e0",
+          "in_function": "0xe",
+          "symbol": "_DP_mutex_new"
+        }
+      }
+    ],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {},
+      "samples": []
+    },
+    "os_log": {
+      "counts": {
+        "default": 116
+      },
+      "samples": [
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da5a6",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da5a6",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x166",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da607",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da607",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x1c7",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da5a6",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da5a6",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x166",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da607",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da607",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x1c7",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da5a6",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da5a6",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x166",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da607",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da607",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x1c7",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da5a6",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da5a6",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x166",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da607",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da607",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x1c7",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da5a6",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da5a6",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x166",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da607",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da607",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x1c7",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da5a6",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da5a6",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x166",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da607",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da607",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x1c7",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da5a6",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da5a6",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x166",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da607",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da607",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x1c7",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da5a6",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da5a6",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x166",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        },
+        {
+          "handle": "0x400000510",
+          "type": 0,
+          "enabled": true,
+          "return_site": {
+            "address": "0x20c2da607",
+            "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+            "offset": "0x2da607",
+            "segment": "__TEXT",
+            "function": "0x20c2da440",
+            "in_function": "0x1c7",
+            "symbol": "__ZN18AppleUnifiedLogger14messageHandlerE9QtMsgTypeRK18QMessageLogContextRK7QStringS6_"
+          }
+        }
+      ]
+    }
+  },
+  "runloop_items": {},
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 12489,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 10151,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 93,
+    "hardware_faults": 68,
+    "vector_state_restarts": 0,
+    "vector_restart_samples": []
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "libobjc.A.dylib:_objc_msgSend": 1967,
+    "libobjc.A.dylib:_objc_msgSend_stret": 5,
+    "libc++.1.dylib:___cxa_guard_acquire": 75,
+    "libSystem.B.dylib:__dyld_image_count": 1,
+    "libSystem.B.dylib:__dyld_get_image_header": 1,
+    "libc++.1.dylib:___cxa_guard_release": 75,
+    "libSystem.B.dylib:___cxa_atexit": 418,
+    "libobjc.A.dylib:_objc_alloc": 47,
+    "libc++.1.dylib:__Znwm": 1770,
+    "libSystem.B.dylib:_pthread_mutex_init": 2,
+    "libSystem.B.dylib:_pthread_condattr_init": 2,
+    "libSystem.B.dylib:_pthread_cond_init": 2,
+    "libSystem.B.dylib:_pthread_condattr_destroy": 2,
+    "libSystem.B.dylib:_pthread_self": 91,
+    "libSystem.B.dylib:_malloc": 2498,
+    "libSystem.B.dylib:_getenv": 44,
+    "libSystem.B.dylib:_realloc": 142,
+    "libSystem.B.dylib:_strncmp": 987,
+    "libSystem.B.dylib:_free": 1725,
+    "libc++.1.dylib:__Znam": 29,
+    "Foundation:_NSSearchPathForDirectoriesInDomains": 9,
+    "libSystem.B.dylib:_memset_pattern16": 160,
+    "libc++.1.dylib:__ZdlPv": 850,
+    "libSystem.B.dylib:_access": 34,
+    "libSystem.B.dylib:___error": 20,
+    "libSystem.B.dylib:__tlv_bootstrap": 290,
+    "libSystem.B.dylib:_pthread_once": 1,
+    "libSystem.B.dylib:_pthread_key_create": 1,
+    "libSystem.B.dylib:_stat$INODE64": 20,
+    "libSystem.B.dylib:_setenv": 1,
+    "libSystem.B.dylib:_geteuid": 1,
+    "libSystem.B.dylib:_getuid": 1,
+    "libobjc.A.dylib:_objc_autorelease": 19,
+    "libSystem.B.dylib:_setlocale": 1,
+    "CoreFoundation:_CFStringCreateWithCharacters": 22,
+    "CoreFoundation:_CFBundleGetMainBundle": 14,
+    "CoreFoundation:_CFBundleGetValueForInfoDictionaryKey": 5,
+    "CoreFoundation:_CFStringGetLength": 9,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFStringGetCharactersPtr": 9,
+    "CoreFoundation:_CFStringGetCharacters": 9,
+    "CoreFoundation:_CFRelease": 74,
+    "CoreFoundation:_CFBundleCopyBuiltInPlugInsURL": 1,
+    "CoreFoundation:_CFURLCopyAbsoluteURL": 1,
+    "CoreFoundation:_CFURLCopyFileSystemPath": 6,
+    "libSystem.B.dylib:_realpath$DARWIN_EXTSN": 17,
+    "libobjc.A.dylib:_objc_msgSendSuper2": 22,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFLocaleCopyCurrent": 4,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFLocaleGetIdentifier": 1,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFLocaleGetValue": 2,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFNumberFormatterCreate": 1,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFNumberFormatterCreateStringWithValue": 1,
+    "CoreFoundation:_CFBundleCopyResourceURL": 2,
+    "libSystem.B.dylib:_open": 15,
+    "libSystem.B.dylib:_fstat$INODE64": 29,
+    "libSystem.B.dylib:_read": 2,
+    "libSystem.B.dylib:_close": 14,
+    "CoreFoundation:_CFBundleCopyBundleURL": 2,
+    "CoreFoundation:_CFBundleCopyExecutableURL": 1,
+    "libSystem.B.dylib:_opendir$INODE64": 4,
+    "libSystem.B.dylib:_readdir$INODE64": 25,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFStringCreateWithFileSystemRepresentation": 13,
+    "CoreFoundation:_CFURLCreateWithFileSystemPath": 13,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFURLCopyResourcePropertyForKey": 13,
+    "libSystem.B.dylib:_closedir": 4,
+    "libSystem.B.dylib:_getpagesize": 13,
+    "libSystem.B.dylib:_mmap": 13,
+    "libSystem.B.dylib:_munmap": 13,
+    "libc++.1.dylib:__ZdaPv": 16,
+    "libSystem.B.dylib:_dlopen": 12,
+    "libSystem.B.dylib:_strchr": 2,
+    "libSystem.B.dylib:_dlsym": 13,
+    "deferred /System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices!_PasteboardCreate": 2,
+    "deferred /System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices!_PasteboardSetPromiseKeeper": 2,
+    "libSystem.B.dylib:_pipe": 1,
+    "libSystem.B.dylib:_fcntl": 6,
+    "libSystem.B.dylib:_strrchr": 1,
+    "libSystem.B.dylib:_write": 1,
+    "deferred /System/Library/Frameworks/Carbon.framework/Versions/A/Carbon!_TISCopyCurrentKeyboardInputSource": 1,
+    "deferred /System/Library/Frameworks/Carbon.framework/Versions/A/Carbon!_TISGetInputSourceProperty": 1,
+    "CoreFoundation:_CFArrayGetCount": 3,
+    "libSystem.B.dylib:_dispatch_once": 2,
+    "deferred /usr/lib/libSystem.B.dylib!_atexit_b": 2,
+    "libobjc.A.dylib:_objc_retain": 2,
+    "libobjc.A.dylib:_objc_release": 1,
+    "deferred /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics!_CGGetOnlineDisplayList": 2,
+    "deferred /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics!_CGMainDisplayID": 1,
+    "deferred /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics!_CGDisplayRegisterReconfigurationCallback": 1,
+    "CoreFoundation:_CFRunLoopGetMain": 5,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFRunLoopAddCommonMode": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_bzero": 3,
+    "CoreFoundation:_CFRunLoopSourceCreate": 2,
+    "CoreFoundation:_CFRunLoopAddSource": 2,
+    "CoreFoundation:_CFRunLoopObserverCreate": 2,
+    "CoreFoundation:_CFRunLoopAddObserver": 2,
+    "libSystem.B.dylib:_dispatch_once_f": 1,
+    "libSystem.B.dylib:__availability_version_check": 17,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFBundleGetIdentifier": 3,
+    "libSystem.B.dylib:_os_log_type_enabled": 58,
+    "libSystem.B.dylib:__os_log_impl": 58,
+    "libSystem.B.dylib:_mach_absolute_time": 2,
+    "libSystem.B.dylib:_strncpy": 1,
+    "libSystem.B.dylib:_fprintf": 59,
+    "libSystem.B.dylib:_fflush": 58,
+    "deferred /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText!_CTFontCreateUIFontForLanguage": 27,
+    "deferred /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText!_CTFontCopyFontDescriptor": 27,
+    "deferred /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText!_CTFontDescriptorCopyAttribute": 135,
+    "deferred /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText!_CTFontCreateWithFontDescriptor": 27,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFPreferencesSynchronize": 24,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFPreferencesCopyKeyList": 2,
+    "libSystem.B.dylib:_gettimeofday": 1,
+    "deferred /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO!_CGImageSourceCopyTypeIdentifiers": 1,
+    "deferred /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation!_CFArrayContainsValue": 2,
+    "deferred /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO!_CGImageDestinationCopyTypeIdentifiers": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_setjmp": 2,
+    "deferred /usr/lib/libz.1.dylib!_crc32": 3,
+    "libSystem.B.dylib:_fputc": 1
+  },
+  "nib_archive": {},
+  "objective_c": {
+    "images": {
+      "Contents/Frameworks/QtCore.framework/Versions/5/QtCore": {
+        "classes": 4,
+        "categories": 1,
+        "guest_methods": 10,
+        "ivars": 2,
+        "constant_strings": 11,
+        "protocols": 0,
+        "selector_references": 69
+      },
+      "Contents/Frameworks/QtGui.framework/Versions/5/QtGui": {
+        "classes": 0,
+        "categories": 1,
+        "guest_methods": 3,
+        "ivars": 0,
+        "constant_strings": 14,
+        "protocols": 0,
+        "selector_references": 165
+      },
+      "Contents/Frameworks/QtWidgets.framework/Versions/5/QtWidgets": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 1
+      },
+      "Contents/Frameworks/QtOpenGL.framework/Versions/5/QtOpenGL": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/QtSql.framework/Versions/5/QtSql": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/QtSvg.framework/Versions/5/QtSvg": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/QtXml.framework/Versions/5/QtXml": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/QtNetwork.framework/Versions/5/QtNetwork": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 3,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/QtMultimedia.framework/Versions/5/QtMultimedia": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/libqt5keychain.1.dylib": {
+        "classes": 1,
+        "categories": 0,
+        "guest_methods": 7,
+        "ivars": 2,
+        "constant_strings": 3,
+        "protocols": 0,
+        "selector_references": 11
+      },
+      "Contents/Frameworks/libKF5Archive.5.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/libsodium.26.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/QtWebSockets.framework/Versions/5/QtWebSockets": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/MacOS/Drawpile": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 3
+      },
+      "Contents/Frameworks/QtDBus.framework/Versions/5/QtDBus": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/Frameworks/QtPrintSupport.framework/Versions/5/QtPrintSupport": {
+        "classes": 2,
+        "categories": 0,
+        "guest_methods": 4,
+        "ivars": 2,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 16
+      },
+      "Contents/PlugIns/platforms/libqcocoa.dylib": {
+        "classes": 17,
+        "categories": 2,
+        "guest_methods": 342,
+        "ivars": 73,
+        "constant_strings": 44,
+        "protocols": 11,
+        "selector_references": 710
+      },
+      "Contents/PlugIns/styles/libqmacstyle.dylib": {
+        "classes": 3,
+        "categories": 0,
+        "guest_methods": 8,
+        "ivars": 1,
+        "constant_strings": 6,
+        "protocols": 0,
+        "selector_references": 123
+      },
+      "Contents/PlugIns/imageformats/libqgif.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqicns.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqico.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqjpeg.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqmacheif.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqmacjp2.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqsvg.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqtga.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqwbmp.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/imageformats/libqwebp.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [],
+      "initialized_calls": 0,
+      "once_initializers": 0,
+      "array_storage": {},
+      "set_storage": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": [],
+        "live_sample": []
+      },
+      "incomplete_heap": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": []
+      },
+      "foreign_wrappers": 0,
+      "value_witnesses": {},
+      "rejected_manglings": []
+    },
+    "optional_metadata_skipped": [],
+    "selector_defaults": [
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSNotificationCenter addObserverForName:object:queue:usingBlock:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor controlTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor disabledControlTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor headerTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor textColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMenuItem setTitle:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[QCocoaNSMenuItem setTitle:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[QCocoaNSMenuItem setHidden:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[QCocoaNSMenuItem setKeyEquivalent:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[QNSApplication setMenu:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor windowBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor textBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor selectedControlColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor unemphasizedSelectedContentBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor shadowColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor controlColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor linkColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor alternatingContentBackgroundColors]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor selectedContentBackgroundColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor unemphasizedSelectedTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor alternateSelectedControlTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor labelColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSColor selectedMenuItemTextColor]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      }
+    ],
+    "kvo": {
+      "registered": 2,
+      "active": 2
+    },
+    "dispatch_detail": {},
+    "opaque_external_classes": [
+      "CAShapeLayer",
+      "MTLCaptureManager",
+      "MTLCompileOptions",
+      "MTLDepthStencilDescriptor",
+      "MTLRenderPipelineDescriptor",
+      "MTLSamplerDescriptor",
+      "MTLStencilDescriptor",
+      "MTLVertexDescriptor",
+      "NSAppleEventManager",
+      "NSBitmapImageRep",
+      "NSColorPanel",
+      "NSColorSpace",
+      "NSDate",
+      "NSDraggingItem",
+      "NSFontPanel",
+      "NSInvocation",
+      "NSOpenGLContext",
+      "NSOpenGLPixelFormat",
+      "NSPageLayout",
+      "NSPopUpButtonCell",
+      "NSPrintInfo",
+      "NSPrintPanel",
+      "NSStatusBar",
+      "NSStepperCell",
+      "NSTextInputContext",
+      "NSTimeZone",
+      "NSTrackingArea",
+      "NSUUID",
+      "NSUserNotification",
+      "NSUserNotificationCenter"
+    ],
+    "load_methods_returned": [
+      {
+        "member": "Contents/PlugIns/platforms/libqcocoa.dylib",
+        "category": "FullScreenProperty"
+      }
+    ],
+    "unique_selectors": 1093,
+    "uncaught_handler": "0x0",
+    "messages": {
+      "NSProcessInfo processInfo": 6,
+      "NSProcessInfo operatingSystemVersion": 5,
+      "NSProcessInfo isOperatingSystemAtLeastVersion:": 1,
+      "KeyValueObserver init": 1,
+      "NSArray lastObject": 9,
+      "NSString length": 4,
+      "NSString getCharacters:range:": 2,
+      "NSAutoreleasePool init": 16,
+      "QMacAutoReleasePoolTracker class": 16,
+      "QMacAutoReleasePoolTracker initWithPool:": 16,
+      "QMacAutoReleasePoolTracker init": 16,
+      "NSAutoreleasePool drain": 16,
+      "QMacAutoReleasePoolTracker dealloc": 16,
+      "NSNotificationCenter defaultCenter": 6,
+      "NSNotificationCenter addObserverForName:object:queue:usingBlock:": 26,
+      "NSColor controlTextColor": 20,
+      "NSColor disabledControlTextColor": 29,
+      "NSColor headerTextColor": 1,
+      "NSColor textColor": 6,
+      "NSString stringWithCharacters:length:": 21,
+      "QNSApplication sharedApplication": 1,
+      "QNSApplication class": 1,
+      "QNSApplication isMemberOfClass:": 1,
+      "NSApplication sharedApplication": 3,
+      "QNSApplication setActivationPolicy:": 1,
+      "QCocoaApplicationDelegate sharedDelegate": 1,
+      "QCocoaApplicationDelegate init": 2,
+      "QNSApplication delegate": 1,
+      "QCocoaApplicationDelegate setReflectionDelegate:": 1,
+      "QNSApplication setDelegate:": 1,
+      "QCocoaMenuLoader sharedMenuLoader": 1,
+      "QCocoaMenuLoader init": 2,
+      "NSMenu initWithTitle:": 3,
+      "NSMenuItem init": 2,
+      "NSMenuItem setTitle:": 2,
+      "NSMenu addItem:": 13,
+      "NSMenuItem setSubmenu:": 2,
+      "QCocoaNSMenuItem init": 4,
+      "QCocoaNSMenuItem initWithPlatformMenuItem:": 4,
+      "QCocoaNSMenuItem initWithTitle:action:keyEquivalent:": 4,
+      "NSConstantString stringByAppendingString:": 3,
+      "QCocoaNSMenuItem setTitle:": 4,
+      "QCocoaNSMenuItem setTarget:": 1,
+      "QCocoaNSMenuItem setAction:": 2,
+      "QCocoaNSMenuItem setEnabled:": 3,
+      "QCocoaNSMenuItem setHidden:": 3,
+      "NSMenuItem separatorItem": 4,
+      "QCocoaNSMenuItem setKeyEquivalent:": 2,
+      "QNSApplication setServicesMenu:": 1,
+      "NSMenuItem initWithTitle:action:keyEquivalent:": 3,
+      "NSMenuItem setTarget:": 3,
+      "NSMenuItem setKeyEquivalentModifierMask:": 1,
+      "QCocoaMenuLoader menu": 1,
+      "QNSApplication setMenu:": 1,
+      "QNSApplication addObserver:forKeyPath:options:context:": 2,
+      "NSColor windowBackgroundColor": 14,
+      "NSColor textBackgroundColor": 17,
+      "NSColor selectedControlColor": 14,
+      "NSColor unemphasizedSelectedContentBackgroundColor": 14,
+      "NSColor shadowColor": 14,
+      "NSColor controlColor": 14,
+      "NSColor linkColor": 14,
+      "NSColor alternatingContentBackgroundColors": 1,
+      "NSColor selectedContentBackgroundColor": 3,
+      "NSColor unemphasizedSelectedTextColor": 1,
+      "NSColor alternateSelectedControlTextColor": 1,
+      "NSColor labelColor": 3,
+      "NSColor selectedMenuItemTextColor": 2
+    }
+  },
+  "deferred_strong_symbols": 917,
+  "missing_first_use": [
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFStringGetCharactersPtr",
+      "first_access": "call",
+      "pc": "0x380006c0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFLocaleCopyCurrent",
+      "first_access": "call",
+      "pc": "0x38000470000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFLocaleGetIdentifier",
+      "first_access": "call",
+      "pc": "0x38000490000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_kCFLocaleDecimalSeparator",
+      "first_access": "read",
+      "pc": "0x20c0fa26a",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFLocaleGetValue",
+      "first_access": "call",
+      "pc": "0x380004a0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_kCFLocaleGroupingSeparator",
+      "first_access": "read",
+      "pc": "0x20c0fa281",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFNumberFormatterCreate",
+      "first_access": "call",
+      "pc": "0x380004c0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFNumberFormatterCreateStringWithValue",
+      "first_access": "call",
+      "pc": "0x380004e0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_kCFURLIsHiddenKey",
+      "first_access": "read",
+      "pc": "0x20c1f76b5",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFStringCreateWithFileSystemRepresentation",
+      "first_access": "call",
+      "pc": "0x380006b0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFURLCopyResourcePropertyForKey",
+      "first_access": "call",
+      "pc": "0x38000700000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "symbol": "_PasteboardCreate",
+      "first_access": "call",
+      "pc": "0x380035a0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "symbol": "_PasteboardSetPromiseKeeper",
+      "first_access": "call",
+      "pc": "0x380035f0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+      "symbol": "_TISCopyCurrentKeyboardInputSource",
+      "first_access": "call",
+      "pc": "0x38003630000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+      "symbol": "_kTISPropertyInputSourceLanguages",
+      "first_access": "read",
+      "pc": "0x234058f3f",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+      "symbol": "_TISGetInputSourceProperty",
+      "first_access": "call",
+      "pc": "0x38003650000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_atexit_b",
+      "first_access": "call",
+      "pc": "0x38003670000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "symbol": "_CGGetOnlineDisplayList",
+      "first_access": "call",
+      "pc": "0x38002d30000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "symbol": "_CGMainDisplayID",
+      "first_access": "call",
+      "pc": "0x38002de0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "symbol": "_CGDisplayRegisterReconfigurationCallback",
+      "first_access": "call",
+      "pc": "0x38002c90000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "symbol": "_NSModalPanelRunLoopMode",
+      "first_access": "read",
+      "pc": "0x23404378a",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFRunLoopAddCommonMode",
+      "first_access": "call",
+      "pc": "0x38002950000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_bzero",
+      "first_access": "call",
+      "pc": "0x38003680000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "symbol": "_NSPatternColorSpace",
+      "first_access": "read",
+      "pc": "0x20839a3d5",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "symbol": "_NSDeviceCMYKColorSpace",
+      "first_access": "read",
+      "pc": "0x208399c0e",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFBundleGetIdentifier",
+      "first_access": "call",
+      "pc": "0x38000370000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "symbol": "_CTFontCreateUIFontForLanguage",
+      "first_access": "call",
+      "pc": "0x38001340000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "symbol": "_CTFontCopyFontDescriptor",
+      "first_access": "call",
+      "pc": "0x38002f00000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "symbol": "_kCTFontTraitsAttribute",
+      "first_access": "read",
+      "pc": "0x23409165f",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "symbol": "_CTFontDescriptorCopyAttribute",
+      "first_access": "call",
+      "pc": "0x38002f50000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "symbol": "_kCTFontStyleNameAttribute",
+      "first_access": "read",
+      "pc": "0x234091704",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "symbol": "_CTFontCreateWithFontDescriptor",
+      "first_access": "call",
+      "pc": "0x38002f40000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "symbol": "_kCTFontSizeAttribute",
+      "first_access": "read",
+      "pc": "0x234091ae9",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "symbol": "_kCTFontLanguagesAttribute",
+      "first_access": "read",
+      "pc": "0x234091b6a",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFPreferencesSynchronize",
+      "first_access": "call",
+      "pc": "0x38000570000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFPreferencesCopyKeyList",
+      "first_access": "call",
+      "pc": "0x38000530000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+      "symbol": "_CGImageSourceCopyTypeIdentifiers",
+      "first_access": "call",
+      "pc": "0x38003930000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_CFArrayContainsValue",
+      "first_access": "call",
+      "pc": "0x38002910000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+      "symbol": "_CGImageDestinationCopyTypeIdentifiers",
+      "first_access": "call",
+      "pc": "0x38003900000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_setjmp",
+      "first_access": "call",
+      "pc": "0x38001660000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libz.1.dylib",
+      "symbol": "_crc32",
+      "first_access": "call",
+      "pc": "0x38001520000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_longjmp",
+      "first_access": "call",
+      "pc": "0x38001040000",
+      "result": "no untyped fallback for this contract"
+    }
+  ],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/AGL.framework/Versions/A/AGL",
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+    "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+    "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+    "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+    "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+    "/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync",
+    "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+    "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+    "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+    "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+    "/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
+    "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+    "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+    "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+    "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+    "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+    "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+    "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+    "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+    "/usr/lib/libcups.2.dylib",
+    "/usr/lib/libobjc.A.dylib",
+    "/usr/lib/libz.1.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 0,
+    "resident": 0,
+    "faults": 0
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 0,
+    "files": []
+  },
+  "file_lock_operations": {},
+  "distributed_notifications": {},
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {},
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 0
+  },
+  "task_port_operations": {},
+  "exception_actions": [],
+  "helper_processes": [],
+  "view_service": [
+    {
+      "application_class": "QNSApplication"
+    }
+  ],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {},
+    "samples": [],
+    "work": {},
+    "pending": 0,
+    "live": 1
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 28,
+    "capacity": 48,
+    "bytes": 47751168,
+    "byte_limit": 419430400,
+    "dlopen_returns": [
+      {
+        "image": "Contents/PlugIns/platforms/libqcocoa.dylib",
+        "mode": 133,
+        "handle": "0x400021f40",
+        "images": 17,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/styles/libqmacstyle.dylib",
+        "mode": 133,
+        "handle": "0x400035b80",
+        "images": 18,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqgif.dylib",
+        "mode": 133,
+        "handle": "0x40003c6c0",
+        "images": 19,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqicns.dylib",
+        "mode": 133,
+        "handle": "0x40003c780",
+        "images": 20,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqico.dylib",
+        "mode": 133,
+        "handle": "0x40003c840",
+        "images": 21,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqjpeg.dylib",
+        "mode": 133,
+        "handle": "0x40003c960",
+        "images": 22,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqmacheif.dylib",
+        "mode": 133,
+        "handle": "0x40003cb80",
+        "images": 23,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqmacjp2.dylib",
+        "mode": 133,
+        "handle": "0x40003cca0",
+        "images": 24,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqsvg.dylib",
+        "mode": 133,
+        "handle": "0x40003cde0",
+        "images": 25,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqtga.dylib",
+        "mode": 133,
+        "handle": "0x40003cf20",
+        "images": 26,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqwbmp.dylib",
+        "mode": 133,
+        "handle": "0x40003d060",
+        "images": 27,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/imageformats/libqwebp.dylib",
+        "mode": 133,
+        "handle": "0x40003d1a0",
+        "images": 28,
+        "return_site": {
+          "address": "0x20c26370c",
+          "image": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+          "offset": "0x26370c",
+          "segment": "__TEXT",
+          "function": "0x20c262c50",
+          "in_function": "0xabc"
+        }
+      }
+    ]
+  },
+  "ownership_dispatch": {},
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 0,
+    "lines_drawn": 0,
+    "lines_measured": 0
+  },
+  "enumerated_urls": [],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 0,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    }
+  ],
+  "ipc_bytes": {
+    "read": 119,
+    "write": 1
+  },
+  "kevents": {
+    "created": 0,
+    "changes": 0,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/Frameworks/QtCore.framework/Versions/5/QtCore",
+      "build_platform": 1,
+      "universal_sha256": "b84a0241a0de019d70de378f4fd740e7c55cb925a018e3852d972b6f2b937c11",
+      "slice_sha256": "b84a0241a0de019d70de378f4fd740e7c55cb925a018e3852d972b6f2b937c11",
+      "base": "0x20c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x20c000000",
+      "inits_completed": 9,
+      "fixup_slots": {
+        "rebase": 4844,
+        "bind": 466,
+        "weak": 32,
+        "lazy": 393
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/Frameworks/QtGui.framework/Versions/5/QtGui",
+      "build_platform": 1,
+      "universal_sha256": "e9cf56af47c5118df9fa9a8f7d1fa8130f135d744660a3abeb27c4bf7436d12c",
+      "slice_sha256": "e9cf56af47c5118df9fa9a8f7d1fa8130f135d744660a3abeb27c4bf7436d12c",
+      "base": "0x208000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x208000000",
+      "inits_completed": 11,
+      "fixup_slots": {
+        "rebase": 7288,
+        "bind": 1613,
+        "weak": 141,
+        "lazy": 1103
+      },
+      "bindings_to_bundled_exports": 1659
+    },
+    {
+      "member": "Contents/Frameworks/QtWidgets.framework/Versions/5/QtWidgets",
+      "build_platform": 1,
+      "universal_sha256": "78f03833452a0174994bf5228c7168bce14f560951e9f1fb8f160e77e53ae324",
+      "slice_sha256": "78f03833452a0174994bf5228c7168bce14f560951e9f1fb8f160e77e53ae324",
+      "base": "0x204000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x204000000",
+      "inits_completed": 6,
+      "fixup_slots": {
+        "rebase": 20032,
+        "bind": 2982,
+        "weak": 26,
+        "lazy": 2229
+      },
+      "bindings_to_bundled_exports": 4531
+    },
+    {
+      "member": "Contents/Frameworks/QtOpenGL.framework/Versions/5/QtOpenGL",
+      "build_platform": 1,
+      "universal_sha256": "0ed82c26457ead656e5cc85d8ecb4b7e727a7ea5b63601eff802c856721bb2e7",
+      "slice_sha256": "0ed82c26457ead656e5cc85d8ecb4b7e727a7ea5b63601eff802c856721bb2e7",
+      "base": "0x200000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x200000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 748,
+        "bind": 210,
+        "weak": 22,
+        "lazy": 417
+      },
+      "bindings_to_bundled_exports": 564
+    },
+    {
+      "member": "Contents/Frameworks/QtSql.framework/Versions/5/QtSql",
+      "build_platform": 1,
+      "universal_sha256": "c5b06e239eb7f43898b272214144b88d1b02ca08c0686622fbb299ec07b26b9b",
+      "slice_sha256": "c5b06e239eb7f43898b272214144b88d1b02ca08c0686622fbb299ec07b26b9b",
+      "base": "0x210000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x210000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 514,
+        "bind": 178,
+        "weak": 6,
+        "lazy": 162
+      },
+      "bindings_to_bundled_exports": 290
+    },
+    {
+      "member": "Contents/Frameworks/QtSvg.framework/Versions/5/QtSvg",
+      "build_platform": 1,
+      "universal_sha256": "382634c1606680178d6c24590311cafc63302173751be7f4a7adffa7c8b0d2ab",
+      "slice_sha256": "382634c1606680178d6c24590311cafc63302173751be7f4a7adffa7c8b0d2ab",
+      "base": "0x214000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x214000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 958,
+        "bind": 204,
+        "weak": 11,
+        "lazy": 452
+      },
+      "bindings_to_bundled_exports": 576
+    },
+    {
+      "member": "Contents/Frameworks/QtXml.framework/Versions/5/QtXml",
+      "build_platform": 1,
+      "universal_sha256": "b4f0eeb8d3ba4267bdf7f725b96d809cf569509693c45125d22feea5bffe86a9",
+      "slice_sha256": "b4f0eeb8d3ba4267bdf7f725b96d809cf569509693c45125d22feea5bffe86a9",
+      "base": "0x218000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x218000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 586,
+        "bind": 45,
+        "weak": 18,
+        "lazy": 145
+      },
+      "bindings_to_bundled_exports": 145
+    },
+    {
+      "member": "Contents/Frameworks/QtNetwork.framework/Versions/5/QtNetwork",
+      "build_platform": 1,
+      "universal_sha256": "107a3bb24390b57ec7bd505c6245bff46722ab1dc0c0e0ecfee660633729274a",
+      "slice_sha256": "107a3bb24390b57ec7bd505c6245bff46722ab1dc0c0e0ecfee660633729274a",
+      "base": "0x220000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x220000000",
+      "inits_completed": 3,
+      "fixup_slots": {
+        "rebase": 2300,
+        "bind": 919,
+        "weak": 12,
+        "lazy": 791
+      },
+      "bindings_to_bundled_exports": 1319
+    },
+    {
+      "member": "Contents/Frameworks/QtMultimedia.framework/Versions/5/QtMultimedia",
+      "build_platform": 1,
+      "universal_sha256": "46c6cf1592eb98953f644a3f24fb6f26d32981d11d8abd94ee749bf38e96d5ec",
+      "slice_sha256": "46c6cf1592eb98953f644a3f24fb6f26d32981d11d8abd94ee749bf38e96d5ec",
+      "base": "0x21c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x21c000000",
+      "inits_completed": 27,
+      "fixup_slots": {
+        "rebase": 1806,
+        "bind": 1259,
+        "weak": 10,
+        "lazy": 299
+      },
+      "bindings_to_bundled_exports": 1055
+    },
+    {
+      "member": "Contents/Frameworks/libqt5keychain.1.dylib",
+      "build_platform": 1,
+      "universal_sha256": "d2d1069e48015ae61288b0d498ec389632088845d023e264a97acd2738a186f1",
+      "slice_sha256": "d2d1069e48015ae61288b0d498ec389632088845d023e264a97acd2738a186f1",
+      "base": "0x224000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x224000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 252,
+        "bind": 119,
+        "weak": 7,
+        "lazy": 60
+      },
+      "bindings_to_bundled_exports": 121
+    },
+    {
+      "member": "Contents/Frameworks/libKF5Archive.5.dylib",
+      "build_platform": 1,
+      "universal_sha256": "5f2c68f7b668ee5c1400dcefb1fe1b92e070c7f8505e08ae6dcd2bc5a145ca4d",
+      "slice_sha256": "5f2c68f7b668ee5c1400dcefb1fe1b92e070c7f8505e08ae6dcd2bc5a145ca4d",
+      "base": "0x228000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x228000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 462,
+        "bind": 126,
+        "weak": 8,
+        "lazy": 227
+      },
+      "bindings_to_bundled_exports": 276
+    },
+    {
+      "member": "Contents/Frameworks/libsodium.26.dylib",
+      "build_platform": 1,
+      "universal_sha256": "5886bf1578596188b106fd94384c208e2a6e569b4f8f6febbf04399514110071",
+      "slice_sha256": "5886bf1578596188b106fd94384c208e2a6e569b4f8f6febbf04399514110071",
+      "base": "0x22c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x22c000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 95,
+        "bind": 3,
+        "weak": 0,
+        "lazy": 36
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/Frameworks/QtWebSockets.framework/Versions/5/QtWebSockets",
+      "build_platform": 1,
+      "universal_sha256": "e8372198c0262f22dd6c6f25c121dd03b286adf62dc5a600324eb556d28929df",
+      "slice_sha256": "e8372198c0262f22dd6c6f25c121dd03b286adf62dc5a600324eb556d28929df",
+      "base": "0x230000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x230000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 307,
+        "bind": 119,
+        "weak": 4,
+        "lazy": 231
+      },
+      "bindings_to_bundled_exports": 325
+    },
+    {
+      "member": "Contents/MacOS/Drawpile",
+      "build_platform": 1,
+      "universal_sha256": "93dbcb4bb45ac304157929d9479a7f1575068af5987a7ef03c937e9d3f647766",
+      "slice_sha256": "93dbcb4bb45ac304157929d9479a7f1575068af5987a7ef03c937e9d3f647766",
+      "base": "0x100000000",
+      "entry": "0x100049030",
+      "entry_convention": "LC_MAIN",
+      "slide": "0x0",
+      "inits_completed": 133,
+      "fixup_slots": {
+        "rebase": 20203,
+        "bind": 13065,
+        "weak": 2038,
+        "lazy": 2828
+      },
+      "bindings_to_bundled_exports": 14733
+    },
+    {
+      "member": "Contents/Frameworks/QtDBus.framework/Versions/5/QtDBus",
+      "build_platform": 1,
+      "universal_sha256": "a43c4a808aec202cd334ce0cc0e91421e2f0af27a3ac2cfca95d6ccf8b7bc131",
+      "slice_sha256": "a43c4a808aec202cd334ce0cc0e91421e2f0af27a3ac2cfca95d6ccf8b7bc131",
+      "base": "0x238000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x238000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 537,
+        "bind": 173,
+        "weak": 10,
+        "lazy": 331
+      },
+      "bindings_to_bundled_exports": 449
+    },
+    {
+      "member": "Contents/Frameworks/QtPrintSupport.framework/Versions/5/QtPrintSupport",
+      "build_platform": 1,
+      "universal_sha256": "e7abf819819e37d79442c1368a3cb0e8e464a6605e7f89a433105ee504526825",
+      "slice_sha256": "e7abf819819e37d79442c1368a3cb0e8e464a6605e7f89a433105ee504526825",
+      "base": "0x23c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x23c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 950,
+        "bind": 638,
+        "weak": 7,
+        "lazy": 486
+      },
+      "bindings_to_bundled_exports": 1039
+    },
+    {
+      "member": "Contents/PlugIns/platforms/libqcocoa.dylib",
+      "build_platform": 1,
+      "universal_sha256": "e7c79f6f95c0086e232ec4658378168e34758c0b4ca51df63956c2d3d4b42c81",
+      "slice_sha256": "e7c79f6f95c0086e232ec4658378168e34758c0b4ca51df63956c2d3d4b42c81",
+      "base": "0x234000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x234000000",
+      "inits_completed": 11,
+      "fixup_slots": {
+        "rebase": 7634,
+        "bind": 966,
+        "weak": 47,
+        "lazy": 1389
+      },
+      "bindings_to_bundled_exports": 1501
+    },
+    {
+      "member": "Contents/PlugIns/styles/libqmacstyle.dylib",
+      "build_platform": 1,
+      "universal_sha256": "83c3a97557a9d2e942bd571f2e1a4798300accd1d4394a660101f1493eac9874",
+      "slice_sha256": "83c3a97557a9d2e942bd571f2e1a4798300accd1d4394a660101f1493eac9874",
+      "base": "0x240000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x240000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 692,
+        "bind": 131,
+        "weak": 4,
+        "lazy": 422
+      },
+      "bindings_to_bundled_exports": 421
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqgif.dylib",
+      "build_platform": 1,
+      "universal_sha256": "f6479bab9a2e379f668fc2c00bfe267eab58294b836d0ae2917caaaa202dc764",
+      "slice_sha256": "f6479bab9a2e379f668fc2c00bfe267eab58294b836d0ae2917caaaa202dc764",
+      "base": "0x244000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x244000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 73,
+        "bind": 27,
+        "weak": 8,
+        "lazy": 47
+      },
+      "bindings_to_bundled_exports": 53
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqicns.dylib",
+      "build_platform": 1,
+      "universal_sha256": "f357053eefa3b55bb2bb4bec0787d0c9840783f0ab2fffc73567f3ad7c29776d",
+      "slice_sha256": "f357053eefa3b55bb2bb4bec0787d0c9840783f0ab2fffc73567f3ad7c29776d",
+      "base": "0x248000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x248000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 100,
+        "bind": 25,
+        "weak": 4,
+        "lazy": 76
+      },
+      "bindings_to_bundled_exports": 86
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqico.dylib",
+      "build_platform": 1,
+      "universal_sha256": "b06534d1292276e3d1139a67ab1e56cc9f3c4cf42700aa6dd0a0f19952a2844c",
+      "slice_sha256": "b06534d1292276e3d1139a67ab1e56cc9f3c4cf42700aa6dd0a0f19952a2844c",
+      "base": "0x24c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x24c000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 85,
+        "bind": 31,
+        "weak": 8,
+        "lazy": 61
+      },
+      "bindings_to_bundled_exports": 73
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqjpeg.dylib",
+      "build_platform": 1,
+      "universal_sha256": "846f55a736cd0ed8fd39c84930ec5284239dd66a26027cd5b6491ee0a2e65809",
+      "slice_sha256": "846f55a736cd0ed8fd39c84930ec5284239dd66a26027cd5b6491ee0a2e65809",
+      "base": "0x250000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x250000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 303,
+        "bind": 36,
+        "weak": 8,
+        "lazy": 117
+      },
+      "bindings_to_bundled_exports": 120
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqmacheif.dylib",
+      "build_platform": 1,
+      "universal_sha256": "9dc6a7a7635934821f35ee9826eb6f8d6f9394de4366d82a5af3bb6cd64dfbe6",
+      "slice_sha256": "9dc6a7a7635934821f35ee9826eb6f8d6f9394de4366d82a5af3bb6cd64dfbe6",
+      "base": "0x254000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x254000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 89,
+        "bind": 40,
+        "weak": 8,
+        "lazy": 63
+      },
+      "bindings_to_bundled_exports": 59
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqmacjp2.dylib",
+      "build_platform": 1,
+      "universal_sha256": "14ad85e558270f892d6dad2150445adb4de56d63e277e1dfd9ad2d390f20e691",
+      "slice_sha256": "14ad85e558270f892d6dad2150445adb4de56d63e277e1dfd9ad2d390f20e691",
+      "base": "0x258000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x258000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 80,
+        "bind": 38,
+        "weak": 8,
+        "lazy": 54
+      },
+      "bindings_to_bundled_exports": 55
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqsvg.dylib",
+      "build_platform": 1,
+      "universal_sha256": "bc242c15bb2ca9c158596be54440e2d5c74f76bd58a19e5c7ade96f844ea9a26",
+      "slice_sha256": "bc242c15bb2ca9c158596be54440e2d5c74f76bd58a19e5c7ade96f844ea9a26",
+      "base": "0x25c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x25c000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 88,
+        "bind": 28,
+        "weak": 4,
+        "lazy": 67
+      },
+      "bindings_to_bundled_exports": 82
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqtga.dylib",
+      "build_platform": 1,
+      "universal_sha256": "412d76eafa8ccfedb4e15df9ca58f4c504e3fa4b08ecbdcb3e2c4cd5d6f36608",
+      "slice_sha256": "412d76eafa8ccfedb4e15df9ca58f4c504e3fa4b08ecbdcb3e2c4cd5d6f36608",
+      "base": "0x260000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x260000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 76,
+        "bind": 33,
+        "weak": 4,
+        "lazy": 36
+      },
+      "bindings_to_bundled_exports": 52
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqwbmp.dylib",
+      "build_platform": 1,
+      "universal_sha256": "001f0f694bf89caa159d3ca09461b6cb17d6df17c537e0a85cfc1c392df95a41",
+      "slice_sha256": "001f0f694bf89caa159d3ca09461b6cb17d6df17c537e0a85cfc1c392df95a41",
+      "base": "0x264000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x264000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 65,
+        "bind": 27,
+        "weak": 4,
+        "lazy": 44
+      },
+      "bindings_to_bundled_exports": 60
+    },
+    {
+      "member": "Contents/PlugIns/imageformats/libqwebp.dylib",
+      "build_platform": 1,
+      "universal_sha256": "4d3deca62a8a55bdde484959bd7d79202efd31db071352d145c0f0d766eb4895",
+      "slice_sha256": "4d3deca62a8a55bdde484959bd7d79202efd31db071352d145c0f0d766eb4895",
+      "base": "0x268000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x268000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 159,
+        "bind": 23,
+        "weak": 4,
+        "lazy": 89
+      },
+      "bindings_to_bundled_exports": 80
+    }
+  ],
+  "events": [
+    {
+      "dlopen": "Contents/PlugIns/platforms/libqcocoa.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/platforms/libqcocoa.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/styles/libqmacstyle.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/styles/libqmacstyle.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqgif.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqgif.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqicns.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqicns.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqico.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqico.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqjpeg.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqjpeg.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqmacheif.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqmacheif.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqmacjp2.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqmacjp2.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqsvg.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqsvg.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqtga.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqtga.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqwbmp.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqwbmp.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/imageformats/libqwebp.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/imageformats/libqwebp.dylib"
+    }
+  ],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [
+      {
+        "member": "Contents/PlugIns/platforms/libqcocoa.dylib",
+        "offset": 0,
+        "bytes": 1966392,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/styles/libqmacstyle.dylib",
+        "offset": 0,
+        "bytes": 231336,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/iconengines/libqsvgicon.dylib",
+        "offset": 0,
+        "bytes": 59392,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqgif.dylib",
+        "offset": 0,
+        "bytes": 55448,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqicns.dylib",
+        "offset": 0,
+        "bytes": 58624,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqico.dylib",
+        "offset": 0,
+        "bytes": 57352,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqjpeg.dylib",
+        "offset": 0,
+        "bytes": 752112,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqmacheif.dylib",
+        "offset": 0,
+        "bytes": 58168,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqmacjp2.dylib",
+        "offset": 0,
+        "bytes": 57216,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqsvg.dylib",
+        "offset": 0,
+        "bytes": 57936,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqtga.dylib",
+        "offset": 0,
+        "bytes": 55248,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqwbmp.dylib",
+        "offset": 0,
+        "bytes": 55648,
+        "shared_readonly": true
+      },
+      {
+        "member": "Contents/PlugIns/imageformats/libqwebp.dylib",
+        "offset": 0,
+        "bytes": 837968,
+        "shared_readonly": true
+      }
+    ],
+    "pages_read": 26,
+    "peak_touched_pages": 2
+  },
+  "anonymous_vm": {
+    "lease_counts": {},
+    "samples": [],
+    "reserved_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "peak_touched_pages": 0,
+    "page_faults": 0
+  },
+  "guest_output": "QColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nno screens available, assuming 24-bit color\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nQColor::setCmykF: CMYK parameters out of range\nlibpng error: IHDR: CRC error\n",
+  "launcher_exit": 69
+}

@@ -1,0 +1,176 @@
+yunxd ready uid=1000 socket=/qa/yunx-gwork.22KST5/run/yunx/yunxd.sock
+yunxd pid=1633090 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633178 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633232 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633232 op=R name=org.yunex.conformance.reply result=0 transferred=0
+yunxd pid=1633248 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633248 op=L name=org.yunex.conformance.reply result=0 transferred=1
+yunxd pid=1633259 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633259 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1633259 dictionary=com.apple.cfprefsd.xpc.agent operation=ping status=0
+yunxd mach pid=1633259 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=73
+yunxd pid=1633259 op=L name=com.apple.notifyd result=0 transferred=1
+yunxd pid=1633259 dictionary=com.apple.system.notification_center operation=ping status=0
+yunxd mach pid=1633259 endpoint=com.apple.system.notification_center id=5855233 status=0 reply_bytes=73
+yunxd pid=1633259 op=L name=com.apple.distnoted.xpc.agent result=0 transferred=1
+yunxd pid=1633259 dictionary=org.yunx.distributed-notifications operation=ping status=0
+yunxd mach pid=1633259 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=73
+yunxd pid=1633259 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd pid=1633259 dictionary=com.apple.runningboardd operation=ping status=0
+yunxd mach pid=1633259 endpoint=com.apple.runningboardd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633259 op=L name=com.apple.securityd result=0 transferred=1
+yunxd pid=1633259 dictionary=com.apple.securityd operation=ping status=0
+yunxd mach pid=1633259 endpoint=com.apple.securityd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633259 dictionary=com.apple.securityd operation=authorize status=0
+yunxd mach pid=1633259 endpoint=com.apple.securityd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633259 op=R name=org.yunx.test.right-handoff result=0 transferred=0
+yunxd pid=1633259 op=L name=com.apple.securityd result=0 transferred=1
+yunxd pid=1633270 dictionary=com.apple.runningboardd operation=join status=0
+yunxd mach pid=1633270 endpoint=com.apple.securityd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633273 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633273 op=L name=org.yunx.test.right-handoff result=0 transferred=1
+yunxd pid=1633273 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd mach pid=1633259 endpoint=com.apple.runningboardd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633335 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633335 op=L name=org.yunx.test.right-handoff result=0 transferred=1
+yunxd pid=1633335 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd mach pid=1633259 endpoint=com.apple.runningboardd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633345 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633345 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1633345 dictionary=com.apple.cfprefsd.xpc.agent operation=ping status=0
+yunxd mach pid=1633345 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=73
+yunxd pid=1633345 op=L name=com.apple.notifyd result=0 transferred=1
+yunxd pid=1633345 dictionary=com.apple.system.notification_center operation=ping status=0
+yunxd mach pid=1633345 endpoint=com.apple.system.notification_center id=5855233 status=0 reply_bytes=73
+yunxd pid=1633345 op=L name=com.apple.distnoted.xpc.agent result=0 transferred=1
+yunxd pid=1633345 dictionary=org.yunx.distributed-notifications operation=ping status=0
+yunxd mach pid=1633345 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=73
+yunxd pid=1633345 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd pid=1633345 dictionary=com.apple.runningboardd operation=ping status=0
+yunxd mach pid=1633345 endpoint=com.apple.runningboardd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633345 op=L name=com.apple.securityd result=0 transferred=1
+yunxd pid=1633345 dictionary=com.apple.securityd operation=ping status=0
+yunxd mach pid=1633345 endpoint=com.apple.securityd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633345 dictionary=com.apple.securityd operation=authorize status=0
+yunxd mach pid=1633345 endpoint=com.apple.securityd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633345 op=R name=org.yunx.test.right-handoff result=0 transferred=0
+yunxd pid=1633345 op=L name=com.apple.securityd result=0 transferred=1
+yunxd pid=1633355 dictionary=com.apple.runningboardd operation=join status=0
+yunxd mach pid=1633355 endpoint=com.apple.securityd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633358 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633358 op=L name=org.yunx.test.right-handoff result=0 transferred=1
+yunxd pid=1633358 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd mach pid=1633345 endpoint=com.apple.runningboardd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633392 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633392 op=L name=org.yunx.test.right-handoff result=0 transferred=1
+yunxd pid=1633392 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd mach pid=1633345 endpoint=com.apple.runningboardd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633401 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633401 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1633401 dictionary=com.apple.cfprefsd.xpc.agent operation=ping status=0
+yunxd mach pid=1633401 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=73
+yunxd pid=1633401 op=L name=com.apple.notifyd result=0 transferred=1
+yunxd pid=1633401 dictionary=com.apple.system.notification_center operation=ping status=0
+yunxd mach pid=1633401 endpoint=com.apple.system.notification_center id=5855233 status=0 reply_bytes=73
+yunxd pid=1633401 op=L name=com.apple.distnoted.xpc.agent result=0 transferred=1
+yunxd pid=1633401 dictionary=org.yunx.distributed-notifications operation=ping status=0
+yunxd mach pid=1633401 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=73
+yunxd pid=1633401 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd pid=1633401 dictionary=com.apple.runningboardd operation=ping status=0
+yunxd mach pid=1633401 endpoint=com.apple.runningboardd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633401 op=L name=com.apple.securityd result=0 transferred=1
+yunxd pid=1633401 dictionary=com.apple.securityd operation=ping status=0
+yunxd mach pid=1633401 endpoint=com.apple.securityd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633401 dictionary=com.apple.securityd operation=authorize status=0
+yunxd mach pid=1633401 endpoint=com.apple.securityd id=5855233 status=0 reply_bytes=73
+yunxd pid=1633401 op=R name=org.yunx.test.right-handoff result=0 transferred=0
+yunxd pid=1633401 op=L name=com.apple.securityd result=0 transferred=1
+yunxd pid=1633411 dictionary=com.apple.runningboardd operation=join status=0
+yunxd mach pid=1633411 endpoint=com.apple.securityd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633414 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633414 op=L name=org.yunx.test.right-handoff result=0 transferred=1
+yunxd pid=1633414 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd mach pid=1633401 endpoint=com.apple.runningboardd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633443 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633443 op=L name=org.yunx.test.right-handoff result=0 transferred=1
+yunxd pid=1633443 op=L name=com.apple.runningboardd result=0 transferred=1
+yunxd mach pid=1633401 endpoint=com.apple.runningboardd id=31337 status=-303 reply_bytes=36
+yunxd pid=1633452 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633484 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633503 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633503 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1633503 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1633503 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1633503 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1633503 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1633503 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1633503 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1633503 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1633503 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1633503 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1633503 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1633657 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1633657 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1633657 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1633657 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634721 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1634721 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1634721 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634721 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634721 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634721 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634721 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634721 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634721 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634721 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634721 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634721 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634721 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634721 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634721 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634721 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634721 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634721 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1634874 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1634874 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1634874 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1634874 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1635438 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1635438 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1635438 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1635438 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1635438 dictionary=com.apple.cfprefsd.xpc.agent operation=set status=0
+yunxd mach pid=1635438 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1635438 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1635438 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1646108 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1654822 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1654822 op=R name=org.mozilla.crashhelper.11680202416207178846 result=0 transferred=0
+yunxd pid=1654822 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1654822 dictionary=com.apple.cfprefsd.xpc.agent operation=set status=0
+yunxd mach pid=1654822 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1654822 op=L name=Mozilla_firefox_/Users/guest/Library/Application Support/Firefox/Profiles/jk3njgu5.default-release_RemoteWindow result=1102 transferred=0
+yunxd pid=1654822 op=L name=Mozilla_firefox_default-release_RemoteWindow result=1102 transferred=0
+yunxd pid=1664321 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1664436 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1664436 op=L name=org.mozilla.crashhelper.11680202416207178846 result=0 transferred=1
+yunxd pid=1654822 op=U name=org.mozilla.crashhelper.11680202416207178846 result=0 transferred=0
+yunxd pid=1654822 op=L name=org.yunx.distributed-notifications result=0 transferred=1
+yunxd pid=1654822 dictionary=org.yunx.distributed-notifications operation=subscribe status=0
+yunxd mach pid=1654822 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=70
+yunxd pid=1654822 dictionary=org.yunx.distributed-notifications operation=subscribe status=0
+yunxd mach pid=1654822 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=70
+yunxd pid=1654822 dictionary=org.yunx.distributed-notifications operation=subscribe status=0
+yunxd mach pid=1654822 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=70
+yunxd pid=1654822 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1654822 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1654822 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1654822 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1654822 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1654822 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1654822 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1654822 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1654822 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1654822 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1654822 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1654822 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53

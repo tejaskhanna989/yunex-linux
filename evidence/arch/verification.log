@@ -1,0 +1,737 @@
+uid=1000(tester) gid=1000(tester) groups=1000(tester)
+Linux 6.1.189+ x86_64 GNU/Linux
+-rw-r--r-- 1 tester tester 1 Oct 12  2025 /etc/arch-release
+warning: database file for 'core' does not exist (use '-Sy' to download)
+warning: database file for 'extra' does not exist (use '-Sy' to download)
+glibc 2.44+r78+gfcfb867c58ab-1
+gcc-libs 16.2.1+r23+gd564253eb6c8-1
+openssl 4.1.0-1
+python 3.14.10-1
+tk 8.6.16-1
+7zip 26.06-1
+cairo 1.18.6-1
+sqlite 3.54.1-1
+openbox 3.6.1-14
+mesa 1:26.3.1-3
+libglvnd 1.7.0-3
+g++ (GCC) 16.2.1 20260810
+clang version 23.1.5
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+cmake version 3.31.10
+35725b4504364b26a957f53572462a2717a7a987585f74caf472cdfbbeb2a1b4  /qa/proofs/yunx-100/source.sha256
+682d8f1d8dbad76b2748ca55f2e5ddbbdf23ab61f5c5933aecfbbf07a3e546b9  /usr/lib/libcapstone.so.5
+-- The CXX compiler identification is Clang 23.1.5
+-- The ASM compiler identification is Clang with GNU-like command-line
+-- Found assembler: /usr/bin/clang
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found SQLite3: /usr/include (found version "3.54.1")
+-- Found Python3: /usr/bin/python3.14 (found version "3.14.10") found components: Interpreter
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /qa/YunX-100/build-clang
+[  3%] Building CXX object CMakeFiles/yunx-paths.dir/src/dmg/paths.cpp.o
+[  6%] Linking CXX static library libyunx-paths.a
+[  6%] Built target yunx-paths
+[  9%] Building CXX object CMakeFiles/yunx-system.dir/src/loader/metadata.cpp.o
+[ 12%] Building CXX object CMakeFiles/yunx-system.dir/src/loader/hook_sites.cpp.o
+[ 15%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/swift.cpp.o
+[ 18%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/locale.cpp.o
+[ 21%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/mach_rpc.cpp.o
+[ 25%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/system.cpp.o
+[ 28%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/events.cpp.o
+[ 31%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/commpage.cpp.o
+[ 34%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/leaf.cpp.o
+[ 37%] Building ASM object CMakeFiles/yunx-system.dir/src/libsystem/strings.S.o
+[ 40%] Linking CXX shared library libyunx-system.so
+[ 40%] Built target yunx-system
+[ 43%] Building CXX object CMakeFiles/yunx-gui.dir/src/gui/raster.cpp.o
+[ 46%] Building CXX object CMakeFiles/yunx-gui.dir/src/gui/surface.cpp.o
+[ 50%] Linking CXX shared library libyunx-gui.so
+[ 50%] Built target yunx-gui
+[ 53%] Building CXX object CMakeFiles/yunx-vulkan.dir/src/metal/vulkan_x11.cpp.o
+[ 56%] Building CXX object CMakeFiles/yunx-vulkan.dir/src/metal/words.cpp.o
+[ 59%] Linking CXX shared library libyunx-vulkan.so
+[ 59%] Built target yunx-vulkan
+[ 62%] Building CXX object CMakeFiles/yunx.dir/src/cli/launch.cpp.o
+[ 65%] Linking CXX executable yunx
+[ 65%] Built target yunx
+[ 68%] Building CXX object CMakeFiles/yunx-mount.dir/src/cli/launch.cpp.o
+[ 71%] Linking CXX executable yunx-mount
+[ 71%] Built target yunx-mount
+[ 75%] Building CXX object CMakeFiles/yunxd.dir/src/ipc/mach_service.cpp.o
+[ 78%] Building CXX object CMakeFiles/yunxd.dir/src/ipc/daemon.cpp.o
+[ 81%] Building CXX object CMakeFiles/yunxd.dir/src/ipc/services.cpp.o
+[ 84%] Building CXX object CMakeFiles/yunxd.dir/src/ipc/distributed.cpp.o
+[ 87%] Linking CXX executable yunxd
+[ 87%] Built target yunxd
+[ 90%] Building CXX object CMakeFiles/yunx-loader.dir/src/loader/main.cpp.o
+[ 93%] Building CXX object CMakeFiles/yunx-loader.dir/src/loader/worker.cpp.o
+[ 96%] Building CXX object CMakeFiles/yunx-loader.dir/src/loader/inspect.cpp.o
+[100%] Linking CXX executable yunx-loader
+[100%] Built target yunx-loader
+[100%] Built target yunx-services
+Internal ctest changing into directory: /qa/YunX-100/build-clang
+UpdateCTestConfiguration  from :/qa/YunX-100/build-clang/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/qa/YunX-100/build-clang/DartConfiguration.tcl
+Test project /qa/YunX-100/build-clang
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: guest-media
+
+1: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "media"
+1: Working Directory: /qa/YunX-100/build-clang
+1: Test timeout computed to be: 50
+1: UDIF zlib original, bzip2 and LZFSE repacks: same 16 regular application files extracted in three distinct content-addressed directories.
+ 1/10 Test  #1: guest-media ......................   Passed    1.86 sec
+test 2
+      Start  2: guest-links
+
+2: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "links"
+2: Working Directory: /qa/YunX-100/build-clang
+2: Test timeout computed to be: 50
+2: Monterey target 12.0, binary plist, re-export/rpath, 3 chained binds, 1 chained rebase. Original arithmetic executed with two inputs.
+ 2/10 Test  #2: guest-links ......................   Passed    0.54 sec
+test 3
+      Start  3: guest-kernel
+
+3: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "kernel"
+3: Working Directory: /qa/YunX-100/build-clang
+3: Test timeout computed to be: 50
+3: Darwin traps, commpage, pipe readiness, timer, user event and waited thread OK {'2:20': 1, '2:6': 1, '1:89': 1} {'created': 1, 'changes': 4, 'delivered': 3} {'waits': 2, 'woken': 1, 'timed_out': 1} {'address': '0x7fffffe00000', 'page_shift': 12, 'logical_cpus': 2, 'nanotime_tsc': True} {'reclaimed': 13, 'capacity_failures': 0}
+ 3/10 Test  #3: guest-kernel .....................   Passed    0.40 sec
+test 4
+      Start  4: guest-fat
+
+4: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "fat"
+4: Working Directory: /qa/YunX-100/build-clang
+4: Test timeout computed to be: 50
+4: Four Intel universal wrappers executed: both byte orders × FAT32/FAT64. Same original thin slice hash.
+ 4/10 Test  #4: guest-fat ........................   Passed    1.05 sec
+test 5
+      Start  5: guest-services
+
+5: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "services"
+5: Working Directory: /qa/YunX-100/build-clang
+5: Test timeout computed to be: 50
+5: Distributed receiver PID 1632019 {'subscriptions': 6, 'removals': 6, 'delivered': 5, 'posted': 1} separate guest publisher PID 1632022 {'posted': 4} nested plist nonce, string sender, suspension/drop/coalescing/hold/immediate, queued cancellation and local-center isolation checked inside guest code.
+5: 128 queued deliveries accepted, 129th rejected atomically; disconnect discarded subscriptions and pending entries. A second peer could not consume or cancel them.
+5: CFPreferences value survived full daemon and app restart; independent notification observer changed once; no trust assertion.
+ 5/10 Test  #5: guest-services ...................   Passed    1.11 sec
+test 6
+      Start  6: guest-bridge
+
+6: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "bridge"
+6: Working Directory: /qa/YunX-100/build-clang
+6: Test timeout computed to be: 50
+6: Classic {'rebase': 35, 'bind': 4, 'weak': 0, 'lazy': 34} [{'library': '/usr/lib/libYunXProbe.dylib', 'symbol': '_yunx_unprovided_integer', 'first_access': 'call', 'pc': '0x38000030000', 'result': 'RAX=0'}, {'library': '/usr/lib/libYunXProbe.dylib', 'symbol': '_yunx_missing_cell', 'first_access': 'read', 'pc': '0x100000c40', 'result': 'read-only zero storage'}]
+6: Chained {'rebase': 0, 'bind': 0, 'weak': 0, 'lazy': 0, 'chained_bind': 37, 'chained_rebase': 1} [{'library': '/usr/lib/libYunXProbe.dylib', 'symbol': '_yunx_unprovided_integer', 'first_access': 'call', 'pc': '0x38000010000', 'result': 'RAX=0'}, {'library': '/usr/lib/libYunXProbe.dylib', 'symbol': '_yunx_missing_cell', 'first_access': 'read', 'pc': '0x100000b90', 'result': 'read-only zero storage'}]
+6: Repeated calls and independent processes deduplicated. Guest registers and carry preserved; uncalled external absent. Reachability callback delivered. No trusted code/keychain match. Fork parent data unchanged; SCM_RIGHTS reply+body rights; failed second child reaped without parent failure. [{'forked': 'Contents/MacOS/Bridge', 'pid': 101, 'host_supervisor_pid': 1632043, 'snapshot_bytes': 159744, 'inherited_guest_fds': [0, 1, 2, 3, 4], 'inherited_send_names': [8449]}, {'pid': 101, 'member': 'Contents/MacOS/Bridge', 'host_supervisor_pid': 1632043, 'fork_child': True, 'exe_sha256': 'd590879b24f2a549e2599363513ae4b8ad482fca72051a76dbdd26a84ba02ff3', 'guest_status': 37, 'stop': None, 'memory_stop': None, 'write_faults': {'events': [], 'journal': None}, 'task_ports': {'allocated': 2, 'sent': 1, 'rights_sent': 2, 'rights_received': 0, 'received': 1}, 'xpc_sync_replies': {}, 'service_endpoint_calls': {}, 'distributed_notifications': {}, 'ipc_bytes': {'read': 0, 'write': 1}, 'output': ''}, {'forked': 'Contents/MacOS/Bridge', 'pid': 102, 'host_supervisor_pid': 1632046, 'snapshot_bytes': 159744, 'inherited_guest_fds': [0, 1, 2], 'inherited_send_names': [8449, 8963]}, {'pid': 102, 'member': 'Contents/MacOS/Bridge', 'host_supervisor_pid': 1632046, 'fork_child': True, 'exe_sha256': 'd590879b24f2a549e2599363513ae4b8ad482fca72051a76dbdd26a84ba02ff3', 'guest_status': None, 'stop': 'Guest stopped at 0x100000e81: Native guest signal 4 at 0x100000e81', 'memory_stop': None, 'write_faults': {'events': [], 'journal': None}, 'task_ports': {}, 'xpc_sync_replies': {}, 'service_endpoint_calls': {}, 'distributed_notifications': {}, 'ipc_bytes': {'read': 0, 'write': 0}, 'output': ''}]
+6: Constructor: nine framework classes plus relocated Swift-tagged prefix; initialized getter invoked twice on guest class, +initialize ran once. Checked zero isa-tail after reuse, real self/_cmd, guest override, Super2 and both 24-byte stret sends. {'image': 'Contents/MacOS/CocoaProbe', 'name': 'YXStaticSwiftPrefix', 'segment': '__DATA_CONST', 'section': '__objc_classlist', 'list_slot': '0x100004268', 'cls': '0x100005df8', 'meta': '0x100005dd0', 'meta_isa': '0x40000b730', 'instance_start': 16, 'instance_size': 24, 'superclass': '_TtCs12_SwiftObject', 'super_slot': '0x100005e00', 'super_ptr': '0x40000b700', 'meta_super_ptr': '0x40000b730'}
+6: Real keyed NIB: original allocation released, distinct live object returned; replacement received and supplied outlets, awakeFromNib ran once. {'nib_init': 'Replacer', 'receiver': '0x40000d720', 'result': '0x40000d730', 'result_class': 'Receiver'}
+ 6/10 Test  #6: guest-bridge .....................   Passed    1.31 sec
+test 7
+      Start  7: guest-general
+
+7: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "general"
+7: Working Directory: /qa/YunX-100/build-clang
+7: Test timeout computed to be: 50
+7: Native guest: long double ST0 (including nil); untouched canaries around typed 24-byte zero sret and unknown extent; 7 unique journal entries across processes; absent weak class/category; 9 synchronous KVO callbacks with old/new/prior/initial, context and nested path rebinding; compiled NIB out-of-order connections, optional endpoints and replacement receiver.
+ 7/10 Test  #7: guest-general ....................   Passed    1.36 sec
+test 8
+      Start  8: guest-heavy
+
+8: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "heavy"
+8: Working Directory: /qa/YunX-100/build-clang
+8: Test timeout computed to be: 50
+8: Five bootstrap endpoints / synchronous XPC; denied authorization. Native Swift Int witness canaries; locale and NULL-array checks. Inherited send name -> fork 37, posix_spawn SCM_RIGHTS + SIGILL -> wait status 125; primary 0. Optional metadata skipped without a VM read: {'__objc_classlist': '0x10000b968', '__objc_protolist': '0x10000b968'}
+ 8/10 Test  #8: guest-heavy ......................   Passed    1.22 sec
+test 9
+      Start  9: guest-guards
+
+9: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "guards"
+9: Working Directory: /qa/YunX-100/build-clang
+9: Test timeout computed to be: 50
+9: YunX: HeavyProbe stopped: Guest stopped at 0x100001af0: Native guest read fault at 0x800000000
+9: YunX: HeavyProbe stopped: Guest call budget exceeded (1024 dispatch returns in one invocation)
+9: YunX: HeavyProbe stopped: Uninitialized, foreign or mismatched Swift Set backing storage
+9: YunX: HeavyProbe stopped: Missing typed Swift Set metatype (swiftself)
+9: YunX: HeavyProbe stopped: Invalid Swift Set storage header or extent
+9: YunX: HeavyProbe stopped: Swift Set occupancy does not match initialized count
+9: YunX: HeavyProbe stopped: Unknown Swift Set element layout; cannot allocate mutable buckets
+9: YunX: HeavyProbe stopped: Uninitialized Swift Set source is not the empty singleton
+9: YunX: HeavyProbe stopped: Uninitialized, foreign or mismatched Swift Set backing storage
+9: YunX: HeavyProbe stopped: Wrong fallback value metadata
+9: YunX: HeavyProbe stopped: Foreign or expired fallback heap reference
+9: YunX: HeavyProbe stopped: Witness crosses allocation extent
+9: YunX: HeavyProbe stopped: Witness overlaps an object header
+9: YunX: HeavyProbe stopped: Expected a file URL
+9: YunX: HeavyProbe stopped: Expected an array instance
+9: YunX: HeavyProbe stopped: Nonempty unresolved existential source
+9: YunX: HeavyProbe stopped: Not allocation metadata: 0x6000ffc30
+9: YunX: HeavyProbe stopped: Unmodeled Objective-C receiver 0x172239b4
+9: YunX: HeavyProbe stopped: Guest stopped at 0x1000043a4: Native guest write fault at 0x0
+9: YunX: HeavyProbe stopped: Guest stopped at 0x1000043a4: Native guest write fault at 0x172239b4
+9: YunX: HeavyProbe stopped: Guest stopped at 0x1000043a4: Native guest write fault at 0x0
+9: YunX: HeavyProbe stopped: Invalid guest memory access
+9: YunX: SlotProbe stopped: Guest stopped at 0x0: Native guest execute fault at 0x0
+9: YunX: SlotProbe stopped: Guest stopped at 0x0: Native guest execute fault at 0x0
+9: YunX: SlotProbe stopped: Non-NULL indirect target outside guest executable ranges
+9: YunX: SlotProbe stopped: Invalid guest memory access
+9: YunX: SlotProbe stopped: Unknown log
+9: YunX: SlotProbe stopped: Unmodeled Objective-C receiver 0x40000d710
+9: YunX: Invalid stopped: Initializer/finalizer outside module code
+9: Typed Set growth and guarded ownership; NODELETE/scope; sparse Linux VMA, RLIMIT_AS refusal and NX; finite work and sampled cutoff. Read-only collection/URL guards; independent generic field layouts; retain/copy/take/destroy and invalid spans; calloc, locale, CFRunLoop delivery; precise native, nested and hosted write evidence. No log for handled lazy paging.
+9: Empty constructor / real indirect register and memory CALLs / zero import stub / once hook: +5 unique rows, +0 on repeat. Nonzero target, bad memory operand, bad RET/JMP, invalid constructor, log and freed receiver stayed rejected.
+9: Concurrent, derived and serial queues, retain/target lifetimes, ordered callbacks; UTF8 real/override, block, bound static, live opaque, nil, freed/invalid and readonly controls; cross-page ZMM+K; 33-plugin closures at startup and dlopen, 48-image admission and atomic refusal.
+ 9/10 Test  #9: guest-guards .....................   Passed   13.36 sec
+test 10
+      Start 10: guest-metal
+
+10: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-clang" "metal"
+10: Working Directory: /qa/YunX-100/build-clang
+10: Test timeout computed to be: 50
+10: YunX: HeavyProbe stopped: Cannot commit while encoding
+10: Guest observes deferred blit, BGRA attachment clear and UInt32 compute with offsets, modulo overflow and destination canaries; unfinished encoder rejected.
+10/10 Test #10: guest-metal ......................   Passed    0.68 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =  22.90 sec
+-- Install configuration: "Release"
+-- Installing: /qa/yunx-install-100-clang/lib/yunx/libyunx-vulkan.so
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/desktop.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/desktop_queries.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/documents.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/foundation.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/kit.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/surfacekit.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/viewkit.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/wsi.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/dispatch_handles.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/fork_guest.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/worker.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/bundle_objects.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/cfservices.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/darwin_sysctl.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/dyld_mode.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/fallback_witness.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/guarded_heap.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/host_vm.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/image_blocks.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/null_mutex.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/runloop_items.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/set_storage.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/swift_storage.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/system_abi.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/utf8_result.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/value_access.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/call_budget.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/cocoa.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/deferred.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/fault_trace.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/image_budget.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/native.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/null_hooks.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/run.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/startup.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/swift_fields.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/swift_objc.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/swift_values.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/version.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/encoders.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/metal.py
+-- Installing: /qa/yunx-install-100-clang/bin/yunx
+-- Installing: /qa/yunx-install-100-clang/bin/yunxd
+-- Installing: /qa/yunx-install-100-clang/bin/yunx-mount
+-- Installing: /qa/yunx-install-100-clang/bin/yunx-loader
+-- Installing: /qa/yunx-install-100-clang/lib/yunx/libyunx-gui.so
+-- Installing: /qa/yunx-install-100-clang/lib/yunx/libyunx-system.so
+-- Up-to-date: /qa/yunx-install-100-clang/share/yunx/runtime
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/objc_returns.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/chains.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/catalog.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/x509_input.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/notifications.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/budget.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/kevents.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/dmginput.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/literal_objects.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/threads.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/nib_bridge.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/select_guest.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/exception_ports.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/files.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/icons.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/zipinput.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/classiclib.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/platform_cf.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/libs.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/mach_wire.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/appinput.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/image_pages.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/ipc.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/object_memory.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/windows.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/viewtree.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/stdio_guest.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/alertkit.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/traps.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/recordlocks.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/drawing.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/anonvm.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/nib.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/ulocks.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/cpu.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/xpc_sync.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/bundles.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/dirent.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/volume.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/objc.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/appearance.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/string_format.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/session_services.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/bundle_stage.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/processes.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/commpage.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/archive_graph.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/macho.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/distributed.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/kvo.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/leaf.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/namespaces.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/broker.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/image.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/menukit.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/imagekit.py
+-- Installing: /qa/yunx-install-100-clang/share/yunx/runtime/machports.py
+yunx 0.10.0
+-- The CXX compiler identification is GNU 16.2.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/gcc
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found SQLite3: /usr/include (found version "3.54.1")
+-- Found Python3: /usr/bin/python3.14 (found version "3.14.10") found components: Interpreter
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /qa/YunX-100/build-gcc
+[  3%] Building CXX object CMakeFiles/yunx-paths.dir/src/dmg/paths.cpp.o
+[  6%] Linking CXX static library libyunx-paths.a
+[  6%] Built target yunx-paths
+[  9%] Building CXX object CMakeFiles/yunx-system.dir/src/loader/metadata.cpp.o
+[ 12%] Building CXX object CMakeFiles/yunx-system.dir/src/loader/hook_sites.cpp.o
+[ 15%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/swift.cpp.o
+[ 18%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/locale.cpp.o
+[ 21%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/mach_rpc.cpp.o
+[ 25%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/system.cpp.o
+[ 28%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/events.cpp.o
+[ 31%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/commpage.cpp.o
+[ 34%] Building CXX object CMakeFiles/yunx-system.dir/src/libsystem/leaf.cpp.o
+[ 37%] Building ASM object CMakeFiles/yunx-system.dir/src/libsystem/strings.S.o
+[ 40%] Linking CXX shared library libyunx-system.so
+[ 40%] Built target yunx-system
+[ 43%] Building CXX object CMakeFiles/yunx-gui.dir/src/gui/raster.cpp.o
+[ 46%] Building CXX object CMakeFiles/yunx-gui.dir/src/gui/surface.cpp.o
+[ 50%] Linking CXX shared library libyunx-gui.so
+[ 50%] Built target yunx-gui
+[ 53%] Building CXX object CMakeFiles/yunx-vulkan.dir/src/metal/vulkan_x11.cpp.o
+[ 56%] Building CXX object CMakeFiles/yunx-vulkan.dir/src/metal/words.cpp.o
+[ 59%] Linking CXX shared library libyunx-vulkan.so
+[ 59%] Built target yunx-vulkan
+[ 62%] Building CXX object CMakeFiles/yunx.dir/src/cli/launch.cpp.o
+[ 65%] Linking CXX executable yunx
+[ 65%] Built target yunx
+[ 68%] Building CXX object CMakeFiles/yunx-mount.dir/src/cli/launch.cpp.o
+[ 71%] Linking CXX executable yunx-mount
+[ 71%] Built target yunx-mount
+[ 75%] Building CXX object CMakeFiles/yunxd.dir/src/ipc/mach_service.cpp.o
+[ 78%] Building CXX object CMakeFiles/yunxd.dir/src/ipc/daemon.cpp.o
+[ 81%] Building CXX object CMakeFiles/yunxd.dir/src/ipc/services.cpp.o
+[ 84%] Building CXX object CMakeFiles/yunxd.dir/src/ipc/distributed.cpp.o
+[ 87%] Linking CXX executable yunxd
+[ 87%] Built target yunxd
+[ 90%] Building CXX object CMakeFiles/yunx-loader.dir/src/loader/main.cpp.o
+[ 93%] Building CXX object CMakeFiles/yunx-loader.dir/src/loader/worker.cpp.o
+[ 96%] Building CXX object CMakeFiles/yunx-loader.dir/src/loader/inspect.cpp.o
+[100%] Linking CXX executable yunx-loader
+[100%] Built target yunx-loader
+[100%] Built target yunx-services
+Internal ctest changing into directory: /qa/YunX-100/build-gcc
+UpdateCTestConfiguration  from :/qa/YunX-100/build-gcc/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/qa/YunX-100/build-gcc/DartConfiguration.tcl
+Test project /qa/YunX-100/build-gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: guest-media
+
+1: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "media"
+1: Working Directory: /qa/YunX-100/build-gcc
+1: Test timeout computed to be: 50
+1: UDIF zlib original, bzip2 and LZFSE repacks: same 16 regular application files extracted in three distinct content-addressed directories.
+ 1/10 Test  #1: guest-media ......................   Passed    1.80 sec
+test 2
+      Start  2: guest-links
+
+2: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "links"
+2: Working Directory: /qa/YunX-100/build-gcc
+2: Test timeout computed to be: 50
+2: Monterey target 12.0, binary plist, re-export/rpath, 3 chained binds, 1 chained rebase. Original arithmetic executed with two inputs.
+ 2/10 Test  #2: guest-links ......................   Passed    0.59 sec
+test 3
+      Start  3: guest-kernel
+
+3: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "kernel"
+3: Working Directory: /qa/YunX-100/build-gcc
+3: Test timeout computed to be: 50
+3: Darwin traps, commpage, pipe readiness, timer, user event and waited thread OK {'2:20': 1, '2:6': 1, '1:89': 1} {'created': 1, 'changes': 4, 'delivered': 3} {'waits': 2, 'woken': 1, 'timed_out': 1} {'address': '0x7fffffe00000', 'page_shift': 12, 'logical_cpus': 2, 'nanotime_tsc': True} {'reclaimed': 13, 'capacity_failures': 0}
+ 3/10 Test  #3: guest-kernel .....................   Passed    0.43 sec
+test 4
+      Start  4: guest-fat
+
+4: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "fat"
+4: Working Directory: /qa/YunX-100/build-gcc
+4: Test timeout computed to be: 50
+4: Four Intel universal wrappers executed: both byte orders × FAT32/FAT64. Same original thin slice hash.
+ 4/10 Test  #4: guest-fat ........................   Passed    1.09 sec
+test 5
+      Start  5: guest-services
+
+5: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "services"
+5: Working Directory: /qa/YunX-100/build-gcc
+5: Test timeout computed to be: 50
+5: Distributed receiver PID 1632680 {'subscriptions': 6, 'removals': 6, 'delivered': 5, 'posted': 1} separate guest publisher PID 1632683 {'posted': 4} nested plist nonce, string sender, suspension/drop/coalescing/hold/immediate, queued cancellation and local-center isolation checked inside guest code.
+5: 128 queued deliveries accepted, 129th rejected atomically; disconnect discarded subscriptions and pending entries. A second peer could not consume or cancel them.
+5: CFPreferences value survived full daemon and app restart; independent notification observer changed once; no trust assertion.
+ 5/10 Test  #5: guest-services ...................   Passed    1.18 sec
+test 6
+      Start  6: guest-bridge
+
+6: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "bridge"
+6: Working Directory: /qa/YunX-100/build-gcc
+6: Test timeout computed to be: 50
+6: Classic {'rebase': 35, 'bind': 4, 'weak': 0, 'lazy': 34} [{'library': '/usr/lib/libYunXProbe.dylib', 'symbol': '_yunx_unprovided_integer', 'first_access': 'call', 'pc': '0x38000030000', 'result': 'RAX=0'}, {'library': '/usr/lib/libYunXProbe.dylib', 'symbol': '_yunx_missing_cell', 'first_access': 'read', 'pc': '0x100000c40', 'result': 'read-only zero storage'}]
+6: Chained {'rebase': 0, 'bind': 0, 'weak': 0, 'lazy': 0, 'chained_bind': 37, 'chained_rebase': 1} [{'library': '/usr/lib/libYunXProbe.dylib', 'symbol': '_yunx_unprovided_integer', 'first_access': 'call', 'pc': '0x38000010000', 'result': 'RAX=0'}, {'library': '/usr/lib/libYunXProbe.dylib', 'symbol': '_yunx_missing_cell', 'first_access': 'read', 'pc': '0x100000b90', 'result': 'read-only zero storage'}]
+6: Repeated calls and independent processes deduplicated. Guest registers and carry preserved; uncalled external absent. Reachability callback delivered. No trusted code/keychain match. Fork parent data unchanged; SCM_RIGHTS reply+body rights; failed second child reaped without parent failure. [{'forked': 'Contents/MacOS/Bridge', 'pid': 101, 'host_supervisor_pid': 1632704, 'snapshot_bytes': 159744, 'inherited_guest_fds': [0, 1, 2, 3, 4], 'inherited_send_names': [8449]}, {'pid': 101, 'member': 'Contents/MacOS/Bridge', 'host_supervisor_pid': 1632704, 'fork_child': True, 'exe_sha256': 'd590879b24f2a549e2599363513ae4b8ad482fca72051a76dbdd26a84ba02ff3', 'guest_status': 37, 'stop': None, 'memory_stop': None, 'write_faults': {'events': [], 'journal': None}, 'task_ports': {'allocated': 2, 'sent': 1, 'rights_sent': 2, 'rights_received': 0, 'received': 1}, 'xpc_sync_replies': {}, 'service_endpoint_calls': {}, 'distributed_notifications': {}, 'ipc_bytes': {'read': 0, 'write': 1}, 'output': ''}, {'forked': 'Contents/MacOS/Bridge', 'pid': 102, 'host_supervisor_pid': 1632707, 'snapshot_bytes': 159744, 'inherited_guest_fds': [0, 1, 2], 'inherited_send_names': [8449, 8963]}, {'pid': 102, 'member': 'Contents/MacOS/Bridge', 'host_supervisor_pid': 1632707, 'fork_child': True, 'exe_sha256': 'd590879b24f2a549e2599363513ae4b8ad482fca72051a76dbdd26a84ba02ff3', 'guest_status': None, 'stop': 'Guest stopped at 0x100000e81: Native guest signal 4 at 0x100000e81', 'memory_stop': None, 'write_faults': {'events': [], 'journal': None}, 'task_ports': {}, 'xpc_sync_replies': {}, 'service_endpoint_calls': {}, 'distributed_notifications': {}, 'ipc_bytes': {'read': 0, 'write': 0}, 'output': ''}]
+6: Constructor: nine framework classes plus relocated Swift-tagged prefix; initialized getter invoked twice on guest class, +initialize ran once. Checked zero isa-tail after reuse, real self/_cmd, guest override, Super2 and both 24-byte stret sends. {'image': 'Contents/MacOS/CocoaProbe', 'name': 'YXStaticSwiftPrefix', 'segment': '__DATA_CONST', 'section': '__objc_classlist', 'list_slot': '0x100004268', 'cls': '0x100005df8', 'meta': '0x100005dd0', 'meta_isa': '0x40000b730', 'instance_start': 16, 'instance_size': 24, 'superclass': '_TtCs12_SwiftObject', 'super_slot': '0x100005e00', 'super_ptr': '0x40000b700', 'meta_super_ptr': '0x40000b730'}
+6: Real keyed NIB: original allocation released, distinct live object returned; replacement received and supplied outlets, awakeFromNib ran once. {'nib_init': 'Replacer', 'receiver': '0x40000d720', 'result': '0x40000d730', 'result_class': 'Receiver'}
+ 6/10 Test  #6: guest-bridge .....................   Passed    1.43 sec
+test 7
+      Start  7: guest-general
+
+7: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "general"
+7: Working Directory: /qa/YunX-100/build-gcc
+7: Test timeout computed to be: 50
+7: Native guest: long double ST0 (including nil); untouched canaries around typed 24-byte zero sret and unknown extent; 7 unique journal entries across processes; absent weak class/category; 9 synchronous KVO callbacks with old/new/prior/initial, context and nested path rebinding; compiled NIB out-of-order connections, optional endpoints and replacement receiver.
+ 7/10 Test  #7: guest-general ....................   Passed    1.39 sec
+test 8
+      Start  8: guest-heavy
+
+8: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "heavy"
+8: Working Directory: /qa/YunX-100/build-gcc
+8: Test timeout computed to be: 50
+8: Five bootstrap endpoints / synchronous XPC; denied authorization. Native Swift Int witness canaries; locale and NULL-array checks. Inherited send name -> fork 37, posix_spawn SCM_RIGHTS + SIGILL -> wait status 125; primary 0. Optional metadata skipped without a VM read: {'__objc_classlist': '0x10000b968', '__objc_protolist': '0x10000b968'}
+ 8/10 Test  #8: guest-heavy ......................   Passed    1.17 sec
+test 9
+      Start  9: guest-guards
+
+9: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "guards"
+9: Working Directory: /qa/YunX-100/build-gcc
+9: Test timeout computed to be: 50
+9: YunX: HeavyProbe stopped: Guest stopped at 0x100001af0: Native guest read fault at 0x800000000
+9: YunX: HeavyProbe stopped: Guest call budget exceeded (1024 dispatch returns in one invocation)
+9: YunX: HeavyProbe stopped: Uninitialized, foreign or mismatched Swift Set backing storage
+9: YunX: HeavyProbe stopped: Missing typed Swift Set metatype (swiftself)
+9: YunX: HeavyProbe stopped: Invalid Swift Set storage header or extent
+9: YunX: HeavyProbe stopped: Swift Set occupancy does not match initialized count
+9: YunX: HeavyProbe stopped: Unknown Swift Set element layout; cannot allocate mutable buckets
+9: YunX: HeavyProbe stopped: Uninitialized Swift Set source is not the empty singleton
+9: YunX: HeavyProbe stopped: Uninitialized, foreign or mismatched Swift Set backing storage
+9: YunX: HeavyProbe stopped: Wrong fallback value metadata
+9: YunX: HeavyProbe stopped: Foreign or expired fallback heap reference
+9: YunX: HeavyProbe stopped: Witness crosses allocation extent
+9: YunX: HeavyProbe stopped: Witness overlaps an object header
+9: YunX: HeavyProbe stopped: Expected a file URL
+9: YunX: HeavyProbe stopped: Expected an array instance
+9: YunX: HeavyProbe stopped: Nonempty unresolved existential source
+9: YunX: HeavyProbe stopped: Not allocation metadata: 0x6000ffc30
+9: YunX: HeavyProbe stopped: Unmodeled Objective-C receiver 0x172239b4
+9: YunX: HeavyProbe stopped: Guest stopped at 0x1000043a4: Native guest write fault at 0x0
+9: YunX: HeavyProbe stopped: Guest stopped at 0x1000043a4: Native guest write fault at 0x172239b4
+9: YunX: HeavyProbe stopped: Guest stopped at 0x1000043a4: Native guest write fault at 0x0
+9: YunX: HeavyProbe stopped: Invalid guest memory access
+9: YunX: SlotProbe stopped: Guest stopped at 0x0: Native guest execute fault at 0x0
+9: YunX: SlotProbe stopped: Guest stopped at 0x0: Native guest execute fault at 0x0
+9: YunX: SlotProbe stopped: Non-NULL indirect target outside guest executable ranges
+9: YunX: SlotProbe stopped: Invalid guest memory access
+9: YunX: SlotProbe stopped: Unknown log
+9: YunX: SlotProbe stopped: Unmodeled Objective-C receiver 0x40000d710
+9: YunX: Invalid stopped: Initializer/finalizer outside module code
+9: Typed Set growth and guarded ownership; NODELETE/scope; sparse Linux VMA, RLIMIT_AS refusal and NX; finite work and sampled cutoff. Read-only collection/URL guards; independent generic field layouts; retain/copy/take/destroy and invalid spans; calloc, locale, CFRunLoop delivery; precise native, nested and hosted write evidence. No log for handled lazy paging.
+9: Empty constructor / real indirect register and memory CALLs / zero import stub / once hook: +5 unique rows, +0 on repeat. Nonzero target, bad memory operand, bad RET/JMP, invalid constructor, log and freed receiver stayed rejected.
+9: Concurrent, derived and serial queues, retain/target lifetimes, ordered callbacks; UTF8 real/override, block, bound static, live opaque, nil, freed/invalid and readonly controls; cross-page ZMM+K; 33-plugin closures at startup and dlopen, 48-image admission and atomic refusal.
+ 9/10 Test  #9: guest-guards .....................   Passed   13.74 sec
+test 10
+      Start 10: guest-metal
+
+10: Test command: /usr/bin/python3.14 "-IB" "/qa/YunX-100/tests/conformance.py" "/qa/YunX-100/build-gcc" "metal"
+10: Working Directory: /qa/YunX-100/build-gcc
+10: Test timeout computed to be: 50
+10: YunX: HeavyProbe stopped: Cannot commit while encoding
+10: Guest observes deferred blit, BGRA attachment clear and UInt32 compute with offsets, modulo overflow and destination canaries; unfinished encoder rejected.
+10/10 Test #10: guest-metal ......................   Passed    0.66 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =  23.48 sec
+-- Install configuration: "Release"
+-- Installing: /qa/yunx-install-100/lib/yunx/libyunx-vulkan.so
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/desktop.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/desktop_queries.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/documents.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/foundation.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/kit.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/surfacekit.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/viewkit.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/wsi.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/dispatch_handles.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/fork_guest.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/worker.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/bundle_objects.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/cfservices.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/darwin_sysctl.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/dyld_mode.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/fallback_witness.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/guarded_heap.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/host_vm.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/image_blocks.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/null_mutex.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/runloop_items.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/set_storage.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/swift_storage.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/system_abi.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/utf8_result.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/value_access.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/call_budget.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/cocoa.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/deferred.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/fault_trace.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/image_budget.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/native.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/null_hooks.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/run.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/startup.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/swift_fields.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/swift_objc.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/swift_values.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/version.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/encoders.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/metal.py
+-- Installing: /qa/yunx-install-100/bin/yunx
+-- Installing: /qa/yunx-install-100/bin/yunxd
+-- Installing: /qa/yunx-install-100/bin/yunx-mount
+-- Installing: /qa/yunx-install-100/bin/yunx-loader
+-- Installing: /qa/yunx-install-100/lib/yunx/libyunx-gui.so
+-- Installing: /qa/yunx-install-100/lib/yunx/libyunx-system.so
+-- Up-to-date: /qa/yunx-install-100/share/yunx/runtime
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/objc_returns.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/chains.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/catalog.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/x509_input.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/notifications.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/budget.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/kevents.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/dmginput.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/literal_objects.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/threads.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/nib_bridge.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/select_guest.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/exception_ports.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/files.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/icons.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/zipinput.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/classiclib.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/platform_cf.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/libs.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/mach_wire.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/appinput.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/image_pages.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/ipc.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/object_memory.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/windows.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/viewtree.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/stdio_guest.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/alertkit.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/traps.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/recordlocks.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/drawing.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/anonvm.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/nib.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/ulocks.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/cpu.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/xpc_sync.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/bundles.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/dirent.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/volume.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/objc.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/appearance.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/string_format.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/session_services.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/bundle_stage.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/processes.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/commpage.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/archive_graph.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/macho.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/distributed.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/kvo.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/leaf.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/namespaces.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/broker.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/image.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/menukit.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/imagekit.py
+-- Installing: /qa/yunx-install-100/share/yunx/runtime/machports.py
+yunx 0.10.0
+_NET_SUPPORTING_WM_CHECK(WINDOW): window id # 0x20011f
+Flip: (1, 3) exact 5-cell cross, changed counter, save 364 bytes, keyboard undo restored all pixels.
+Fifteen: neighboring number moved into blank and undo restored all digits, gap and counter. Distinct game windows: 0x6001b0 0x6005c8
+Independent original apps: closing calculator did not close the puzzle.
+Fresh process from the original DMG: loaded guest file and recovered the exact frame AND undo history. Guest exit 0.
+PASS: {"launcher_sha256": "5c03fa625badd7fde9801aa61bc9a0badff40e406b914b871122301adf339336", "inputs": ["EdenMath.app", "Puzzles.app", "Puzzles-20200610.dmg"], "flip_cell": [1, 3], "squares_changed": [11, 15, 16, 17, 21], "before_sha256": "da63c07b90bd1303c9c431e84f28a8a3429a7dfb6b5e922f4d3bd3db2fb79438", "one_move_sha256": "2caa8e8aea41530a7dda9f8614d3bd3fedfed4cbf300913dd26872adba0a6299", "undo_identical": true, "fresh_process_load_identical": true, "reloaded_undo_identical": true, "fifteen_positions": [10, 11], "fifteen_undo_restored_all_tile_interiors_gap_and_counter": true, "fifteen_undo_frame_different_pixels": 2, "edenmath_result": "56", "x11_clients": ["0x400065", "0x6001b0", "0x6005c8"], "saved_bytes": 364, "snapshot_bytes": 33200, "physical_dell": false}
+Window 0x400007 first raster verified
+PASS: mouse + key -> guest method -> inherited pipes -> separate Intel helper -> pipe + named inline Mach reply -> exit 7 -> guest-rendered title and pixels -> close -> parent exit 0.
+input 'a' expected Reply for a : 5B changed headline pixels 2259 marker RGB (255, 145, 64) drawing {'fills': 12, 'lines_drawn': 9, 'lines_measured': 9} worker {'pid': 101, 'host_supervisor_pid': 1633248, 'member': 'Contents/MacOS/Panel.worker', 'guest_status': 7, 'stop': None, 'helper_processes': [], 'missing_first_use': [], 'memory_stop': None, 'write_faults': {'events': [], 'journal': None}, 'phase': 'main returned', 'task_ports': {'service_lookups': 1, 'sent': 1, 'rights_sent': 0}, 'xpc_sync_replies': {}, 'service_endpoint_calls': {}, 'distributed_notifications': {}, 'native_dispatch_returns': 7, 'exe_sha256': '25e3009805ce91dc2c92c4131a0f1463a990d685c245f108fe1508ca15e6ace5', 'ipc_bytes': {'read': 2, 'write': 1}, 'output': ''}
+This is a conformance program, not Firefox.
+{"faulted_spawn_pids": [102, 103], "second_fault_during_mouse_event": true, "mapped_window": "0x600007", "owner": 1633259, "guest_exit": 0, "launcher_exit": 0, "frame_size": [160, 96], "guest_size": [80, 48], "guest_stride": 336, "matched_pixels_per_frame": 15360, "changed_pixels": 15360, "rgb_sha256": ["b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7", "48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a"], "compositor": {"egl_draws": 0, "cpu_draws": 0, "commits": 1}, "metal": {"device_requests": 2, "command_commits": 5, "render_encoders": 3, "compute_encoders": 3, "buffer_copies": 1, "drawable_requests": 2, "drawable_presents": 2, "swapchains": 1, "vk_presents": 2, "composition_frames": 0, "vk_compute": 1, "cpu_compute": 0, "render_clears": 1, "requested_backend": "auto", "device_probe": "llvmpipe (LLVM 23.1.5, 256 bits) | type=4 queue=0 image_count=0 extent=0x0", "wsi_device": "llvmpipe (LLVM 23.1.5, 256 bits) | type=4 queue=0 image_count=4 extent=160x96", "canvas_xid": "0x600008"}, "expected_backend": "vulkan", "scope": "guest conformance fixture, not a third-party app"}
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+{"faulted_spawn_pids": [102, 103], "second_fault_during_mouse_event": true, "mapped_window": "0x400007", "owner": 1633345, "guest_exit": 0, "launcher_exit": 0, "frame_size": [160, 96], "guest_size": [80, 48], "guest_stride": 336, "matched_pixels_per_frame": 15360, "changed_pixels": 15360, "rgb_sha256": ["b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7", "48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a"], "compositor": {"egl_draws": 2, "cpu_draws": 0, "commits": 1, "backend": "EGL 1.5 X11 / GLES / llvmpipe (LLVM 23.1.5, 256 bits)"}, "metal": {"device_requests": 2, "command_commits": 5, "render_encoders": 3, "compute_encoders": 3, "buffer_copies": 1, "drawable_requests": 2, "drawable_presents": 2, "swapchains": 0, "vk_presents": 0, "composition_frames": 2, "vk_compute": 0, "cpu_compute": 1, "render_clears": 1, "requested_backend": "auto", "wsi_error": "vkCreateInstance (-9)"}, "expected_backend": "egl", "scope": "guest conformance fixture, not a third-party app"}
+{"faulted_spawn_pids": [102, 103], "second_fault_during_mouse_event": true, "mapped_window": "0x600007", "owner": 1633401, "guest_exit": 0, "launcher_exit": 0, "frame_size": [160, 96], "guest_size": [80, 48], "guest_stride": 336, "matched_pixels_per_frame": 15360, "changed_pixels": 15360, "rgb_sha256": ["b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7", "48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a"], "compositor": {"egl_draws": 0, "cpu_draws": 2, "commits": 1, "backend": "CPU / explicit"}, "metal": {"device_requests": 2, "command_commits": 5, "render_encoders": 3, "compute_encoders": 3, "buffer_copies": 1, "drawable_requests": 2, "drawable_presents": 2, "swapchains": 0, "vk_presents": 0, "composition_frames": 2, "vk_compute": 0, "cpu_compute": 1, "render_clears": 1, "requested_backend": "cpu"}, "expected_backend": "cpu", "scope": "guest conformance fixture, not a third-party app"}
+Paper: NSPanel 0x800007 red → green after the guest scrollWheel:; two-way clipboard and guest-window enumeration; guest exit 0.
+Fixture only: separate, PID-owned recovery window and default menu; WM_DELETE returned guest exit 0; no guest-requested window.
+{"new_journal_rows": 22, "graphics": {"device_requests": 0, "command_commits": 0, "render_encoders": 0, "compute_encoders": 0, "buffer_copies": 0, "drawable_requests": 0, "drawable_presents": 0, "swapchains": 0, "vk_presents": 0, "composition_frames": 0, "vk_compute": 0, "cpu_compute": 0, "render_clears": 0, "requested_backend": "auto"}, "input": "Bean.app", "nib_format": "NSKeyedArchiver", "first_selector_default": {"library": "/usr/lib/libobjc.A.dylib", "symbol": "-[NSMenu title]", "result": "RAX/RDX/XMM0/XMM1=0"}, "active_stage": null, "host_pid": 1633503, "launcher_exit": 0, "observed_owned_clients": {"0x40000b": {"mapped": true, "recovery": false, "guest_alert": false, "title": "Bean \u2014 Application menu", "wm_class": "WM_CLASS(STRING) = \"yunex\", \"Yunex\"", "owner_pid": "1633503", "elapsed": 0.488, "shim_menu": true}, "0x400007": {"mapped": true, "recovery": true, "guest_alert": false, "title": "Bean \u2014 YunX partial interface", "wm_class": "WM_CLASS(STRING) = \"!toplevel\", \"Bean\"", "owner_pid": "1633503", "elapsed": 0.506, "shim_menu": false}}, "timed_out": false, "close_gesture": true, "observation_error": null, "runtime_stop": null, "guest_alerts": [], "memory_stop": null, "guest_exit": 0, "elapsed": 2.586}
+{"new_journal_rows": 39, "graphics": {"device_requests": 0, "command_commits": 0, "render_encoders": 0, "compute_encoders": 0, "buffer_copies": 0, "drawable_requests": 0, "drawable_presents": 0, "swapchains": 0, "vk_presents": 0, "composition_frames": 0, "vk_compute": 0, "cpu_compute": 0, "render_clears": 0, "requested_backend": "auto"}, "input": "Hex-Fiend.dmg", "nib_format": "NIBArchive", "first_selector_default": {"library": "/usr/lib/libobjc.A.dylib", "symbol": "+[NSThread detachNewThreadSelector:toTarget:withObject:]", "result": "RAX/RDX/XMM0/XMM1=0"}, "active_stage": null, "host_pid": 1633657, "launcher_exit": 0, "observed_owned_clients": {"0x400067": {"mapped": true, "recovery": false, "guest_alert": false, "title": "Hex Fiend \u2014 Application menu", "wm_class": "WM_CLASS(STRING) = \"yunex\", \"Yunex\"", "owner_pid": "1633657", "elapsed": 12.207, "shim_menu": true}}, "timed_out": false, "close_gesture": true, "observation_error": null, "runtime_stop": null, "guest_alerts": [], "memory_stop": null, "guest_exit": 0, "elapsed": 14.318}
+{"new_journal_rows": 38, "graphics": {"device_requests": 0, "command_commits": 0, "render_encoders": 0, "compute_encoders": 0, "buffer_copies": 0, "drawable_requests": 0, "drawable_presents": 0, "swapchains": 0, "vk_presents": 0, "composition_frames": 0, "vk_compute": 0, "cpu_compute": 0, "render_clears": 0, "requested_backend": "auto"}, "input": "Sloth.app", "nib_format": "NIBArchive", "first_selector_default": {"library": "/usr/lib/libobjc.A.dylib", "symbol": "-[NSString dataUsingEncoding:allowLossyConversion:]", "result": "RAX/RDX/XMM0/XMM1=0"}, "active_stage": null, "host_pid": 1634721, "launcher_exit": 0, "observed_owned_clients": {"0x400007": {"mapped": true, "recovery": false, "guest_alert": false, "title": "Sloth", "wm_class": "WM_CLASS(STRING) = \"!toplevel\", \"Sloth\"", "owner_pid": "1634721", "elapsed": 0.474, "shim_menu": false}, "0x400016": {"mapped": true, "recovery": false, "guest_alert": true, "title": "Sloth \u2014 Alert", "wm_class": "WM_CLASS(STRING) = \"!toplevel2\", \"YunXAlert\"", "owner_pid": "1634721", "elapsed": 0.484, "shim_menu": false}}, "timed_out": false, "close_gesture": true, "observation_error": null, "runtime_stop": null, "guest_alerts": [{"origin": "guest alert", "message": "System corrupt", "detail": "No binary at path /usr/sbin/lsof", "buttons": ["OK"]}], "memory_stop": null, "guest_exit": 0, "elapsed": 2.685}
+{"new_journal_rows": 25, "graphics": {"device_requests": 0, "command_commits": 0, "render_encoders": 0, "compute_encoders": 0, "buffer_copies": 0, "drawable_requests": 0, "drawable_presents": 0, "swapchains": 0, "vk_presents": 0, "composition_frames": 0, "vk_compute": 0, "cpu_compute": 0, "render_clears": 0, "requested_backend": "auto"}, "input": "Clipy.dmg", "nib_format": null, "first_selector_default": {"library": "/usr/lib/libobjc.A.dylib", "symbol": "+[NSException raise:format:]", "result": "RAX/RDX/XMM0/XMM1=0"}, "active_stage": null, "host_pid": 1634874, "launcher_exit": 0, "observed_owned_clients": {}, "timed_out": false, "close_gesture": false, "observation_error": null, "runtime_stop": null, "guest_alerts": [], "memory_stop": null, "guest_exit": 0, "elapsed": 7.43}
+YunX: HandBrake stopped: Unmodeled Objective-C receiver 0x6000ffbf8
+{"new_journal_rows": 12, "graphics": {"device_requests": 0, "command_commits": 0, "render_encoders": 0, "compute_encoders": 0, "buffer_copies": 0, "drawable_requests": 0, "drawable_presents": 0, "swapchains": 0, "vk_presents": 0, "composition_frames": 0, "vk_compute": 0, "cpu_compute": 0, "render_clears": 0, "requested_backend": "auto"}, "input": "HandBrake-1.8.2.dmg", "nib_format": "NIBArchive", "first_selector_default": {"library": "/usr/lib/libobjc.A.dylib", "symbol": "+[NSKeyedArchiver archivedDataWithRootObject:]", "result": "RAX/RDX/XMM0/XMM1=0"}, "active_stage": null, "host_pid": 1635438, "launcher_exit": 69, "observed_owned_clients": {}, "timed_out": false, "close_gesture": false, "observation_error": null, "runtime_stop": "Unmodeled Objective-C receiver 0x6000ffbf8", "guest_alerts": [], "memory_stop": null, "guest_exit": null, "elapsed": 79.552}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+yunx os_log {"application": "net.drawpile.DrawpileClient", "subsystem": "default", "category": "default", "level": 0, "format": "%{public}s", "argument_bytes_redacted": 12}
+YunX: Drawpile stopped: _longjmp
+{"new_journal_rows": 64, "graphics": {"device_requests": 0, "command_commits": 0, "render_encoders": 0, "compute_encoders": 0, "buffer_copies": 0, "drawable_requests": 0, "drawable_presents": 0, "swapchains": 0, "vk_presents": 0, "composition_frames": 0, "vk_compute": 0, "cpu_compute": 0, "render_clears": 0, "requested_backend": "auto"}, "input": "Drawpile-2.2.2-Qt5-x86_64.dmg", "nib_format": null, "first_selector_default": {"library": "/usr/lib/libobjc.A.dylib", "symbol": "-[NSNotificationCenter addObserverForName:object:queue:usingBlock:]", "result": "RAX/RDX/XMM0/XMM1=0"}, "active_stage": null, "host_pid": 1646108, "launcher_exit": 69, "observed_owned_clients": {}, "timed_out": false, "close_gesture": false, "observation_error": null, "runtime_stop": "Guest stopped at 0x38001040000: Native guest execute fault at 0x38001040000", "guest_alerts": [], "memory_stop": {"address": "0x38001040000", "pc": "0x38001040000", "kind": 4, "library": "/usr/lib/libSystem.B.dylib", "symbol": "_longjmp", "stack_word": "0x20849cbc3"}, "guest_exit": null, "elapsed": 22.614}
+/qa/Firefox-161.0.dmg: OK
+YunX: Firefox stopped: Unlock of unowned mutex
+{
+  "passed": false,
+  "browser_window": null,
+  "html_rendered": false,
+  "link_navigated": false,
+  "renderer_ipc_verified": false,
+  "failure": "Launcher exited 69 before a mapped browser client owned by the original application session",
+  "launcher_exit": 69,
+  "client_list_at_end": [],
+  "requests": [],
+  "observed_owned_clients": {},
+  "graphics": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "runtime_stop": "Unlock of unowned mutex",
+  "memory_stop": null,
+  "helpers": [
+    "Contents/MacOS/crashhelper"
+  ],
+  "new_journal_rows": 38
+}
+0.2.0 blocker checks: 3/3 passed on the original inputs; see old-blockers.json. Browser/utility window outcomes graded separately.
+4/4 specific 0.7.0 stops cleared (not a GUI verdict).
+4/4 specific 0.8.0 ABI stops cleared on original inputs (not a window/browser verdict).
+4/4 specific 0.9.0 stops cleared on the ordinary publisher inputs (not four working GUIs).
+Post-run integrity: sources, both Arch installations and publisher fixtures match frozen manifests.
+X11 suite exit 1

@@ -1,0 +1,271 @@
+{
+  "input": "EdenMath.app",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1633081,
+  "backend": "native x86-64 / filtered process",
+  "stopped": null,
+  "bundle": {
+    "CFBundleExecutable": "EdenMath",
+    "CFBundleIdentifier": "com.edenwaith.edenmath",
+    "CFBundleShortVersionString": "1.2.2",
+    "LSMinimumSystemVersion": null,
+    "NSHighResolutionCapable": null,
+    "NSMainNibFile": "MainMenu",
+    "NSPrincipalClass": "NSApplication"
+  },
+  "application": "EdenMath",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 4096,
+    "slice_bytes": 88976,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 32768
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4295000064,
+        "vmsize": 12288
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4295012352,
+        "vmsize": 45056
+      },
+      {
+        "cmd": 34
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 27
+      },
+      {
+        "cmd": 5
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libgcc_s.1.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+      },
+      {
+        "cmd": 29
+      }
+    ]
+  },
+  "profile": "Cocoa controls",
+  "exe_sha256": "8f947fb72a19a397d69cfe3f0772e2b4db0349e38f346b3070913f47a1a5f794",
+  "nib_archive": {
+    "format": "NSKeyedArchiver",
+    "objects": 999,
+    "phase": "complete",
+    "instantiated": 100,
+    "outlets": 13,
+    "actions": 68,
+    "skipped": 36,
+    "details": [
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      }
+    ],
+    "awake": 2
+  },
+  "selector_defaults": [],
+  "guest_methods": {
+    "EMController init @ 0x10000195c": 1,
+    "EMResponder init @ 0x10000429c": 1,
+    "EMWindow awakeFromNib @ 0x1000053ff": 1,
+    "EMController awakeFromNib @ 0x100001a66": 1,
+    "EMController clear: @ 0x100001ab2": 1,
+    "EMController saveState @ 0x100001cfb": 5,
+    "EMResponder state @ 0x100004483": 5,
+    "EMResponder clear @ 0x1000046a6": 1,
+    "EMController updateDisplay @ 0x100003b87": 5,
+    "EMResponder getCurrentValue @ 0x100004307": 5,
+    "EMResponder getTrailingDigits @ 0x100004319": 5,
+    "EMController digitButton: @ 0x100002118": 2,
+    "EMResponder newDigit: @ 0x100004cf0": 2,
+    "EMController multiply: @ 0x10000256a": 1,
+    "EMResponder operation: @ 0x1000046eb": 1,
+    "EMController enter: @ 0x10000247f": 1,
+    "EMResponder enter @ 0x100004a42": 1,
+    "EMController copy: @ 0x100001b43": 1
+  },
+  "native_dispatch_returns": 127,
+  "phase": "closed",
+  "guest_returncode": 0,
+  "displayed_fields": [
+    "  56"
+  ],
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "launcher_exit": 0
+}

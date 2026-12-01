@@ -1,0 +1,550 @@
+{
+  "input": "Puzzles-20200610.dmg",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1633178,
+  "backend": "native x86-64 / filtered process",
+  "stopped": null,
+  "dmg_sha256": "b2e639f3570797de727b306f6617e3685127d2a14b154aabf44708ec33065125",
+  "bundle": {
+    "CFBundleExecutable": "Puzzles",
+    "CFBundleIdentifier": "uk.org.greenend.chiark.sgtatham.puzzles",
+    "CFBundleShortVersionString": "20200610.9aa7b7c",
+    "LSMinimumSystemVersion": null,
+    "NSHighResolutionCapable": true,
+    "NSMainNibFile": null,
+    "NSPrincipalClass": null
+  },
+  "application": "Puzzles",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 4096,
+    "slice_bytes": 1474408,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 1200128
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4296167424,
+        "vmsize": 32768
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4296200192,
+        "vmsize": 245760
+      },
+      {
+        "cmd": 2147483682
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 27
+      },
+      {
+        "cmd": 36
+      },
+      {
+        "cmd": 5
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "guest exit",
+  "memory_stop": null,
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": null,
+  "compatibility_guards": {},
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {},
+      "unique": 0,
+      "samples": [],
+      "decoded_bytes": 46672,
+      "installed_sites": 424
+    },
+    "weak_services": [],
+    "cxx_allocations": [],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {},
+      "samples": []
+    },
+    "os_log": {
+      "counts": {},
+      "samples": []
+    }
+  },
+  "runloop_items": {},
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 12810,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 3581,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 1,
+    "hardware_faults": 0,
+    "vector_state_restarts": 0,
+    "vector_restart_samples": []
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "libobjc.A.dylib:_objc_msgSend": 9930,
+    "libSystem.B.dylib:_strcspn": 70,
+    "libSystem.B.dylib:___tolower": 3,
+    "libSystem.B.dylib:_malloc": 93,
+    "libSystem.B.dylib:_time": 1,
+    "libSystem.B.dylib:___memset_chk": 7,
+    "libSystem.B.dylib:___sprintf_chk": 33,
+    "libSystem.B.dylib:___toupper": 128,
+    "libSystem.B.dylib:_getenv": 10,
+    "libSystem.B.dylib:_free": 49,
+    "libSystem.B.dylib:_strcpy": 31,
+    "libobjc.A.dylib:_objc_msgSend_stret": 4,
+    "libobjc.A.dylib:_objc_msgSendSuper2": 3,
+    "AppKit:_NSRectFill": 2354,
+    "libSystem.B.dylib:_fopen": 1,
+    "libSystem.B.dylib:_fread": 63,
+    "libSystem.B.dylib:_atoi": 6,
+    "libSystem.B.dylib:_strspn": 2,
+    "libSystem.B.dylib:_sscanf": 1,
+    "libSystem.B.dylib:_fclose": 1,
+    "AppKit:_NSDisableScreenUpdates": 1,
+    "AppKit:_NSEnableScreenUpdates": 1,
+    "libSystem.B.dylib:_gettimeofday": 6,
+    "libSystem.B.dylib:_exit": 1
+  },
+  "nib_archive": {},
+  "objective_c": {
+    "images": {
+      "Contents/MacOS/Puzzles": {
+        "classes": 5,
+        "categories": 0,
+        "guest_methods": 52,
+        "ivars": 16,
+        "constant_strings": 10,
+        "protocols": 2,
+        "selector_references": 168
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [],
+      "initialized_calls": 0,
+      "once_initializers": 0,
+      "array_storage": {},
+      "set_storage": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": [],
+        "live_sample": []
+      },
+      "incomplete_heap": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": []
+      },
+      "foreign_wrappers": 0,
+      "value_witnesses": {},
+      "rejected_manglings": []
+    },
+    "optional_metadata_skipped": [],
+    "selector_defaults": [],
+    "kvo": {
+      "active": 0
+    },
+    "dispatch_detail": {},
+    "opaque_external_classes": [],
+    "load_methods_returned": [],
+    "unique_selectors": 179,
+    "uncaught_handler": "0x0",
+    "messages": {
+      "NSAutoreleasePool alloc": 1,
+      "NSAutoreleasePool init": 1,
+      "NSImage imageNamed:": 1,
+      "NSApplication sharedApplication": 1,
+      "NSApplication setApplicationIconImage:": 1,
+      "AppController alloc": 1,
+      "AppController init": 1,
+      "AppController autorelease": 1,
+      "NSApplication setDelegate:": 1,
+      "NSMenu menuZone": 77,
+      "NSMenu allocWithZone:": 9,
+      "NSString stringWithUTF8String:": 147,
+      "NSMenu initWithTitle:": 9,
+      "NSMenu autorelease": 9,
+      "NSApplication setMainMenu:": 1,
+      "NSApplication mainMenu": 6,
+      "NSMenuItem allocWithZone:": 29,
+      "NSMenuItem initWithTitle:action:keyEquivalent:": 29,
+      "NSMenuItem autorelease": 29,
+      "NSMenuItem setEnabled:": 29,
+      "NSMenuItem setSubmenu:": 8,
+      "NSMenu addItem:": 75,
+      "NSMenuItem setTarget:": 21,
+      "NSMenuItem setAction:": 21,
+      "NSMenuItem separatorItem": 8,
+      "NSApplication setServicesMenu:": 1,
+      "NSMenuItem setKeyEquivalentModifierMask:": 16,
+      "NSApplication setAppleMenu:": 1,
+      "DataMenuItem allocWithZone:": 39,
+      "DataMenuItem initWithTitle:action:keyEquivalent:": 45,
+      "DataMenuItem autorelease": 45,
+      "DataMenuItem setEnabled:": 45,
+      "DataMenuItem setTarget:": 45,
+      "DataMenuItem setAction:": 45,
+      "DataMenuItem setPayload:": 45,
+      "NSApplication setWindowsMenu:": 1,
+      "NSApplication run": 1,
+      "DataMenuItem getPayload": 1,
+      "GameWindow alloc": 1,
+      "GameWindow initWithGame:": 1,
+      "GameWindow deactivateTimer": 4,
+      "NSTextField alloc": 1,
+      "NSTextField initWithFrame:": 1,
+      "NSTextField setEditable:": 1,
+      "NSTextField setSelectable:": 1,
+      "NSTextField setBordered:": 1,
+      "NSTextField setBezeled:": 1,
+      "NSTextField setBezelStyle:": 1,
+      "NSTextField setDrawsBackground:": 1,
+      "NSTextField cell": 4,
+      "NSTextFieldCell setTitle:": 4,
+      "NSTextField sizeToFit": 1,
+      "NSTextField frame": 4,
+      "NSTextField setFrame:": 2,
+      "GameWindow initWithContentRect:styleMask:backing:defer:": 1,
+      "GameWindow setTitle:": 1,
+      "NSColor colorWithDeviceRed:green:blue:alpha:": 7,
+      "NSColor retain": 7,
+      "GameWindow setupContentView": 2,
+      "NSImage alloc": 2,
+      "NSImage initWithSize:": 2,
+      "MyImageView alloc": 2,
+      "MyImageView initWithFrame:": 2,
+      "MyImageView setImage:": 2,
+      "MyImageView setWindow:": 2,
+      "NSImage lockFocus": 8,
+      "NSGraphicsContext currentContext": 1443,
+      "NSGraphicsContext setShouldAntialias:": 1283,
+      "NSColor set": 1308,
+      "NSBezierPath bezierPath": 1121,
+      "NSBezierPath moveToPoint:": 1121,
+      "NSBezierPath lineToPoint:": 1171,
+      "NSBezierPath stroke": 1121,
+      "MyImageView setNeedsDisplayInRect:": 82,
+      "NSGraphicsContext saveGraphicsState": 80,
+      "NSBezierPath clipRect:": 80,
+      "NSGraphicsContext restoreGraphicsState": 80,
+      "GameWindow setStatusLine:": 3,
+      "NSImage unlockFocus": 8,
+      "GameWindow contentView": 3,
+      "NSView addSubview:": 3,
+      "GameWindow setIgnoresMouseEvents:": 1,
+      "GameWindow center": 1,
+      "GameWindow makeKeyAndOrderFront:": 1,
+      "GameWindow clearTypeMenu": 1,
+      "NSMenu numberOfItems": 3,
+      "NSMenu itemAtIndex:": 3,
+      "NSMenuItem setState:": 3,
+      "GameWindow becomeKeyWindow": 1,
+      "NSMenu insertItem:atIndex:": 7,
+      "GameWindow populateTypeMenu:from:": 1,
+      "DataMenuItem alloc": 6,
+      "GameWindow updateTypeMenuTick": 2,
+      "DataMenuItem setState:": 12,
+      "NSEvent characters": 2,
+      "NSString length": 2,
+      "NSMenuItem action": 2,
+      "GameWindow validateMenuItem:": 1,
+      "NSOpenPanel openPanel": 1,
+      "NSOpenPanel setAllowsMultipleSelection:": 1,
+      "NSOpenPanel runModal": 1,
+      "NSOpenPanel URLs": 1,
+      "NSArray objectAtIndex:": 1,
+      "NSURL fileSystemRepresentation": 1,
+      "GameWindow resizeForNewGameParams": 1,
+      "GameWindow setContentSize:": 1,
+      "NSString characterAtIndex:": 1,
+      "GameWindow processKey:": 1,
+      "NSBezierPath closePath": 25,
+      "NSBezierPath fill": 25,
+      "GameWindow activateTimer": 5,
+      "NSTimer scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:": 1,
+      "NSTimer invalidate": 1,
+      "NSAutoreleasePool release": 1
+    }
+  },
+  "deferred_strong_symbols": 4,
+  "missing_first_use": [],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+    "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/usr/lib/libobjc.A.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 0,
+    "resident": 0,
+    "faults": 0
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 0,
+    "files": []
+  },
+  "file_lock_operations": {},
+  "distributed_notifications": {},
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {},
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 0
+  },
+  "task_port_operations": {},
+  "exception_actions": [],
+  "helper_processes": [],
+  "view_service": [
+    {
+      "application_class": "NSApplication"
+    },
+    {
+      "menu_action": "newGameWindow:",
+      "title": "Flip",
+      "target": "AppController"
+    },
+    {
+      "origin": "guest order",
+      "window_class": "GameWindow",
+      "content_class": "NSView",
+      "size": [
+        288,
+        311
+      ]
+    },
+    {
+      "dispatched": "keyDown:"
+    },
+    {
+      "menu_action": "loadSavedGame:",
+      "title": "Open",
+      "target": "GameWindow"
+    },
+    {
+      "document_chosen": "read only"
+    },
+    {
+      "document_closed": "read",
+      "bytes": 364
+    },
+    {
+      "dispatched": "keyDown:"
+    },
+    {
+      "menu_action": "terminate:",
+      "title": "Quit",
+      "target": "NSApplication"
+    },
+    {
+      "event_loop_stop": true
+    }
+  ],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {},
+    "samples": [],
+    "work": {},
+    "pending": 0,
+    "live": 1
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 1,
+    "capacity": 48,
+    "bytes": 1478656,
+    "byte_limit": 419430400,
+    "dlopen_returns": []
+  },
+  "ownership_dispatch": {},
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 2354,
+    "lines_drawn": 8,
+    "lines_measured": 1,
+    "paths": 1146,
+    "image_copies": 15
+  },
+  "enumerated_urls": [],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 0,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    }
+  ],
+  "ipc_bytes": {
+    "read": 0,
+    "write": 0
+  },
+  "kevents": {
+    "created": 0,
+    "changes": 0,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/MacOS/Puzzles",
+      "build_platform": 1,
+      "universal_sha256": "69c4429ed4265bfd61645b0fbdf085b92353fab61f71ec3c9af3927b1b48b983",
+      "slice_sha256": "a33c11df5048930bb4148f81bfd2a0250227ba86bcf6cb044287fd9181475f96",
+      "base": "0x100000000",
+      "entry": "0x100001970",
+      "entry_convention": "LC_UNIXTHREAD",
+      "slide": "0x0",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 2502,
+        "bind": 75,
+        "weak": 0,
+        "lazy": 61
+      },
+      "bindings_to_bundled_exports": 0
+    }
+  ],
+  "events": [],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [],
+    "pages_read": 0,
+    "peak_touched_pages": 0
+  },
+  "anonymous_vm": {
+    "lease_counts": {},
+    "samples": [],
+    "reserved_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "peak_touched_pages": 0,
+    "page_faults": 0
+  },
+  "guest_output": "",
+  "guest_returncode": 0,
+  "launcher_exit": 0
+}

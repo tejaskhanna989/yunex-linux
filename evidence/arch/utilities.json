@@ -1,0 +1,299 @@
+[
+  {
+    "new_journal_rows": 22,
+    "graphics": {
+      "device_requests": 0,
+      "command_commits": 0,
+      "render_encoders": 0,
+      "compute_encoders": 0,
+      "buffer_copies": 0,
+      "drawable_requests": 0,
+      "drawable_presents": 0,
+      "swapchains": 0,
+      "vk_presents": 0,
+      "composition_frames": 0,
+      "vk_compute": 0,
+      "cpu_compute": 0,
+      "render_clears": 0,
+      "requested_backend": "auto"
+    },
+    "input": "Bean.app",
+    "nib_format": "NSKeyedArchiver",
+    "first_selector_default": {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "-[NSMenu title]",
+      "result": "RAX/RDX/XMM0/XMM1=0"
+    },
+    "active_stage": null,
+    "host_pid": 1633503,
+    "launcher_exit": 0,
+    "observed_owned_clients": {
+      "0x40000b": {
+        "mapped": true,
+        "recovery": false,
+        "guest_alert": false,
+        "title": "Bean \u2014 Application menu",
+        "wm_class": "WM_CLASS(STRING) = \"yunex\", \"Yunex\"",
+        "owner_pid": "1633503",
+        "elapsed": 0.488,
+        "shim_menu": true
+      },
+      "0x400007": {
+        "mapped": true,
+        "recovery": true,
+        "guest_alert": false,
+        "title": "Bean \u2014 YunX partial interface",
+        "wm_class": "WM_CLASS(STRING) = \"!toplevel\", \"Bean\"",
+        "owner_pid": "1633503",
+        "elapsed": 0.506,
+        "shim_menu": false
+      }
+    },
+    "timed_out": false,
+    "close_gesture": true,
+    "observation_error": null,
+    "runtime_stop": null,
+    "guest_alerts": [],
+    "memory_stop": null,
+    "guest_exit": 0,
+    "elapsed": 2.586
+  },
+  {
+    "new_journal_rows": 39,
+    "graphics": {
+      "device_requests": 0,
+      "command_commits": 0,
+      "render_encoders": 0,
+      "compute_encoders": 0,
+      "buffer_copies": 0,
+      "drawable_requests": 0,
+      "drawable_presents": 0,
+      "swapchains": 0,
+      "vk_presents": 0,
+      "composition_frames": 0,
+      "vk_compute": 0,
+      "cpu_compute": 0,
+      "render_clears": 0,
+      "requested_backend": "auto"
+    },
+    "input": "Hex-Fiend.dmg",
+    "nib_format": "NIBArchive",
+    "first_selector_default": {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "+[NSThread detachNewThreadSelector:toTarget:withObject:]",
+      "result": "RAX/RDX/XMM0/XMM1=0"
+    },
+    "active_stage": null,
+    "host_pid": 1633657,
+    "launcher_exit": 0,
+    "observed_owned_clients": {
+      "0x400067": {
+        "mapped": true,
+        "recovery": false,
+        "guest_alert": false,
+        "title": "Hex Fiend \u2014 Application menu",
+        "wm_class": "WM_CLASS(STRING) = \"yunex\", \"Yunex\"",
+        "owner_pid": "1633657",
+        "elapsed": 12.207,
+        "shim_menu": true
+      }
+    },
+    "timed_out": false,
+    "close_gesture": true,
+    "observation_error": null,
+    "runtime_stop": null,
+    "guest_alerts": [],
+    "memory_stop": null,
+    "guest_exit": 0,
+    "elapsed": 14.318
+  },
+  {
+    "new_journal_rows": 38,
+    "graphics": {
+      "device_requests": 0,
+      "command_commits": 0,
+      "render_encoders": 0,
+      "compute_encoders": 0,
+      "buffer_copies": 0,
+      "drawable_requests": 0,
+      "drawable_presents": 0,
+      "swapchains": 0,
+      "vk_presents": 0,
+      "composition_frames": 0,
+      "vk_compute": 0,
+      "cpu_compute": 0,
+      "render_clears": 0,
+      "requested_backend": "auto"
+    },
+    "input": "Sloth.app",
+    "nib_format": "NIBArchive",
+    "first_selector_default": {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "-[NSString dataUsingEncoding:allowLossyConversion:]",
+      "result": "RAX/RDX/XMM0/XMM1=0"
+    },
+    "active_stage": null,
+    "host_pid": 1634721,
+    "launcher_exit": 0,
+    "observed_owned_clients": {
+      "0x400007": {
+        "mapped": true,
+        "recovery": false,
+        "guest_alert": false,
+        "title": "Sloth",
+        "wm_class": "WM_CLASS(STRING) = \"!toplevel\", \"Sloth\"",
+        "owner_pid": "1634721",
+        "elapsed": 0.474,
+        "shim_menu": false
+      },
+      "0x400016": {
+        "mapped": true,
+        "recovery": false,
+        "guest_alert": true,
+        "title": "Sloth \u2014 Alert",
+        "wm_class": "WM_CLASS(STRING) = \"!toplevel2\", \"YunXAlert\"",
+        "owner_pid": "1634721",
+        "elapsed": 0.484,
+        "shim_menu": false
+      }
+    },
+    "timed_out": false,
+    "close_gesture": true,
+    "observation_error": null,
+    "runtime_stop": null,
+    "guest_alerts": [
+      {
+        "origin": "guest alert",
+        "message": "System corrupt",
+        "detail": "No binary at path /usr/sbin/lsof",
+        "buttons": [
+          "OK"
+        ]
+      }
+    ],
+    "memory_stop": null,
+    "guest_exit": 0,
+    "elapsed": 2.685
+  },
+  {
+    "new_journal_rows": 25,
+    "graphics": {
+      "device_requests": 0,
+      "command_commits": 0,
+      "render_encoders": 0,
+      "compute_encoders": 0,
+      "buffer_copies": 0,
+      "drawable_requests": 0,
+      "drawable_presents": 0,
+      "swapchains": 0,
+      "vk_presents": 0,
+      "composition_frames": 0,
+      "vk_compute": 0,
+      "cpu_compute": 0,
+      "render_clears": 0,
+      "requested_backend": "auto"
+    },
+    "input": "Clipy.dmg",
+    "nib_format": null,
+    "first_selector_default": {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "+[NSException raise:format:]",
+      "result": "RAX/RDX/XMM0/XMM1=0"
+    },
+    "active_stage": null,
+    "host_pid": 1634874,
+    "launcher_exit": 0,
+    "observed_owned_clients": {},
+    "timed_out": false,
+    "close_gesture": false,
+    "observation_error": null,
+    "runtime_stop": null,
+    "guest_alerts": [],
+    "memory_stop": null,
+    "guest_exit": 0,
+    "elapsed": 7.43
+  },
+  {
+    "new_journal_rows": 12,
+    "graphics": {
+      "device_requests": 0,
+      "command_commits": 0,
+      "render_encoders": 0,
+      "compute_encoders": 0,
+      "buffer_copies": 0,
+      "drawable_requests": 0,
+      "drawable_presents": 0,
+      "swapchains": 0,
+      "vk_presents": 0,
+      "composition_frames": 0,
+      "vk_compute": 0,
+      "cpu_compute": 0,
+      "render_clears": 0,
+      "requested_backend": "auto"
+    },
+    "input": "HandBrake-1.8.2.dmg",
+    "nib_format": "NIBArchive",
+    "first_selector_default": {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "+[NSKeyedArchiver archivedDataWithRootObject:]",
+      "result": "RAX/RDX/XMM0/XMM1=0"
+    },
+    "active_stage": null,
+    "host_pid": 1635438,
+    "launcher_exit": 69,
+    "observed_owned_clients": {},
+    "timed_out": false,
+    "close_gesture": false,
+    "observation_error": null,
+    "runtime_stop": "Unmodeled Objective-C receiver 0x6000ffbf8",
+    "guest_alerts": [],
+    "memory_stop": null,
+    "guest_exit": null,
+    "elapsed": 79.552
+  },
+  {
+    "new_journal_rows": 64,
+    "graphics": {
+      "device_requests": 0,
+      "command_commits": 0,
+      "render_encoders": 0,
+      "compute_encoders": 0,
+      "buffer_copies": 0,
+      "drawable_requests": 0,
+      "drawable_presents": 0,
+      "swapchains": 0,
+      "vk_presents": 0,
+      "composition_frames": 0,
+      "vk_compute": 0,
+      "cpu_compute": 0,
+      "render_clears": 0,
+      "requested_backend": "auto"
+    },
+    "input": "Drawpile-2.2.2-Qt5-x86_64.dmg",
+    "nib_format": null,
+    "first_selector_default": {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "-[NSNotificationCenter addObserverForName:object:queue:usingBlock:]",
+      "result": "RAX/RDX/XMM0/XMM1=0"
+    },
+    "active_stage": null,
+    "host_pid": 1646108,
+    "launcher_exit": 69,
+    "observed_owned_clients": {},
+    "timed_out": false,
+    "close_gesture": false,
+    "observation_error": null,
+    "runtime_stop": "Guest stopped at 0x38001040000: Native guest execute fault at 0x38001040000",
+    "guest_alerts": [],
+    "memory_stop": {
+      "address": "0x38001040000",
+      "pc": "0x38001040000",
+      "kind": 4,
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_longjmp",
+      "stack_word": "0x20849cbc3"
+    },
+    "guest_exit": null,
+    "elapsed": 22.614
+  }
+]

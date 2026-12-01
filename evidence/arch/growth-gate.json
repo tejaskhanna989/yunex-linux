@@ -1,0 +1,1048 @@
+{
+  "Clipy": {
+    "resize": {
+      "operation": "resize",
+      "return_site": "0x1006a8ca7",
+      "original": "0x40000ba80",
+      "storage": "0x4000147a0",
+      "metatype": "0x400014650",
+      "element_stride": 8,
+      "requested": 1,
+      "capacity": 1,
+      "scale": 1,
+      "seed": "0x4000147a0",
+      "raw_elements": "0x4000147e0",
+      "bytes": 80
+    },
+    "observed_after_growth": [
+      {
+        "storage": "0x4000147a0",
+        "count": 1,
+        "occupied": 1
+      }
+    ],
+    "next_stop": null
+  },
+  "HandBrake": {
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 239787,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": [
+        {
+          "entry": "0x100035600",
+          "depth": 2,
+          "invocation_range": [
+            31745,
+            32000
+          ],
+          "cumulative_range": [
+            31784,
+            32039
+          ],
+          "heap_cursor_delta": 8240,
+          "distinct_sites": 18,
+          "site_period": null,
+          "top": [
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206977bfc",
+              "location": {
+                "address": "0x206977bfc",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2977bfc",
+                "segment": "__TEXT",
+                "function": "0x2069776f0",
+                "in_function": "0x50c"
+              },
+              "hits": 71,
+              "distinct_arg01": 28
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x206978471",
+              "location": {
+                "address": "0x206978471",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2978471",
+                "segment": "__TEXT",
+                "function": "0x2069782d0",
+                "in_function": "0x1a1"
+              },
+              "hits": 49,
+              "distinct_arg01": 21
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976347",
+              "location": {
+                "address": "0x206976347",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976347",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x1f7"
+              },
+              "hits": 48,
+              "distinct_arg01": 48
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x20697de3c",
+              "location": {
+                "address": "0x20697de3c",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297de3c",
+                "segment": "__TEXT",
+                "function": "0x20697de20",
+                "in_function": "0x1c"
+              },
+              "hits": 22,
+              "distinct_arg01": 10
+            },
+            {
+              "call": "libSystem.B.dylib:___error",
+              "return_or_slice_pc": "0x206977b4c",
+              "location": {
+                "address": "0x206977b4c",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2977b4c",
+                "segment": "__TEXT",
+                "function": "0x2069776f0",
+                "in_function": "0x45c"
+              },
+              "hits": 11,
+              "distinct_arg01": 1
+            },
+            {
+              "call": "libSystem.B.dylib:_strtoll",
+              "return_or_slice_pc": "0x206977b63",
+              "location": {
+                "address": "0x206977b63",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2977b63",
+                "segment": "__TEXT",
+                "function": "0x2069776f0",
+                "in_function": "0x473"
+              },
+              "hits": 11,
+              "distinct_arg01": 2
+            },
+            {
+              "call": "libSystem.B.dylib:___error",
+              "return_or_slice_pc": "0x206977b6b",
+              "location": {
+                "address": "0x206977b6b",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2977b6b",
+                "segment": "__TEXT",
+                "function": "0x2069776f0",
+                "in_function": "0x47b"
+              },
+              "hits": 11,
+              "distinct_arg01": 2
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x20697e3b3",
+              "location": {
+                "address": "0x20697e3b3",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297e3b3",
+                "segment": "__TEXT",
+                "function": "0x20697e3a0",
+                "in_function": "0x13"
+              },
+              "hits": 11,
+              "distinct_arg01": 1
+            }
+          ],
+          "reason": "checkpoint"
+        },
+        {
+          "entry": "0x100035600",
+          "depth": 2,
+          "invocation_range": [
+            63745,
+            64000
+          ],
+          "cumulative_range": [
+            63784,
+            64039
+          ],
+          "heap_cursor_delta": 14256,
+          "distinct_sites": 14,
+          "site_period": null,
+          "top": [
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976347",
+              "location": {
+                "address": "0x206976347",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976347",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x1f7"
+              },
+              "hits": 102,
+              "distinct_arg01": 102
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206978b7e",
+              "location": {
+                "address": "0x206978b7e",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2978b7e",
+                "segment": "__TEXT",
+                "function": "0x206978b60",
+                "in_function": "0x1e"
+              },
+              "hits": 46,
+              "distinct_arg01": 12
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x20697ed99",
+              "location": {
+                "address": "0x20697ed99",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297ed99",
+                "segment": "__TEXT",
+                "function": "0x20697ebf0",
+                "in_function": "0x1a9"
+              },
+              "hits": 46,
+              "distinct_arg01": 46
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x20697ede2",
+              "location": {
+                "address": "0x20697ede2",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297ede2",
+                "segment": "__TEXT",
+                "function": "0x20697ebf0",
+                "in_function": "0x1f2"
+              },
+              "hits": 19,
+              "distinct_arg01": 1
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697685a",
+              "location": {
+                "address": "0x20697685a",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297685a",
+                "segment": "__TEXT",
+                "function": "0x206976710",
+                "in_function": "0x14a"
+              },
+              "hits": 7,
+              "distinct_arg01": 7
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x20697ee4d",
+              "location": {
+                "address": "0x20697ee4d",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297ee4d",
+                "segment": "__TEXT",
+                "function": "0x20697ebf0",
+                "in_function": "0x25d"
+              },
+              "hits": 5,
+              "distinct_arg01": 1
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976197",
+              "location": {
+                "address": "0x206976197",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976197",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x47"
+              },
+              "hits": 5,
+              "distinct_arg01": 5
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x2069761ac",
+              "location": {
+                "address": "0x2069761ac",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x29761ac",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x5c"
+              },
+              "hits": 5,
+              "distinct_arg01": 5
+            }
+          ],
+          "reason": "checkpoint"
+        },
+        {
+          "entry": "0x100035600",
+          "depth": 2,
+          "invocation_range": [
+            95745,
+            96000
+          ],
+          "cumulative_range": [
+            95784,
+            96039
+          ],
+          "heap_cursor_delta": 0,
+          "distinct_sites": 16,
+          "site_period": null,
+          "top": [
+            {
+              "call": "libSystem.B.dylib:___tolower",
+              "return_or_slice_pc": "0x207090aaa",
+              "location": {
+                "address": "0x207090aaa",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3090aaa",
+                "segment": "__TEXT",
+                "function": "0x207090a50",
+                "in_function": "0x5a"
+              },
+              "hits": 170,
+              "distinct_arg01": 132
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x207090ad6",
+              "location": {
+                "address": "0x207090ad6",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3090ad6",
+                "segment": "__TEXT",
+                "function": "0x207090a50",
+                "in_function": "0x86"
+              },
+              "hits": 11,
+              "distinct_arg01": 11
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976082",
+              "location": {
+                "address": "0x206976082",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976082",
+                "segment": "__TEXT",
+                "function": "0x206976060",
+                "in_function": "0x22"
+              },
+              "hits": 11,
+              "distinct_arg01": 11
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697ebd1",
+              "location": {
+                "address": "0x20697ebd1",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297ebd1",
+                "segment": "__TEXT",
+                "function": "0x20697eb70",
+                "in_function": "0x61"
+              },
+              "hits": 11,
+              "distinct_arg01": 3
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976347",
+              "location": {
+                "address": "0x206976347",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976347",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x1f7"
+              },
+              "hits": 11,
+              "distinct_arg01": 11
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x207090a83",
+              "location": {
+                "address": "0x207090a83",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3090a83",
+                "segment": "__TEXT",
+                "function": "0x207090a50",
+                "in_function": "0x33"
+              },
+              "hits": 10,
+              "distinct_arg01": 10
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x207046c2c",
+              "location": {
+                "address": "0x207046c2c",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3046c2c",
+                "segment": "__TEXT",
+                "function": "0x207046be0",
+                "in_function": "0x4c"
+              },
+              "hits": 6,
+              "distinct_arg01": 6
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x207046c3d",
+              "location": {
+                "address": "0x207046c3d",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3046c3d",
+                "segment": "__TEXT",
+                "function": "0x207046be0",
+                "in_function": "0x5d"
+              },
+              "hits": 6,
+              "distinct_arg01": 6
+            }
+          ],
+          "reason": "checkpoint"
+        },
+        {
+          "entry": "0x100035600",
+          "depth": 2,
+          "invocation_range": [
+            127745,
+            128000
+          ],
+          "cumulative_range": [
+            127784,
+            128039
+          ],
+          "heap_cursor_delta": 272,
+          "distinct_sites": 14,
+          "site_period": null,
+          "top": [
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976347",
+              "location": {
+                "address": "0x206976347",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976347",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x1f7"
+              },
+              "hits": 104,
+              "distinct_arg01": 104
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206978b7e",
+              "location": {
+                "address": "0x206978b7e",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2978b7e",
+                "segment": "__TEXT",
+                "function": "0x206978b60",
+                "in_function": "0x1e"
+              },
+              "hits": 45,
+              "distinct_arg01": 12
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x20697ed99",
+              "location": {
+                "address": "0x20697ed99",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297ed99",
+                "segment": "__TEXT",
+                "function": "0x20697ebf0",
+                "in_function": "0x1a9"
+              },
+              "hits": 45,
+              "distinct_arg01": 45
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x20697ede2",
+              "location": {
+                "address": "0x20697ede2",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297ede2",
+                "segment": "__TEXT",
+                "function": "0x20697ebf0",
+                "in_function": "0x1f2"
+              },
+              "hits": 19,
+              "distinct_arg01": 1
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697685a",
+              "location": {
+                "address": "0x20697685a",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297685a",
+                "segment": "__TEXT",
+                "function": "0x206976710",
+                "in_function": "0x14a"
+              },
+              "hits": 7,
+              "distinct_arg01": 7
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x20697ee4d",
+              "location": {
+                "address": "0x20697ee4d",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297ee4d",
+                "segment": "__TEXT",
+                "function": "0x20697ebf0",
+                "in_function": "0x25d"
+              },
+              "hits": 5,
+              "distinct_arg01": 1
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976197",
+              "location": {
+                "address": "0x206976197",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976197",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x47"
+              },
+              "hits": 5,
+              "distinct_arg01": 5
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x2069761ac",
+              "location": {
+                "address": "0x2069761ac",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x29761ac",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x5c"
+              },
+              "hits": 5,
+              "distinct_arg01": 5
+            }
+          ],
+          "reason": "checkpoint"
+        },
+        {
+          "entry": "0x100035600",
+          "depth": 2,
+          "invocation_range": [
+            159745,
+            160000
+          ],
+          "cumulative_range": [
+            159784,
+            160039
+          ],
+          "heap_cursor_delta": 0,
+          "distinct_sites": 29,
+          "site_period": null,
+          "top": [
+            {
+              "call": "libSystem.B.dylib:___tolower",
+              "return_or_slice_pc": "0x207090aaa",
+              "location": {
+                "address": "0x207090aaa",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3090aaa",
+                "segment": "__TEXT",
+                "function": "0x207090a50",
+                "in_function": "0x5a"
+              },
+              "hits": 48,
+              "distinct_arg01": 37
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x207046fac",
+              "location": {
+                "address": "0x207046fac",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3046fac",
+                "segment": "__TEXT",
+                "function": "0x207046f60",
+                "in_function": "0x4c"
+              },
+              "hits": 37,
+              "distinct_arg01": 37
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x207046fbd",
+              "location": {
+                "address": "0x207046fbd",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3046fbd",
+                "segment": "__TEXT",
+                "function": "0x207046f60",
+                "in_function": "0x5d"
+              },
+              "hits": 35,
+              "distinct_arg01": 35
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x2070468fc",
+              "location": {
+                "address": "0x2070468fc",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x30468fc",
+                "segment": "__TEXT",
+                "function": "0x2070468b0",
+                "in_function": "0x4c"
+              },
+              "hits": 14,
+              "distinct_arg01": 14
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x207046c2c",
+              "location": {
+                "address": "0x207046c2c",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3046c2c",
+                "segment": "__TEXT",
+                "function": "0x207046be0",
+                "in_function": "0x4c"
+              },
+              "hits": 13,
+              "distinct_arg01": 13
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x207046c3d",
+              "location": {
+                "address": "0x207046c3d",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3046c3d",
+                "segment": "__TEXT",
+                "function": "0x207046be0",
+                "in_function": "0x5d"
+              },
+              "hits": 13,
+              "distinct_arg01": 13
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x20704436c",
+              "location": {
+                "address": "0x20704436c",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x304436c",
+                "segment": "__TEXT",
+                "function": "0x207044320",
+                "in_function": "0x4c"
+              },
+              "hits": 13,
+              "distinct_arg01": 13
+            },
+            {
+              "call": "libSystem.B.dylib:_strcasecmp",
+              "return_or_slice_pc": "0x20704690d",
+              "location": {
+                "address": "0x20704690d",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x304690d",
+                "segment": "__TEXT",
+                "function": "0x2070468b0",
+                "in_function": "0x5d"
+              },
+              "hits": 12,
+              "distinct_arg01": 8
+            }
+          ],
+          "reason": "checkpoint"
+        },
+        {
+          "entry": "0x100035600",
+          "depth": 2,
+          "invocation_range": [
+            191745,
+            192000
+          ],
+          "cumulative_range": [
+            191784,
+            192039
+          ],
+          "heap_cursor_delta": 0,
+          "distinct_sites": 14,
+          "site_period": null,
+          "top": [
+            {
+              "call": "libSystem.B.dylib:___tolower",
+              "return_or_slice_pc": "0x207090aaa",
+              "location": {
+                "address": "0x207090aaa",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3090aaa",
+                "segment": "__TEXT",
+                "function": "0x207090a50",
+                "in_function": "0x5a"
+              },
+              "hits": 169,
+              "distinct_arg01": 130
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x206976108",
+              "location": {
+                "address": "0x206976108",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976108",
+                "segment": "__TEXT",
+                "function": "0x2069760e0",
+                "in_function": "0x28"
+              },
+              "hits": 12,
+              "distinct_arg01": 12
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x207090a83",
+              "location": {
+                "address": "0x207090a83",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3090a83",
+                "segment": "__TEXT",
+                "function": "0x207090a50",
+                "in_function": "0x33"
+              },
+              "hits": 11,
+              "distinct_arg01": 11
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x207090ad6",
+              "location": {
+                "address": "0x207090ad6",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x3090ad6",
+                "segment": "__TEXT",
+                "function": "0x207090a50",
+                "in_function": "0x86"
+              },
+              "hits": 10,
+              "distinct_arg01": 10
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976082",
+              "location": {
+                "address": "0x206976082",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976082",
+                "segment": "__TEXT",
+                "function": "0x206976060",
+                "in_function": "0x22"
+              },
+              "hits": 10,
+              "distinct_arg01": 10
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697ebd1",
+              "location": {
+                "address": "0x20697ebd1",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297ebd1",
+                "segment": "__TEXT",
+                "function": "0x20697eb70",
+                "in_function": "0x61"
+              },
+              "hits": 10,
+              "distinct_arg01": 3
+            },
+            {
+              "call": "libSystem.B.dylib:_malloc",
+              "return_or_slice_pc": "0x206976347",
+              "location": {
+                "address": "0x206976347",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976347",
+                "segment": "__TEXT",
+                "function": "0x206976150",
+                "in_function": "0x1f7"
+              },
+              "hits": 10,
+              "distinct_arg01": 10
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x206976134",
+              "location": {
+                "address": "0x206976134",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976134",
+                "segment": "__TEXT",
+                "function": "0x2069760e0",
+                "in_function": "0x54"
+              },
+              "hits": 9,
+              "distinct_arg01": 9
+            }
+          ],
+          "reason": "checkpoint"
+        },
+        {
+          "entry": "0x100035600",
+          "depth": 2,
+          "invocation_range": [
+            223745,
+            224000
+          ],
+          "cumulative_range": [
+            223784,
+            224039
+          ],
+          "heap_cursor_delta": 0,
+          "distinct_sites": 7,
+          "site_period": null,
+          "top": [
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x206976108",
+              "location": {
+                "address": "0x206976108",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976108",
+                "segment": "__TEXT",
+                "function": "0x2069760e0",
+                "in_function": "0x28"
+              },
+              "hits": 108,
+              "distinct_arg01": 108
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x206976134",
+              "location": {
+                "address": "0x206976134",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x2976134",
+                "segment": "__TEXT",
+                "function": "0x2069760e0",
+                "in_function": "0x54"
+              },
+              "hits": 84,
+              "distinct_arg01": 84
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697e571",
+              "location": {
+                "address": "0x20697e571",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297e571",
+                "segment": "__TEXT",
+                "function": "0x20697e530",
+                "in_function": "0x41"
+              },
+              "hits": 53,
+              "distinct_arg01": 53
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697e647",
+              "location": {
+                "address": "0x20697e647",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297e647",
+                "segment": "__TEXT",
+                "function": "0x20697e5b0",
+                "in_function": "0x97"
+              },
+              "hits": 5,
+              "distinct_arg01": 5
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697e5e2",
+              "location": {
+                "address": "0x20697e5e2",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297e5e2",
+                "segment": "__TEXT",
+                "function": "0x20697e5b0",
+                "in_function": "0x32"
+              },
+              "hits": 3,
+              "distinct_arg01": 3
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697e632",
+              "location": {
+                "address": "0x20697e632",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297e632",
+                "segment": "__TEXT",
+                "function": "0x20697e5b0",
+                "in_function": "0x82"
+              },
+              "hits": 2,
+              "distinct_arg01": 2
+            },
+            {
+              "call": "libSystem.B.dylib:_free",
+              "return_or_slice_pc": "0x20697e5da",
+              "location": {
+                "address": "0x20697e5da",
+                "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+                "offset": "0x297e5da",
+                "segment": "__TEXT",
+                "function": "0x20697e5b0",
+                "in_function": "0x2a"
+              },
+              "hits": 1,
+              "distinct_arg01": 1
+            }
+          ],
+          "reason": "checkpoint"
+        }
+      ]
+    },
+    "next_stop": "Unmodeled Objective-C receiver 0x6000ffbf8",
+    "next_abi": {
+      "reason": "Unmodeled Objective-C receiver 0x6000ffbf8",
+      "call": {
+        "seq": 239810,
+        "entry": "libobjc.A.dylib:_objc_retain",
+        "arguments": [
+          "0x6000ffbf8",
+          "0x2076b930f",
+          "0x6000ffbf8",
+          "0x0",
+          "0x0",
+          "0xe8cba592"
+        ],
+        "return_site": {
+          "address": "0x2040071e2",
+          "image": "Contents/Frameworks/HandBrakeKit.framework/Versions/A/HandBrakeKit",
+          "offset": "0x71e2",
+          "segment": "__TEXT",
+          "function": "0x2040071b0",
+          "in_function": "0x32"
+        }
+      },
+      "enclosing": [
+        {
+          "seq": 11,
+          "entry": "AppKit:_NSApplicationMain",
+          "arguments": [
+            "0x1",
+            "0x400011980",
+            "0x0",
+            "0x400000420",
+            "0x0",
+            "0x0"
+          ],
+          "return_site": {
+            "address": "0x100002d72",
+            "image": "Contents/MacOS/HandBrake",
+            "offset": "0x2d72",
+            "segment": "__TEXT",
+            "function": "0x100002d00",
+            "in_function": "0x72",
+            "symbol": "_main"
+          }
+        }
+      ]
+    }
+  },
+  "Drawpile": {
+    "normalization": {
+      "dlopen": "Contents/PlugIns/platforms/libqcocoa.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    "linked_module": "Contents/PlugIns/platforms/libqcocoa.dylib",
+    "next_stop": "Guest stopped at 0x38001040000: Native guest execute fault at 0x38001040000",
+    "next_abi": null
+  },
+  "Firefox": {
+    "reservation": {
+      "bytes": 2143289344,
+      "hint": "0x3e179da9f000",
+      "guest_address": "0x3e179da9f000",
+      "protection": 0,
+      "host_vsize_delta_kib": 2093056,
+      "host_rss_delta_kib": 0,
+      "darwin_flags": "0x1842",
+      "resident_pages": 621,
+      "result": "reserved",
+      "rlimit_as_soft": -1,
+      "overcommit_memory": 0,
+      "return_site": {
+        "address": "0x211e329a6",
+        "image": "Contents/MacOS/XUL",
+        "offset": "0x1e329a6",
+        "segment": "__TEXT",
+        "function": "0x211e32920",
+        "in_function": "0x86"
+      }
+    },
+    "next_stop": "Unlock of unowned mutex",
+    "next_abi": {
+      "reason": "Unlock of unowned mutex",
+      "call": {
+        "seq": 53900,
+        "entry": "libSystem.B.dylib:_pthread_mutex_unlock",
+        "arguments": [
+          "0x8082af940",
+          "0x1",
+          "0x3",
+          "0x5",
+          "0x100000",
+          "0x808218518"
+        ],
+        "return_site": {
+          "address": "0x20003cc2b",
+          "image": "Contents/MacOS/libmozglue.dylib",
+          "offset": "0x3cc2b",
+          "segment": "__TEXT",
+          "function": "0x20003cc20",
+          "in_function": "0xb",
+          "symbol": "__ZN7mozilla6detail9MutexImpl6unlockEv"
+        }
+      },
+      "enclosing": []
+    }
+  }
+}
