@@ -62,7 +62,7 @@ jobs:
           if-no-files-found: warn
 
   summarize:
-    needs: [build, x11, publisher]
+    needs: [build, x11, publisher, firefox_baseline]
     if: always()
     runs-on: ubuntu-latest
     permissions:
@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -218,6 +218,10 @@ jobs:
                   print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','new_journal_rows','runtime_stop','observation_error','timed_out','observed_owned_clients')}}),file=f)
               r=json.loads((out/'tier2.json').read_text())
               print(json.dumps({'application':'Firefox 161.0','suite_exit':int(os.environ['FIREFOX_STATUS']),**{k:r.get(k) for k in ('passed','launcher_exit','new_journal_rows','runtime_stop','failure','renderer_ipc_verified','html_rendered','link_navigated','observed_owned_clients')}}),file=f)
+              report=out/'firefox.json'
+              if report.exists():
+                  d=json.loads(report.read_text())
+                  print(json.dumps({'firefox_diagnostics':{k:d.get(k) for k in ('memory_stop','write_faults','native_execution','last_rejected_abi')}}),file=f)
           PYSUMMARY
           exit "$status"
           SCRIPT
@@ -228,4 +232,64 @@ jobs:
         with:
           name: arch-publisher-partial
           path: publisher-logs/
+          if-no-files-found: warn
+
+  firefox_baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1e75a08cd47d4c3decce83d95b238d8e331d0d2f
+          persist-credentials: false
+      - name: Install diagnostic dependencies
+        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa ttf-dejavu fontconfig vulkan-swrast openssl-3 xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+      - name: Run 0.10.0 source control on the runner
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/baseline-logs" /tmp/yunx-baseline-source /tmp/yunx-baseline-build /tmp/yunx-baseline-install /tmp/yunx-baseline-work
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-baseline-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-baseline-source /tmp/yunx-baseline-build /tmp/yunx-baseline-install /tmp/yunx-baseline-work "$GITHUB_WORKSPACE/baseline-logs"
+          export LOGDIR="$GITHUB_WORKSPACE/baseline-logs"
+          cat >/tmp/yunx-baseline-test.sh <<'SCRIPT'
+          set -euo pipefail
+          { uname -a; id; grep -m1 '^flags' /proc/cpuinfo; } > "$LOGDIR/environment.txt"
+          cd /tmp/yunx-baseline-source
+          cmake -S . -B /tmp/yunx-baseline-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON > "$LOGDIR/build.txt" 2>&1
+          cmake --build /tmp/yunx-baseline-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1
+          cmake --install /tmp/yunx-baseline-build --prefix /tmp/yunx-baseline-install >> "$LOGDIR/build.txt" 2>&1
+          cd /tmp/yunx-baseline-work
+          curl -fL --retry 2 --connect-timeout 30 --max-time 600 'https://archive.mozilla.org/pub/firefox/releases/161.0/mac/en-US/Firefox%20161.0.dmg' -o firefox.dmg
+          echo '18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83  firefox.dmg' | sha256sum -c -
+          export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/yunx-baseline-install/bin YUNX_OUT="$LOGDIR" YUNX_FIREFOX="$PWD/firefox.dmg" DISPLAY=:96
+          mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
+          Xvfb :96 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
+          trap 'kill "$xv" "$wm" "$broker" 2>/dev/null || :' EXIT
+          for i in {1..100}; do xprop -root >/dev/null 2>&1 && break; sleep .05; done
+          openbox > "$LOGDIR/openbox.txt" 2>&1 & wm=$!
+          for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
+          "$YUNX_BIN/yunxd" > "$LOGDIR/broker.log" 2>&1 & broker=$!
+          cd /tmp/yunx-baseline-source
+          status=0
+          python -uIB tests/firefox_gui.py > "$LOGDIR/firefox-test.log" 2>&1 || status=$?
+          export FIREFOX_STATUS="$status"
+          python - <<'PYSUMMARY'
+          import json, os, pathlib
+          out=pathlib.Path(os.environ['LOGDIR'])
+          t=json.loads((out/'tier2.json').read_text())
+          d=json.loads((out/'firefox.json').read_text()) if (out/'firefox.json').exists() else {}
+          (out/'baseline-summary.txt').write_text(json.dumps({'scope':'0.10.0 source rebuilt on a GitHub runner, not exact-archive replay','suite_exit':int(os.environ['FIREFOX_STATUS']),'browser':t,'diagnostics':{k:d.get(k) for k in ('memory_stop','write_faults','native_execution','last_rejected_abi')}},indent=2))
+          PYSUMMARY
+          exit "$status"
+          SCRIPT
+          runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-baseline-test.sh > "$LOGDIR/baseline-run.txt" 2>&1
+      - name: Upload baseline control evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-baseline-partial
+          path: baseline-logs/
           if-no-files-found: warn
