@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -245,7 +245,7 @@ jobs:
               if trace.exists():
                   rows=[json.loads(line) for line in trace.read_text().splitlines()]
                   wanted={'inflate-call','inflate-return','compile-call','compile-return','init-return','crash-zeros-eax'}
-                  print(json.dumps({'instrumented_vector_control':[x for x in rows if x.get('stage') in wanted]}),file=f)
+                  (out/'vector-summary.txt').write_text(json.dumps({'instrumented_vector_control':[x for x in rows if x.get('stage') in wanted]},indent=2))
           PYSUMMARY
           exit "$status"
           SCRIPT
