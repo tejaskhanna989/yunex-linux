@@ -1,0 +1,14 @@
+# YunX 0.1.1 BETA — continuation context
+
+## Repository and baseline
+- Repository: https://github.com/tejaskhanna989/yunex-linux
+- Work branch: `arena/18773d09-yunex-linux`; branched from [799f7f950903cda628a1e31e68a2e90c9772d8e3](https://github.com/tejaskhanna989/yunex-linux/commit/799f7f950903cda628a1e31e68a2e90c9772d8e3). At inspection, GitHub main contained only LICENSE; no releases or beta edits were present.
+- The user specified the qualified 0.10.0 release archive as `YunX-0.10.0-arch-x86_64.tar.gz`, 6,762,943 bytes, SHA-256 `267f9bbdf2449198c77a31bb05d0c8e7ba37161204a21f009e3cc279843057ba`. This is historical information supplied by the user, not independently verified in this repository.
+- The supplied `.png` is actually a ZIP (PK signature), 8,050,513 bytes, SHA-256 `959cd6791a4b36b286f2194f105ead9db8d893552928e7247b30df0682fae375`. It has 1,469 ZIP entries and contains an unpacked 0.10.0 tree, not the original `.tar.gz`. Its `evidence/arch/source.sha256` hashes to the user-specified `35725b4504364b26a957f53572462a2717a7a987585f74caf472cdfbbeb2a1b4`; this alone does not verify the original archive or its contents. It contains EdenMath and Puzzles media; the other publisher inputs have not been acquired or verified.
+- The user explicitly requires verifying the original archive SHA-256 before import, followed by packaged checksums, source and installed-file manifests. No source has been imported; do not treat this ZIP as the exact released archive. Preserve historical evidence separately and do not call it beta results.
+
+## Status and next blocker
+- No beta implementation, test, build, candidate, PR, workflow run, or release exists. The interrupted previous pilot has unknown outcome. Requested release version is literally `0.1.1`, channel `BETA`.
+- Obtain the exact 0.10.0 `.tar.gz` through a GitHub-accessible source or obtain explicit approval for an alternate, fully validated ZIP-based baseline; the original archive bytes cannot be verified from a repacked ZIP. Provide a GitHub-accessible path for the exact publisher inputs as needed. Avoid committing publisher bundles or large build artifacts.
+- GitHub Actions permission-policy API queries returned HTTP 403 `Resource not accessible by integration`; effective workflow execution/publish permissions are not yet established. No Actions run was attempted. Confirm permissions as needed, without asking for credentials.
+- Then inspect the user-specified documents and evidence, preserve historical records, implement and test the requested ABI, lifecycle and interaction changes, and qualify on clean unprivileged Arch runner builds. Use separate unprivileged guest-test and release jobs; do not publish a verified beta until all stated gates and exact-asset replay pass. If blocked, retain partial evidence and report the precise blocker.
