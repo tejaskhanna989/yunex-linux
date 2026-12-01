@@ -160,7 +160,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install dependencies
-        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip unzip cairo pango tk mesa vulkan-swrast openssl-3 xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip unzip cairo pango tk mesa ttf-dejavu fontconfig vulkan-swrast openssl-3 xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
       - name: Build and run original publisher inputs as unprivileged user
         shell: bash
         run: |
@@ -188,9 +188,14 @@ jobs:
           mkdir bean sloth
           unzip -q bean.zip -d bean
           unzip -q sloth.zip -d sloth
-          bean=$(find "$PWD/bean" -type d -name Bean.app -print -quit)
-          sloth=$(find "$PWD/sloth" -type d -name Sloth.app -print -quit)
-          test -n "$bean" && test -n "$sloth"
+          bean_binary=$(find "$PWD/bean" -path '*/Bean.app/Contents/MacOS/Bean' -type f -print -quit)
+          sloth_binary=$(find "$PWD/sloth" -path '*/Sloth.app/Contents/MacOS/Sloth' -type f -print -quit)
+          test -n "$bean_binary" && test -n "$sloth_binary"
+          echo "44a26645c701b9c82f9e049db9ce3ff79d384b6d6ad2bd8e370d2c81dc328359  $bean_binary" | sha256sum -c -
+          echo "361227f3ee8c500136f2c3a4c2fee48f0016ef585303a1ea569c7ca689c8669b  $sloth_binary" | sha256sum -c -
+          bean=$(dirname "$(dirname "$(dirname "$bean_binary")")")
+          sloth=$(dirname "$(dirname "$(dirname "$sloth_binary")")")
+          fc-match sans
           export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/yunx-publisher-install/bin YUNX_OUT="$LOGDIR" YUNX_FIREFOX="$PWD/firefox.dmg" DISPLAY=:95
           mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
           Xvfb :95 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
