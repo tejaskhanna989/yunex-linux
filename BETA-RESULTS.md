@@ -1,0 +1,40 @@
+# YunX 0.1.1 BETA — partial engineering results
+
+This is **not a release candidate**. Results below concern commit [0f35cb1](https://github.com/tejaskhanna989/yunex-linux/commit/0f35cb13016cccd9508fba58cd586151d8b3ed90) and [GitHub Actions run 46732221939](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46732221939). Full transcripts, fixture and publisher screenshots, input hashes, reports and journal partitions are run artifacts. The complete workflow failed because the unchanged Firefox browser gate and independent baseline Firefox control failed; this is separate from CTest.
+
+## Build and controls
+
+Clean Release builds in x86-64 Arch containers, Vulkan enabled, UID 1000, GitHub Ubuntu host kernel: **GCC and Clang each 10/10 CTests**. Original EdenMath 1.2.2 and regenerated LZFSE media matched their historical SHA-256 values before tests. The publisher's server supplied an incomplete TLS chain, so this public input was fetched without TLS certificate validation and authenticated by its independently specified SHA-256; no unverified bytes are accepted by the test.
+
+The project’s Intel X11 fixtures, not publisher applications, demonstrated: Paper scroll-driven red-to-green repaint, two-way gesture-gated clipboard and clean close; a separately rebuilt resizable Surface fixture demonstrated PID-owned window mapping, guest mouse/key and helper reply, resize 352×174 to 420×240, backing resize and clean exit. Full nested text editing and document lifecycle remain unproved.
+
+Two 160×96 graphics frames each matched **15,360/15,360** pixels on Vulkan, EGL fallback, and CPU raster; all 15,360 pixels changed between frames. Vulkan had 2 presents, EGL 2 draws, raster 2 draws, and the validation log contained no matched validation findings. Frame RGB hashes on all paths: `b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7`, `48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a`.
+
+## Original publisher diagnostic run
+
+Original publisher containers were downloaded and checked against the historical hashes, executed using a clean installed GCC build, on a private Xvfb/Openbox display. Journal partitions are in order. The observer checks viewability and process ownership but does **not** establish document editing, scrolling or clipboard interactions on these apps. Counts are session-unique first-use rows, not call counts.
+
+| App/version | Launcher / guest | 0.10.0 → candidate rows | Observed window / next stop |
+|---|---:|---:|---|
+| Bean 3.1.1 | 0 / 0 | 22 → 22 | Projected menu and compatibility recovery window, **not an editor** |
+| Hex Fiend 2.17.1 | 0 / 0 | 39 → 39 | Projected menu only |
+| Sloth 3.6 | 0 / 0 | 38 → 38 | Main window and guest alert |
+| Clipy 1.4.2 | 0 / 0 | 25 → 25 | No mapped client |
+| HandBrake 1.8.2 | 69 / no normal return | 12 → 14 | No window; cumulative dispatch budget stop |
+| Drawpile 2.2.2 Qt5 Intel | 69 / no normal return | 64 → 64 | No window; guest execute fault at `0x38001040000` |
+| Firefox 161.0 | 69 / no normal return | 38 → 39 | No browser; guest NULL write at XUL `+0x33a48f6`. Browser gate exit 1; no renderer IPC or page navigation verified |
+
+HandBrake’s recorded retain at HandBrakeKit `+0x71e2` returned the same readable mapped address `0x6000ffbf8`; this alone does not establish its class or full progress. No opaque release was observed in that run. The independent 0.10.0 **source-rebuild** Firefox control on a separate runner stopped at the original unowned mutex; it is not exact-archive replay. The candidate’s later XUL write needs diagnosis, not a claim that vector transport regressed: a separate instrumented candidate rerun observed 0 incorrect bytes in 149,810 bytes of the self-hosted compiler input and a non-NULL compile result, but later initialization returned NULL and reached the crash path. No XUL patch, page-zero mapping or assertion suppression was used.
+
+The shared journal contained 238 historical versus 241 candidate pairs. Added, in candidate order:
+
+- `libobjc.A.dylib`, `-[NSMutableArray removeLastObject]`
+- `libobjc.A.dylib`, `-[NSMutableArray reverseObjectEnumerator]`
+- `libSystem.B.dylib`, `_vm_page_size`
+- `libSystem.B.dylib`, `_mach_make_memory_entry_64`
+
+Removed: `libSystem.B.dylib`, `_pthread_mutex_trylock` (now implemented rather than deferred). Full paths and partitions are in `journal-diff.json` and the artifacts. These differences describe this run only.
+
+## Remaining release blockers
+
+Implement and prove real nonlocal jump/signal-mask/vector restoration; diagnose Firefox’s later self-hosted initialization failure and Drawpile’s execute fault; establish real mutex owner/error evidence and Intel guest negative/positive tests; implement untitled document creation, nested editing and interaction; repeat EdenMath/Puzzles and full publisher interactions and graphics from the packaged installation; update old site gates with direct evidence; freeze and independently replay the exact packaged candidate; separate publishing permissions and produce the required report. The original release archive and publisher media have not been staged as a replayable release asset. No 0.1.1 prerelease has been published.
