@@ -134,19 +134,29 @@ class Tree:
 
     def resize(self, p, *_):
         w, h = self.v.images.point()
+        self.resize_to(p, w, h, geometry=True)
+
+    def resize_to(self, p, w, h, *, geometry):
         need(1 <= w <= 2048 and 1 <= h <= 2048, "Content size limit")
+        w, h = round(w), round(h)
         d = self.o.obj[p]
-        d["frame"] = (*d["frame"][:2], w, h)
-        self.o.obj[d["view"]]["frame"] = (0, 0, w, h)
+        if d["frame"][2:] == (w, h):
+            return False
         if p in self.v.windows:
             win, canvas, ctx, _ = self.v.windows[p]
-            w, h = round(w), round(h)
+            # Allocate before changing model state; failure leaves the old surface intact.
             cg = self.o.draw.make(w, h)
-            self.o.draw.CGContextRelease(self.o.obj[ctx]["cg"])
+            old = self.o.obj[ctx]["cg"]
             self.o.obj[ctx]["cg"] = cg
-            canvas.config(width=w, height=h)
-            win.geometry(f"{w}x{h}")
+            self.o.draw.CGContextRelease(old)
+            self.v.desktop.metal.wsi.discard(p)
+            if geometry:
+                canvas.config(width=w, height=h)
+                win.geometry(f"{w}x{h}")
             self.v.dirty.add(p)
+        d["frame"] = (*d["frame"][:2], w, h)
+        self.o.obj[d["view"]]["frame"] = (0, 0, w, h)
+        return True
 
     def cell(self, p, *_):
         d = self.o.obj[p]

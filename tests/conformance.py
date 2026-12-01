@@ -558,6 +558,8 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
             ownership_contract()
             from launch_contract import check as launch_contract
             launch_contract()
+            from resize_contract import check as resize_contract
+            resize_contract()
             import importlib.util
             from archive_graph import parse, ArchiveError
 

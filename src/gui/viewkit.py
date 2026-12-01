@@ -50,6 +50,8 @@ class Views:
             False,
             initWithContentRect_styleMask_backing_defer_=self.window,
             setTitle_=self.title,
+            setDelegate_=self.delegate,
+            delegate=lambda p, *_: o.obj[p].get("delegate", 0),
             makeKeyAndOrderFront_=self.front,
             orderFront_=self.front,
             setContentView_=self.setview,
@@ -271,9 +273,13 @@ class Views:
         if d.get("center"):
             pos = f"+{max(0,(win.winfo_screenwidth()-w)//2)}+{max(0,(win.winfo_screenheight()-h)//2)}"
         win.geometry(f"{w}x{h}{pos}")
-        win.resizable(False, False)
+        resizable = bool(d.get("mask", 0) & 8)  # NSWindowStyleMaskResizable
+        win.resizable(resizable, resizable)
+        win.minsize(1, 1)
+        win.maxsize(2048, 2048)
         canvas = tk.Canvas(win, width=w, height=h, borderwidth=0, highlightthickness=0)
-        canvas.pack()
+        canvas.pack(fill="both", expand=True)
+        canvas.bind("<Configure>", lambda e: self.queue_resize(p, e.width, e.height))
         canvas.bind(
             "<Expose>",
             lambda e: (
@@ -335,6 +341,26 @@ class Views:
                 "size": [w, h],
             }
         )
+
+    def queue_resize(self, p, w, h):
+        # Only the owned canvas posts this; bound queue growth during resize drags.
+        if 1 <= w <= 2048 and 1 <= h <= 2048 and len(self.queue) < 256:
+            self.queue.append((p, "resize", w, h, ""))
+
+    def window_resized(self, p, w, h):
+        if not self.tree.resize_to(p, w, h, geometry=False):
+            return
+        self.trace.append({"window_resized": [w, h]})
+        name = self.o.string("NSWindowDidResizeNotification")
+        center = self.o.foundation.singleton(self.o.names["NSNotificationCenter"])
+        self.o.notifications.post(center, name, p)
+        delegate = self.o.obj[p].get("delegate")
+        if delegate and self.o.lookup(self.o.classof(delegate), "windowDidResize:", False):
+            note = self.o.create(self.o.names["NSNotification"], name=name, sender=p)
+            try:
+                self.send(delegate, "windowDidResize:", note)
+            finally:
+                self.o.o__objc_release(note)
 
     def carbon_modifiers(self, *_):
         # Project only the modifiers of a delivered guest event. Don't poll the
@@ -491,6 +517,9 @@ class Views:
                         continue
                     if sel == "focus":
                         self.menus.key(win)
+                        continue
+                    if sel == "resize":
+                        self.window_resized(win, x, y)
                         continue
                     if sel == "close":
                         self.send_default(win, "close")
