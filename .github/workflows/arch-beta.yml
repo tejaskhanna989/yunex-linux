@@ -46,7 +46,7 @@ jobs:
           if-no-files-found: warn
 
   summarize:
-    needs: build
+    needs: [build, x11]
     if: always()
     runs-on: ubuntu-latest
     permissions:
@@ -70,7 +70,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -81,3 +81,44 @@ jobs:
           with urllib.request.urlopen(request) as response:
               print('Check status:', response.status)
           PYCODE
+
+  x11:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fixture dependencies
+        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+      - name: Build and run isolated fixture as unprivileged user
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/x11-logs" /tmp/yunx-x11-source /tmp/yunx-x11-build /tmp/yunx-x11-run
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-x11-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-x11-source /tmp/yunx-x11-build /tmp/yunx-x11-run "$GITHUB_WORKSPACE/x11-logs"
+          export LOGDIR="$GITHUB_WORKSPACE/x11-logs"
+          cat >/tmp/yunx-fixture.sh <<'SCRIPT'
+          set -euo pipefail
+          cmake -S /tmp/yunx-x11-source -B /tmp/yunx-x11-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON > "$LOGDIR/build.txt" 2>&1
+          cmake --build /tmp/yunx-x11-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1
+          export HOME=/tmp/yunx-x11-run XDG_RUNTIME_DIR=/tmp/yunx-x11-run/runtime YUNX_BIN=/tmp/yunx-x11-build YUNX_OUT="$LOGDIR" DISPLAY=:94
+          mkdir -m700 -p "$XDG_RUNTIME_DIR"
+          Xvfb :94 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
+          trap 'kill "$xv" "$wm" "$broker" 2>/dev/null || :' EXIT
+          for i in {1..100}; do xprop -root >/dev/null 2>&1 && break; sleep .05; done
+          openbox > "$LOGDIR/openbox.txt" 2>&1 & wm=$!
+          for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
+          "$YUNX_BIN/yunxd" > "$LOGDIR/broker.txt" 2>&1 & broker=$!
+          cd /tmp/yunx-x11-source
+          python -uIB tests/paper_x11.py
+          python -uIB tests/resize_x11.py
+          SCRIPT
+          runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-fixture.sh > "$LOGDIR/x11.txt" 2>&1
+      - name: Upload fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-x11-partial
+          path: x11-logs/
+          if-no-files-found: warn
