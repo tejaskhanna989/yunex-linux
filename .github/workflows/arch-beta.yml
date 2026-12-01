@@ -1,0 +1,46 @@
+name: Arch beta build (partial qualification)
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/18773d09-yunex-linux]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Arch build dependencies
+        run: pacman -Syu --noconfirm --needed clang cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa
+      - name: Build and test as an unprivileged user
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/action-logs" /tmp/yunx-source /tmp/yunx-build /tmp/yunx-install
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-source /tmp/yunx-build /tmp/yunx-install "$GITHUB_WORKSPACE/action-logs"
+          export CC=$(if [ '${{ matrix.compiler }}' = gcc ]; then echo gcc; else echo clang; fi)
+          export CXX=$(if [ '${{ matrix.compiler }}' = gcc ]; then echo g++; else echo clang++; fi)
+          export LOGDIR="$GITHUB_WORKSPACE/action-logs"
+          runuser -u yunxtest --preserve-environment -- bash -c '
+            set -uo pipefail
+            { cat /etc/arch-release; uname -a; id; pacman -Q; "$CC" --version; "$CXX" --version; } > "$LOGDIR/environment.txt" 2>&1
+            cmake -S /tmp/yunx-source -B /tmp/yunx-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON -DCMAKE_C_COMPILER="$CC" -DCMAKE_CXX_COMPILER="$CXX" > "$LOGDIR/build.txt" 2>&1 || exit 1
+            cmake --build /tmp/yunx-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1 || exit 1
+            cmake --install /tmp/yunx-build --prefix /tmp/yunx-install >> "$LOGDIR/build.txt" 2>&1 || exit 1
+            find /tmp/yunx-install -type f -print0 | sort -z | xargs -0 sha256sum > "$LOGDIR/install.sha256"
+            ctest --test-dir /tmp/yunx-build --output-on-failure > "$LOGDIR/ctest.txt" 2>&1
+          '
+      - name: Upload logs even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-${{ matrix.compiler }}-partial
+          path: action-logs/
+          if-no-files-found: warn
