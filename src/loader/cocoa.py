@@ -196,6 +196,7 @@ class Cocoa:
 
         self.swift = SwiftObjC(self)
         self.dispatch_stats = collections.Counter()
+        self.mapped_arc = {"retain": 0, "release": 0, "samples": []}
         from image_blocks import GlobalBlocks
 
         self.blocks = GlobalBlocks(self)
@@ -1118,6 +1119,17 @@ class Cocoa:
         f = self.lookup(r, "init", False)
         return self.g.abi._invoke(f[0], v, self.sel("init")) if f else v
 
+    def opaque_ownership(self, p, operation):
+        # Registered classes, constants and global blocks retain their existing
+        # validation. Unregistered readable storage is *not* made an object.
+        if p in self.classes or p in self.metas or p in self.cf or p in self.obj or p in self.blocks.slots:
+            self.classof(p)
+            return
+        self.c.check(p, 1, 1)
+        self.mapped_arc[operation] += 1
+        if len(self.mapped_arc["samples"]) < 16:
+            self.mapped_arc["samples"].append({"operation": operation, "receiver": hex(p)})
+
     def o__objc_retain(self, p, *_):
         if self.g.abi.dispatch_handles.own(p, "retain"):
             return p
@@ -1129,7 +1141,7 @@ class Cocoa:
             ):
                 self.c.pq(p + 8, 3 | ((self.obj[p]["refs"] - 1) << 33))
         elif p:
-            self.classof(p)
+            self.opaque_ownership(p, "retain")
         return p
 
     def o__objc_release(self, p, *_):
@@ -1179,7 +1191,7 @@ class Cocoa:
                     ].append(p)
                 del self.obj[p]
         elif p:
-            self.classof(p)
+            self.opaque_ownership(p, "release")
         return 0
 
     def autorel(self, p):

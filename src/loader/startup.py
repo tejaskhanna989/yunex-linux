@@ -656,6 +656,7 @@ class Startup:
                 dlopen_returns=self.abi.loader_samples,
             ),
             "ownership_dispatch": self.abi.dispatch_handles.stats,
+            "mapped_arc": self.objc.mapped_arc,
             "null_mutex": self.abi.null_mutex.stats,
             "raster_service": self.objc.draw.metrics,
             "enumerated_urls": self.objc.core.dirs,

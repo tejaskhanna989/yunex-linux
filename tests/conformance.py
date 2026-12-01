@@ -554,6 +554,8 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
         elif mode == "general":
             from mutex_contract import check as mutex_contract
             mutex_contract()
+            from ownership_contract import check as ownership_contract
+            ownership_contract()
             import importlib.util
             from archive_graph import parse, ArchiveError
 
