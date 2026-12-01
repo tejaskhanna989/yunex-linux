@@ -1130,8 +1130,15 @@ class Cocoa:
         except Unsupported as error:
             raise Unsupported("Unmodeled Objective-C receiver " + hex(p)) from error
         self.mapped_arc[operation] += 1
-        if len(self.mapped_arc["samples"]) < 16:
-            self.mapped_arc["samples"].append({"operation": operation, "receiver": hex(p)})
+        if len(self.mapped_arc["samples"]) < 64:
+            from fault_trace import peek
+            pc = int.from_bytes(peek(self.c, self.c.r(SP), 8), "little")
+            site = self.g.trace.locate(pc)
+            samples = self.mapped_arc["samples"]
+            if not any(x["operation"] == operation and x["return_site"] == site for x in samples):
+                samples.append({"operation": operation, "receiver": hex(p),
+                                "result": hex(p) if operation == "retain" else "0x0",
+                                "return_site": site})
 
     def o__objc_retain(self, p, *_):
         if self.g.abi.dispatch_handles.own(p, "retain"):

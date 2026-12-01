@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'arc-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -241,6 +241,17 @@ jobs:
                   d=json.loads(report.read_text())
                   n=d.get('native_execution',{})
                   print(json.dumps({'firefox_diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}}),file=f)
+              handbrake=out/'utility-5-runtime.json'
+              if handbrake.exists():
+                  h=json.loads(handbrake.read_text())
+                  (out/'arc-summary.json').write_text(json.dumps(h.get('mapped_arc',{}),indent=2))
+              historical=pathlib.Path('/tmp/yunx-publisher-source/evidence/arch/missing_symbols.log')
+              current=pathlib.Path('/tmp/yunx-publisher-work/runtime/yunx/missing_symbols.log')
+              if historical.exists() and current.exists():
+                  old=[json.loads(line) for line in historical.read_text().splitlines()]
+                  new=[json.loads(line) for line in current.read_text().splitlines()]
+                  before={tuple(row) for row in old}; after={tuple(row) for row in new}
+                  (out/'journal-diff.json').write_text(json.dumps({'historical_count':len(old), 'candidate_count':len(new), 'added':[row for row in new if tuple(row) not in before], 'removed':[row for row in old if tuple(row) not in after]},indent=2))
               trace=out/'vector-trace.jsonl'
               if trace.exists():
                   rows=[json.loads(line) for line in trace.read_text().splitlines()]
