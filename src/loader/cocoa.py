@@ -1125,7 +1125,10 @@ class Cocoa:
         if p in self.classes or p in self.metas or p in self.cf or p in self.obj or p in self.blocks.slots:
             self.classof(p)
             return
-        self.c.check(p, 1, 1)
+        try:
+            self.c.check(p, 1, 1)
+        except Unsupported as error:
+            raise Unsupported("Unmodeled Objective-C receiver " + hex(p)) from error
         self.mapped_arc[operation] += 1
         if len(self.mapped_arc["samples"]) < 16:
             self.mapped_arc["samples"].append({"operation": operation, "receiver": hex(p)})
