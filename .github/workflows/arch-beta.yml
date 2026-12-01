@@ -209,6 +209,24 @@ jobs:
           status=0
           python -uIB tests/firefox_gui.py > "$LOGDIR/firefox-test.log" 2>&1 || status=$?
           export FIREFOX_STATUS="$status"
+          # A diagnostic rerun, in a fresh journal and copy of the install.
+          cp -a /tmp/yunx-publisher-install /tmp/yunx-observed-install
+          cp evidence/arch/vector-control/yunx-100-sample.py /tmp/yunx-observed-install/share/yunx/runtime/frame_sample.py
+          python - <<'PYINSTRUMENT'
+          from pathlib import Path
+          p=Path('/tmp/yunx-observed-install/share/yunx/runtime/startup.py')
+          s=p.read_text()
+          line='            self.setup_tls(m)\n'
+          assert s.count(line)==1
+          p.write_text(s.replace(line,line+'            from frame_sample import attach as observe\n            observe(self,m)\n'))
+          PYINSTRUMENT
+          mkdir -m700 /tmp/yunx-publisher-work/diagrun /tmp/yunx-publisher-work/diaghome
+          (
+            export XDG_RUNTIME_DIR=/tmp/yunx-publisher-work/diagrun HOME=/tmp/yunx-publisher-work/diaghome YUNX_FRAME_TRACE="$LOGDIR/vector-trace.jsonl"
+            /tmp/yunx-observed-install/bin/yunxd > "$LOGDIR/diag-broker.log" 2>&1 & diagbroker=$!
+            trap 'kill "$diagbroker" 2>/dev/null || :' EXIT
+            timeout 180 /tmp/yunx-observed-install/bin/yunx --report "$LOGDIR/vector-runtime.json" "$YUNX_FIREFOX" > "$LOGDIR/vector-launch.log" 2>&1 || :
+          )
           python - <<'PYSUMMARY'
           import json, os, pathlib
           out=pathlib.Path(os.environ['LOGDIR'])
@@ -223,6 +241,11 @@ jobs:
                   d=json.loads(report.read_text())
                   n=d.get('native_execution',{})
                   print(json.dumps({'firefox_diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}}),file=f)
+              trace=out/'vector-trace.jsonl'
+              if trace.exists():
+                  rows=[json.loads(line) for line in trace.read_text().splitlines()]
+                  wanted={'inflate-call','inflate-return','compile-call','compile-return','init-return','crash-zeros-eax'}
+                  print(json.dumps({'instrumented_vector_control':[x for x in rows if x.get('stage') in wanted]}),file=f)
           PYSUMMARY
           exit "$status"
           SCRIPT
