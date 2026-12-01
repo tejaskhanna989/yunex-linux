@@ -15,6 +15,8 @@ jobs:
         compiler: [gcc, clang]
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install Arch build dependencies
         run: pacman -Syu --noconfirm --needed clang cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa
       - name: Build and test as an unprivileged user
@@ -60,7 +62,7 @@ jobs:
           if-no-files-found: warn
 
   summarize:
-    needs: [build, x11]
+    needs: [build, x11, publisher]
     if: always()
     runs-on: ubuntu-latest
     permissions:
@@ -84,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -101,6 +103,8 @@ jobs:
     container: archlinux:base-devel
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install fixture dependencies
         run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa vulkan-swrast vulkan-validation-layers xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
       - name: Build and run isolated fixture as unprivileged user
@@ -145,4 +149,78 @@ jobs:
         with:
           name: arch-x11-partial
           path: x11-logs/
+          if-no-files-found: warn
+
+  publisher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip unzip cairo pango tk mesa vulkan-swrast openssl-3 xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+      - name: Build and run original publisher inputs as unprivileged user
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/publisher-logs" /tmp/yunx-publisher-source /tmp/yunx-publisher-build /tmp/yunx-publisher-install /tmp/yunx-publisher-work
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-publisher-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-publisher-source /tmp/yunx-publisher-build /tmp/yunx-publisher-install /tmp/yunx-publisher-work "$GITHUB_WORKSPACE/publisher-logs"
+          export LOGDIR="$GITHUB_WORKSPACE/publisher-logs"
+          cat >/tmp/yunx-publishertest.sh <<'SCRIPT'
+          set -euo pipefail
+          cd /tmp/yunx-publisher-source
+          cmake -S . -B /tmp/yunx-publisher-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON > "$LOGDIR/build.txt" 2>&1
+          cmake --build /tmp/yunx-publisher-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1
+          cmake --install /tmp/yunx-publisher-build --prefix /tmp/yunx-publisher-install >> "$LOGDIR/build.txt" 2>&1
+          cd /tmp/yunx-publisher-work
+          fetch() { curl -fL --retry 2 --connect-timeout 30 --max-time 600 "$1" -o "$2"; echo "$3  $2" | sha256sum -c -; }
+          fetch https://www.bean-osx.com/releases/Bean-Install-3-1-1.zip bean.zip a6714c28d523809c871d900951fd8bb92beefdd4bd7905fa47dc8322bbae6240
+          fetch https://github.com/HexFiend/HexFiend/releases/download/v2.17.1/Hex_Fiend_2.17.1.dmg hex.dmg 4291a6a710e9752fac26db0db69d1548077d5895da6622931f8c83b032bc1529
+          fetch https://github.com/sveinbjornt/Sloth/releases/download/3.6/sloth-3.6.zip sloth.zip d3997c364c0b5f58e8676d336b78943cfcbc54e6c78cab348bd1580c29332da6
+          fetch https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg clipy.dmg 1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2
+          fetch https://github.com/HandBrake/HandBrake/releases/download/1.8.2/HandBrake-1.8.2.dmg handbrake.dmg a59dc16b6aa6ce5041672620b3eebe2e51bb3205e4bd0a562359cbf1323b2d84
+          fetch https://github.com/drawpile/Drawpile/releases/download/2.2.2/Drawpile-2.2.2-Qt5-x86_64.dmg drawpile.dmg 84cc8d151849934dfa59d70deb4a64e907cc7c7ece86783af093dd8be41d27b7
+          fetch 'https://archive.mozilla.org/pub/firefox/releases/161.0/mac/en-US/Firefox%20161.0.dmg' firefox.dmg 18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83
+          mkdir bean sloth
+          unzip -q bean.zip -d bean
+          unzip -q sloth.zip -d sloth
+          bean=$(find "$PWD/bean" -type d -name Bean.app -print -quit)
+          sloth=$(find "$PWD/sloth" -type d -name Sloth.app -print -quit)
+          test -n "$bean" && test -n "$sloth"
+          export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/yunx-publisher-install/bin YUNX_OUT="$LOGDIR" YUNX_FIREFOX="$PWD/firefox.dmg" DISPLAY=:95
+          mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
+          Xvfb :95 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
+          trap 'kill "$xv" "$wm" "$broker" 2>/dev/null || :' EXIT
+          for i in {1..100}; do xprop -root >/dev/null 2>&1 && break; sleep .05; done
+          openbox > "$LOGDIR/openbox.txt" 2>&1 & wm=$!
+          for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
+          "$YUNX_BIN/yunxd" > "$LOGDIR/broker.log" 2>&1 & broker=$!
+          cd /tmp/yunx-publisher-source
+          python -uIB tests/utility_x11.py "$bean" /tmp/yunx-publisher-work/hex.dmg "$sloth" /tmp/yunx-publisher-work/clipy.dmg /tmp/yunx-publisher-work/handbrake.dmg /tmp/yunx-publisher-work/drawpile.dmg > "$LOGDIR/utilities.log" 2>&1
+          status=0
+          python -uIB tests/firefox_gui.py > "$LOGDIR/firefox-test.log" 2>&1 || status=$?
+          export FIREFOX_STATUS="$status"
+          python - <<'PYSUMMARY'
+          import json, os, pathlib
+          out=pathlib.Path(os.environ['LOGDIR'])
+          names=['Bean 3.1.1','Hex Fiend 2.17.1','Sloth 3.6','Clipy 1.4.2','HandBrake 1.8.2','Drawpile 2.2.2']
+          with (out/'publisher-summary.txt').open('w') as f:
+              for name, r in zip(names,json.loads((out/'utilities.json').read_text())):
+                  print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','new_journal_rows','runtime_stop','observation_error','timed_out','observed_owned_clients')}}),file=f)
+              r=json.loads((out/'tier2.json').read_text())
+              print(json.dumps({'application':'Firefox 161.0','suite_exit':int(os.environ['FIREFOX_STATUS']),**{k:r.get(k) for k in ('passed','launcher_exit','new_journal_rows','runtime_stop','failure','renderer_ipc_verified','html_rendered','link_navigated','observed_owned_clients')}}),file=f)
+          PYSUMMARY
+          exit "$status"
+          SCRIPT
+          runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-publishertest.sh > "$LOGDIR/publisher-run.txt" 2>&1
+      - name: Upload publisher reports and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-publisher-partial
+          path: publisher-logs/
           if-no-files-found: warn
