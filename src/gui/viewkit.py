@@ -163,10 +163,21 @@ class Views:
                 self.o.o__objc_release(note)
 
     def finish(self, p, *_):
-        if not self.o.obj[p].get("launched"):
+        d = self.o.obj[p]
+        if d.get("launch_state") or d.get("launched"):
+            return
+        # Notifications can invoke guest code which calls finishLaunching again.
+        # Set the guard before dispatch so neither notification is duplicated.
+        d["launch_state"] = "will"
+        try:
             self.notify(p, "applicationWillFinishLaunching:")
-            self.o.obj[p]["launched"] = True
+            d["launched"] = True
+            d["launch_state"] = "did"
             self.notify(p, "applicationDidFinishLaunching:")
+        except BaseException:
+            d["launch_state"] = "failed"
+            raise
+        d["launch_state"] = "finished"
 
     def main(self, *_):
         cls = self.o.names.get(self.g.b.info.get("NSPrincipalClass", "NSApplication"))

@@ -556,6 +556,8 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
             mutex_contract()
             from ownership_contract import check as ownership_contract
             ownership_contract()
+            from launch_contract import check as launch_contract
+            launch_contract()
             import importlib.util
             from archive_graph import parse, ArchiveError
 
