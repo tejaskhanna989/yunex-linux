@@ -33,8 +33,10 @@ jobs:
             { cat /etc/arch-release; uname -a; id; pacman -Q; "$CC" --version; "$CXX" --version; } > "$LOGDIR/environment.txt" 2>&1
             # Acquire original test media and regenerate the historical LZFSE
             # repack in runner scratch only, checking both published hashes.
+            # Edenwaith currently serves an incomplete TLS chain; the pinned
+            # SHA-256, not TLS identity, authenticates these public bytes.
             {
-              curl -fL --retry 2 --connect-timeout 20 https://www.edenwaith.com/downloads/edenmath.dmg -o /tmp/yunx-source/examples/EdenMath-1.2.2.dmg &&
+              curl -fkL --retry 2 --connect-timeout 20 https://www.edenwaith.com/downloads/edenmath.dmg -o /tmp/yunx-source/examples/EdenMath-1.2.2.dmg &&
               echo "d171214b7b8d8e07cc855cb78b094064bd440d826243170afac3c11b89a6cf7a  /tmp/yunx-source/examples/EdenMath-1.2.2.dmg" | sha256sum -c - &&
               curl -fL --retry 2 --connect-timeout 20 https://codeload.github.com/lzfse/lzfse/tar.gz/refs/tags/lzfse-1.0 -o /tmp/yunx-lzfse.tar.gz &&
               echo "cf85f373f09e9177c0b21dbfbb427efaedc02d035d2aade65eb58a3cbf9ad267  /tmp/yunx-lzfse.tar.gz" | sha256sum -c - &&
@@ -100,7 +102,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install fixture dependencies
-        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+        run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
       - name: Build and run isolated fixture as unprivileged user
         shell: bash
         run: |
@@ -124,6 +126,11 @@ jobs:
           "$YUNX_BIN/yunxd" > "$LOGDIR/broker.txt" 2>&1 & broker=$!
           cd /tmp/yunx-x11-source
           python -uIB tests/paper_x11.py
+          cp -a tests/Surface-source /tmp/yunx-resize-source
+          sed -i 's/styleMask:3 backing/styleMask:11 backing/' /tmp/yunx-resize-source/Main.m
+          grep -q 'styleMask:11 backing' /tmp/yunx-resize-source/Main.m
+          python /tmp/yunx-resize-source/build.py /tmp/yunx-resize.app >> "$LOGDIR/build.txt" 2>&1
+          export YUNX_RESIZE_APP=/tmp/yunx-resize.app
           python -uIB tests/resize_x11.py
           SCRIPT
           runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-fixture.sh > "$LOGDIR/x11.txt" 2>&1
