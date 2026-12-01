@@ -31,6 +31,18 @@ jobs:
           runuser -u yunxtest --preserve-environment -- bash -c '
             set -uo pipefail
             { cat /etc/arch-release; uname -a; id; pacman -Q; "$CC" --version; "$CXX" --version; } > "$LOGDIR/environment.txt" 2>&1
+            # Acquire original test media and regenerate the historical LZFSE
+            # repack in runner scratch only, checking both published hashes.
+            {
+              curl -fL --retry 2 --connect-timeout 20 https://www.edenwaith.com/downloads/edenmath.dmg -o /tmp/yunx-source/examples/EdenMath-1.2.2.dmg &&
+              echo "d171214b7b8d8e07cc855cb78b094064bd440d826243170afac3c11b89a6cf7a  /tmp/yunx-source/examples/EdenMath-1.2.2.dmg" | sha256sum -c - &&
+              curl -fL --retry 2 --connect-timeout 20 https://codeload.github.com/lzfse/lzfse/tar.gz/refs/tags/lzfse-1.0 -o /tmp/yunx-lzfse.tar.gz &&
+              echo "cf85f373f09e9177c0b21dbfbb427efaedc02d035d2aade65eb58a3cbf9ad267  /tmp/yunx-lzfse.tar.gz" | sha256sum -c - &&
+              mkdir -p /tmp/yunx-lzfse && tar -xzf /tmp/yunx-lzfse.tar.gz -C /tmp/yunx-lzfse --strip-components=1 &&
+              make -C /tmp/yunx-lzfse &&
+              python /tmp/yunx-source/tests/media/repack.py lzfse /tmp/yunx-source/tests/media/EdenMath-lzfse.dmg /tmp/yunx-lzfse/build/bin/lzfse &&
+              echo "f499d618c57b38086ce576acdfdaf54ee29d757f0d5cb3fd4e44d03143905aa2  /tmp/yunx-source/tests/media/EdenMath-lzfse.dmg" | sha256sum -c -
+            } > "$LOGDIR/media-input.txt" 2>&1 || { echo "Exact media acquisition failed" >> "$LOGDIR/media-input.txt"; rm -f /tmp/yunx-source/tests/media/EdenMath-lzfse.dmg; }
             cmake -S /tmp/yunx-source -B /tmp/yunx-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON -DCMAKE_C_COMPILER="$CC" -DCMAKE_CXX_COMPILER="$CXX" > "$LOGDIR/build.txt" 2>&1 || exit 1
             cmake --build /tmp/yunx-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1 || exit 1
             cmake --install /tmp/yunx-build --prefix /tmp/yunx-install >> "$LOGDIR/build.txt" 2>&1 || exit 1
@@ -70,7 +82,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
