@@ -370,6 +370,18 @@ class CFServices:
     def api_CFArrayGetValueAtIndex(self, p, i, *_):
         return self.array_at(p, i, "CFArray index misses")
 
+    def api_CFStringCreateWithBytes(self, alloc, buf, n, encoding, external, *_):
+        self.alloc(alloc)
+        codecs = {0x600: "ascii", 0x08000100: "utf-8", 0x1c000100: "utf-32-le"}
+        need(encoding in codecs and not external and n <= 1 << 20,
+             "Unsupported CF string byte conversion")
+        if n and not buf:
+            return 0
+        try:
+            return self.o.string((self.c.rd(buf, n) if n else b"").decode(codecs[encoding], "strict"))
+        except UnicodeDecodeError:
+            return 0
+
     def api_CFStringCreateWithCharacters(self, alloc, buf, n, *_):
         self.alloc(alloc)
         need(n <= 1 << 17, "CFString character limit")

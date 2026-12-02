@@ -975,6 +975,11 @@ class ABI:
             self.c.wr(q, raw)
         return q
 
+    def sys__strstr(self, haystack, needle, *_):
+        h, n = self.cbytes(haystack), self.cbytes(needle)
+        i = h.find(n)
+        return haystack + i if i >= 0 else 0
+
     def sys__strpbrk(self, s, setp, *_):
         chars = set(self.cbytes(setp))
         return next((s + i for i, b in enumerate(self.cbytes(s)) if b in chars), 0)
@@ -2219,6 +2224,15 @@ class ABI:
     def sys__wcslen(self, p, *_):
         return len(self.wide_cbytes(p)) // 4
 
+    def sys__wmemchr(self, p, ch, count, *_):
+        need(count <= 1 << 19, "Wide memory search budget")
+        raw = self.c.rd(p, count * 4) if count else b""
+        target = (ch & 0xffffffff).to_bytes(4, "little")
+        for i in range(0, len(raw), 4):
+            if raw[i:i+4] == target:
+                return p + i
+        return 0
+
     def sys__wcsncpy(self, dst, src, count, *_):
         need(count <= 1 << 19, "Wide C string budget")
         if count:
@@ -2266,6 +2280,13 @@ class ABI:
     def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_(self, p, src, *_):
         q, count, _, _ = self.wide_data(src)
         return self.wide_assign(p, self.c.rd(q, count * 4))
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5eraseEmm(self, p, pos, count, *_):
+        q, length, _, _ = self.wide_data(p)
+        need(pos <= length, "Wide string erase position")
+        count = min(count, length - pos)
+        raw = self.c.rd(q, length * 4)
+        return self.wide_assign(p, raw[:pos * 4] + raw[(pos + count) * 4:])
 
     def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw(self, p, src, *_):
         return self.wide_assign(p, self.wide_cbytes(src))

@@ -3,12 +3,14 @@ typedef unsigned long U;
 extern void *NSPDFPboardType, *NSURLPboardType, *NSInkTextPboardType;
 extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
-extern char *strdup(const char *);
+extern char *strdup(const char *), *strstr(const char *,const char *);
 extern int test_rtti(int);
 extern void *dynamic_cast_abi(void *,void *,void *,long) __asm__("___dynamic_cast");
 extern void bzero(void *,U);
 extern U wcslen(const unsigned *);
-extern unsigned *wcsncpy(unsigned *,const unsigned *,U);
+extern unsigned *wcsncpy(unsigned *,const unsigned *,U), *wmemchr(const unsigned *,unsigned,U);
+extern void *werase(void *,U,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5eraseEmm");
+extern void *CFStringCreateWithBytes(void *,const unsigned char *,long,unsigned,unsigned char);
 extern void *wassignz(void *,const unsigned *) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw");
 extern void *wappend(void *,const unsigned *,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwm");
 extern void wreserve(void *,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEm");
@@ -115,6 +117,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='y') { U s[3]={0}; werase(s,1,1); return 108; }
   if (argc>1 && argv[1][0]=='q') { for (int i=0;i<4097;i++) __cxa_atexit(finalizer,0,0); return 103; }
   if (argc>1 && argv[1][0]=='h') { U a[2]={0},b[2]={0},vt[3]={0,(U)a,0},obj=(U)(vt+2); dynamic_cast_abi(&obj,a,b,0); return 101; }
   if (argc>1 && argv[1][0]=='z') { bzero((void *)0,4); return 99; }
@@ -205,10 +208,17 @@ int main(int argc, char **argv) {
   if (wcopy(wide_b,wide_b)!=wide_b || wide_b[1]!=8) return 84;
   free((void *)wide_a[2]); free((void *)wide_b[2]);
   unsigned wz[]={65,66,0}, padded[]={9,9,9,9};
-  if (wcslen(wz)!=2 || wcsncpy(padded,wz,4)!=padded || padded[0]!=65 || padded[1]!=66 || padded[2] || padded[3]) return 105;
+  if (wcslen(wz)!=2 || wcsncpy(padded,wz,4)!=padded || padded[0]!=65 || padded[1]!=66 || padded[2] || padded[3] || wmemchr(wz,66,2)!=wz+1 || wmemchr(wz,67,2)) return 105;
+  if (strstr("abcd","bc")!=("abcd"+1) || strstr("abcd","zz")) return 109;
+  unsigned char utf[]={0x41,0xf0,0x9f,0x98,0x80};
+  void *frombytes=CFStringCreateWithBytes(0,utf,5,0x08000100,0);
+  if (!frombytes || CFStringGetLength(frombytes)!=3 || CFStringCreateWithBytes(0,utf+1,1,0x08000100,0)) return 110;
+  CFRelease(frombytes);
   U wide_c[3]={0}; wassignz(wide_c,wz); wreserve(wide_c,20);
   if (!(wide_c[0]&1) || wide_c[1]!=2) return 106;
   if (wappend(wide_c,wz,2)!=wide_c || wide_c[1]!=4 || wrfind(wide_c,65,~0UL)!=2 || wcompare(wide_c,wz)<=0) return 107;
+  werase(wide_c,1,2);
+  if (wide_c[1]!=2 || ((unsigned *)wide_c[2])[0]!=65 || ((unsigned *)wide_c[2])[1]!=66 || ((unsigned *)wide_c[2])[2]) return 111;
   free((void *)wide_c[2]);
   U detached=0;
   if (pthread_create(&detached,0,simple_thread,(void *)42)) return 62;
