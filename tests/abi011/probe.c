@@ -53,6 +53,7 @@ extern int sigsetjmp(void *,int) __attribute__((returns_twice));
 extern void siglongjmp(void *,int) __attribute__((noreturn));
 static U jumpbuf[20];
 static U pattern[2]={0x123456789abcdef0UL,0xfedcba9876543210UL}, vector_out[2];
+static void *simple_thread(void *x) { return x; }
 static void *crossjump(void *x) { _longjmp(jumpbuf, 2); }
 __attribute__((noinline)) static void dojump(int n) { _longjmp(jumpbuf,n); }
 struct timespec { long sec, nsec; };
@@ -81,7 +82,7 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
   U detached=0;
-  if (pthread_create(&detached,0,other,(void *)42)) return 62;
+  if (pthread_create(&detached,0,simple_thread,(void *)42)) return 62;
   thread_detach(&detached);
   if (detached) return 63;
   thread_destroy(&detached);
