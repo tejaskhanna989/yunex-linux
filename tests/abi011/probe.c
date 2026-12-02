@@ -46,7 +46,7 @@ static void *tls_child(void *value) {
   if (pthread_setspecific(*key,child_struct) || pthread_getspecific(*key)!=child_struct) return (void *)3;
   return value;
 }
-extern int chdir(const char *);
+extern int chdir(const char *), open(const char *,int,...);
 extern char *getcwd(char *,U);
 extern int execve(const char *,char *const *,char *const *);
 extern int *__error(void);
@@ -87,6 +87,7 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  if (open("",0)!=-1 || *__error()!=2 || open("",0x200,0600)!=-1 || *__error()!=2) return 71;
   char before[128],after[128];
   if (!getcwd(before,sizeof(before)) || chdir("")!=-1 || *__error()!=2 || !getcwd(after,sizeof(after))) return 67;
   for (U i=0;i<sizeof(before);i++) { if (before[i]!=after[i]) return 68; if (!before[i]) break; }

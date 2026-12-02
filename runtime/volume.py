@@ -324,7 +324,10 @@ class Volume:
         )
 
     def open(self, p, fl, mode, *_):
-        s = self.norm(p)
+        path = self.k.c.string(p)
+        if not path:
+            return self.k.fail(2)  # ENOENT for empty path, including O_CREAT
+        s = self.norm_string(path)
         k = self.k
         c = k.c
         if s == "/dev/null" or s.startswith(self.root + "/Contents/"):
