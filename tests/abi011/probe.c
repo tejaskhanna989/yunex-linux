@@ -38,6 +38,8 @@ static void *tls_child(void *value) {
   if (pthread_setspecific(*key,child_struct) || pthread_getspecific(*key)!=child_struct) return (void *)3;
   return value;
 }
+extern int execve(const char *,char *const *,char *const *);
+extern int *__error(void);
 extern int setjmp(void *) __attribute__((returns_twice));
 extern void longjmp(void *,int) __attribute__((noreturn));
 extern int sigprocmask(int,const void *,void *), pthread_sigmask(int,const void *,void *);
@@ -59,6 +61,16 @@ static void *other(void *x) {
   return x;
 }
 int main(int argc, char **argv) {
+  if (argc>1 && argv[1][0]=='e') {
+    char *badargs[]={"bad",0}, *env[]={"YX_TEST=abc",0};
+    if (execve("/etc/passwd",badargs,env)!=-1 || *__error()!=13) return 54;
+    char path[1024]; U i=0,last=0;
+    while (argv[0][i] && i<1000) { path[i]=argv[0][i]; if (path[i]=='/') last=i; i++; }
+    path[last+1]='N'; path[last+2]='e'; path[last+3]='x'; path[last+4]='t'; path[last+5]=0;
+    char *av[]={"custom-argv0","argument",0};
+    execve(path,av,env);
+    return 56;
+  }
   if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }

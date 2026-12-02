@@ -578,6 +578,8 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
             # Run an actual SDK-free Intel Darwin guest in the existing mode.
             abi_probe = d / "ABI011.app"
             sp.run([sys.executable, "-IB", src / "tests/abi011/build.py", abi_probe], check=True)
+            exec_report = launch(abi_probe, "e", expect=55)
+            assert exec_report["guest_execs"] == [{"from": "Contents/MacOS/Probe", "to": "Contents/MacOS/Next"}]
             abi_report = launch(abi_probe)
             assert abi_report["mapped_arc"]["retain"] == 1
             assert abi_report["mapped_arc"]["release"] == 1

@@ -7,6 +7,11 @@ from catalog import scan
 from ipc import End
 
 
+class GuestExec(Exception):
+    def __init__(self, executable, argv, env, sigmask):
+        self.executable, self.argv, self.env, self.sigmask = executable, argv, env, sigmask
+
+
 class Processes:
     def __init__(self, k):
         self.k = k
@@ -161,6 +166,39 @@ class Processes:
         from fork_guest import duplicate
 
         return duplicate(self)
+
+    def sys_execve(self, path, av, env, *_):
+        k, g, c = self.k, self.k.g, self.k.c
+        name = c.string(path)
+        root = g.vpath().removesuffix(g.exepath)
+        if not name.startswith(root + "Contents/"):
+            return k.fail(13)
+        # Initially support only a primary, single-threaded process with
+        # standard descriptors. Never execute arbitrary host paths, silently
+        # discard live guest state, or pretend that spawn is process replacement.
+        live = [t for t in k.threads.ts.values() if t.id != 1 and t.state not in ("returned", "joined")]
+        if (not getattr(g, "allow_gui", False) or k.threads.running.id != 1 or live
+                or k.fds != {0: "in", 1: "out", 2: "err"} or self.children
+                or k.exceptions.actions or k.code_hooks):
+            return k.fail(45)
+        try:
+            rel = g.files.local(name)
+            m = g.files.member(rel)
+        except FileNotFoundError:
+            return k.fail(2)
+        except Unsupported:
+            return k.fail(13)
+        try:
+            im = scan(m.read, m.n)["intel_slice"]
+        except ValueError:
+            return k.fail(8)
+        if not im or im["type"] != "MH_EXECUTE":
+            return k.fail(8)
+        args, envs = self.strings(av), self.strings(env)
+        pairs = [v.split("=", 1) for v in envs]
+        if not args or any(len(v) != 2 or not v[0] for v in pairs) or len({v[0] for v in pairs}) != len(pairs):
+            return k.fail(22)
+        raise GuestExec(rel, args, dict(pairs), k.threads.running.sigmask)
 
     def sys_posix_spawn(self, out, path, actions, attr, av, env):
         k = self.k

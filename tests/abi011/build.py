@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory() as tmp:
         p=tmp/(name+'.tbd')
         p.write_text("--- !tapi-tbd-v3\narchs: [ x86_64 ]\nplatform: macosx\ninstall-name: '"+path+"'\nexports:\n  - archs: [ x86_64 ]\n    symbols: [ "+', '.join("'"+v+"'" for v in symbols.split())+" ]\n...\n")
         return p
-    system=stub('system','_malloc _posix_memalign _calloc _realloc _free _malloc_size _logf _exp _fmod ___fpclassifyd __setjmp __longjmp _setjmp _longjmp _sigsetjmp _siglongjmp _sigprocmask _pthread_sigmask _pthread_mutex_init _pthread_mutex_lock _pthread_mutex_trylock _pthread_mutex_unlock _pthread_mutex_destroy _pthread_cond_init _pthread_cond_timedwait _pthread_cond_destroy _pthread_create _pthread_join _pthread_getspecific _pthread_setspecific dyld_stub_binder','/usr/lib/libSystem.B.dylib')
+    system=stub('system','_execve ___error _malloc _posix_memalign _calloc _realloc _free _malloc_size _logf _exp _fmod ___fpclassifyd __setjmp __longjmp _setjmp _longjmp _sigsetjmp _siglongjmp _sigprocmask _pthread_sigmask _pthread_mutex_init _pthread_mutex_lock _pthread_mutex_trylock _pthread_mutex_unlock _pthread_mutex_destroy _pthread_cond_init _pthread_cond_timedwait _pthread_cond_destroy _pthread_create _pthread_join _pthread_getspecific _pthread_setspecific dyld_stub_binder','/usr/lib/libSystem.B.dylib')
     zlib=stub('zlib','_crc32 _inflateInit_ _inflate _inflateEnd','/usr/lib/libz.1.dylib')
     appkit=stub('appkit','_NSPDFPboardType _NSURLPboardType _NSInkTextPboardType','/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit')
     cxx=stub('cxx','__ZNSt3__119__thread_local_dataEv __ZNSt3__115__thread_structC1Ev __ZNSt3__115__thread_structD1Ev','/usr/lib/libc++.1.dylib')
@@ -18,4 +18,8 @@ with tempfile.TemporaryDirectory() as tmp:
     if not cc or not ld: raise RuntimeError('Intel ABI probe requires clang and ld64.lld')
     subprocess.run([cc,'-target','x86_64-apple-macos12','-O1','-nostdinc','-ffreestanding','-fno-builtin','-fno-stack-protector','-c',src/'probe.c','-o',tmp/'probe.o'],check=True)
     subprocess.run([ld,'-arch','x86_64','-platform_version','macos','12','12','-no_uuid','-fixup_chains',tmp/'probe.o',system,objc,zlib,appkit,cxx,'-o',mac/'Probe'],check=True)
+    next_src=tmp/'next.c'
+    next_src.write_text('static int eq(const char *a,const char *b) { while (*a && *a==*b) { ++a; ++b; } return *a==*b; } int main(int argc,char **argv,char **env) { return argc==2 && eq(argv[0],"custom-argv0") && eq(argv[1],"argument") && env && env[0] && eq(env[0],"YX_TEST=abc") && !env[1] ? 55 : 57; }')
+    subprocess.run([cc,'-target','x86_64-apple-macos12','-O1','-nostdinc','-ffreestanding','-fno-stack-protector','-c',next_src,'-o',tmp/'next.o'],check=True)
+    subprocess.run([ld,'-arch','x86_64','-platform_version','macos','12','12','-no_uuid','-fixup_chains',tmp/'next.o',system,'-o',mac/'Next'],check=True)
 (app/'Contents/Info.plist').write_bytes(plistlib.dumps(dict(CFBundlePackageType='APPL',CFBundleExecutable='Probe',CFBundleIdentifier='org.yunx.abi011',LSMinimumSystemVersion='12.0')))

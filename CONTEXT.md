@@ -147,3 +147,6 @@ Heavy rerun [46911190558](https://github.com/tejaskhanna989/yunex-linux/actions/
 
 
 Implemented limited libc++ `__thread_local_data` as stable process-global guest key backed by existing pthread per-thread slots, `__thread_struct` constructors/destructors with owned storage, and thread-exit hosted cleanup via existing destructor iteration; Intel probe covers stable key, isolation, constructor/destructor and thread-exit ownership. This is not complete libc++ thread-exit notification/future semantics; remaining unimplemented APIs are not claimed. Pending Arch and OBS run.
+
+
+After libc++ TLS work, [OBS run 46915362282](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46915362282) passed the previous null read but stopped on destruction of a joinable std::thread; no window. Both compilers and X11 passed in 46915338569 while publisher was still running. Added bounded primary-process same-bundle guest `execve` image replacement (not host execution or spawn), preserving argv, environment, virtual pid and signal mask, rejecting unsupported live threads, extra descriptors or exception ports and capping replacements, plus Intel positive/negative guest probes. Pending validation; still does not model general exec or arbitrary process state.

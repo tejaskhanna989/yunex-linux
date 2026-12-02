@@ -176,9 +176,25 @@ def main():
             )
         else:
             r["profile"] = "multi-image graphics"
+            from processes import GuestExec
+            exe_name, arg0, env, sigmask = None, None, None, 0
+            execs = []
             g = Startup(b, raw=raw)
-            g.allow_gui = True
-            code = g.start(guest)
+            while True:
+                g.allow_gui = True
+                g.abi.threads.running.sigmask = sigmask
+                try:
+                    code = g.start(guest, env=env, arg0=arg0)
+                    break
+                except GuestExec as e:
+                    if len(execs) >= 8:
+                        raise Unsupported("Guest exec replacement limit")
+                    execs.append({"from": g.exepath, "to": e.executable})
+                    g.close()
+                    g = None
+                    exe_name, arg0, guest, env, sigmask = e.executable, e.argv[0], e.argv[1:], e.env, e.sigmask
+                    g = Startup(b, executable=exe_name)
+            r["guest_execs"] = execs
             r.update(g.report())
             r["guest_returncode"] = code
             if g.abi.output:
