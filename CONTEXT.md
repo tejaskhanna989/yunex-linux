@@ -72,3 +72,6 @@ Historical diagnostics identify Drawpile’s original deferred execute stop as `
 ### Drawpile follow-up
 
 Run [46846626166](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46846626166) passed 10/10 CTests under GCC and Clang and X11 fixtures; Drawpile progressed past the deferred `_longjmp` execute fault to `NSImage dimensions`. Run [46847609791](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46847609791) identified zero-sized image initialization following libpng CRC errors and an unimplemented libz `_crc32` fallback that returned zero. Added a bounded guest libz CRC32 implementation with Intel one-shot, incremental and NULL tests. Pending runner validation; PNG inflate, image handling, publisher UI, Firefox and HandBrake remain unproven.
+
+
+Run [46848371863](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46848371863) passed GCC/Clang 10/10 and X11 fixtures. Correct CRC advanced Drawpile past the image error, but it now exhausts the dispatch budget while deferred `_inflateInit2_` and `_inflate` return fake success. Added a bounded streaming guest zlib bridge backed by host zlib with copied buffers and no exposed host pointers, plus Intel streaming tests. The bridge rejects guest allocator callbacks; it is pending CI and publisher verification. Firefox and HandBrake remain blocked.

@@ -115,7 +115,14 @@ class ABI:
         from stdio_guest import Stdio
 
         self.stdio = Stdio(self, globalq)
-        self.functions["/usr/lib/libz.1.dylib", "_crc32"] = self.zlib_crc32
+        from zlib_guest import Inflate
+        self.zinflate = Inflate(c)
+        zlib_name = "/usr/lib/libz.1.dylib"
+        self.functions[zlib_name, "_crc32"] = self.zlib_crc32
+        self.functions[zlib_name, "_inflateInit2_"] = self.zinflate.init
+        self.functions[zlib_name, "_inflateInit_"] = self.zinflate.init_default
+        self.functions[zlib_name, "_inflate"] = self.zinflate.inflate
+        self.functions[zlib_name, "_inflateEnd"] = self.zinflate.end
         self.functions[SYS, "_fstat$INODE64"] = self.fstat
         for n in dir(self):
             if n.startswith("sys_"):

@@ -1,6 +1,10 @@
 /* SDK-free Intel Darwin guest: ARC pass-through and actual mutex ownership. */
 typedef unsigned long U;
 extern U crc32(U,const unsigned char *,unsigned int);
+struct zs { const unsigned char *next_in; unsigned avail_in; U total_in;
+  unsigned char *next_out; unsigned avail_out; U total_out;
+  void *msg,*state,*zalloc,*zfree,*opaque; int data_type; U adler,reserved; };
+extern int inflateInit_(struct zs *,const char *,int), inflate(struct zs *,int), inflateEnd(struct zs *);
 extern void *objc_retain(void *);
 extern void objc_release(void *);
 extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
@@ -36,6 +40,15 @@ int main(int argc, char **argv) {
   static const unsigned char crc_input[]="123456789";
   if (crc32(123,0,9)!=0 || crc32(0,crc_input,9)!=0xcbf43926UL) return 25;
   if (crc32(crc32(0,crc_input,4),crc_input+4,5)!=0xcbf43926UL) return 26;
+  static const unsigned char compressed[] = {120,156,51,52,50,54,49,53,51,183,176,4,0,9,30,1,222};
+  unsigned char decoded[10] = {0}; struct zs z = {0};
+  if (inflateInit_(&z,"1.2.13",sizeof(z))) return 27;
+  z.next_in=compressed; z.avail_in=sizeof(compressed); z.next_out=decoded; z.avail_out=4;
+  if (inflate(&z,0) || z.total_out!=4 || z.avail_out) return 28;
+  z.next_out=decoded+4; z.avail_out=6;
+  if (inflate(&z,0)!=1 || z.total_out!=9 || z.total_in!=sizeof(compressed)) return 29;
+  for (unsigned i=0; i<9; i++) if (decoded[i]!=crc_input[i]) return 30;
+  if (inflateEnd(&z) || z.state || inflateEnd(&z)!=-2) return 31;
   U opaque=0x123456789abcdef0UL;
   if (objc_retain(&opaque)!=&opaque) return 1;
   objc_release(&opaque);
