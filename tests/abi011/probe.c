@@ -5,6 +5,10 @@ extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
 extern char *strdup(const char *), *strstr(const char *,const char *);
 extern int test_rtti(int);
+extern int mach_port_allocate(unsigned,int,unsigned *), mach_port_extract_right(unsigned,unsigned,unsigned,unsigned *,unsigned *);
+extern int mach_port_deallocate(unsigned,unsigned), mach_port_mod_refs(unsigned,unsigned,int,int);
+extern int mach_port_request_notification(unsigned,unsigned,int,unsigned,unsigned,int,unsigned *);
+
 extern void stream_init(void *) __asm__("__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEEC2Ev");
 extern long stream_put(void *,const char *,long) __asm__("__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsputnEPKcl");
 extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi");
@@ -261,6 +265,13 @@ int main(int argc, char **argv) {
   if (cs[0]!=10 || cs[1]!='a' || cs[2]!='b' || cs[3]!='x' || cs[4]!='x' || cs[5]!='z' || cs[6]) return 135;
   cresize(cs,1,'q'); if (cs[0]!=2 || cs[1]!='a' || cs[2]) return 136;
 
+  unsigned port=0, extracted=0, right=0, notify=0, previous=99;
+  if (mach_port_allocate(1,1,&port) || mach_port_extract_right(1,port,20,&extracted,&right) || extracted!=port || right!=17) return 140;
+  extracted=99; right=99;
+  if (mach_port_extract_right(2,port,20,&extracted,&right)!=16 || extracted!=99 || right!=99) return 141;
+  if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
+  if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
+  if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
   U ios[20]={0}, vt[4]={0}, sentry[2]={0}, loc=0;
   vt[0]=0; ios[0]=(U)&vt[3]; ios_init(ios,(void *)1);
   if ((unsigned)ios[1]!=0x1002 || ios[2]!=6 || ios[4] || ios[5]!=1) return 126;

@@ -66,11 +66,42 @@ class Ports:
         self.stats["inserted"] += 1
         return 0
 
+    def api_mach_port_extract_right(self, task, name, disp, out, out_type, *_):
+        if task != 1:
+            return 16  # KERN_INVALID_TASK; no cross-task access
+        p = self.names.get(name)
+        if not p:
+            return 15  # KERN_INVALID_NAME
+        if disp == 20 and p.recv:  # MAKE_SEND
+            if p.send >= 65535:
+                return 19
+            p.make_send_count = (p.make_send_count + 1) & 0xffffffff
+            p.send += 1
+            kind = 17  # PORT_SEND
+        elif disp == 21 and p.recv:  # MAKE_SEND_ONCE
+            if p.once >= 65535:
+                return 19
+            p.once += 1
+            kind = 18  # PORT_SEND_ONCE
+        elif disp == 19 and p.send:  # COPY_SEND
+            if p.send >= 65535:
+                return 19
+            p.send += 1
+            kind = 17
+        else:
+            return 17  # unsupported or absent right
+        self.k.p32(out, name)
+        self.k.p32(out_type, kind)
+        self.stats["extracted"] += 1
+        return 0
+
     def api_mach_port_request_notification(self, task, name, msg, sync, notify, disp):
         p = self.names.get(name)
         dest = self.names.get(notify)
         if task != 1 or not p:
             return 15
+        if msg == 69:  # PORT_DESTROYED transfers the receive right; not yet modeled.
+            return 46  # KERN_NOT_SUPPORTED, never claim a notification was armed
         need(msg == 72 or msg == 70, "Unsupported port notification")
         need(
             disp == 21 and not sync and dest and dest.recv and not p.watch,
