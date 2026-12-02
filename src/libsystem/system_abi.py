@@ -1206,7 +1206,10 @@ class ABI:
 
     def finalize(self):
         self.tls_exit()
-        for _ in range(1024):
+        # Registrations are bounded at 4096, and handlers may register
+        # additional handlers while unwinding. A separate hard execution
+        # budget allows the full admitted set without unbounded recursion.
+        for _ in range(8192):
             if not self.dtor:
                 return
             f, arg, _ = self.dtor.pop()
