@@ -125,7 +125,7 @@ class Threads:
         if self.k.dispatch_handles.pending and not self.k.dispatch_handles.active:
             self.k.dispatch_handles.drain()
         for t in list(self.ts.values()):
-            if t.state == "ready" or (t.state == "parked" and t.wake()):
+            if t.state == "parked" and t.wake():
                 self.run(t)
 
     def create(self, out, attr, fn, arg, *_):
@@ -178,9 +178,7 @@ class Threads:
             sigmask=self.running.sigmask,
         )
         c.pq(out, h)
-        # POSIX does not require the child to run before pthread_create
-        # returns. Defer it to a cooperative scheduling point so a creator
-        # holding guest locks can make progress before the child contends.
+        self.run(t)
         return 0
 
     def join(self, h, out, *_):
