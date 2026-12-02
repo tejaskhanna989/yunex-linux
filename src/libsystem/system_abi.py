@@ -2185,30 +2185,68 @@ class ABI:
         signed_hint = (hint + (1 << 63)) % (1 << 64) - (1 << 63)
         if dynamic_type == dst_type and 0 <= signed_hint <= 1 << 20:
             return top if obj - top == signed_hint else 0
-        # Traverse only the Itanium single-public-base RTTI chain. Such bases
-        # are nonvirtual at offset zero; multiple/virtual hierarchies need a
-        # separate complete algorithm and are explicitly rejected.
-        need(offset == 0, "Unsupported C++ dynamic cast hierarchy: adjusted source")
-        current, seen = dynamic_type, set()
-        found_src = found_dst = False
-        for _ in range(64):
-            need(current and current not in seen, "Invalid C++ RTTI chain")
-            c.check(current, 16, 1)
-            seen.add(current)
-            found_src |= current == static_type
-            found_dst |= current == dst_type
-            if found_src and found_dst:
-                return top
-            vt = c.q(current)
-            pair = self.g.missing.by_addr.get((vt - 16) & ~65535)
+        # Build a bounded graph of actual Itanium RTTI subobjects. Distinct
+        # repeated bases remain distinct by address; virtual bases may converge.
+        root = (dynamic_type, top)
+        pending, edges = [root], {}
+        while pending:
+            node = pending.pop()
+            if node in edges:
+                continue
+            need(len(edges) < 256, "C++ RTTI hierarchy limit")
+            typ, addr = node
+            c.check(typ, 16, 1)
+            c.check(addr, 1, 1)
+            vt = c.q(typ)
+            pair = self.g.missing.by_addr.get(vt - 16)
             need(pair and pair[0] == CXX, "Unsupported C++ dynamic cast hierarchy: unknown RTTI vtable")
-            if pair[1] == "__ZTVN10__cxxabiv117__class_type_infoE":
-                need(found_src, "Unsupported C++ dynamic cast hierarchy: unknown source")
-                return 0
-            need(pair[1] == "__ZTVN10__cxxabiv120__si_class_type_infoE",
-                 "Unsupported C++ dynamic cast hierarchy: multiple or virtual inheritance")
-            current = c.q(current + 16)
-        raise Unsupported("C++ RTTI hierarchy depth limit")
+            kind = pair[1]
+            children = []
+            if kind == "__ZTVN10__cxxabiv120__si_class_type_infoE":
+                children.append(((c.q(typ + 16), addr), True))
+            elif kind == "__ZTVN10__cxxabiv121__vmi_class_type_infoE":
+                flags, count = struct.unpack("<II", c.rd(typ + 16, 8))
+                need(flags & ~3 == 0 and count <= 64, "Invalid C++ multiple-inheritance RTTI")
+                c.check(typ + 24, count * 16, 1)
+                for i in range(count):
+                    base = c.q(typ + 24 + 16 * i)
+                    bits = struct.unpack("<q", c.rd(typ + 32 + 16 * i, 8))[0]
+                    need((bits & 255) & ~3 == 0, "Unsupported C++ base flags")
+                    displacement = bits >> 8
+                    need(-1 << 20 <= displacement <= 1 << 20, "C++ base displacement limit")
+                    if bits & 1:
+                        table = c.q(addr)
+                        displacement = struct.unpack("<q", c.rd(table + displacement, 8))[0]
+                    target = addr + displacement
+                    need(top <= target <= top + (1 << 20), "C++ base address limit")
+                    children.append(((base, target), bool(bits & 2)))
+            else:
+                need(kind == "__ZTVN10__cxxabiv117__class_type_infoE",
+                     "Unsupported C++ dynamic cast hierarchy: unknown RTTI kind")
+            edges[node] = children
+            pending.extend(child for child, _ in children if child not in edges)
+        source = (static_type, obj)
+        need(source in edges, "Unsupported C++ dynamic cast hierarchy: unknown source")
+
+        def public_reachable(start):
+            todo, visited = [start], set()
+            while todo:
+                node = todo.pop()
+                if node in visited:
+                    continue
+                visited.add(node)
+                todo.extend(child for child, public in edges[node] if public)
+            return visited
+
+        candidates = [node for node in edges if node[0] == dst_type]
+        downcasts = {node[1] for node in candidates if source in public_reachable(node)}
+        if len(downcasts) == 1:
+            return next(iter(downcasts))
+        if len(downcasts) > 1:
+            return 0
+        reachable = public_reachable(root)
+        crosscasts = {node[1] for node in candidates if node in reachable}
+        return next(iter(crosscasts)) if source in reachable and len(crosscasts) == 1 else 0
 
     def wide_cbytes(self, p, limit=1 << 19, require=True):
         need(limit <= 1 << 19 and (p or not limit), "Wide C string budget")
