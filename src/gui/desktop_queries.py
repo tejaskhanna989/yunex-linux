@@ -30,6 +30,7 @@ def attach(v, reg):
     display = Display(o.c, lambda: bool(main()), lambda: sz or (0, 0))
     v.g.abi.functions[CG, "_CGMainDisplayID"] = display.main
     v.g.abi.functions[CG, "_CGDisplayIsMain"] = display.is_main
+    v.g.abi.functions[CG, "_CGDisplayIsOnline"] = display.is_main
     v.g.abi.functions[CG, "_CGDisplayBounds"] = display.bounds
     v.g.abi.functions[CG, "_CGGetOnlineDisplayList"] = display.online
     v.g.abi.functions[CG, "_CGGetActiveDisplayList"] = display.online
