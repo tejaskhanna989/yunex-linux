@@ -10,14 +10,17 @@ def attach(v, reg):
     vol = v.g.abi.vol
     screen = 0
     sz = None
+    device = 0
 
     def main(*_):
-        nonlocal screen, sz
+        nonlocal screen, sz, device
         if not screen and getattr(v.g, "allow_gui", False):
             wh = (C.c_int * 2)()
             if gui.yx_screen_size(wh):
                 sz = tuple(wh)
                 screen = o.create(o.names["NSScreen"], immortal=True)
+                number = o.create(o.names["NSNumber"], value=1, immortal=True)
+                device = o.create(o.names["NSDictionary"], values={"NSScreenNumber": number}, immortal=True)
         return screen
 
     # Expose the selected X11 screen as one process-local CG display. Do not
@@ -42,6 +45,7 @@ def attach(v, reg):
         False,
         backingScaleFactor=lambda *_: o.c.fpret(1.0),
         localizedName=lambda *_: o.string("X11 screen"),
+        deviceDescription=lambda *_: device,
     )
     for sel in ("frame", "visibleFrame"):
         o.struct_results["NSScreen", False, sel] = lambda *_: struct.pack(

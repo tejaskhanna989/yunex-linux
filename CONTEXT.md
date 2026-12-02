@@ -87,3 +87,6 @@ Run [46851042241](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46852663800](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46852663800) showed Drawpile called deferred `_CGGetOnlineDisplayList` and `_CGMainDisplayID`, both returning zero without writing a display list; it then dereferenced a null QScreen. Added a general selected-X11-screen CoreGraphics online/active list and main display ID with a no-display path and host contract tests; also implemented additional observed typed floating math calls. This diagnosis is a lead, not a publisher pass; CI and genuine interactive testing remain mandatory.
+
+
+Run [46853713383](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46853713383) passed 10/10 CTests with both compilers and X11 fixtures. Drawpile still faults in `QScreen::virtualSiblings`; unlike the prior run it now queries `NSScreen screens`, guest `qt_displayId`, and `deviceDescription`. Added an NSScreen device description with a consistent virtual display number and NSNumber unsigned accessors; CI and publisher testing pending. No screen has yet been observed for Drawpile.

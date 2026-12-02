@@ -305,7 +305,11 @@ class Foundation:
                 enumerate_objects
             )
         add(
-            "NSNumber", False, {"boolValue": lambda p, *_: int(bool(o.obj[p]["value"]))}
+            "NSNumber", False, {
+                "boolValue": lambda p, *_: int(bool(o.obj[p]["value"])),
+                "unsignedIntValue": lambda p, *_: int(o.obj[p]["value"]) & 0xffffffff,
+                "unsignedIntegerValue": lambda p, *_: int(o.obj[p]["value"]) & ((1 << 64) - 1),
+            }
         )
         add(
             "NSDictionary",
