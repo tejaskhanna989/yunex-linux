@@ -108,3 +108,6 @@ Run [46862756156](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46865309959](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46865309959) identified Drawpile calling `contentView` on an uninitialized NSWindow. Qt Cocoa source uses the standard five-argument `initWithContentRect:styleMask:backing:defer:screen:` superclass initializer, which had fallen back without initializing; registered it through the existing window initializer and added an SDK-free Intel guest probe. This is pending CI and does not establish a mapped publisher window.
+
+
+Run [46866406438](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46866406438) passed 10/10 CTests on both compilers and the X11 fixture suite. Drawpile advanced to a real mapped PID-owned `Untitled` guest window after 61.8 seconds, then exited 69 on a libqcocoa read fault at `0x234031ee7` (address `0x20461d00b`); the observation does not establish successful interaction. Added bounded selective recent ABI and XMM/VM diagnostics for the next run. HandBrake still hits the dispatch limit; Firefox still crashes and requests denied RX promotion. All publisher, interaction and release gates remain open.

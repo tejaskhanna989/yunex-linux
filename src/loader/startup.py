@@ -476,6 +476,12 @@ class Startup:
             self.badmem["registers"] = [hex(self.c.r(i)) for i in range(16)]
             recent = self.trace.by_thread.get(self.trace.tid(), ())
             self.badmem["recent_abi"] = [self.trace.describe(row) for row in list(recent)[-8:]]
+            # Preserve the latest non-allocation ABI transitions as well: a
+            # burst of frees can otherwise hide the preceding geometry query.
+            ignore = ("_malloc", "_free", "__ZdlPv", "__Znam", "__Znwm", "__tlv_bootstrap")
+            useful = [row for row in recent if not row[1].endswith(ignore)]
+            self.badmem["recent_nontrivial_abi"] = [self.trace.describe(row) for row in useful[-8:]]
+            self.badmem["xmm_low64"] = [hex(self.c.r(18+i) & ((1 << 64)-1)) for i in range(4)]
         except (ValueError, OSError):
             pass
         return False

@@ -185,7 +185,7 @@ class Trace:
         tid, r = token
         r[-1] = ret
         self.active[tid].pop()
-        self.by_thread.setdefault(tid, collections.deque(maxlen=20)).append(r)
+        self.by_thread.setdefault(tid, collections.deque(maxlen=128)).append(r)
 
     def locate(self, a):
         g = self.g
