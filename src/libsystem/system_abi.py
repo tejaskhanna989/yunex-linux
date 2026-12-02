@@ -198,12 +198,12 @@ class ABI:
                 return JUMP
             rv = (0 if ret is None else ret) & MASK
             self.c.w(AX, rv)
-        except Exception as e:
-            # Preserve the original exception while identifying unexpected
-            # hosted failures as well as explicit compatibility rejections.
+        except (Unsupported, KeyError) as e:
+            # Preserve the exception; do not intercept nonlocal transfers or
+            # scheduler control-flow exceptions as compatibility failures.
             if not hasattr(e, "yx_site"):
                 e.yx_site = True
-                trace.reject(token, str(e) if isinstance(e, Unsupported) else type(e).__name__ + ": " + str(e))
+                trace.reject(token, str(e) if isinstance(e, Unsupported) else "KeyError: " + str(e))
             raise
         finally:
             if lockop and isinstance(rv, int):
