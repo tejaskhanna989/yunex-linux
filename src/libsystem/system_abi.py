@@ -123,6 +123,8 @@ class ABI:
         self.functions[zlib_name, "_inflateInit_"] = self.zinflate.init_default
         self.functions[zlib_name, "_inflate"] = self.zinflate.inflate
         self.functions[zlib_name, "_inflateEnd"] = self.zinflate.end
+        for name, single, arity in (("logf", True, 1), ("exp", False, 1), ("fmod", False, 2)):
+            self.functions[SYS, "_" + name] = self.float_math(name, single, arity)
         self.functions[SYS, "_fstat$INODE64"] = self.fstat
         for n in dir(self):
             if n.startswith("sys_"):
@@ -301,6 +303,33 @@ class ABI:
 
     def sys__pthread_sigmask(self, how, new, old, *_):
         return self.change_sigmask(how, new, old)
+
+    def float_math(self, name, single, arity):
+        import ctypes
+        from cpu import X0
+        lib = ctypes.CDLL("libm.so.6", use_errno=True)
+        fn = getattr(lib, name)
+        typ = ctypes.c_float if single else ctypes.c_double
+        fn.argtypes, fn.restype = [typ] * arity, typ
+        fmt = "f" if single else "d"
+        width = 4 if single else 8
+        def invoke(*_):
+            values = [struct.unpack("<" + fmt, self.c.r(X0 + i).to_bytes(16, "little")[:width])[0]
+                      for i in range(arity)]
+            ctypes.set_errno(0)
+            result = fn(*values)
+            error = ctypes.get_errno()
+            if error in (33, 34):
+                self.p32(self.err, error)
+            self.c.w(X0, int.from_bytes(struct.pack("<" + fmt, result), "little"))
+            return 0
+        return invoke
+
+    def sys___fpclassifyd(self, *_):
+        from cpu import X0
+        bits = self.c.r(X0) & ((1 << 64) - 1)
+        exp, fraction = (bits >> 52) & 0x7ff, bits & ((1 << 52) - 1)
+        return (1 if fraction else 2) if exp == 0x7ff else (5 if fraction else 3) if exp == 0 else 4
 
     def zlib_crc32(self, crc, buf, length, *_):
         import zlib

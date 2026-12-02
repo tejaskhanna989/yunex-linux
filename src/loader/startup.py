@@ -471,6 +471,11 @@ class Startup:
             raw = peek(self.c, self.c.r(SP), 8)
             if len(raw) == 8:
                 self.badmem["stack_word"] = hex(int.from_bytes(raw, "little"))
+            self.badmem["pc_location"] = self.trace.locate(self.c.r(IP))
+            self.badmem["instruction_prefix"] = peek(self.c, self.c.r(IP), 16).hex()
+            self.badmem["registers"] = [hex(self.c.r(i)) for i in range(16)]
+            recent = self.trace.by_thread.get(self.trace.tid(), ())
+            self.badmem["recent_abi"] = [self.trace.describe(row) for row in list(recent)[-8:]]
         except (ValueError, OSError):
             pass
         return False

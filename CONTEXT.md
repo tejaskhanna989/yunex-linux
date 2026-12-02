@@ -78,3 +78,6 @@ Run [46848371863](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46849222298](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46849222298) passed GCC/Clang 10/10 and X11 fixture tests with the zlib streaming Intel probe. Original Drawpile moved beyond the zlib loop but next requested an empty NSImage; it still exited 69. Added valid zero-sized representation-free NSImage initialization with no invented pixels and a negative-size contract, pending CI. Genuine Drawpile UI and other publisher gates remain unresolved.
+
+
+Run [46850193427](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46850193427) passed 10/10 on GCC and Clang and X11 fixture tests; Drawpile advanced to guest read fault at 0x8 (QtGui +0x7a714) with 99 new journal rows. Deferred float math calls `_logf`, `_exp`, `_fmod`, and `___fpclassifyd` were among newly observed unimplemented symbols. Added typed floating-point math bridges and bit-exact Darwin classification with Intel guest tests, and bounded fault PC/register/recent-ABI diagnostics, pending CI; this is not proof that those calls caused the fault. Firefox, HandBrake, publisher UI and exact artifact replay remain blocked.

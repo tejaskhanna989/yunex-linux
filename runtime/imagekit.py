@@ -138,7 +138,7 @@ class ImageKit:
             except FileNotFoundError:
                 data = None
             self.iconobj = (
-                self.o.create(cl, png=data, width=sizes(data), immortal=True)
+                self.o.create(cl, png=data, width=sizes(data), image_size=(float(sizes(data)), float(sizes(data))), immortal=True)
                 if data
                 else 0
             )

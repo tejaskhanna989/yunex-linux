@@ -1,6 +1,9 @@
 /* SDK-free Intel Darwin guest: ARC pass-through and actual mutex ownership. */
 typedef unsigned long U;
 extern U crc32(U,const unsigned char *,unsigned int);
+extern float logf(float);
+extern double exp(double), fmod(double,double);
+extern int __fpclassifyd(double);
 struct zs { const unsigned char *next_in; unsigned avail_in; U total_in;
   unsigned char *next_out; unsigned avail_out; U total_out;
   void *msg,*state,*zalloc,*zfree,*opaque; int data_type; U adler,reserved; };
@@ -49,6 +52,9 @@ int main(int argc, char **argv) {
   if (inflate(&z,0)!=1 || z.total_out!=9 || z.total_in!=sizeof(compressed)) return 29;
   for (unsigned i=0; i<9; i++) if (decoded[i]!=crc_input[i]) return 30;
   if (inflateEnd(&z) || z.state || inflateEnd(&z)!=-2) return 31;
+  union { U bits; double d; } nan = { .bits=0x7ff8000000000001UL }, tiny = { .bits=1 };
+  if (logf(1.0f)!=0.0f || exp(0.0)!=1.0 || fmod(5.5,2.0)!=1.5) return 32;
+  if (__fpclassifyd(nan.d)!=1 || __fpclassifyd(0.0)!=3 || __fpclassifyd(1.0)!=4 || __fpclassifyd(tiny.d)!=5) return 33;
   U opaque=0x123456789abcdef0UL;
   if (objc_retain(&opaque)!=&opaque) return 1;
   objc_release(&opaque);
