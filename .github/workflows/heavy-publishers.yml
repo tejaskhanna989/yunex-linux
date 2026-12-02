@@ -40,6 +40,10 @@ jobs:
           7z l -slt -tDmg obs.dmg > "$LOGDIR/obs-dmg-layout.txt" || :
           7z l -slt audacity.dmg > "$LOGDIR/audacity-layout.txt" || :
           grep -i -B 3 -A 12 'libz\.1\.dylib' "$LOGDIR/audacity-layout.txt" > "$LOGDIR/audacity-libz.txt" || :
+          printf '\nLink target bytes: ' >> "$LOGDIR/audacity-libz.txt"
+          7z x -so -sns- audacity.dmg 'Audacity/Audacity.app/Contents/Frameworks/libz.1.dylib' >> "$LOGDIR/audacity-libz.txt" 2>/dev/null || :
+          printf '\nOther libz entries:\n' >> "$LOGDIR/audacity-libz.txt"
+          grep -i -A 7 '^Path = .*libz' "$LOGDIR/audacity-layout.txt" >> "$LOGDIR/audacity-libz.txt" || :
           export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/yunx-heavy-install/bin YUNX_OUT="$LOGDIR" DISPLAY=:97
           mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
           Xvfb :97 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!

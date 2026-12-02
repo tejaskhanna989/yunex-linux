@@ -174,3 +174,6 @@ Run [46916904117](https://github.com/tejaskhanna989/yunex-linux/actions/runs/469
 
 
 [Heavy run 46921803997](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46921803997) identified Audacity binding `_zlibVersion` to unresolved `@loader_path/libz.1.dylib`, not canonical libz. Inspecting the actual DMG library entry before choosing any safe binding fix. OBS had exited with code 1 before its destructors; its cleanup called deferred std::thread::detach (fake no-op), then hit the correct joinable destructor guard. Implemented real std::thread detach using pthread detach and clearing the handle only on success, preserving the termination guard and testing a positive and invalid case; exposed bounded guest output to identify why OBS initially exits. Pending Arch and heavy-app runs.
+
+
+[Heavy run 46922273906](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46922273906) shows real std::thread detach fixes OBS exit-handler failure: OBS actually exits 1 because Qt rejects the 10.15.7 compatibility profile and requires macOS 12; no window, no support claim. Audacity DMG lists `Contents/Frameworks/libz.1.dylib` as a symbolic link, excluded by safe staging; inspecting its target and related entries before considering confined link handling, never following archive-controlled host symlinks. Associated run 46922313379 passed GCC/Clang and X11.
