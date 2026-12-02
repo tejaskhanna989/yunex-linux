@@ -176,6 +176,7 @@ for i, name in enumerate(sys.argv[1:], 1):
         ],
         memory_stop=r.get("memory_stop"),
         guest_exit=r.get("guest_returncode"),
+        guest_output=(r.get("guest_output") or "")[-4000:],
         elapsed=round(time.monotonic() - started, 3),
     )
     results.append(result)

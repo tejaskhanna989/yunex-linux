@@ -171,3 +171,6 @@ Run [46916904117](https://github.com/tejaskhanna989/yunex-linux/actions/runs/469
 
 
 [Heavy run 46921220403](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46921220403) passed GCC/Clang and X11 in associated Arch run while publisher still running, but Audacity still calls strchr(NULL) at the same wx constructor despite implementing `_zlibVersion` in canonical libz. Actual import namespace/binding needs inspection; added bounded prior ABI transitions to rejection reports and included the per-app missing-symbol journal in focused Actions check to identify it, rather than assuming the root cause or accepting NULL strings. OBS unchanged.
+
+
+[Heavy run 46921803997](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46921803997) identified Audacity binding `_zlibVersion` to unresolved `@loader_path/libz.1.dylib`, not canonical libz. Inspecting the actual DMG library entry before choosing any safe binding fix. OBS had exited with code 1 before its destructors; its cleanup called deferred std::thread::detach (fake no-op), then hit the correct joinable destructor guard. Implemented real std::thread detach using pthread detach and clearing the handle only on success, preserving the termination guard and testing a positive and invalid case; exposed bounded guest output to identify why OBS initially exits. Pending Arch and heavy-app runs.

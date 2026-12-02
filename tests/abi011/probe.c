@@ -24,6 +24,8 @@ extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_mutex_destroy(void *), pthread_create(U *,void *,void *(*)(void *),void *),
            pthread_join(U,void **), pthread_cond_init(void *,void *),
            pthread_cond_destroy(void *), pthread_cond_timedwait(void *,void *,const void *);
+extern void thread_detach(U *) __asm__("__ZNSt3__16thread6detachEv");
+extern void thread_destroy(U *) __asm__("__ZNSt3__16threadD1Ev");
 extern U wfind(const void *,unsigned,U) __asm__("__ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEwm");
 extern U *thread_local_data(void) __asm__("__ZNSt3__119__thread_local_dataEv");
 extern void thread_struct_init(void *) __asm__("__ZNSt3__115__thread_structC1Ev");
@@ -73,10 +75,16 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='t') { U empty=0; thread_detach(&empty); return 92; }
   if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  U detached=0;
+  if (pthread_create(&detached,0,other,(void *)42)) return 62;
+  thread_detach(&detached);
+  if (detached) return 63;
+  thread_destroy(&detached);
   struct wide_short { unsigned char size,pad[3]; unsigned data[5]; } ws={6,{0}, {65,66,65,0,0}};
   if (wfind(&ws,65,0)!=0 || wfind(&ws,65,1)!=2 || wfind(&ws,66,2)!=~0UL || wfind(&ws,0,0)!=~0UL) return 58;
   unsigned wide_data[8]={0x10000,66,0,65,66,0x10000,67,0};

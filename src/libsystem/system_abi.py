@@ -1841,6 +1841,12 @@ class ABI:
             not self.c.q(p), "Destruction of joinable std::thread terminates the guest"
         )
 
+    def cxx___ZNSt3__16thread6detachEv(self, p, *_):
+        thread = self.c.q(p)
+        need(thread and self.sys__pthread_detach(thread) == 0,
+             "Invalid std::thread detach (system_error not modeled)")
+        self.c.pq(p, 0)
+
     def cxx___ZNSt3__16thread4joinEv(self, p, *_):
         self.threads.join(self.c.q(p), 0)
         self.c.pq(p, 0)

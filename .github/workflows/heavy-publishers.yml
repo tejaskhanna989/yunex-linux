@@ -38,6 +38,8 @@ jobs:
           curl -fL --retry 2 --connect-timeout 30 --max-time 600 https://github.com/obsproject/obs-studio/releases/download/31.1.2/OBS-Studio-31.1.2-macOS-Intel.dmg -o obs.dmg
           echo '8eff8f85f6b72a476c9074b00840326a2888f208f3c3c70aed1bedacd692935f  obs.dmg' | sha256sum -c -
           7z l -slt -tDmg obs.dmg > "$LOGDIR/obs-dmg-layout.txt" || :
+          7z l -slt audacity.dmg > "$LOGDIR/audacity-layout.txt" || :
+          grep -i -B 3 -A 12 'libz\.1\.dylib' "$LOGDIR/audacity-layout.txt" > "$LOGDIR/audacity-libz.txt" || :
           export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/yunx-heavy-install/bin YUNX_OUT="$LOGDIR" DISPLAY=:97
           mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
           Xvfb :97 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
@@ -57,7 +59,7 @@ jobs:
           with (out/'heavy-summary.txt').open('w') as f:
               print('Launch/window observation only; not a functional or interactive pass.',file=f)
               for name,r in zip(names,results):
-                  print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','elapsed','new_journal_rows','runtime_stop','last_rejected_abi','observation_error','timed_out','process_samples','observed_owned_clients')}}),file=f)
+                  print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','elapsed','new_journal_rows','runtime_stop','guest_output','last_rejected_abi','observation_error','timed_out','process_samples','observed_owned_clients')}}),file=f)
           details={}
           for index,name in enumerate(names,1):
               path=out/('utility-'+str(index)+'-runtime.json')
@@ -110,7 +112,7 @@ jobs:
           import json, os, pathlib, urllib.request
           root=pathlib.Path('logs/real-heavy-apps-observation')
           parts=[]
-          for name in ('utility-1-journal.log','heavy-summary.txt','heavy-diagnostics.json','obs-dmg-layout.txt','observe.log','run.txt','build.txt'):
+          for name in ('audacity-libz.txt','utility-1-journal.log','heavy-summary.txt','heavy-diagnostics.json','obs-dmg-layout.txt','observe.log','run.txt','build.txt'):
               p=root/name
               if p.exists(): parts.append('### '+name+'\n```\n'+p.read_text(errors='replace')[:10000]+'\n```')
           data=json.dumps({'name':'Heavy Mac app observation','head_sha':os.environ['HEAD_SHA'],'status':'completed','conclusion':'neutral','output':{'title':'Launch observations, not functional certification','summary':('\n\n'.join(parts) or 'No observation logs available.')[:60000]}}).encode()
