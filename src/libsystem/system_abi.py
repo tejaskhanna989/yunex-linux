@@ -659,6 +659,8 @@ class ABI:
     def sys____bzero(self, d, n, *_):
         return self.sys__memset(d, 0, n)
 
+    sys__bzero = sys____bzero
+
     def sys__strlen(self, s, *_):
         return len(self.c.string(s).encode())
 
