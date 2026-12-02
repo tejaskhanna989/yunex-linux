@@ -189,3 +189,6 @@ Run [46916904117](https://github.com/tejaskhanna989/yunex-linux/actions/runs/469
 
 
 Run 46924862733 failed GCC/Clang guest tests because the prior UTF-32 change mistakenly edited `runtime/platform_cf.py` rather than the actual `src/libsystem/cfservices.py` implementation; heavy run 46924868177 still hit the same conversion guard. Corrected the actual implementation and kept the failing Intel contract intact; validation pending.
+
+
+[Heavy run 46925485241](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46925485241) confirmed Audacity passed the UTF-32LE conversion and reached `chdir` with an empty path. Corrected chdir to return Darwin ENOENT for empty input without changing cwd, return ENOTDIR for existing files, and resolve guest bundle directories through the confined volume; Intel guest contracts cover failures and success. GCC/Clang 10/10 and X11 passed in associated run 46925471292 (publisher in progress). Pending repeat real-app and tests.

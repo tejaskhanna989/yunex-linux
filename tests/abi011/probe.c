@@ -46,6 +46,8 @@ static void *tls_child(void *value) {
   if (pthread_setspecific(*key,child_struct) || pthread_getspecific(*key)!=child_struct) return (void *)3;
   return value;
 }
+extern int chdir(const char *);
+extern char *getcwd(char *,U);
 extern int execve(const char *,char *const *,char *const *);
 extern int *__error(void);
 extern int setjmp(void *) __attribute__((returns_twice));
@@ -85,6 +87,11 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  char before[128],after[128];
+  if (!getcwd(before,sizeof(before)) || chdir("")!=-1 || *__error()!=2 || !getcwd(after,sizeof(after))) return 67;
+  for (U i=0;i<sizeof(before);i++) { if (before[i]!=after[i]) return 68; if (!before[i]) break; }
+  if (chdir("/System/Library/CoreServices/SystemVersion.plist")!=-1 || *__error()!=20) return 69;
+  if (chdir("/Users/guest")) return 70;
   unsigned short chars[]={65,0xd83d,0xde00,66};
   void *cf=CFStringCreateWithCharacters(0,chars,4);
   unsigned wide[4]={9,9,9,9}; long used=-1;

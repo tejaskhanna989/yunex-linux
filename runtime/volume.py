@@ -189,10 +189,15 @@ class Volume:
         return p
 
     def chdir(self, p, *_):
-        s = self.norm(p)
-        v = self.nodes.get(s)
-        if not v or v.mode >> 12 != 4:
+        path = self.k.c.string(p)
+        if not path:
+            return self.k.fail(2)  # ENOENT, leave the working directory unchanged
+        s = self.norm_string(path)
+        v = self.lookup(s)
+        if not v:
             return self.k.fail(2)
+        if not isinstance(v, Node) or v.mode >> 12 != 4:
+            return self.k.fail(20)  # ENOTDIR
         self.cwd = s
         return 0
 
