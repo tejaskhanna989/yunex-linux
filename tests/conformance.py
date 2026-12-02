@@ -597,6 +597,18 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 pass
             else:
                 raise AssertionError("image byte bound not enforced")
+            from macho import Module, Unsupported
+            module = Module.__new__(Module)
+            module.paged, module.path = False, "test"
+            module.seg = [(0x1000, 32, 0, 32, 3, "__DATA")]
+            assert len(list(module.slots("rebase", bytes([0x20,0,0x60,2,0])))) == 2
+            # The count alone exceeds the non-paged cap; reject before iterating.
+            try:
+                list(module.slots("rebase", bytes([0x20,0,0x60,0x81,0x80,0x10,0])))
+            except Unsupported as e:
+                assert "Too many relocations" in str(e)
+            else:
+                raise AssertionError("relocation budget not enforced")
             from display_contract import check as display_contract
             display_contract()
             from image_contract import check as image_contract

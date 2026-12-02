@@ -515,8 +515,8 @@ class Module:
                 else:
                     raise Unsupported("Bad bind opcode")
             need(
-                emitted + count <= (1600000 if self.paged else 65536),
-                "Too many relocations",
+                emitted + count <= (1600000 if self.paged else 262144),
+                "Too many relocations in " + self.path + " (" + mode + ")",
             )
             for _ in range(count):
                 need(0 <= seg < len(self.seg) and typ == 1, "Unsupported pointer fixup")
