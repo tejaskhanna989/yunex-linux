@@ -325,7 +325,7 @@ class ABI:
             return 0
         return invoke
 
-    def sys___fpclassifyd(self, *_):
+    def sys____fpclassifyd(self, *_):
         from cpu import X0
         bits = self.c.r(X0) & ((1 << 64) - 1)
         exp, fraction = (bits >> 52) & 0x7ff, bits & ((1 << 52) - 1)
