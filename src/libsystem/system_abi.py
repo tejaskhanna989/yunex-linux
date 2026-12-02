@@ -2447,6 +2447,32 @@ class ABI:
                 return -1 if a < b else 1
         return (len(left) > len(right)) - (len(left) < len(right))
 
+    def cxx___ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEcm(self, p, ch, pos, *_):
+        q, count, _, _ = self.strdata(p)
+        if pos >= count:
+            return MASK
+        i = self.c.rd(q, count).find(bytes([ch & 255]), pos)
+        return i if i >= 0 else MASK
+
+    def cxx___ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcm(self, p, ch, pos, *_):
+        q, count, _, _ = self.strdata(p)
+        if not count:
+            return MASK
+        i = self.c.rd(q, count).rfind(bytes([ch & 255]), 0, min(pos, count - 1) + 1)
+        return i if i >= 0 else MASK
+
+    def cxx___ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5eraseEmm(self, p, pos, count, *_):
+        q, length, _, _ = self.strdata(p)
+        need(pos <= length, "String erase position")
+        count = min(count, length - pos)
+        raw = self.c.rd(q, length)
+        return self.assignstr(p, raw[:pos] + raw[pos + count:])
+
+    def cxx___ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEPKc(self, p, src, *_):
+        q, count, _, _ = self.strdata(p)
+        left, right = self.c.rd(q, count), self.cbytes(src, 1 << 20)
+        return (left > right) - (left < right)
+
     def assignstr(self, p, b):
         c = self.c
         old, n, cap, long = self.strdata(p)
