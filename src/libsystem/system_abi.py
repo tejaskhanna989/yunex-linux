@@ -1361,8 +1361,10 @@ class ABI:
         # Darwin pthread_cond_timedwait uses an absolute CLOCK_REALTIME
         # timespec. Convert its remaining duration once into the monotonic
         # clock used by the cooperative scheduler; never report a fake wake.
+        if not ts:
+            return self.condwait(p, mutex, None)
         sec, ns = struct.unpack("<qq", self.c.rd(ts, 16))
-        if sec < 0 or not 0 <= ns < 1000000000:
+        if not 0 <= ns < 1000000000:
             return 22  # Darwin EINVAL; the mutex remains held.
         remaining = max(0, sec * 1000000000 + ns - time.time_ns())
         return self.condwait(p, mutex, time.monotonic() + remaining / 1e9)
