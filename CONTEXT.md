@@ -93,3 +93,6 @@ Run [46853713383](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46854561193](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46854561193) passed GCC/Clang 10/10 and X11 fixtures; Drawpile still faults in QScreen with 104 new journal rows. It now requests NSScreen geometry and deferred CoreGraphics display geometry/main-identity APIs. Added selected-X11-screen main identity and correctly structured Intel CGRect display bounds, with bounds and invalid-ID contracts; pending validation. Other missing display-mode and display callback APIs are not claimed implemented.
+
+
+Run [46855429946](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46855429946) passed GCC and Clang 10/10 CTests and X11 fixtures; Firefox baseline and publisher jobs failed. Drawpile still faults in `QScreen::virtualSiblings` at 0x8 with 102 new journal rows, HandBrake still exhausts the startup dispatch budget, and Firefox still intentionally crashes on its NULL write with renderer/navigation unverified. The display identity/bounds change is validated by contracts but does not establish publisher usability. Continue investigating Qt platform screen construction, complete general lifecycle and input, and design any Firefox executable-memory support without bypassing the current security policy; exact artifact replay and release remain blocked.
