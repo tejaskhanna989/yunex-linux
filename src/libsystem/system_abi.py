@@ -617,7 +617,7 @@ class ABI:
 
     def sys____cxa_atexit(self, f, arg, dso, *_):
         need(
-            len(self.dtor) < 1024
+            len(self.dtor) < 4096
             and (
                 any(m.in_text(f) for m in self.g.mods.values())
                 or self.c.calls.get(f) in self.binds

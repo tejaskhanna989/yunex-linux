@@ -74,7 +74,8 @@ def stage(path, member):
                     candidate = matches[0]
         demand(candidate in d.apps, "Select --member from: " + ", ".join(d.apps[:16]))
         mounts = Path(os.environ["XDG_RUNTIME_DIR"]) / "yunx/mounts"
-        root = mounts / (d.sha256 + "-regular-links-v2")
+        digest_root = mounts / d.sha256
+        root = digest_root / "regular-links-v2"
         # Each DMG is immutable. Keep the original relative path for multi-app images.
         key = hashlib.sha256(candidate.encode()).hexdigest()[:32]
         app = root / candidate
@@ -101,6 +102,9 @@ def stage(path, member):
             "r+",
         ) as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
+            digest_root.mkdir(mode=0o700, exist_ok=True)
+            demand(not digest_root.is_symlink() and digest_root.stat().st_uid == os.getuid(),
+                   "Unsafe digest root")
             root.mkdir(mode=0o700, exist_ok=True)
             demand(
                 not root.is_symlink() and root.stat().st_uid == os.getuid(),
