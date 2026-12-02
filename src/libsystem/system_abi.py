@@ -2205,6 +2205,27 @@ class ABI:
             current = c.q(current + 16)
         raise Unsupported("C++ RTTI hierarchy depth limit")
 
+    def wide_cbytes(self, p, limit=1 << 19, require=True):
+        need(limit <= 1 << 19 and (p or not limit), "Wide C string budget")
+        out = bytearray()
+        for i in range(limit):
+            ch = self.c.rd(p + i * 4, 4)
+            if ch == bytes(4):
+                return bytes(out)
+            out.extend(ch)
+        need(not require, "Unterminated wide C string")
+        return bytes(out)
+
+    def sys__wcslen(self, p, *_):
+        return len(self.wide_cbytes(p)) // 4
+
+    def sys__wcsncpy(self, dst, src, count, *_):
+        need(count <= 1 << 19, "Wide C string budget")
+        if count:
+            raw = self.wide_cbytes(src, count, False)
+            self.c.wr(dst, raw.ljust(count * 4, b"\0"))
+        return dst
+
     def wide_data(self, p):
         c = self.c
         flag = c.rd(p, 1)[0]
@@ -2245,6 +2266,76 @@ class ABI:
     def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_(self, p, src, *_):
         q, count, _, _ = self.wide_data(src)
         return self.wide_assign(p, self.c.rd(q, count * 4))
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw(self, p, src, *_):
+        return self.wide_assign(p, self.wide_cbytes(src))
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEmw(self, p, count, ch, *_):
+        need(count <= 1 << 19, "Wide string assignment budget")
+        return self.wide_assign(p, (ch & 0xffffffff).to_bytes(4, "little") * count)
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw(self, p, ch, *_):
+        return self.wide_assign(p, (ch & 0xffffffff).to_bytes(4, "little"))
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignERKS5_mm(self, p, src, pos, count, *_):
+        q, length, _, _ = self.wide_data(src)
+        need(pos <= length, "Wide string substring position")
+        count = min(count, length - pos)
+        return self.wide_assign(p, self.c.rd(q + pos * 4, count * 4) if count else b"")
+
+    def wide_append(self, p, raw):
+        q, length, _, _ = self.wide_data(p)
+        need(length + len(raw) // 4 <= 1 << 19, "Wide string append budget")
+        return self.wide_assign(p, self.c.rd(q, length * 4) + raw)
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwm(self, p, src, count, *_):
+        need(count <= 1 << 19 and (src or not count), "Wide string append budget")
+        return self.wide_append(p, self.c.rd(src, count * 4) if count else b"")
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw(self, p, src, *_):
+        return self.wide_append(p, self.wide_cbytes(src))
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEmw(self, p, count, ch, *_):
+        need(count <= 1 << 19, "Wide string append budget")
+        return self.wide_append(p, (ch & 0xffffffff).to_bytes(4, "little") * count)
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw(self, p, ch, *_):
+        self.wide_append(p, (ch & 0xffffffff).to_bytes(4, "little"))
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEm(self, p, requested, *_):
+        q, count, cap, is_long = self.wide_data(p)
+        need(requested <= 1 << 19, "Wide string reserve budget")
+        if requested <= cap:
+            return
+        raw = self.c.rd(q, (count + 1) * 4)
+        units = (requested + 4) & ~3
+        new = self.heapop("_malloc", units * 4)
+        need(new, "Wide string allocation failed")
+        self.c.wr(new, raw)
+        self.c.wr(p, struct.pack("<3Q", units | 1, count, new))
+        if is_long:
+            self.heapop("_free", q)
+
+    def cxx___ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5rfindEwm(self, p, ch, pos, *_):
+        q, count, _, _ = self.wide_data(p)
+        if not count:
+            return MASK
+        end = min(pos, count - 1)
+        raw = self.c.rd(q, (end + 1) * 4)
+        target = (ch & 0xffffffff).to_bytes(4, "little")
+        for i in range(end, -1, -1):
+            if raw[i * 4:i * 4 + 4] == target:
+                return i
+        return MASK
+
+    def cxx___ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw(self, p, src, *_):
+        q, count, _, _ = self.wide_data(p)
+        left, right = self.c.rd(q, count * 4), self.wide_cbytes(src)
+        for i in range(0, min(len(left), len(right)), 4):
+            a, b = int.from_bytes(left[i:i+4], "little"), int.from_bytes(right[i:i+4], "little")
+            if a != b:
+                return -1 if a < b else 1
+        return (len(left) > len(right)) - (len(left) < len(right))
 
     def assignstr(self, p, b):
         c = self.c

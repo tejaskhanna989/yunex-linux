@@ -7,6 +7,13 @@ extern char *strdup(const char *);
 extern int test_rtti(int);
 extern void *dynamic_cast_abi(void *,void *,void *,long) __asm__("___dynamic_cast");
 extern void bzero(void *,U);
+extern U wcslen(const unsigned *);
+extern unsigned *wcsncpy(unsigned *,const unsigned *,U);
+extern void *wassignz(void *,const unsigned *) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw");
+extern void *wappend(void *,const unsigned *,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwm");
+extern void wreserve(void *,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEm");
+extern U wrfind(void *,unsigned,U) __asm__("__ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5rfindEwm");
+extern int wcompare(void *,const unsigned *) __asm__("__ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw");
 extern int __cxa_atexit(void (*)(void *),void *,void *);
 static void finalizer(void *p) { (void)p; }
 extern U malloc_size(const void *);
@@ -197,6 +204,12 @@ int main(int argc, char **argv) {
   if (wassign(wide_a,((unsigned *)wide_a[2])+1,3)!=wide_a || wide_a[1]!=3 || ((unsigned *)wide_a[2])[0]!=66 || ((unsigned *)wide_a[2])[3]!=0) return 83;
   if (wcopy(wide_b,wide_b)!=wide_b || wide_b[1]!=8) return 84;
   free((void *)wide_a[2]); free((void *)wide_b[2]);
+  unsigned wz[]={65,66,0}, padded[]={9,9,9,9};
+  if (wcslen(wz)!=2 || wcsncpy(padded,wz,4)!=padded || padded[0]!=65 || padded[1]!=66 || padded[2] || padded[3]) return 105;
+  U wide_c[3]={0}; wassignz(wide_c,wz); wreserve(wide_c,20);
+  if (!(wide_c[0]&1) || wide_c[1]!=2) return 106;
+  if (wappend(wide_c,wz,2)!=wide_c || wide_c[1]!=4 || wrfind(wide_c,65,~0UL)!=2 || wcompare(wide_c,wz)<=0) return 107;
+  free((void *)wide_c[2]);
   U detached=0;
   if (pthread_create(&detached,0,simple_thread,(void *)42)) return 62;
   thread_detach(&detached);
