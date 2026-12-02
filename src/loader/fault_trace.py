@@ -193,7 +193,7 @@ class Trace:
                                      "_read", "_write", "_close", "_close$NOCANCEL", "_getxattr", "_setxattr"):
             self.process_history.append({"seq": r[0], "entry": r[1],
                 "arguments": [hex(x) for x in r[3][:6]],
-                "return_site": self.locate(r[2]),
+                "return_site": self.locate(r[4]),
                 "result": hex(ret & ((1 << 64) - 1)) if isinstance(ret, int) else None})
         # Bounded guest path/return diagnostics, never file contents. Preserve
         # them across UI setup so an app-authored error can be investigated.
