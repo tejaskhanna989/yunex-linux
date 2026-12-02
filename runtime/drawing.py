@@ -310,6 +310,20 @@ class Drawing:
         self.area -= s.w * s.h
         self.o.o__objc_release(p)
 
+    def CTFontCreateUIFontForLanguage(self, kind, language, *_):
+        # YunX's system UI profile uses Pango's real Sans fallback at 12pt.
+        # Only the unlocalized normal system role is modeled: do not silently
+        # claim support for emphasized, fixed-pitch, or localized variants.
+        need(kind == 2 and not language, "Unsupported CoreText UI font role or language")
+        size = self.num(0)
+        need(0 <= size <= 512, "Invalid CoreText UI font size")
+        return self.o.create(self.o.names["NSFont"], font=("Sans", size or 12.0))
+
+    def CTFontGetSize(self, p, *_):
+        d = self.o.obj.get(p, {})
+        need("font" in d, "Expected CoreText font")
+        self.c.fpret(d["font"][1])
+
     def CTFontCreateWithName(self, name, mat, *_):
         size = self.num(0)
         need(0 < size <= 512 and not mat, "Only untransformed CTFont supported")

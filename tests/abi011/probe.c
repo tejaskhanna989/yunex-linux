@@ -35,6 +35,12 @@ struct range { long location,length; };
 extern void *CFStringCreateWithCharacters(void *,const unsigned short *,long);
 extern long CFStringGetBytes(void *,struct range,unsigned,unsigned char,unsigned char,unsigned char *,long,long *);
 extern void CFRelease(void *);
+extern void *CTFontCreateUIFontForLanguage(unsigned,double,void *);
+extern double CTFontGetSize(void *);
+extern void *kCTFontAttributeName;
+extern void *CFAttributedStringCreate(void *,void *,void *);
+extern void *CTLineCreateWithAttributedString(void *);
+extern double CTLineGetTypographicBounds(void *,double *,double *,double *);
 extern U wfind(const void *,unsigned,U) __asm__("__ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEwm");
 extern U *thread_local_data(void) __asm__("__ZNSt3__119__thread_local_dataEv");
 extern void thread_struct_init(void *) __asm__("__ZNSt3__115__thread_structC1Ev");
@@ -87,6 +93,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='f') { CTFontCreateUIFontForLanguage(3,0,0); return 95; }
   if (argc>1 && argv[1][0]=='c') { CFDictionaryCreateMutable(0,1,(void *)7,(void *)9); return 94; }
   if (argc>1 && argv[1][0]=='t') { U empty=0; thread_detach(&empty); return 92; }
   if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
@@ -115,6 +122,19 @@ int main(int argc, char **argv) {
   void *retained=CFDictionaryGetValue(dict,cf);
   if (!retained || CFStringGetLength(retained)!=4) return 74;
   CFRelease(dict);
+  void *font=CTFontCreateUIFontForLanguage(2,13.5,0);
+  if (!font || CTFontGetSize(font)!=13.5) return 75;
+  void *defaultfont=CTFontCreateUIFontForLanguage(2,0,0);
+  if (!defaultfont || CTFontGetSize(defaultfont)!=12.0) return 76;
+  void *attrs=CFDictionaryCreateMutable(0,0,kCFTypeDictionaryKeyCallBacks,kCFTypeDictionaryValueCallBacks);
+  CFDictionarySetValue(attrs,kCTFontAttributeName,font);
+  unsigned short label[]={72,101,108,108,111};
+  void *labelstring=CFStringCreateWithCharacters(0,label,5);
+  void *attributed=CFAttributedStringCreate(0,labelstring,attrs);
+  void *line=CTLineCreateWithAttributedString(attributed);
+  double asc=0,desc=0,lead=0;
+  if (!line || CTLineGetTypographicBounds(line,&asc,&desc,&lead)<=0 || asc<=0 || desc<0) return 77;
+  CFRelease(line); CFRelease(attributed); CFRelease(attrs); CFRelease(font); CFRelease(defaultfont); CFRelease(labelstring);
   U detached=0;
   if (pthread_create(&detached,0,simple_thread,(void *)42)) return 62;
   thread_detach(&detached);
