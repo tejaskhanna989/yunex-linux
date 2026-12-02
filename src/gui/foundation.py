@@ -393,6 +393,21 @@ class Foundation:
         )
 
         h["NSFileManager", True, "defaultManager"] = self.singleton
+        def directory_url(p, directory, domain, appropriate, create, *_):
+            # User-domain locations are virtual guest nodes, never host paths.
+            # Unsupported domains/directories must not silently resolve to home.
+            paths = {5: "/Users/guest/Library", 9: "/Users/guest/Documents",
+                     12: "/Users/guest/Desktop", 13: "/Users/guest/Library/Caches",
+                     14: "/Users/guest/Library/Application Support",
+                     15: "/Users/guest/Downloads", 17: "/Users/guest/Movies",
+                     18: "/Users/guest/Music", 19: "/Users/guest/Pictures"}
+            path = paths.get(directory) if domain == 1 else None
+            if not path or o.g.abi.vol.lookup(path) is None:
+                return 0
+            return o.autorel(o.core.url(path))
+
+        h["NSFileManager", False, "URLForDirectory:inDomain:appropriateForURL:create:error:"] = directory_url
+        h["NSURL", False, "path"] = lambda p, *_: o.string(o.core.path(p))
         h["NSFileManager", False, "fileExistsAtPath:"] = lambda p, q, *_: int(
             bool(
                 q and o.g.abi.vol.lookup(o.g.abi.vol.norm_string(o.text(q))) is not None

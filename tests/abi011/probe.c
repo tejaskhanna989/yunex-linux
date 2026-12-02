@@ -304,6 +304,17 @@ int main(int argc, char **argv) {
   if (malloc((16UL<<20)+1) || calloc(~0UL,2)) return 37;
   if (!NSPDFPboardType || !NSURLPboardType || !NSInkTextPboardType ||
       NSPDFPboardType==NSURLPboardType) return 38;
+  void *fm=objc_msgSend(objc_getClass("NSFileManager"),sel_registerName("defaultManager"));
+  void *url=objc_msgSend(fm,sel_registerName("URLForDirectory:inDomain:appropriateForURL:create:error:"),14UL,1UL,0,0UL,0);
+  void *path=objc_msgSend(url,sel_registerName("path"));
+  const char *pathstr=objc_msgSend(path,sel_registerName("UTF8String"));
+  if (!pathstr || !strstr(pathstr,"/Users/guest/Library/Application Support")) return 110;
+  if (objc_msgSend(fm,sel_registerName("URLForDirectory:inDomain:appropriateForURL:create:error:"),999UL,1UL,0,0UL,0)) return 111;
+  if (objc_msgSend(fm,sel_registerName("URLForDirectory:inDomain:appropriateForURL:create:error:"),14UL,2UL,0,0UL,0)) return 112;
+  void *bundle=objc_msgSend(objc_getClass("NSBundle"),sel_registerName("mainBundle"));
+  path=objc_msgSend(bundle,sel_registerName("resourcePath"));
+  pathstr=objc_msgSend(path,sel_registerName("UTF8String"));
+  if (!pathstr || !strstr(pathstr,"/Contents/Resources")) return 113;
   void *windowclass=objc_getClass("NSWindow");
   void *window=objc_msgSend(windowclass,sel_registerName("alloc"));
   struct rect rect={0,0,100,80};
