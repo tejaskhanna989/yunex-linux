@@ -14,6 +14,12 @@ def install(k):
     facet = c.alloc(32)
     table = c.alloc(10 * 8)
     c.pq(facet, table)
+    def unsupported(*_):
+        need(False, "Unsupported C locale facet virtual method")
+    trap = "yunx unsupported libc++ ctype virtual method"
+    k.binds[trap] = unsupported
+    for i in range(10):
+        c.pq(table + 8 * i, c.gate(trap))
     k.globals[CXX, "__ZNSt3__15ctypeIcE2idE"] = ident
 
     def widen(obj, ch, *_):
