@@ -3,6 +3,7 @@ typedef unsigned long U;
 extern void *NSPDFPboardType, *NSURLPboardType, *NSInkTextPboardType;
 extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
+extern char *strdup(const char *);
 extern U malloc_size(const void *);
 extern int posix_memalign(void **,U,U);
 extern const char *zlibVersion(void);
@@ -98,6 +99,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='v') { strdup((void *)0); return 97; }
   if (argc>1 && argv[1][0]=='w') { U string[3]={0}; wassign(string,(void *)1,524289); return 96; }
   if (argc>1 && argv[1][0]=='f') { CTFontCreateUIFontForLanguage(3,0,0); return 95; }
   if (argc>1 && argv[1][0]=='c') { CFDictionaryCreateMutable(0,1,(void *)7,(void *)9); return 94; }
@@ -154,6 +156,10 @@ int main(int argc, char **argv) {
   void *smallfont=CTFontCreateUIFontForLanguage(4,0,0);
   if (!smallfont || CTFontGetSize(smallfont)!=10.0) return 79;
   CFRelease(smallfont);
+  char source_bytes[]={ (char)0xff, 'x', 0 };
+  char *dup=strdup(source_bytes);
+  if (!dup || dup==source_bytes || (unsigned char)dup[0]!=255 || dup[1]!='x' || dup[2] || malloc_size(dup)!=3) return 85;
+  source_bytes[1]='y'; if (dup[1]!='x') return 86; free(dup);
   unsigned input[]={65,66,67,68,69,70,71,72};
   U wide_a[3]={0},wide_b[3]={0};
   if (wassign(wide_a,input,3)!=wide_a || ((unsigned char *)wide_a)[0]!=6 || ((unsigned *)wide_a)[1]!=65 || ((unsigned *)wide_a)[4]!=0) return 80;

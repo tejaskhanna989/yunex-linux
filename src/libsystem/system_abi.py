@@ -964,6 +964,15 @@ class ABI:
                 return bs[:i] if i >= 0 else bs
         raise Unsupported("Invalid C string pointer")
 
+    def sys__strdup(self, p, *_):
+        # strdup preserves arbitrary C bytes, not just valid UTF-8. Its result
+        # uses the guest allocator and can be passed to the guest's free.
+        raw = self.cbytes(p, 1 << 20) + b"\0"
+        q = self.heapop("_malloc", len(raw))
+        if q:
+            self.c.wr(q, raw)
+        return q
+
     def sys__strpbrk(self, s, setp, *_):
         chars = set(self.cbytes(setp))
         return next((s + i for i, b in enumerate(self.cbytes(s)) if b in chars), 0)
