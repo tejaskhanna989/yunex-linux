@@ -2155,6 +2155,30 @@ class ABI:
                 return pos + i // 4
         return MASK
 
+    def cxx____dynamic_cast(self, obj, static_type, dst_type, hint, *_):
+        # Itanium ABI fast path: the destination is the most-derived object
+        # and the compiler supplies a nonnegative offset for a unique public
+        # non-virtual source base. No hierarchy traversal is guessed.
+        if not obj:
+            return 0
+        c = self.c
+        need(static_type and dst_type, "Invalid C++ RTTI type")
+        c.check(static_type, 16, 1)
+        c.check(dst_type, 16, 1)
+        vtable = c.q(obj)
+        need(vtable >= 16, "Invalid C++ vtable")
+        offset = struct.unpack("<q", c.rd(vtable - 16, 8))[0]
+        dynamic_type = c.q(vtable - 8)
+        need(-1 << 20 <= offset <= 0, "Invalid C++ offset-to-top")
+        top = obj + offset
+        c.check(top, 8, 1)
+        need(dynamic_type, "Invalid dynamic C++ RTTI type")
+        c.check(dynamic_type, 16, 1)
+        signed_hint = (hint + (1 << 63)) % (1 << 64) - (1 << 63)
+        need(dynamic_type == dst_type and 0 <= signed_hint <= 1 << 20,
+             "Unsupported C++ dynamic cast hierarchy")
+        return top if obj - top == signed_hint else 0
+
     def wide_data(self, p):
         c = self.c
         flag = c.rd(p, 1)[0]
