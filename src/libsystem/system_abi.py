@@ -2144,6 +2144,47 @@ class ABI:
                 return pos + i // 4
         return MASK
 
+    def wide_data(self, p):
+        c = self.c
+        flag = c.rd(p, 1)[0]
+        is_long = bool(flag & 1)
+        count = c.q(p + 8) if is_long else flag >> 1
+        capacity = (c.q(p) & ~1) - 1 if is_long else 4
+        ptr = c.q(p + 16) if is_long else p + 4
+        need(count <= capacity <= 1 << 20, "Malformed libc++ wide string extent")
+        return ptr, count, capacity, is_long
+
+    def wide_assign(self, p, raw):
+        c = self.c
+        need(len(raw) % 4 == 0 and len(raw) // 4 <= 1 << 19, "Wide string assignment budget")
+        count = len(raw) // 4
+        old, _, cap, is_long = self.wide_data(p)
+        if count <= cap:
+            c.wr(old, raw + bytes(4))
+            if is_long:
+                c.pq(p + 8, count)
+            else:
+                c.wr(p, bytes([count << 1]))
+        else:
+            # Long representation stores allocation size in wchar units,
+            # rounded to an even count, and tags its low bit.
+            units = (max(2 * cap, count) + 4) & ~3
+            q = self.heapop("_malloc", units * 4)
+            need(q, "Wide string allocation failed")
+            c.wr(q, raw + bytes(4))
+            c.wr(p, struct.pack("<3Q", units | 1, count, q))
+            if is_long:
+                self.heapop("_free", old)
+        return p
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKwm(self, p, src, count, *_):
+        need(count <= 1 << 19 and (src or not count), "Wide string assignment budget")
+        return self.wide_assign(p, self.c.rd(src, count * 4) if count else b"")
+
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_(self, p, src, *_):
+        q, count, _, _ = self.wide_data(src)
+        return self.wide_assign(p, self.c.rd(q, count * 4))
+
     def assignstr(self, p, b):
         c = self.c
         old, n, cap, long = self.strdata(p)

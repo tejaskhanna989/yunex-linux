@@ -44,6 +44,8 @@ extern void *kCTFontAttributeName;
 extern void *CFAttributedStringCreate(void *,void *,void *);
 extern void *CTLineCreateWithAttributedString(void *);
 extern double CTLineGetTypographicBounds(void *,double *,double *,double *);
+extern void *wassign(void *,const unsigned *,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKwm");
+extern void *wcopy(void *,const void *) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_");
 extern U wfind(const void *,unsigned,U) __asm__("__ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEwm");
 extern U *thread_local_data(void) __asm__("__ZNSt3__119__thread_local_dataEv");
 extern void thread_struct_init(void *) __asm__("__ZNSt3__115__thread_structC1Ev");
@@ -96,6 +98,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='w') { U string[3]={0}; wassign(string,(void *)1,524289); return 96; }
   if (argc>1 && argv[1][0]=='f') { CTFontCreateUIFontForLanguage(3,0,0); return 95; }
   if (argc>1 && argv[1][0]=='c') { CFDictionaryCreateMutable(0,1,(void *)7,(void *)9); return 94; }
   if (argc>1 && argv[1][0]=='t') { U empty=0; thread_detach(&empty); return 92; }
@@ -148,6 +151,17 @@ int main(int argc, char **argv) {
   double asc=0,desc=0,lead=0;
   if (!line || CTLineGetTypographicBounds(line,&asc,&desc,&lead)<=0 || asc<=0 || desc<0) return 77;
   CFRelease(line); CFRelease(attributed); CFRelease(attrs); CFRelease(font); CFRelease(defaultfont); CFRelease(labelstring);
+  void *smallfont=CTFontCreateUIFontForLanguage(4,0,0);
+  if (!smallfont || CTFontGetSize(smallfont)!=10.0) return 79;
+  CFRelease(smallfont);
+  unsigned input[]={65,66,67,68,69,70,71,72};
+  U wide_a[3]={0},wide_b[3]={0};
+  if (wassign(wide_a,input,3)!=wide_a || ((unsigned char *)wide_a)[0]!=6 || ((unsigned *)wide_a)[1]!=65 || ((unsigned *)wide_a)[4]!=0) return 80;
+  if (wassign(wide_a,input,8)!=wide_a || !(wide_a[0]&1) || wide_a[1]!=8 || ((unsigned *)wide_a[2])[7]!=72 || ((unsigned *)wide_a[2])[8]!=0) return 81;
+  if (wcopy(wide_b,wide_a)!=wide_b || wide_b[1]!=8 || ((unsigned *)wide_b[2])[1]!=66) return 82;
+  if (wassign(wide_a,((unsigned *)wide_a[2])+1,3)!=wide_a || wide_a[1]!=3 || ((unsigned *)wide_a[2])[0]!=66 || ((unsigned *)wide_a[2])[3]!=0) return 83;
+  if (wcopy(wide_b,wide_b)!=wide_b || wide_b[1]!=8) return 84;
+  free((void *)wide_a[2]); free((void *)wide_b[2]);
   U detached=0;
   if (pthread_create(&detached,0,simple_thread,(void *)42)) return 62;
   thread_detach(&detached);
