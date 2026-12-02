@@ -354,6 +354,8 @@ class Volume:
         )
 
     def open(self, p, fl, mode, *_):
+        # Virtual files and /dev/null cannot become a controlling terminal.
+        fl &= ~0x20000  # Darwin O_NOCTTY
         path = self.k.c.string(p)
         if not path:
             return self.k.fail(2)  # ENOENT for empty path, including O_CREAT
