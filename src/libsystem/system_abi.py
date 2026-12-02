@@ -572,6 +572,41 @@ class ABI:
         need(k in self.keys, "Invalid thread key")
         return self.c.q(self.threads.running.slots + 8 * k)
 
+    def cxx___ZNSt3__119__thread_local_dataEv(self, *_):
+        # libc++ returns a reference to a process-global key object; the
+        # pthread key itself selects the current thread's pointer.
+        if "cxx_thread_key" not in self.opaque:
+            p = self.c.alloc(8)
+            self.sys__pthread_key_create(p, 0)
+            key = self.c.q(p)
+            self.keys[key] = -1  # hosted destructor, never a guest address
+            self.opaque["cxx_thread_key"] = p
+        return self.opaque["cxx_thread_key"]
+
+    def cxx___ZNSt3__115__thread_structC1Ev(self, p, *_):
+        self.c.check(p, 8, 2)
+        need(("cxx_thread_struct", p) not in self.opaque, "Duplicate libc++ thread struct")
+        impl = self.sys__malloc(8)
+        need(impl, "libc++ thread allocation failed")
+        self.c.pq(impl, 0)
+        self.c.pq(p, impl)
+        self.opaque["cxx_thread_struct", p] = impl
+
+    cxx___ZNSt3__115__thread_structC2Ev = cxx___ZNSt3__115__thread_structC1Ev
+
+    def cxx___ZNSt3__115__thread_structD1Ev(self, p, *_):
+        impl = self.opaque.get(("cxx_thread_struct", p))
+        need(impl and self.c.q(p) == impl, "Invalid libc++ thread struct")
+        del self.opaque["cxx_thread_struct", p]
+        self.sys__free(impl)
+        self.c.pq(p, 0)
+
+    cxx___ZNSt3__115__thread_structD2Ev = cxx___ZNSt3__115__thread_structD1Ev
+
+    def cxx_thread_key_destructor(self, p):
+        self.cxx___ZNSt3__115__thread_structD1Ev(p)
+        self.sys__free(p)
+
     def sys___tlv_bootstrap(self, p, *_):
         need(p in self.g.tls, "Unknown TLS descriptor")
         return self.threads.tls(p)

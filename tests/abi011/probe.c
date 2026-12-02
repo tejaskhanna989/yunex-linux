@@ -23,6 +23,21 @@ extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_mutex_destroy(void *), pthread_create(U *,void *,void *(*)(void *),void *),
            pthread_join(U,void **), pthread_cond_init(void *,void *),
            pthread_cond_destroy(void *), pthread_cond_timedwait(void *,void *,const void *);
+extern U *thread_local_data(void) __asm__("__ZNSt3__119__thread_local_dataEv");
+extern void thread_struct_init(void *) __asm__("__ZNSt3__115__thread_structC1Ev");
+extern void thread_struct_destroy(void *) __asm__("__ZNSt3__115__thread_structD1Ev");
+extern int pthread_setspecific(U,void *);
+extern void *pthread_getspecific(U);
+static void *child_struct;
+static void *tls_child(void *value) {
+  U *key=thread_local_data();
+  if (!key || pthread_getspecific(*key)) return (void *)1;
+  child_struct=malloc(8);
+  if (!child_struct) return (void *)2;
+  thread_struct_init(child_struct);
+  if (pthread_setspecific(*key,child_struct) || pthread_getspecific(*key)!=child_struct) return (void *)3;
+  return value;
+}
 extern int setjmp(void *) __attribute__((returns_twice));
 extern void longjmp(void *,int) __attribute__((noreturn));
 extern int sigprocmask(int,const void *,void *), pthread_sigmask(int,const void *,void *);
@@ -48,6 +63,17 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  U *key=thread_local_data();
+  if (!key || key!=thread_local_data() || pthread_getspecific(*key)) return 49;
+  U thread_key; void *thread_result=0;
+  if (pthread_create(&thread_key,0,tls_child,(void *)93) || pthread_join(thread_key,&thread_result)) return 50;
+  if (thread_result!=(void *)93 || pthread_getspecific(*key) || malloc_size(child_struct)) return 51;
+  void *local=malloc(8);
+  thread_struct_init(local);
+  if (!*(U *)local) return 52;
+  thread_struct_destroy(local);
+  if (*(U *)local) return 53;
+  free(local);
   static const unsigned char crc_input[]="123456789";
   if (crc32(123,0,9)!=0 || crc32(0,crc_input,9)!=0xcbf43926UL) return 25;
   if (crc32(crc32(0,crc_input,4),crc_input+4,5)!=0xcbf43926UL) return 26;

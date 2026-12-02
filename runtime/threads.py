@@ -101,7 +101,10 @@ class Threads:
                 for key, v in pending:
                     if key in k.keys and c.q(t.slots + 8 * key):
                         c.pq(t.slots + 8 * key, 0)
-                        k._invoke(k.keys[key], v)
+                        if k.keys[key] == -1:
+                            k.cxx_thread_key_destructor(v)
+                        else:
+                            k._invoke(k.keys[key], v)
             t.state = "returned"
         except Park:
             t.state = "parked"
