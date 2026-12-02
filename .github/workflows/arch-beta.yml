@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Arch build dependencies
-        run: pacman -Syu --noconfirm --needed clang cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa
+        run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa
       - name: Build and test as an unprivileged user
         shell: bash
         run: |

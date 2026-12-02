@@ -1,0 +1,18 @@
+"""Build the SDK-free Intel ABI probe in runner scratch with clang/ld64.lld."""
+from pathlib import Path
+import plistlib, shutil, subprocess, sys, tempfile
+src=Path(__file__).resolve().parent
+app=Path(sys.argv[1]); mac=app/'Contents/MacOS'; mac.mkdir(parents=True)
+with tempfile.TemporaryDirectory() as tmp:
+    tmp=Path(tmp)
+    def stub(name, symbols, path):
+        p=tmp/(name+'.tbd')
+        p.write_text("--- !tapi-tbd-v3\narchs: [ x86_64 ]\nplatform: macosx\ninstall-name: '"+path+"'\nexports:\n  - archs: [ x86_64 ]\n    symbols: [ "+', '.join("'"+v+"'" for v in symbols.split())+" ]\n...\n")
+        return p
+    system=stub('system','_pthread_mutex_init _pthread_mutex_lock _pthread_mutex_trylock _pthread_mutex_unlock _pthread_mutex_destroy _pthread_create _pthread_join dyld_stub_binder','/usr/lib/libSystem.B.dylib')
+    objc=stub('objc','_objc_retain _objc_release','/usr/lib/libobjc.A.dylib')
+    cc=shutil.which('clang'); ld=shutil.which('ld64.lld')
+    if not cc or not ld: raise RuntimeError('Intel ABI probe requires clang and ld64.lld')
+    subprocess.run([cc,'-target','x86_64-apple-macos12','-O1','-nostdinc','-ffreestanding','-fno-builtin','-fno-stack-protector','-c',src/'probe.c','-o',tmp/'probe.o'],check=True)
+    subprocess.run([ld,'-arch','x86_64','-platform_version','macos','12','12','-no_uuid','-fixup_chains',tmp/'probe.o',system,objc,'-o',mac/'Probe'],check=True)
+(app/'Contents/Info.plist').write_bytes(plistlib.dumps(dict(CFBundlePackageType='APPL',CFBundleExecutable='Probe',CFBundleIdentifier='org.yunx.abi011',LSMinimumSystemVersion='12.0')))

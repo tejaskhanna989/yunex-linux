@@ -1,0 +1,32 @@
+/* SDK-free Intel Darwin guest: ARC pass-through and actual mutex ownership. */
+typedef unsigned long U;
+extern void *objc_retain(void *);
+extern void objc_release(void *);
+extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
+           pthread_mutex_trylock(void *), pthread_mutex_unlock(void *),
+           pthread_mutex_destroy(void *), pthread_create(U *,void *,void *(*)(void *),void *),
+           pthread_join(U,void **);
+static U lock[8];
+static int busy, forbidden;
+static void *other(void *x) {
+  busy=pthread_mutex_trylock(lock);
+  forbidden=pthread_mutex_unlock(lock);
+  return x;
+}
+int main(int argc, char **argv) {
+  if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
+  if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  U opaque=0x123456789abcdef0UL;
+  if (objc_retain(&opaque)!=&opaque) return 1;
+  objc_release(&opaque);
+  if (opaque!=0x123456789abcdef0UL || objc_retain((void *)0)!=(void *)0) return 2;
+  objc_release((void *)0);
+  if (pthread_mutex_init(lock,0) || pthread_mutex_trylock(lock)) return 3;
+  if (pthread_mutex_trylock(lock)!=16) return 4;
+  U thread; void *result=0;
+  if (pthread_create(&thread,0,other,(void *)42) || pthread_join(thread,&result)) return 5;
+  if (result!=(void *)42 || busy!=16 || forbidden!=1) return 6;
+  if (pthread_mutex_unlock(lock) || pthread_mutex_unlock(lock)!=1) return 7;
+  if (pthread_mutex_trylock(lock) || pthread_mutex_unlock(lock) || pthread_mutex_destroy(lock)) return 8;
+  return 0;
+}

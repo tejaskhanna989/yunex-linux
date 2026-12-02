@@ -556,6 +556,17 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
             mutex_contract()
             from ownership_contract import check as ownership_contract
             ownership_contract()
+            # Run an actual SDK-free Intel Darwin guest in the existing mode.
+            abi_probe = d / "ABI011.app"
+            sp.run([sys.executable, "-IB", src / "tests/abi011/build.py", abi_probe], check=True)
+            abi_report = launch(abi_probe)
+            assert abi_report["mapped_arc"]["retain"] == 1
+            assert abi_report["mapped_arc"]["release"] == 1
+            for arg in ("r", "d"):
+                negative = d / ("abi-invalid-" + arg + ".json")
+                proc_negative = sp.run([bindir / "yunx", "--report", negative, abi_probe, "--", arg], timeout=15)
+                result = json.loads(negative.read_text())
+                assert proc_negative.returncode == 69 and "Unmodeled Objective-C receiver" in result["stopped"]
             from launch_contract import check as launch_contract
             launch_contract()
             from resize_contract import check as resize_contract
