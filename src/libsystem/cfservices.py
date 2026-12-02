@@ -490,7 +490,7 @@ class CFServices:
         self.alloc(a)
         need(capacity <= 8192 and kcb == self.cbs["DictionaryKey"] and vcb == self.cbs["DictionaryValue"],
              "Unsupported mutable CF dictionary callbacks or capacity")
-        return self.obj("NSMutableDictionary", values={}, cfretain=True, cfmutable=True, cflimit=capacity or 8192)
+        return self.obj("NSMutableDictionary", values={}, cfretain=True, cfmutable=True, cflimit=8192)
 
     def api_CFDictionarySetValue(self, p, key, value, *_):
         need(p in self.o.obj and self.o.obj[p].get("cfmutable") and key and value,
