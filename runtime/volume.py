@@ -334,14 +334,14 @@ class Volume:
         capacity = 16 << 20
         block = 4096
         free = max(0, capacity - self.size) // block
-        buf = bytearray(2176)  # Darwin x86-64 statfs$INODE64
+        buf = bytearray(2168)  # Darwin x86-64 statfs$INODE64
         struct.pack_into("<IIQQQQQ", buf, 0, block, block, capacity // block,
                          free, free, 4096, max(0, 4096 - len(self.nodes)))
-        struct.pack_into("<II", buf, 56, 1, 1)  # virtual fsid
-        struct.pack_into("<I", buf, 64, 501)  # virtual guest owner
-        buf[80:85] = b"yunx\0"
-        buf[96:98] = b"/\0"
-        buf[1120:1125] = b"yunx\0"
+        struct.pack_into("<II", buf, 48, 1, 1)  # virtual fsid
+        struct.pack_into("<I", buf, 56, 501)  # virtual guest owner
+        buf[72:77] = b"yunx\0"
+        buf[88:90] = b"/\0"
+        buf[1112:1117] = b"yunx\0"
         self.k.c.wr(out, bytes(buf))
         return 0
 
