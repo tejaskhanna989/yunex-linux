@@ -196,7 +196,11 @@ class Trace:
                 path = self.g.abi.cbytes(r[3][0], 1024).decode("utf-8", "replace")
             except (ValueError, OSError):
                 pass
+            error = None
+            if isinstance(ret, int) and ret & ((1 << 64) - 1) == (1 << 64) - 1:
+                error = int.from_bytes(self.c.rd(self.g.abi.err, 4), "little")
             self.fs_history.append({"seq": r[0], "entry": r[1], "path": path,
+                                    "arg1": hex(r[3][1]), "arg2": hex(r[3][2]), "errno": error,
                                     "result": hex(ret & ((1 << 64) - 1)) if isinstance(ret, int) else None})
 
     def locate(self, a):
