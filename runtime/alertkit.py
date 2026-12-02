@@ -87,6 +87,7 @@ class Alerts:
                     message=d.get("message", ""),
                     detail=d.get("info", ""),
                     buttons=buttons,
+                    recent_filesystem=list(v.g.trace.fs_history)[-32:],
                 )
             )
             w.wait_window()

@@ -131,6 +131,7 @@ class Trace:
         self.rows = []
         self.seq = 0
         self.by_thread = {}
+        self.fs_history = collections.deque(maxlen=128)
         self.active = {}
         self.log_status = None
         self.rejection = None
@@ -186,6 +187,17 @@ class Trace:
         r[-1] = ret
         self.active[tid].pop()
         self.by_thread.setdefault(tid, collections.deque(maxlen=128)).append(r)
+        # Bounded guest path/return diagnostics, never file contents. Preserve
+        # them across UI setup so an app-authored error can be investigated.
+        if r[1].split(":")[-1] in ("_open", "_stat$INODE64", "_lstat$INODE64",
+                                     "_access", "_mkdir", "_statfs$INODE64", "_realpath$DARWIN_EXTSN"):
+            path = None
+            try:
+                path = self.g.abi.cbytes(r[3][0], 1024).decode("utf-8", "replace")
+            except (ValueError, OSError):
+                pass
+            self.fs_history.append({"seq": r[0], "entry": r[1], "path": path,
+                                    "result": hex(ret & ((1 << 64) - 1)) if isinstance(ret, int) else None})
 
     def locate(self, a):
         g = self.g

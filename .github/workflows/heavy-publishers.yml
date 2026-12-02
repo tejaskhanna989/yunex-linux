@@ -74,7 +74,8 @@ jobs:
               details[name]={'phase':report.get('phase'), 'stopped':report.get('stopped'),
                   'active_stage':report.get('active_stage'), 'last_rejected_abi':report.get('last_rejected_abi'),
                   'budget_limit':budget.get('last_limit'), 'top':(windows[-1].get('top') or [])[:6] if windows else [],
-                  'image_table':report.get('image_table'), 'guest_execs':report.get('guest_execs')}
+                  'image_table':report.get('image_table'), 'guest_execs':report.get('guest_execs'),
+                  'guest_alerts':[x for x in report.get('view_service',[]) if x.get('origin')=='guest alert']}
           (out/'heavy-diagnostics.json').write_text(json.dumps(details,indent=2))
           # This is only a launch/window smoke gate, not a functional verdict.
           # Treat recovery, alerts, shim menus, a later crash or timeout as failure.
@@ -119,6 +120,10 @@ jobs:
           for name in ('audacity-libz.txt','utility-1-journal.log','heavy-summary.txt','heavy-diagnostics.json','obs-dmg-layout.txt','observe.log','run.txt','build.txt'):
               p=root/name
               if p.exists(): parts.append('### '+name+'\n```\n'+p.read_text(errors='replace')[:10000]+'\n```')
+          journal=root/'utility-1-journal.log'
+          if journal.exists():
+              lines=journal.read_text(errors='replace').splitlines()
+              parts.append('### audacity-journal-tail\n```\n'+'\n'.join(lines[-100:])+'\n```')
           data=json.dumps({'name':'Heavy Mac app observation','head_sha':os.environ['HEAD_SHA'],'status':'completed','conclusion':'neutral','output':{'title':'Launch observations, not functional certification','summary':('\n\n'.join(parts) or 'No observation logs available.')[:60000]}}).encode()
           req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GH_REPOSITORY']+'/check-runs',data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
           with urllib.request.urlopen(req) as response: print(response.status)
