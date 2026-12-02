@@ -5,6 +5,9 @@ extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
 extern char *strdup(const char *), *strstr(const char *,const char *);
 extern int test_rtti(int);
+extern void uuid_generate(unsigned char *);
+extern int ftruncate(int,long);
+extern long lseek(int,long,int);
 extern const char *mach_error_string(int);
 extern int mach_port_allocate(unsigned,int,unsigned *), mach_port_extract_right(unsigned,unsigned,unsigned,unsigned *,unsigned *);
 extern int mach_port_deallocate(unsigned,unsigned), mach_port_mod_refs(unsigned,unsigned,int,int);
@@ -177,7 +180,11 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
   if (open("",0)!=-1 || *__error()!=2 || open("",0x200,0600)!=-1 || *__error()!=2) return 71;
   int noctl=open("/Users/guest/open-noctty-test",0x1020a02,0600);
-  if (noctl<0 || close(noctl) || open("/Users/guest/open-noctty-test",0x1020a02,0600)!=-1 || *__error()!=17) return 139;
+  if (noctl<0 || ftruncate(noctl,20) || lseek(noctl,0,2)!=20 || ftruncate(noctl,5) || lseek(noctl,0,2)!=5) return 139;
+  if (ftruncate(noctl,-1)!=-1 || *__error()!=22 || ftruncate(noctl,17L<<20)!=-1 || *__error()!=28 || lseek(noctl,0,2)!=5) return 150;
+  if (close(noctl) || ftruncate(noctl,1)!=-1 || *__error()!=9 || open("/Users/guest/open-noctty-test",0x1020a02,0600)!=-1 || *__error()!=17) return 151;
+  unsigned char uuid[16]={0}; uuid_generate(uuid);
+  if ((uuid[6]&0xf0)!=0x40 || (uuid[8]&0xc0)!=0x80) return 152;
   const char *xp="/Users/guest/open-noctty-test"; char xv[4]={0};
   if (getxattr(xp,"user.test",0,0,0,0)!=-1 || *__error()!=93) return 146;
   if (setxattr(xp,"user.test","abc",3,0,2) || getxattr(xp,"user.test",0,0,0,0)!=3) return 147;

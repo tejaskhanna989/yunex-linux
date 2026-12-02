@@ -92,6 +92,7 @@ class Volume:
             "chdir",
             "realpath",
             "fsync",
+            "ftruncate",
             "chflags",
             "umask",
         ):
@@ -489,6 +490,22 @@ class Volume:
         self.size += delta
         e.offset = end
         return n
+
+    def ftruncate(self, fd, length, *_):
+        v = self.k.fds.get(fd)
+        if not isinstance(v, Open) or not v.flags & 3:
+            return self.k.fail(9)
+        if length >> 63:
+            return self.k.fail(22)
+        old = len(v.node.data)
+        if length > 16 << 20 or self.size - old + length > 16 << 20:
+            return self.k.fail(28)
+        if length > old:
+            v.node.data.extend(bytes(length - old))
+        else:
+            del v.node.data[length:]
+        self.size += length - old
+        return 0
 
     def fsync(self, fd, *_):
         f = self.k.fds.get(fd)

@@ -2078,6 +2078,12 @@ class ABI:
         if long:
             self.heapop("_free", old)
 
+    def sys__uuid_generate(self, out, *_):
+        data = bytearray(secrets.token_bytes(16))
+        data[6] = (data[6] & 15) | 0x40
+        data[8] = (data[8] & 63) | 0x80
+        self.c.wr(out, data)
+
     def sys__getentropy(self, p, n, *_):
         if n > 256:
             return self.fail(5)
