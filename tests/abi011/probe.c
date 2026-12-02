@@ -16,7 +16,7 @@ struct zs { const unsigned char *next_in; unsigned avail_in; U total_in;
   void *msg,*state,*zalloc,*zfree,*opaque; int data_type; U adler,reserved; };
 extern int inflateInit_(struct zs *,const char *,int), inflate(struct zs *,int), inflateEnd(struct zs *);
 struct rect { double x,y,w,h; };
-extern void *kCGColorSpaceGenericRGB;
+extern void *kCGColorSpaceGenericRGB,*kCGColorSpaceSRGB;
 extern void *CGColorSpaceCreateWithName(void *), *CGBitmapContextCreate(void *,U,U,U,U,void *,unsigned);
 extern void *CGBitmapContextGetData(void *);
 extern void CGColorSpaceRelease(void *), CGContextRelease(void *), CGContextSetRGBFillColor(void *,double,double,double,double), CGContextFillRect(void *,struct rect);
@@ -166,6 +166,9 @@ int main(int argc, char **argv) {
   if (!dup || dup==source_bytes || (unsigned char)dup[0]!=255 || dup[1]!='x' || dup[2] || malloc_size(dup)!=3) return 85;
   source_bytes[1]='y'; if (dup[1]!='x') return 86; free(dup);
   unsigned char pixels[24]={1,0,0,0,2,0,0,0,9,9,9,9,3,0,0,0,4,0,0,0,8,8,8,8};
+  void *srgb=CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+  if (!srgb || kCGColorSpaceSRGB==kCGColorSpaceGenericRGB) return 89;
+  CGColorSpaceRelease(srgb);
   void *space=CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB);
   void *bitmap=CGBitmapContextCreate(pixels,2,2,8,12,space,6);
   if (!bitmap || CGBitmapContextGetData(bitmap)!=pixels) return 87;

@@ -178,9 +178,10 @@ class Drawing:
                 o.g.abi.functions[CG if n.startswith("CG") else CT, "_" + n] = getattr(
                     self, n
                 )
-        rgb_name = o.c.alloc(8)
-        o.c.pq(rgb_name, o.string("CGColorSpaceGenericRGB"))
-        o.g.abi.globals[CG, "_kCGColorSpaceGenericRGB"] = rgb_name
+        for name in ("GenericRGB", "SRGB"):
+            cell = o.c.alloc(8)
+            o.c.pq(cell, o.string("CGColorSpace" + name))
+            o.g.abi.globals[CG, "_kCGColorSpace" + name] = cell
         for s, v in {
             "_kCTFontAttributeName": "NSFont",
             "_kCTForegroundColorFromContextAttributeName": "CTForegroundColorFromContext",
@@ -316,9 +317,9 @@ class Drawing:
         return self.o.create(self.o.names["NSObject"], colorspace="RGB")
 
     def CGColorSpaceCreateWithName(self, name, *_):
-        # Generic RGB is represented by the existing device RGB pipeline;
-        # ICC color-profile conversion is not yet implemented.
-        need(name and self.o.text(name) == "CGColorSpaceGenericRGB", "Unsupported named color space")
+        # The RGB component pipeline is uncalibrated; ICC conversion between
+        # named spaces remains unsupported and is not claimed as parity.
+        need(name and self.o.text(name) in ("CGColorSpaceGenericRGB", "CGColorSpaceSRGB"), "Unsupported named color space")
         return self.o.create(self.o.names["NSObject"], colorspace="RGB")
 
     def CGColorSpaceRelease(self, p, *_):
