@@ -7,6 +7,12 @@ extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_mutex_destroy(void *), pthread_create(U *,void *,void *(*)(void *),void *),
            pthread_join(U,void **), pthread_cond_init(void *,void *),
            pthread_cond_destroy(void *), pthread_cond_timedwait(void *,void *,const void *);
+extern int _setjmp(void *) __attribute__((returns_twice));
+extern void _longjmp(void *,int) __attribute__((noreturn));
+extern int sigsetjmp(void *,int) __attribute__((returns_twice));
+extern void siglongjmp(void *,int) __attribute__((noreturn));
+static U jumpbuf[20];
+__attribute__((noinline)) static void dojump(int n) { _longjmp(jumpbuf,n); }
 struct timespec { long sec, nsec; };
 static U condition[6];
 static U lock[8];
@@ -17,6 +23,8 @@ static void *other(void *x) {
   return x;
 }
 int main(int argc, char **argv) {
+  if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
+  if (argc>1 && argv[1][0]=='s') { sigsetjmp(jumpbuf,1); return 92; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
   U opaque=0x123456789abcdef0UL;
@@ -38,5 +46,11 @@ int main(int argc, char **argv) {
   if (pthread_cond_timedwait(condition,lock,&expired)!=60) return 12;
   if (pthread_mutex_trylock(lock)!=16) return 13; /* timeout reacquired mutex */
   if (pthread_cond_destroy(condition) || pthread_mutex_unlock(lock) || pthread_mutex_destroy(lock)) return 14;
+  int v=_setjmp(jumpbuf);
+  if (!v) dojump(7);
+  if (v!=7) return 15;
+  v=sigsetjmp(jumpbuf,0);
+  if (!v) siglongjmp(jumpbuf,0);
+  if (v!=1) return 16;
   return 0;
 }

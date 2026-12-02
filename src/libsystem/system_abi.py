@@ -96,6 +96,7 @@ class ABI:
         self.cfh = {}
         self.opaque = {}
         self.code_hooks = []
+        self.jump_contexts = {}
         self.new_samples = []
         self.streams = {}
         self.handles = {}
@@ -216,6 +217,46 @@ class ABI:
                         owner=hex(owner) if owner else None, count=1,
                     )
             trace.end(token, rv)
+
+    def jump_save(self, buf):
+        # An opaque cookie in guest memory prevents overwritten buffers from
+        # reviving an unrelated saved execution context.
+        c = self.c
+        need(bool(c.loop_frames), "setjmp outside guest execution")
+        c.check(buf, 16, 2)
+        cookie = secrets.token_bytes(16)
+        ctx = c.u.context_save()
+        ctx[0][16] = c.q(c.r(SP))
+        ctx[0][SP] = c.r(SP) + 8
+        ctx[0][AX] = 0
+        c.wr(buf, cookie)
+        need(buf in self.jump_contexts or len(self.jump_contexts) < 4096, "setjmp context limit")
+        self.jump_contexts[buf] = (cookie, self.th, c.loop_frames[-1], ctx)
+        return 0
+
+    def sys___setjmp(self, buf, *_):
+        return self.jump_save(buf)
+
+    def sys__sigsetjmp(self, buf, savemask, *_):
+        need(not savemask, "sigsetjmp signal-mask restoration unsupported")
+        return self.jump_save(buf)
+
+    def jump_restore(self, buf, value):
+        from cpu import GuestLongJump
+        c = self.c
+        saved = self.jump_contexts.get(buf)
+        need(saved is not None and c.rd(buf, 16) == saved[0], "Invalid jump buffer")
+        _, thread, frame, ctx = saved
+        need(thread == self.th, "Cross-thread longjmp")
+        need(frame in c.loop_frames, "Expired jump frame")
+        value &= 0xffffffff
+        raise GuestLongJump(frame, ctx, value or 1)
+
+    def sys___longjmp(self, buf, value, *_):
+        return self.jump_restore(buf, value)
+
+    def sys__siglongjmp(self, buf, value, *_):
+        return self.jump_restore(buf, value)
 
     def p32(self, p, v):
         self.c.wr(p, struct.pack("<I", v & 0xFFFFFFFF))

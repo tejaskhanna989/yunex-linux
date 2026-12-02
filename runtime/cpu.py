@@ -15,6 +15,12 @@ ARGS = (DI, SI, DX, CX, R8, R9)
 MASK = (1 << 64) - 1
 
 
+class GuestLongJump(Exception):
+    """Unwind hosted callbacks to the loop containing the saved guest frame."""
+    def __init__(self, frame, context, value):
+        self.frame, self.context, self.value = frame, context, value
+
+
 class CPU:
     def __init__(self, im):
         self.im = im
@@ -31,6 +37,7 @@ class CPU:
         self.counts = {}
         self.blocks = 0
         self.reason = None
+        self.loop_frames = []
         for a, v, o, s, p, n in im.seg:
             if n == "__PAGEZERO":
                 continue
@@ -147,6 +154,22 @@ class CPU:
         self.w(IP, a)
 
     def loop(self, a, handler):
+        frame = object()
+        self.loop_frames.append(frame)
+        try:
+            while True:
+                try:
+                    return self._loop(a, handler)
+                except GuestLongJump as jump:
+                    if jump.frame is not frame:
+                        raise
+                    self.u.context_restore(jump.context)
+                    self.w(AX, jump.value)
+                    a = self.r(IP)
+        finally:
+            self.loop_frames.pop()
+
+    def _loop(self, a, handler):
         deadline = time.monotonic() + 3
         old = self.blocks
         self.w(IP, a)

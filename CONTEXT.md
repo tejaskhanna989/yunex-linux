@@ -49,3 +49,8 @@
 ### Follow-up validation: condition timed waits
 
 GitHub Actions run [46835610540](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46835610540) on commit `49fc813` completed the GCC and Clang build jobs and X11 job successfully; the independent 0.10.0-source Firefox control failed, and the publisher job was still running at this observation. This does not establish Firefox or publisher functionality, nor exact package replay. The older superseded run 46835570384 was cancelled to conserve runner resources. The release remains blocked on the existing requirements.
+
+
+### Nonlocal jump work in progress
+
+Added hosted `_setjmp`/`_longjmp` and signal-mask-free `sigsetjmp`/`siglongjmp`, with CPU/vector snapshots, callback unwinding, and invalid/expired/cross-thread rejection. Signal-mask-saving variants remain explicitly unsupported. Intel guest positive and negative probes were added. This is unverified until CI completes and does not establish Drawpile functionality or release readiness.
