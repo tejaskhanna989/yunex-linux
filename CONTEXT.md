@@ -67,3 +67,8 @@ Run [46843070245](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 ### Signal-mask-aware hosted jumps (pending validation)
 
 Historical diagnostics identify Drawpile’s original deferred execute stop as `_longjmp` (C `longjmp`), distinct from `__longjmp` (C `_longjmp`). Added hosted `setjmp`/`longjmp` and signal-mask-aware `sigsetjmp`/`siglongjmp` plus per-thread virtual signal-mask operations and inherited masks, with Intel guest checks. Signal delivery and alternate-stack restoration remain unimplemented; no host signal mask is modified. Original-publisher diagnostic job and full CI must determine the outcome; do not treat this as Drawpile support before those results.
+
+
+### Drawpile follow-up
+
+Run [46846626166](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46846626166) passed 10/10 CTests under GCC and Clang and X11 fixtures; Drawpile progressed past the deferred `_longjmp` execute fault to `NSImage dimensions`. Run [46847609791](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46847609791) identified zero-sized image initialization following libpng CRC errors and an unimplemented libz `_crc32` fallback that returned zero. Added a bounded guest libz CRC32 implementation with Intel one-shot, incremental and NULL tests. Pending runner validation; PNG inflate, image handling, publisher UI, Firefox and HandBrake remain unproven.

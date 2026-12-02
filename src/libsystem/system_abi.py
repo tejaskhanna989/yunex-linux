@@ -115,6 +115,7 @@ class ABI:
         from stdio_guest import Stdio
 
         self.stdio = Stdio(self, globalq)
+        self.functions["/usr/lib/libz.1.dylib", "_crc32"] = self.zlib_crc32
         self.functions[SYS, "_fstat$INODE64"] = self.fstat
         for n in dir(self):
             if n.startswith("sys_"):
@@ -293,6 +294,15 @@ class ABI:
 
     def sys__pthread_sigmask(self, how, new, old, *_):
         return self.change_sigmask(how, new, old)
+
+    def zlib_crc32(self, crc, buf, length, *_):
+        import zlib
+        # zlib's NULL-buffer initialization ignores the prior CRC and length.
+        if not buf:
+            return 0
+        length &= 0xffffffff
+        need(length <= 16 << 20, "CRC input exceeds guest transfer limit")
+        return zlib.crc32(self.c.rd(buf, length), crc & 0xffffffff) & 0xffffffff
 
     def p32(self, p, v):
         self.c.wr(p, struct.pack("<I", v & 0xFFFFFFFF))

@@ -1,5 +1,6 @@
 /* SDK-free Intel Darwin guest: ARC pass-through and actual mutex ownership. */
 typedef unsigned long U;
+extern U crc32(U,const unsigned char *,unsigned int);
 extern void *objc_retain(void *);
 extern void objc_release(void *);
 extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
@@ -32,6 +33,9 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  static const unsigned char crc_input[]="123456789";
+  if (crc32(123,0,9)!=0 || crc32(0,crc_input,9)!=0xcbf43926UL) return 25;
+  if (crc32(crc32(0,crc_input,4),crc_input+4,5)!=0xcbf43926UL) return 26;
   U opaque=0x123456789abcdef0UL;
   if (objc_retain(&opaque)!=&opaque) return 1;
   objc_release(&opaque);
