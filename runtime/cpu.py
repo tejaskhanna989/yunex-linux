@@ -5,7 +5,7 @@ from native import Space, NativeError, AX, DI, SI, DX, CX, SP, IP, X0
 R8, R9 = 8, 9
 
 HEAP = 0x400000000
-HS = 12 << 20
+HS = 96 << 20
 GATE = 0x500000000
 GS = 65536
 STACK = 0x600000000
@@ -99,7 +99,7 @@ class CPU:
         n = max(16, (n + 15) & ~15)
         p = self.hp
         demand(
-            n <= 1 << 20 and p + n <= HEAP + HS,
+            n <= 16 << 20 and p + n <= HEAP + HS,
             "Guest object arena exhausted; reopen the app",
         )
         self.hp += n

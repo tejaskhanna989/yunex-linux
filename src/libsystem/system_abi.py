@@ -1915,7 +1915,7 @@ class ABI:
     def sys__calloc(self, count, size, *_):
         # Includes overflow of the Darwin size_t product, before allocation or
         # zero fill. Return an individually freeable object even for zero size.
-        if count and size > (1 << 20) // count:
+        if count and size > (16 << 20) // count:
             self.fail(12)
             return 0
         n = count * size
@@ -1925,11 +1925,15 @@ class ABI:
         return p
 
     def sys__malloc(self, n, *_):
-        if n > 1 << 20:
+        from cpu import HEAP, HS
+        if n > 16 << 20:
             self.fail(12)
             return 0
         cls = max(16, (n + 15) & ~15)
         freed = self.available_allocs.setdefault(cls, [])
+        if not freed and self.c.hp + cls > HEAP + HS:
+            self.fail(12)
+            return 0
         p = freed.pop() if freed else self.c.alloc(cls)
         self.memory[p] = max(1, n)
         self.c.alloc_sizes[p] = self.memory[p]

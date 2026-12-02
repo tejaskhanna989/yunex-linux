@@ -96,3 +96,6 @@ Run [46854561193](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46855429946](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46855429946) passed GCC and Clang 10/10 CTests and X11 fixtures; Firefox baseline and publisher jobs failed. Drawpile still faults in `QScreen::virtualSiblings` at 0x8 with 102 new journal rows, HandBrake still exhausts the startup dispatch budget, and Firefox still intentionally crashes on its NULL write with renderer/navigation unverified. The display identity/bounds change is validated by contracts but does not establish publisher usability. Continue investigating Qt platform screen construction, complete general lifecycle and input, and design any Firefox executable-memory support without bypassing the current security policy; exact artifact replay and release remain blocked.
+
+
+Run [46859815283](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46859815283) passed both 10/10 CTests and X11 fixtures; implementing truthful CGDisplayIsOnline advanced Drawpile past QScreen null to a 2,280,402-byte C++ allocation rejected by the former 1 MiB cap. Increased the bounded sparse guest heap to 96 MiB, per-allocation limit to 16 MiB, added clean malloc exhaustion and Intel large malloc/realloc/calloc/limit probes. Pending CI; this does not establish that Drawpile or any publisher is working.

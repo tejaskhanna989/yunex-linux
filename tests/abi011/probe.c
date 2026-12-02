@@ -1,5 +1,8 @@
 /* SDK-free Intel Darwin guest: ARC pass-through and actual mutex ownership. */
 typedef unsigned long U;
+extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
+extern void free(void *);
+extern U malloc_size(const void *);
 extern U crc32(U,const unsigned char *,unsigned int);
 extern float logf(float);
 extern double exp(double), fmod(double,double);
@@ -55,6 +58,16 @@ int main(int argc, char **argv) {
   union { U bits; double d; } nan = { .bits=0x7ff8000000000001UL }, tiny = { .bits=1 };
   if (logf(1.0f)!=0.0f || exp(0.0)!=1.0 || fmod(5.5,2.0)!=1.5) return 32;
   if (__fpclassifyd(nan.d)!=1 || __fpclassifyd(0.0)!=3 || __fpclassifyd(1.0)!=4 || __fpclassifyd(tiny.d)!=5) return 33;
+  unsigned char *large=malloc(3UL<<20);
+  if (!large || malloc_size(large)!=(3UL<<20)) return 34;
+  large[0]=17; large[(3UL<<20)-1]=43;
+  unsigned char *larger=realloc(large,4UL<<20);
+  if (!larger || larger[0]!=17 || larger[(3UL<<20)-1]!=43) return 35;
+  free(larger);
+  large=calloc(3,1UL<<20);
+  if (!large || large[0] || large[(3UL<<20)-1]) return 36;
+  free(large);
+  if (malloc((16UL<<20)+1) || calloc(~0UL,2)) return 37;
   U opaque=0x123456789abcdef0UL;
   if (objc_retain(&opaque)!=&opaque) return 1;
   objc_release(&opaque);
