@@ -7,6 +7,9 @@ extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_mutex_destroy(void *), pthread_create(U *,void *,void *(*)(void *),void *),
            pthread_join(U,void **), pthread_cond_init(void *,void *),
            pthread_cond_destroy(void *), pthread_cond_timedwait(void *,void *,const void *);
+extern int setjmp(void *) __attribute__((returns_twice));
+extern void longjmp(void *,int) __attribute__((noreturn));
+extern int sigprocmask(int,const void *,void *), pthread_sigmask(int,const void *,void *);
 extern int _setjmp(void *) __attribute__((returns_twice));
 extern void _longjmp(void *,int) __attribute__((noreturn));
 extern int sigsetjmp(void *,int) __attribute__((returns_twice));
@@ -27,7 +30,6 @@ static void *other(void *x) {
 int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
-  if (argc>1 && argv[1][0]=='s') { sigsetjmp(jumpbuf,1); return 92; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
   U opaque=0x123456789abcdef0UL;
@@ -57,5 +59,17 @@ int main(int argc, char **argv) {
   v=sigsetjmp(jumpbuf,0);
   if (!v) siglongjmp(jumpbuf,0);
   if (v!=1) return 16;
+  unsigned mask=2, changed=4, observed=0;
+  if (sigprocmask(3,&mask,0)) return 17;
+  v=setjmp(jumpbuf);
+  if (!v) { if (sigprocmask(3,&changed,0)) return 18; longjmp(jumpbuf,9); }
+  if (v!=9 || sigprocmask(1,0,&observed) || observed!=mask) return 19;
+  v=sigsetjmp(jumpbuf,1);
+  if (!v) { if (pthread_sigmask(3,&changed,0)) return 20; siglongjmp(jumpbuf,3); }
+  if (v!=3 || pthread_sigmask(1,0,&observed) || observed!=mask) return 21;
+  v=sigsetjmp(jumpbuf,0);
+  if (!v) { if (sigprocmask(3,&changed,0)) return 22; siglongjmp(jumpbuf,4); }
+  if (v!=4 || sigprocmask(1,0,&observed) || observed!=changed) return 23;
+  if (pthread_sigmask(99,&mask,0)!=22) return 24;
   return 0;
 }

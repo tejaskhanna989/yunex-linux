@@ -218,7 +218,7 @@ class ABI:
                     )
             trace.end(token, rv)
 
-    def jump_save(self, buf):
+    def jump_save(self, buf, savemask=False):
         # An opaque cookie in guest memory prevents overwritten buffers from
         # reviving an unrelated saved execution context.
         c = self.c
@@ -231,32 +231,68 @@ class ABI:
         ctx[0][AX] = 0
         c.wr(buf, cookie)
         need(buf in self.jump_contexts or len(self.jump_contexts) < 4096, "setjmp context limit")
-        self.jump_contexts[buf] = (cookie, self.th, c.loop_frames[-1], ctx)
+        self.jump_contexts[buf] = (cookie, self.th, c.loop_frames[-1], ctx,
+                                   self.threads.running.sigmask if savemask else None)
         return 0
 
     def sys___setjmp(self, buf, *_):
         return self.jump_save(buf)
 
-    def sys__sigsetjmp(self, buf, savemask, *_):
-        need(not savemask, "sigsetjmp signal-mask restoration unsupported")
-        return self.jump_save(buf)
+    def sys__setjmp(self, buf, *_):
+        return self.jump_save(buf, True)
 
-    def jump_restore(self, buf, value):
+    def sys__sigsetjmp(self, buf, savemask, *_):
+        return self.jump_save(buf, bool(savemask & 0xffffffff))
+
+    def jump_restore(self, buf, value, restore_mask=False):
         from cpu import GuestLongJump
         c = self.c
         saved = self.jump_contexts.get(buf)
         need(saved is not None and c.rd(buf, 16) == saved[0], "Invalid jump buffer")
-        _, thread, frame, ctx = saved
+        _, thread, frame, ctx, mask = saved
         need(thread == self.th, "Cross-thread longjmp")
         need(frame in c.loop_frames, "Expired jump frame")
+        if restore_mask:
+            need(mask is not None, "Jump buffer has no saved signal mask")
+            self.threads.running.sigmask = mask
         value &= 0xffffffff
         raise GuestLongJump(frame, ctx, value or 1)
 
     def sys___longjmp(self, buf, value, *_):
         return self.jump_restore(buf, value)
 
+    def sys__longjmp(self, buf, value, *_):
+        return self.jump_restore(buf, value, True)
+
     def sys__siglongjmp(self, buf, value, *_):
-        return self.jump_restore(buf, value)
+        saved = self.jump_contexts.get(buf)
+        return self.jump_restore(buf, value, bool(saved and saved[4] is not None))
+
+    def change_sigmask(self, how, new, old):
+        # Darwin sigset_t is a 32-bit mask. Masks are guest-thread state and
+        # are never applied to the supervisor's host process.
+        thread = self.threads.running
+        bits = self.c.i32(new) if new else None
+        if bits is not None and how not in (1, 2, 3):
+            return 22
+        if old:
+            self.p32(old, thread.sigmask)
+        if bits is not None:
+            bits &= ~((1 << 8) | (1 << 16))  # SIGKILL and SIGSTOP
+            if how == 1:
+                thread.sigmask |= bits
+            elif how == 2:
+                thread.sigmask &= ~bits
+            else:
+                thread.sigmask = bits
+        return 0
+
+    def sys__sigprocmask(self, how, new, old, *_):
+        error = self.change_sigmask(how, new, old)
+        return self.fail(error) if error else 0
+
+    def sys__pthread_sigmask(self, how, new, old, *_):
+        return self.change_sigmask(how, new, old)
 
     def p32(self, p, v):
         self.c.wr(p, struct.pack("<I", v & 0xFFFFFFFF))

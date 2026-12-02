@@ -30,6 +30,7 @@ class Thread:
     visits: int = 0
     name: str = ""
     detached: bool = False
+    sigmask: int = 0
 
 
 class Threads:
@@ -174,6 +175,7 @@ class Threads:
             err=c.alloc(8),
             slots=c.alloc(8192),
             detached=a.get("detached", False),
+            sigmask=self.running.sigmask,
         )
         c.pq(out, h)
         self.run(t)

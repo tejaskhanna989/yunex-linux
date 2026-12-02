@@ -62,3 +62,8 @@ Run [46841312970](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46843070245](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46843070245) passed GCC and Clang 10/10 CTests, including the Intel XMM restoration and cross-thread negative case, and passed the X11 fixture job. The independent Firefox baseline still failed; publisher results remain release-gating. The implementation saves hosted jump buffers only, rejects signal-mask-saving variants, and frame liveness is tracked at CPU-loop granularity rather than individual guest C stack-frame lifetime; it is not complete Darwin longjmp compatibility. Continue diagnosing publisher failures, add signal semantics and stronger callback/stack lifetime tests, then perform exact-artifact replay before any release.
+
+
+### Signal-mask-aware hosted jumps (pending validation)
+
+Historical diagnostics identify Drawpile’s original deferred execute stop as `_longjmp` (C `longjmp`), distinct from `__longjmp` (C `_longjmp`). Added hosted `setjmp`/`longjmp` and signal-mask-aware `sigsetjmp`/`siglongjmp` plus per-thread virtual signal-mask operations and inherited masks, with Intel guest checks. Signal delivery and alternate-stack restoration remain unimplemented; no host signal mask is modified. Original-publisher diagnostic job and full CI must determine the outcome; do not treat this as Drawpile support before those results.
