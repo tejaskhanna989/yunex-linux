@@ -591,6 +591,7 @@ class Startup:
             "stopped": stopped,
             "memory_stop": self.badmem,
             "recent_filesystem": list(self.trace.fs_history)[-64:],
+            "recent_process_calls": list(self.trace.process_history),
             "write_faults": self.trace.report(),
             "last_rejected_abi": self.trace.rejection,
             "compatibility_guards": dict(self.objc.core.guards),
