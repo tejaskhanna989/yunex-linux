@@ -568,10 +568,10 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
             )
         elif mode == "general":
             from startup import Startup
-            from image_budget import MAX_IMAGES, MAX_VM, ImageLimit
+            from image_budget import MAX_IMAGES, MAX_STARTUP_IMAGES, MAX_VM, ImageLimit
             from types import SimpleNamespace
             loader = Startup.__new__(Startup)
-            loader.mods = {str(i): None for i in range(MAX_IMAGES - 1)}
+            loader.mods = {str(i): None for i in range(MAX_STARTUP_IMAGES - 1)}
             loader.totalmem = 0
             loader.advance = lambda m: None
             loader.admit(SimpleNamespace(path="last", size=1))
@@ -581,6 +581,14 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 pass
             else:
                 raise AssertionError("image count bound not enforced")
+            loader.initial_images = set()
+            loader.mods = {str(i): None for i in range(MAX_IMAGES)}
+            try:
+                loader.admit(SimpleNamespace(path="dynamic-overflow", size=1))
+            except ImageLimit:
+                pass
+            else:
+                raise AssertionError("dynamic image count bound not enforced")
             loader.mods = {}
             loader.totalmem = MAX_VM
             try:

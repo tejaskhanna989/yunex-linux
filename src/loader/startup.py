@@ -1,7 +1,7 @@
 """Bounded Intel multi-image startup and run-time linker."""
 
 from deferred import Deferred
-from image_budget import ImageLimit, MAX_IMAGES, MAX_VM
+from image_budget import ImageLimit, MAX_IMAGES, MAX_STARTUP_IMAGES, MAX_VM
 from namespaces import system_name, namespace
 import posixpath, struct, collections
 from pathlib import PurePosixPath as P
@@ -197,7 +197,10 @@ class Startup:
         self.terminators.clear()
 
     def admit(self, m):
-        if len(self.mods) >= MAX_IMAGES:
+        # Initial dependency closures can be wider than dynamically loaded
+        # plugins. Keep the historical dynamic admission limit unchanged.
+        limit = MAX_IMAGES if hasattr(self, "initial_images") else MAX_STARTUP_IMAGES
+        if len(self.mods) >= limit:
             raise ImageLimit("Guest image table full")
         if self.totalmem + m.size > MAX_VM:
             raise ImageLimit("Guest image VM budget exceeded")
