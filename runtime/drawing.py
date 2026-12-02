@@ -333,7 +333,9 @@ class Drawing:
             and 1 <= w <= 2048 and 1 <= h <= 2048
             and w * 4 <= stride <= w * 4 + 4096 and stride * h <= 16 << 20
             and self.o.obj.get(cs, {}).get("colorspace") == "RGB",
-            "Unsupported RGB bitmap format or stride",
+            "Unsupported RGB bitmap format or stride: " +
+            f"bpc={bpc} flags={flags:#x} size={w}x{h} stride={stride} " +
+            f"colorspace={self.o.obj.get(cs, {}).get('colorspace')!r}",
         )
         if data:
             self.c.check(data, stride * h, 3)
