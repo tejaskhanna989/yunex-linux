@@ -34,6 +34,7 @@ class ImageKit:
             "NSImage",
             False,
             initWithSize_=self.image,
+            size=self.image_size,
             lockFocus=self.lock,
             unlockFocus=self.unlock,
             drawInRect_fromRect_operation_fraction_=self.drawin,
@@ -145,11 +146,20 @@ class ImageKit:
 
     def image(self, p, *_):
         w, h = self.point()
-        need(0 < w <= 2048 and 0 < h <= 2048, f"NSImage dimensions ({w!r}, {h!r})")
+        need(0 <= w <= 2048 and 0 <= h <= 2048, f"NSImage dimensions ({w!r}, {h!r})")
+        self.o.obj[p]["image_size"] = (w, h)
+        # Empty NSImage is a valid representation container; defer surface
+        # allocation until it has a nonempty representation, rather than
+        # inventing a pixel or allocating a fake backing image.
+        if not w or not h:
+            return p
         cg = self.dr.make(math.ceil(w), math.ceil(h))
         ctx = self.o.create(self.o.names["NSGraphicsContext"], cg=cg)
         self.o.obj[p].update(cg=cg, ctx=ctx)
         return p
+
+    def image_size(self, p, *_):
+        self.pair(*self.o.obj[p].get("image_size", (0, 0)))
 
     def release(self, p, d):
         if "ctx" in d and d.get("cg") in self.dr.surfaces:
@@ -197,7 +207,10 @@ class ImageKit:
             all(math.isfinite(v) and abs(v) <= 1 << 20 for v in a),
             "Invalid image rectangles",
         )
-        src = self.dr.surface(self.o.obj[p]["cg"])
+        cg = self.o.obj[p].get("cg")
+        if not cg:
+            return  # a valid image with no representation has no pixels to draw
+        src = self.dr.surface(cg)
         self.blit(
             self.surface(),
             src,

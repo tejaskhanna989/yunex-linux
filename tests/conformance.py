@@ -552,6 +552,8 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 changed,
             )
         elif mode == "general":
+            from image_contract import check as image_contract
+            image_contract()
             from mutex_contract import check as mutex_contract
             mutex_contract()
             from ownership_contract import check as ownership_contract

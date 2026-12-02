@@ -75,3 +75,6 @@ Run [46846626166](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46848371863](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46848371863) passed GCC/Clang 10/10 and X11 fixtures. Correct CRC advanced Drawpile past the image error, but it now exhausts the dispatch budget while deferred `_inflateInit2_` and `_inflate` return fake success. Added a bounded streaming guest zlib bridge backed by host zlib with copied buffers and no exposed host pointers, plus Intel streaming tests. The bridge rejects guest allocator callbacks; it is pending CI and publisher verification. Firefox and HandBrake remain blocked.
+
+
+Run [46849222298](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46849222298) passed GCC/Clang 10/10 and X11 fixture tests with the zlib streaming Intel probe. Original Drawpile moved beyond the zlib loop but next requested an empty NSImage; it still exited 69. Added valid zero-sized representation-free NSImage initialization with no invented pixels and a negative-size contract, pending CI. Genuine Drawpile UI and other publisher gates remain unresolved.
