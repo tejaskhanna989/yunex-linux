@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'arc-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -241,6 +241,10 @@ jobs:
                   d=json.loads(report.read_text())
                   n=d.get('native_execution',{})
                   print(json.dumps({'firefox_diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}}),file=f)
+                  rows=d.get('pthread_locks',[])
+                  site=[x for x in rows if x.get('return_site',{}).get('offset') == '0x3cc2b' and x.get('return_site',{}).get('image','').endswith('/libmozglue.dylib')]
+                  trylock=[x for x in rows if x.get('operation','').endswith('_pthread_mutex_trylock')]
+                  (out/'mutex-summary.json').write_text(json.dumps({'old_site':site,'trylock':trylock},indent=2))
               handbrake=out/'utility-5-runtime.json'
               if handbrake.exists():
                   h=json.loads(handbrake.read_text())

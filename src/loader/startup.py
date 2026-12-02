@@ -658,6 +658,7 @@ class Startup:
             "ownership_dispatch": self.abi.dispatch_handles.stats,
             "mapped_arc": self.objc.mapped_arc,
             "null_mutex": self.abi.null_mutex.stats,
+            "pthread_locks": list(self.abi.lock_observations.values()),
             "raster_service": self.objc.draw.metrics,
             "enumerated_urls": self.objc.core.dirs,
             "active_stage": self.stop_site,

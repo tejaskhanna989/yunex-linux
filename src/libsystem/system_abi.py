@@ -34,6 +34,7 @@ class ABI:
         self.zonebuf = c.alloc(512)
         self.mutex = {}
         self.owners = {}
+        self.lock_observations = {}
         self.attrs = {}
         from null_mutex import NullMutex
         from dispatch_handles import Handles
@@ -172,6 +173,11 @@ class ABI:
         args = [self.arg(i) for i in range(6)]
         trace = self.g.trace
         token = trace.begin(k, args)
+        lockop = k in ("libSystem.B.dylib:_pthread_mutex_lock",
+                       "libSystem.B.dylib:_pthread_mutex_trylock",
+                       "libSystem.B.dylib:_pthread_mutex_unlock")
+        lockp = args[0] or (self.null_mutex.backing if self.null_mutex.live else 0)
+        before = (self.mutex.get(lockp), self.owners.get(lockp)) if lockop else None
         rv = "did not return"
         try:
             ret = self.binds[k](*args)
@@ -186,6 +192,21 @@ class ABI:
                 trace.reject(token, str(e))
             raise
         finally:
+            if lockop and isinstance(rv, int):
+                # Bounded by distinct site/result/ownership category, not call count.
+                state, owner = before
+                depth = state[1] if state else 0
+                category = "unlocked" if not depth else "self" if owner == self.th else "foreign"
+                key = (k, token[1][4], rv, category)
+                if key in self.lock_observations:
+                    self.lock_observations[key]["count"] += 1
+                elif len(self.lock_observations) < 512:
+                    self.lock_observations[key] = dict(
+                        operation=k, return_site=trace.locate(token[1][4]),
+                        result=rv, before=category, depth=depth,
+                        mutex=hex(lockp), thread=hex(self.th),
+                        owner=hex(owner) if owner else None, count=1,
+                    )
             trace.end(token, rv)
 
     def p32(self, p, v):
