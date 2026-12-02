@@ -1941,6 +1941,33 @@ class ABI:
         self.c.alloc_sizes[p] = self.memory[p]
         return p
 
+    def sys__posix_memalign(self, out, alignment, n, *_):
+        from cpu import HEAP, HS
+        # Darwin returns an error number directly, without changing errno or
+        # writing memptr on failure. Alignment must be a pointer-size multiple
+        # and a power of two. Keep allocations inside the same owned arena so
+        # free/realloc/malloc_size retain their existing ownership checks.
+        self.c.check(out, 8, 2)
+        if alignment < 8 or alignment & (alignment - 1):
+            return 22
+        if n > 16 << 20 or alignment > 1 << 20:
+            return 12
+        cls = max(16, (n + 15) & ~15)
+        freed = self.available_allocs.setdefault(cls, [])
+        index = next((i for i, p in enumerate(freed) if not p % alignment), None)
+        if index is not None:
+            p = freed.pop(index)
+        else:
+            start = (self.c.hp + alignment - 1) & -alignment
+            if start + cls > HEAP + HS:
+                return 12
+            self.c.hp = start
+            p = self.c.alloc(cls)
+        self.memory[p] = max(1, n)
+        self.c.alloc_sizes[p] = self.memory[p]
+        self.c.pq(out, p)
+        return 0
+
     def sys__free(self, p, *_):
         if p:
             need(p in self.memory, "Free of unowned allocation")
