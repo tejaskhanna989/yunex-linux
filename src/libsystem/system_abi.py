@@ -2259,6 +2259,34 @@ class ABI:
         need(not require, "Unterminated wide C string")
         return bytes(out)
 
+    def sys__mbstowcs(self, dst, src, count, *_):
+        # The only supported locale is C: single-byte ASCII, without changing
+        # the host locale. Stop before inspecting bytes beyond a full output.
+        limit = min(count, 1 << 19) if dst else 1 << 19
+        for i in range(limit):
+            byte = self.c.rd(src + i, 1)[0]
+            if byte >= 128:
+                return self.fail(92)  # Darwin EILSEQ
+            if dst:
+                self.c.wr(dst + 4 * i, struct.pack("<I", byte))
+            if not byte:
+                return i
+        need(dst and count <= 1 << 19, "Multibyte conversion budget")
+        return limit
+
+    def sys__wcstombs(self, dst, src, count, *_):
+        limit = min(count, 1 << 19) if dst else 1 << 19
+        for i in range(limit):
+            ch = struct.unpack("<I", self.c.rd(src + 4 * i, 4))[0]
+            if ch >= 128:
+                return self.fail(92)
+            if dst:
+                self.c.wr(dst + i, bytes([ch]))
+            if not ch:
+                return i
+        need(dst and count <= 1 << 19, "Wide conversion budget")
+        return limit
+
     def sys__wcslen(self, p, *_):
         return len(self.wide_cbytes(p)) // 4
 
