@@ -72,8 +72,118 @@ def install(k):
         need(not (c.q(base + 40) and not state and flags & 0x2000),
              "Unit-buffered ostream flushing is not supported")
 
+    def clear(p, state, *_):
+        state &= 0xffffffff
+        if not c.q(p + 40):
+            state |= 1
+        c.wr(p + 32, struct.pack("<I", state))
+        exceptions = struct.unpack("<I", c.rd(p + 36, 4))[0]
+        need(not (state & exceptions), "ios failure exception is not supported")
+
+    def virtual(f, *args):
+        # Calls into the actual guest override; never execute host function pointers.
+        if f in c.calls:
+            name = c.calls[f]
+            need(name in k.binds, "Unknown stream virtual gate")
+            return k.binds[name](*args)
+        return k._invoke(f, *args)
+
+    def xsputn(p, src, n, *_):
+        need(n <= 1 << 20, "Stream write budget")
+        done = 0
+        while done < n:
+            nxt, end = c.q(p + 48), c.q(p + 56)
+            if nxt < end:
+                take = min(end - nxt, n - done)
+                c.wr(nxt, c.rd(src + done, take))
+                c.pq(p + 48, nxt + take)
+                done += take
+            else:
+                need(nxt == end, "Malformed stream put area")
+                vtable = c.q(p)
+                overflow = c.q(vtable + 13 * 8)
+                ch = c.rd(src + done, 1)[0]
+                result = virtual(overflow, p, ch)
+                if result & 0xffffffff == 0xffffffff:
+                    break
+                done += 1
+        return done
+
+    def base_overflow(p, ch, *_):
+        return 0xffffffff
+
+    stream_table = c.alloc(16 + 14 * 8)
+    for i in range(14):
+        c.pq(stream_table + 16 + i * 8, c.gate(trap))
+    stream_xsput = "yunx libc++ streambuf xsputn"
+    stream_overflow = "yunx libc++ streambuf overflow"
+    k.binds[stream_xsput] = xsputn
+    k.binds[stream_overflow] = base_overflow
+    c.pq(stream_table + 16 + 12 * 8, c.gate(stream_xsput))
+    c.pq(stream_table + 16 + 13 * 8, c.gate(stream_overflow))
+    k.globals[CXX, "__ZTVNSt3__115basic_streambufIcNS_11char_traitsIcEEEE"] = stream_table
+
+    def stream_init(p, *_):
+        c.pq(p, stream_table + 16)
+        c.pq(p + 8, locale)
+        c.wr(p + 16, bytes(48))
+
+    def insert_int(os, raw, *_):
+        base = ios(os)
+        need(not c.q(base + 136), "Tied ostream flushing is not supported")
+        state = struct.unpack("<I", c.rd(base + 32, 4))[0]
+        if state:
+            return os
+        flags = struct.unpack("<I", c.rd(base + 8, 4))[0]
+        # Narrow, explicitly bounded num_put subset; other formatting traps.
+        need(not flags & (0x1 | 0x4 | 0x100), "Unsupported integer stream format")
+        value = raw & 0xffffffff
+        signed = value if value < 0x80000000 else value - 0x100000000
+        kind = flags & 0x4a
+        if kind == 2:
+            text = str(signed)
+            if signed >= 0 and flags & 0x800:
+                text = "+" + text
+        elif kind == 8:
+            text = format(value, "X" if flags & 0x4000 else "x")
+            if value and flags & 0x200:
+                text = ("0X" if flags & 0x4000 else "0x") + text
+        elif kind == 0x40:
+            text = format(value, "o")
+            if value and flags & 0x200:
+                text = "0" + text
+        else:
+            need(False, "Unsupported integer stream base")
+        width = c.q(base + 24)
+        need(width <= 8192, "Stream width budget")
+        fill = struct.unpack("<i", c.rd(base + 144, 4))[0]
+        fill = 32 if fill == -1 else fill & 255
+        pad = bytes([fill]) * max(0, width - len(text))
+        data = text.encode("ascii")
+        data = data + pad if flags & 0x20 else pad + data
+        c.pq(base + 24, 0)
+        buf = c.q(base + 40)
+        need(buf, "Missing stream buffer")
+        tmp = k.heapop("_malloc", max(1, len(data)))
+        need(tmp, "Stream format allocation failed")
+        try:
+            if data:
+                c.wr(tmp, data)
+            result = virtual(c.q(c.q(buf) + 12 * 8), buf, tmp, len(data))
+        finally:
+            k.heapop("_free", tmp)
+        if result != len(data):
+            clear(base, state | 5)
+        need(not (flags & 0x2000), "Unit-buffered ostream flushing is not supported")
+        return os
+
     functions = {
         "__ZNSt3__18ios_base4initEPv": init,
+        "__ZNSt3__18ios_base5clearEj": clear,
+        "__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEEC2Ev": stream_init,
+        "__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsputnEPKcl": xsputn,
+        "__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE8overflowEi": base_overflow,
+        "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi": insert_int,
         "__ZNKSt3__18ios_base6getlocEv": getloc,
         "__ZNKSt3__16locale9use_facetERNS0_2idE": use_facet,
         "__ZNSt3__16localeD1Ev": locale_destroy,

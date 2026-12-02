@@ -5,6 +5,14 @@ extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
 extern char *strdup(const char *), *strstr(const char *,const char *);
 extern int test_rtti(int);
+extern void stream_init(void *) __asm__("__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEEC2Ev");
+extern long stream_put(void *,const char *,long) __asm__("__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsputnEPKcl");
+extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi");
+extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
+static char stream_capture[32]; static int stream_n;
+static int overflow_char(void *p,int ch) { (void)p; if (stream_n>=32) return -1; stream_capture[stream_n++]=ch; return ch; }
+static long capture_write(void *p,const char *s,long n) { (void)p; if (n>32) return 0; for(long i=0;i<n;i++) stream_capture[i]=s[i]; stream_n=(int)n; return n; }
+
 extern char ctype_id[] __asm__("__ZNSt3__15ctypeIcE2idE");
 extern void ios_init(void *,void *) __asm__("__ZNSt3__18ios_base4initEPv");
 extern void ios_getloc(void *,void *) __asm__("__ZNKSt3__18ios_base6getlocEv");
@@ -254,6 +262,14 @@ int main(int argc, char **argv) {
   sentry_destroy(sentry); locale_destroy(&loc);
   ios_init(ios,0); sentry_init(sentry,ios); if (((unsigned char *)sentry)[0]) return 130;
   sentry_destroy(sentry);
+  U sb[8]={0}, sv[14]={0}; stream_init(sb);
+  if (!sb[0] || !sb[1] || sb[6] || sb[7]) return 131;
+  sv[13]=(U)overflow_char; sb[0]=(U)sv;
+  if (stream_put(sb,"abc",3)!=3 || stream_n!=3 || stream_capture[1]!='b') return 132;
+  sv[12]=(U)capture_write; stream_n=0; ios_init(ios,sb);
+  if (stream_int(ios,-42)!=ios || stream_n!=3 || stream_capture[0]!='-' || stream_capture[1]!='4' || stream_capture[2]!='2') return 133;
+  ios_clear(ios,4); stream_n=0;
+  if (stream_int(ios,7)!=ios || stream_n || (unsigned)ios[4]!=4) return 134;
   struct guest_statfs fs;
   if (guest_statfs("/Users/guest",&fs) || fs.bsize!=4096 || fs.blocks!=4096 || fs.bavail>fs.blocks || fs.files!=4096 || fs.name[0]!='y' || fs.mount[0]!='/') return 123;
   fs.bsize=17;
