@@ -405,6 +405,33 @@ class CFServices:
                 return self.types[r.name]
         return self.o.obj.get(p, {}).get("type_id", 0)
 
+    def api_CFNumberGetValue(self, p, typ, out, *_):
+        d = self.o.obj.get(p, {})
+        need(p and out and self.api_CFGetTypeID(p) == self.types["NSNumber"],
+             "Invalid CFNumber or output")
+        value = d.get("value")
+        need(isinstance(value, (int, float)), "Invalid CFNumber value")
+        formats = {1:"b", 2:"h", 3:"i", 4:"q", 5:"f", 6:"d", 7:"b", 8:"h", 9:"i",
+                   10:"q", 11:"q", 12:"f", 13:"d", 14:"q", 15:"q", 16:"d"}
+        need(typ in formats, "Unsupported CFNumber conversion")
+        fmt = formats[typ]
+        if fmt in ("f", "d"):
+            try:
+                data = struct.pack("<" + fmt, float(value))
+                result = struct.unpack("<" + fmt, data)[0]
+            except (OverflowError, struct.error):
+                raise Unsupported("CFNumber floating conversion overflow")
+        else:
+            import math
+            need(math.isfinite(value), "Nonfinite CFNumber integer conversion")
+            result = int(value)
+            try:
+                data = struct.pack("<" + fmt, result)
+            except (OverflowError, struct.error):
+                raise Unsupported("CFNumber integer conversion overflow")
+        self.c.wr(out, data)
+        return int(result == value)
+
     def api_CFErrorGetCode(self, p, *_):
         return self.o.obj[p]["code"]
 

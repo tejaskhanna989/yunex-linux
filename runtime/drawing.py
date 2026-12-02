@@ -67,6 +67,7 @@ class Native:
         lib(
             "libpangocairo-1.0.so.0",
             [
+                ("pango_cairo_font_map_get_default", P, []),
                 ("pango_cairo_create_layout", P, [P]),
                 ("pango_cairo_show_layout", None, [P, P]),
             ],
@@ -74,6 +75,13 @@ class Native:
         lib(
             "libpango-1.0.so.0",
             [
+                ("pango_font_map_create_context", P, [P]),
+                ("pango_context_load_font", P, [P, P]),
+                ("pango_font_describe", P, [P]),
+                ("pango_font_description_get_family", S, [P]),
+                ("pango_font_description_get_weight", I, [P]),
+                ("pango_font_description_get_style", I, [P]),
+                ("pango_font_description_get_stretch", I, [P]),
                 ("pango_font_description_new", P, []),
                 ("pango_font_description_set_absolute_size", None, [P, D]),
                 ("pango_font_description_set_family", None, [P, S]),
@@ -172,6 +180,12 @@ class Drawing:
             "_kCTFontAttributeName": "NSFont",
             "_kCTForegroundColorFromContextAttributeName": "CTForegroundColorFromContext",
             "_kCTFontFamilyNameAttribute": "NSFontFamilyAttribute",
+            "_kCTFontSizeAttribute": "CTFontSize",
+            "_kCTFontTraitsAttribute": "CTFontTraits",
+            "_kCTFontWeightTrait": "CTFontWeight",
+            "_kCTFontWidthTrait": "CTFontWidth",
+            "_kCTFontSlantTrait": "CTFontSlant",
+            "_kCTFontSymbolicTrait": "CTFontSymbolic",
         }.items():
             p = o.c.alloc(8)
             o.c.pq(p, o.string(v))
@@ -318,6 +332,67 @@ class Drawing:
         size = self.num(0)
         need(0 <= size <= 512, "Invalid CoreText UI font size")
         return self.o.create(self.o.names["NSFont"], font=("Sans", size or 12.0))
+
+    def CTFontCopyFontDescriptor(self, p, *_):
+        d = self.o.obj.get(p, {})
+        need("font" in d, "Expected CoreText font")
+        family, size = d["font"]
+        # Resolve the same family/size through Pango's actual font map, so
+        # descriptor attributes refer to the selected installed face, not a
+        # fabricated macOS font. Only untransformed fonts are admitted.
+        self.backend = self.backend or Native()
+        n = self.backend
+        ctx = n.pango_font_map_create_context(n.pango_cairo_font_map_get_default())
+        need(ctx, "Pango font context unavailable")
+        desc = n.pango_font_description_new()
+        need(desc, "Pango font description unavailable")
+        font = 0
+        actual = 0
+        try:
+            n.pango_font_description_set_family(desc, family.encode())
+            n.pango_font_description_set_absolute_size(desc, size * 1024)
+            font = n.pango_context_load_font(ctx, desc)
+            need(font, "Pango could not resolve font")
+            actual = n.pango_font_describe(font)
+            need(actual, "Pango font metadata unavailable")
+            name = n.pango_font_description_get_family(actual)
+            need(name, "Pango font family unavailable")
+            resolved = name.decode("utf-8")
+            need(len(resolved.encode()) <= 255, "Pango font family length")
+            weight = n.pango_font_description_get_weight(actual)
+            style = n.pango_font_description_get_style(actual)
+            stretch = n.pango_font_description_get_stretch(actual)
+            need(100 <= weight <= 1000 and style in (0, 1, 2) and 0 <= stretch <= 8,
+                 "Unsupported Pango font metadata")
+            # Pango uses CSS-like weight and a nine-step stretch. Map these
+            # monotonically into the CoreText normalized trait interval.
+            normalized_weight = (weight - 400) / (600 if weight >= 400 else 300)
+            normalized_width = (stretch - 4) / 4
+            slant = 0.0 if style == 0 else 0.2
+            symbolic = (1 if style else 0) | (2 if weight >= 700 else 0)
+            return self.o.create(self.o.names["NSObject"],
+                ct_descriptor=(resolved, size, normalized_weight, normalized_width, slant, symbolic))
+        finally:
+            if actual: n.pango_font_description_free(actual)
+            if font: n.g_object_unref(font)
+            n.pango_font_description_free(desc)
+            n.g_object_unref(ctx)
+
+    def CTFontDescriptorCopyAttribute(self, p, key, *_):
+        desc = self.o.obj.get(p, {}).get("ct_descriptor")
+        need(desc is not None and key, "Invalid CoreText font descriptor or attribute")
+        name = self.o.text(key)
+        family, size, weight, width, slant, symbolic = desc
+        if name == "NSFontFamilyAttribute":
+            return self.o.string(family)
+        if name == "CTFontSize":
+            return self.o.create(self.o.names["NSNumber"], value=size)
+        if name == "CTFontTraits":
+            values = {key: self.o.create(self.o.names["NSNumber"], value=value)
+                      for key, value in (("CTFontWeight", weight), ("CTFontWidth", width),
+                                         ("CTFontSlant", slant), ("CTFontSymbolic", symbolic))}
+            return self.o.create(self.o.names["NSDictionary"], values=values, cfretain=True)
+        return 0  # attribute absent from this descriptor
 
     def CTFontGetSize(self, p, *_):
         d = self.o.obj.get(p, {})
