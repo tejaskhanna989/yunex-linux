@@ -5,7 +5,10 @@ extern void objc_release(void *);
 extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_mutex_trylock(void *), pthread_mutex_unlock(void *),
            pthread_mutex_destroy(void *), pthread_create(U *,void *,void *(*)(void *),void *),
-           pthread_join(U,void **);
+           pthread_join(U,void **), pthread_cond_init(void *,void *),
+           pthread_cond_destroy(void *), pthread_cond_timedwait(void *,void *,const void *);
+struct timespec { long sec, nsec; };
+static U condition[6];
 static U lock[8];
 static int busy, forbidden;
 static void *other(void *x) {
@@ -27,6 +30,13 @@ int main(int argc, char **argv) {
   if (pthread_create(&thread,0,other,(void *)42) || pthread_join(thread,&result)) return 5;
   if (result!=(void *)42 || busy!=16 || forbidden!=1) return 6;
   if (pthread_mutex_unlock(lock) || pthread_mutex_unlock(lock)!=1) return 7;
-  if (pthread_mutex_trylock(lock) || pthread_mutex_unlock(lock) || pthread_mutex_destroy(lock)) return 8;
+  if (pthread_mutex_trylock(lock)) return 8;
+  if (pthread_cond_init(condition,0)) return 9;
+  struct timespec invalid={0,1000000000}, expired={0,0};
+  if (pthread_cond_timedwait(condition,lock,&invalid)!=22) return 10;
+  if (pthread_mutex_trylock(lock)!=16) return 11; /* invalid time retains ownership */
+  if (pthread_cond_timedwait(condition,lock,&expired)!=60) return 12;
+  if (pthread_mutex_trylock(lock)!=16) return 13; /* timeout reacquired mutex */
+  if (pthread_cond_destroy(condition) || pthread_mutex_unlock(lock) || pthread_mutex_destroy(lock)) return 14;
   return 0;
 }

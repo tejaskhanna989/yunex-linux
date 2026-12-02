@@ -1357,6 +1357,16 @@ class ABI:
     def sys__pthread_cond_wait(self, p, mutex, *_):
         return self.condwait(p, mutex, None)
 
+    def sys__pthread_cond_timedwait(self, p, mutex, ts, *_):
+        # Darwin pthread_cond_timedwait uses an absolute CLOCK_REALTIME
+        # timespec. Convert its remaining duration once into the monotonic
+        # clock used by the cooperative scheduler; never report a fake wake.
+        sec, ns = struct.unpack("<qq", self.c.rd(ts, 16))
+        if sec < 0 or not 0 <= ns < 1000000000:
+            return 22  # Darwin EINVAL; the mutex remains held.
+        remaining = max(0, sec * 1000000000 + ns - time.time_ns())
+        return self.condwait(p, mutex, time.monotonic() + remaining / 1e9)
+
     def sys__pthread_cond_timedwait_relative_np(self, p, mutex, ts, *_):
         sec, ns = struct.unpack("<qq", self.c.rd(ts, 16))
         if sec < 0 or not 0 <= ns < 1000000000:

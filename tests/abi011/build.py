@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory() as tmp:
         p=tmp/(name+'.tbd')
         p.write_text("--- !tapi-tbd-v3\narchs: [ x86_64 ]\nplatform: macosx\ninstall-name: '"+path+"'\nexports:\n  - archs: [ x86_64 ]\n    symbols: [ "+', '.join("'"+v+"'" for v in symbols.split())+" ]\n...\n")
         return p
-    system=stub('system','_pthread_mutex_init _pthread_mutex_lock _pthread_mutex_trylock _pthread_mutex_unlock _pthread_mutex_destroy _pthread_create _pthread_join dyld_stub_binder','/usr/lib/libSystem.B.dylib')
+    system=stub('system','_pthread_mutex_init _pthread_mutex_lock _pthread_mutex_trylock _pthread_mutex_unlock _pthread_mutex_destroy _pthread_cond_init _pthread_cond_timedwait _pthread_cond_destroy _pthread_create _pthread_join dyld_stub_binder','/usr/lib/libSystem.B.dylib')
     objc=stub('objc','_objc_retain _objc_release','/usr/lib/libobjc.A.dylib')
     cc=shutil.which('clang'); ld=shutil.which('ld64.lld')
     if not cc or not ld: raise RuntimeError('Intel ABI probe requires clang and ld64.lld')
