@@ -203,7 +203,7 @@ class ABI:
             # hosted failures as well as explicit compatibility rejections.
             if not hasattr(e, "yx_site"):
                 e.yx_site = True
-                trace.reject(token, type(e).__name__ + ": " + str(e))
+                trace.reject(token, str(e) if isinstance(e, Unsupported) else type(e).__name__ + ": " + str(e))
             raise
         finally:
             if lockop and isinstance(rv, int):
