@@ -162,3 +162,6 @@ Run [46916904117](https://github.com/tejaskhanna989/yunex-linux/actions/runs/469
 
 
 [Heavy run 46918770571](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46918770571) advanced Audacity past guest exec, image count and relocation parsing to the 1,000,000 cumulative dispatch budget after 99.4 s; no window, 7 new journal rows. OBS still stops on joinable std::thread destruction, no window. GCC/Clang 10/10 and X11 passed in [46918755149](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46918755149) while publisher was in progress. Added bounded startup-budget and exit-phase summary to distinguish productive work from a loop before changing any limits. No heavy-app functional pass.
+
+
+[Heavy run 46919691802](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46919691802) identifies Audacity startup loop in wxString::Replace: deferred libc++ `basic_string<wchar_t>::find(wchar_t,size_t)` returned a generic zero repeatedly. Added general bounded Darwin 32-bit wchar find for libc++ legacy short/long string layouts with SDK-free Intel tests for offsets, embedded zero, 32-bit units and npos. OBS reaches exit handlers and correctly refuses destruction of a joinable thread; no suppression. Pending runner validation.

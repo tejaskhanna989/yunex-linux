@@ -2113,6 +2113,27 @@ class ABI:
         need(size <= cap <= 1 << 20, "Malformed libc++ string extent")
         return ptr, size, cap, long
 
+    def cxx___ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEwm(self, p, char, pos, *_):
+        # Darwin x86-64 wchar_t is a 32-bit code unit. libc++'s legacy
+        # little-endian string layout stores SSO data at wchar alignment.
+        c = self.c
+        flag = c.rd(p, 1)[0]
+        if flag & 1:
+            count = c.q(p + 8)
+            capacity = (c.q(p) & ~1) - 1
+            ptr = c.q(p + 16)
+        else:
+            count, capacity, ptr = flag >> 1, 4, p + 4
+        need(count <= capacity <= 1 << 20, "Malformed libc++ wide string extent")
+        if pos >= count:
+            return MASK
+        raw = c.rd(ptr + pos * 4, (count - pos) * 4)
+        target = (char & 0xffffffff).to_bytes(4, "little")
+        for i in range(0, len(raw), 4):
+            if raw[i:i+4] == target:
+                return pos + i // 4
+        return MASK
+
     def assignstr(self, p, b):
         c = self.c
         old, n, cap, long = self.strdata(p)
