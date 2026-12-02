@@ -130,6 +130,8 @@ class ABI:
         for name, single, arity in (("logf", True, 1), ("log", False, 1), ("expf", True, 1), ("exp", False, 1), ("fmod", False, 2), ("hypot", False, 2), ("hypotf", True, 2), ("atan2f", True, 2), ("fmodf", True, 2)):
             self.functions[SYS, "_" + name] = self.float_math(name, single, arity)
         self.functions[SYS, "_fstat$INODE64"] = self.fstat
+        from cxx_locale import install as install_cxx_locale
+        install_cxx_locale(self)
         for n in dir(self):
             if n.startswith("sys_"):
                 self.functions[SYS, n[4:]] = getattr(self, n)
