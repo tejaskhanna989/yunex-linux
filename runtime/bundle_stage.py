@@ -16,6 +16,30 @@ def sha(p):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def aliases(d, prefix, names):
+    # Materialize only direct sibling links whose final target is an already
+    # admitted regular file. Never create/follow archive-controlled symlinks.
+    result = {}
+    for full, size in d.links.items():
+        if not full.startswith(prefix):
+            continue
+        rel = full[len(prefix):]
+        try:
+            data = d.seven("x", [full], size)
+            if len(data) != size:
+                continue
+            target = data.decode("utf-8")
+            part(target)  # rejects separators, absolute paths, dot and dot-dot
+            dest = str(Path(rel).parent / target)
+            if dest.startswith("./"):
+                dest = dest[2:]
+            if dest in names and dest != rel:
+                result[rel] = dest
+        except (ValueError, UnicodeError):
+            continue
+    return result
+
+
 def stage(path, member):
     d = DiskInput(path)
     try:
@@ -50,7 +74,7 @@ def stage(path, member):
                     candidate = matches[0]
         demand(candidate in d.apps, "Select --member from: " + ", ".join(d.apps[:16]))
         mounts = Path(os.environ["XDG_RUNTIME_DIR"]) / "yunx/mounts"
-        root = mounts / d.sha256
+        root = mounts / (d.sha256 + "-regular-links-v2")
         # Each DMG is immutable. Keep the original relative path for multi-app images.
         key = hashlib.sha256(candidate.encode()).hexdigest()[:32]
         app = root / candidate
@@ -59,6 +83,9 @@ def stage(path, member):
         names = {
             n[len(prefix) :]: sz for n, sz in d.entries.items() if n.startswith(prefix)
         }
+        regular = dict(names)
+        linked = aliases(d, prefix, regular)
+        names.update({name: regular[target] for name, target in linked.items()})
         demand(
             len(names) <= 16000
             and all(0 <= n <= 512 << 20 for n in names.values())
@@ -122,7 +149,7 @@ def stage(path, member):
                 tree = Path(tmp) / "bundle"
                 tree.mkdir()
                 hashes = {}
-                for n, size in names.items():
+                for n, size in regular.items():
                     [part(x) for x in n.split("/")]
                     q = tree / n
                     q.parent.mkdir(parents=True, exist_ok=True)
@@ -130,6 +157,13 @@ def stage(path, member):
                         if size:
                             d.seven_to("x", [prefix + n], size, f, large=True)
                         demand(f.tell() == size, "Short disk image member")
+                    q.chmod(0o400)
+                    hashes[n] = sha(q)
+                for n, target in linked.items():
+                    q = tree / n
+                    q.parent.mkdir(parents=True, exist_ok=True)
+                    with (tree / target).open("rb") as src, q.open("xb") as dst:
+                        shutil.copyfileobj(src, dst, 1 << 20)
                     q.chmod(0o400)
                     hashes[n] = sha(q)
                 app.parent.mkdir(parents=True, exist_ok=True)

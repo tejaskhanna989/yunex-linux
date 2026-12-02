@@ -106,6 +106,11 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 r["stack_pool"],
             )
         elif mode == "media":
+            from bundle_stage import aliases
+            from types import SimpleNamespace
+            linkdata = {"A.app/Contents/libx.dylib": b"libx.1.dylib", "A.app/Contents/escape": b"../../secret", "A.app/Contents/absolute": b"/etc/passwd", "A.app/Contents/missing": b"unknown", "A.app/Contents/self": b"self"}
+            fake = SimpleNamespace(links={k:len(v) for k,v in linkdata.items()}, seven=lambda op, paths, cap: linkdata[paths[0]])
+            assert aliases(fake, "A.app/", {"Contents/libx.1.dylib": 12}) == {"Contents/libx.dylib": "Contents/libx.1.dylib"}
             from dmginput import hfs_spec
             def entry(i, name, size, packed):
                 return f"Path = {i}.{name}\nSize = {size}\nPacked Size = {packed}"

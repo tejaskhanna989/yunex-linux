@@ -177,3 +177,6 @@ Run [46916904117](https://github.com/tejaskhanna989/yunex-linux/actions/runs/469
 
 
 [Heavy run 46922273906](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46922273906) shows real std::thread detach fixes OBS exit-handler failure: OBS actually exits 1 because Qt rejects the 10.15.7 compatibility profile and requires macOS 12; no window, no support claim. Audacity DMG lists `Contents/Frameworks/libz.1.dylib` as a symbolic link, excluded by safe staging; inspecting its target and related entries before considering confined link handling, never following archive-controlled host symlinks. Associated run 46922313379 passed GCC/Clang and X11.
+
+
+[Heavy run 46922796434](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46922796434) verified Audacity `libz.1.dylib` is an archive symlink to sibling regular `libz.1.3.1.dylib`. Added bounded staging of only direct same-directory symbolic aliases to already-admitted regular bundle files, as independent regular copies, never filesystem symlinks; reject traversal/absolute/missing/self targets, enforce normal budgets and cache validation, and exercise adversarial alias contracts. This is general archive handling, not application-name substitution. Pending validation. OBS exits due to declared 10.15.7 ABI vs Qt 12 minimum; profile change is not claimed as compatibility.

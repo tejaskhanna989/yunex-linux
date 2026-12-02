@@ -83,6 +83,7 @@ class Disk:
         self.sha256 = digest.hexdigest()
         self.prepare(st.st_size)
         self.entries = {}
+        self.links = {}
         self.apps = []
         listing = self.seven("l", [], 10 << 20).decode("utf8")
         for group in listing.split("\n\n"):
@@ -95,6 +96,11 @@ class Disk:
                 [part(i) for i in ps]
             except Unsupported:
                 continue
+            if z.get("Folder") == "-" and z.get("Mode", "-").startswith("l") and z.get("Alternate Stream", "-") == "-":
+                size = int(z.get("Size", "0"))
+                demand(name not in self.entries and name not in self.links and len(self.links) < 4096 and 0 < size <= 4096, "Ambiguous/oversized image link")
+                self.links[name] = size
+                continue
             if (
                 z.get("Folder") != "-"
                 or z.get("Alternate Stream", "-") != "-"
@@ -104,7 +110,7 @@ class Disk:
             ):
                 continue
             demand(
-                name not in self.entries and len(self.entries) < 16000,
+                name not in self.entries and name not in self.links and len(self.entries) < 16000,
                 "Ambiguous/oversized image layout",
             )
             size = int(z.get("Size", "0"))
