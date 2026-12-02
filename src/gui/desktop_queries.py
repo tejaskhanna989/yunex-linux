@@ -20,6 +20,15 @@ def attach(v, reg):
                 screen = o.create(o.names["NSScreen"], immortal=True)
         return screen
 
+    # Expose the selected X11 screen as one process-local CG display. Do not
+    # invent an online display when X11 is absent.
+    from display_contract import Display
+    from drawing import CG
+    display = Display(o.c, lambda: bool(main()))
+    v.g.abi.functions[CG, "_CGMainDisplayID"] = display.main
+    v.g.abi.functions[CG, "_CGGetOnlineDisplayList"] = display.online
+    v.g.abi.functions[CG, "_CGGetActiveDisplayList"] = display.online
+
     reg(
         "NSScreen",
         True,
