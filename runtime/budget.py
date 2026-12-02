@@ -1,7 +1,7 @@
 """Desktop I/O and relocation have their own bounds. Do not charge them to the original 3-second Cocoa input-event deadline."""
 
 from cocoa import JUMP
-from cpu import CPU, IP, AX, Unsupported, demand
+from cpu import CPU, IP, AX, GuestLongJump, Unsupported, demand
 from native import NativeError
 import time
 
@@ -29,6 +29,14 @@ class StartupCPU(CPU):
         self.deadline = time.monotonic() + 24
 
     def loop(self, pc, handler):
+        frame = object()
+        self.loop_frames.append(frame)
+        try:
+            return self._startup_loop(pc, handler, frame)
+        finally:
+            self.loop_frames.pop()
+
+    def _startup_loop(self, pc, handler, frame):
         if not hasattr(self, "deadline"):
             self.deadline = time.monotonic() + 150
         self.prepare_entry(pc)
@@ -64,8 +72,14 @@ class StartupCPU(CPU):
                     return self.r(AX)
                 demand(not n.startswith("<"), "Not permitted in startup profile: " + n)
                 self.counts[n] = self.counts.get(n, 0) + 1
-                if handler(n) is not JUMP:
-                    self.popret()
+                try:
+                    if handler(n) is not JUMP:
+                        self.popret()
+                except GuestLongJump as jump:
+                    if jump.frame is not frame:
+                        raise
+                    self.u.context_restore(jump.context)
+                    self.w(AX, jump.value)
             reason = "invocation limit"
             sample.hit_limit(reason)
             raise Unsupported(
