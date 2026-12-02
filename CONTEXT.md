@@ -195,3 +195,6 @@ Run 46924862733 failed GCC/Clang guest tests because the prior UTF-32 change mis
 
 
 [Heavy run 46925983116](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46925983116) advanced Audacity past chdir into initialization, then encountered empty-path open. Updated guest open to return ENOENT for empty names, including create mode, with Intel probes; no host pathname access. GCC/Clang 10/10 and X11 passed in associated 46925977887 while publisher remained in progress. Pending revalidation.
+
+
+[Heavy run 46926542176](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46926542176) progressed Audacity to missing mutable CF dictionary creation/set and CoreText font descriptors. Added bounded CF-type-callback mutable dictionary with owned values and string-key equality, with Intel retain/lookup and unsupported callback tests; other callback styles explicitly stop. CoreText is still unimplemented and must not be faked. GCC/Clang 10/10 and X11 passed in 46926539281 (publisher in progress). Pending repeat.

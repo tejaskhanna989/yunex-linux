@@ -26,6 +26,11 @@ extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_cond_destroy(void *), pthread_cond_timedwait(void *,void *,const void *);
 extern void thread_detach(U *) __asm__("__ZNSt3__16thread6detachEv");
 extern void thread_destroy(U *) __asm__("__ZNSt3__16threadD1Ev");
+extern char kCFTypeDictionaryKeyCallBacks[],kCFTypeDictionaryValueCallBacks[];
+extern void *CFDictionaryCreateMutable(void *,long,const void *,const void *);
+extern void CFDictionarySetValue(void *,const void *,const void *);
+extern void *CFDictionaryGetValue(void *,const void *);
+extern long CFStringGetLength(void *);
 struct range { long location,length; };
 extern void *CFStringCreateWithCharacters(void *,const unsigned short *,long);
 extern long CFStringGetBytes(void *,struct range,unsigned,unsigned char,unsigned char,unsigned char *,long,long *);
@@ -82,6 +87,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='c') { CFDictionaryCreateMutable(0,1,(void *)7,(void *)9); return 94; }
   if (argc>1 && argv[1][0]=='t') { U empty=0; thread_detach(&empty); return 92; }
   if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
@@ -101,7 +107,14 @@ int main(int argc, char **argv) {
   if (CFStringGetBytes(cf,(struct range){0,4},0x1c000100,0,0,(unsigned char *)wide,4,&used)!=1 || used!=4) return 65;
   used=-1;
   if (CFStringGetBytes(cf,(struct range){0,4},0x1c000100,0,0,0,0,&used)!=4 || used!=12) return 66;
+  void *dict=CFDictionaryCreateMutable(0,0,kCFTypeDictionaryKeyCallBacks,kCFTypeDictionaryValueCallBacks);
+  if (!dict) return 72;
+  CFDictionarySetValue(dict,cf,cf);
+  if (CFDictionaryGetValue(dict,cf)!=cf) return 73;
   CFRelease(cf);
+  void *retained=CFDictionaryGetValue(dict,cf);
+  if (!retained || CFStringGetLength(retained)!=4) return 74;
+  CFRelease(dict);
   U detached=0;
   if (pthread_create(&detached,0,simple_thread,(void *)42)) return 62;
   thread_detach(&detached);

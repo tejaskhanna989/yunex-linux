@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as tmp:
     system=stub('system','_execve ___error _chdir _getcwd _open _malloc _posix_memalign _calloc _realloc _free _malloc_size _logf _exp _fmod ___fpclassifyd __setjmp __longjmp _setjmp _longjmp _sigsetjmp _siglongjmp _sigprocmask _pthread_sigmask _pthread_mutex_init _pthread_mutex_lock _pthread_mutex_trylock _pthread_mutex_unlock _pthread_mutex_destroy _pthread_cond_init _pthread_cond_timedwait _pthread_cond_destroy _pthread_create _pthread_join _pthread_getspecific _pthread_setspecific dyld_stub_binder','/usr/lib/libSystem.B.dylib')
     zlib=stub('zlib','_zlibVersion _crc32 _inflateInit_ _inflate _inflateEnd','/usr/lib/libz.1.dylib')
     appkit=stub('appkit','_NSPDFPboardType _NSURLPboardType _NSInkTextPboardType','/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit')
-    cf=stub('cf','_CFStringCreateWithCharacters _CFStringGetBytes _CFRelease','/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation')
+    cf=stub('cf','_CFStringCreateWithCharacters _CFStringGetBytes _CFStringGetLength _CFDictionaryCreateMutable _CFDictionarySetValue _CFDictionaryGetValue _kCFTypeDictionaryKeyCallBacks _kCFTypeDictionaryValueCallBacks _CFRelease','/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation')
     cxx=stub('cxx','__ZNSt3__119__thread_local_dataEv __ZNSt3__115__thread_structC1Ev __ZNSt3__115__thread_structD1Ev __ZNSt3__16thread6detachEv __ZNSt3__16threadD1Ev __ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEwm','/usr/lib/libc++.1.dylib')
     objc=stub('objc','_objc_retain _objc_release _objc_getClass _sel_registerName _objc_msgSend','/usr/lib/libobjc.A.dylib')
     cc=shutil.which('clang'); ld=shutil.which('ld64.lld')

@@ -486,6 +486,23 @@ class CFServices:
             self.k.p32(fmt, 200 if d.startswith(b"bplist00") else 100)
         return out
 
+    def api_CFDictionaryCreateMutable(self, a, capacity, kcb, vcb, *_):
+        self.alloc(a)
+        need(capacity <= 8192 and kcb == self.cbs["DictionaryKey"] and vcb == self.cbs["DictionaryValue"],
+             "Unsupported mutable CF dictionary callbacks or capacity")
+        return self.obj("NSMutableDictionary", values={}, cfretain=True, cfmutable=True, cflimit=capacity or 8192)
+
+    def api_CFDictionarySetValue(self, p, key, value, *_):
+        need(p in self.o.obj and self.o.obj[p].get("cfmutable") and key and value,
+             "Invalid mutable CF dictionary entry")
+        d = self.o.obj[p]
+        name = self.o.text(key)
+        values = d["values"]
+        need(name in values or len(values) < d["cflimit"], "CF dictionary capacity")
+        previous = values.get(name, 0)
+        values[name] = self.o.o__objc_retain(value)
+        self.o.o__objc_release(previous)
+
     def api_CFDictionaryGetValue(self, p, key, *_):
         return self.o.obj[p]["values"].get(self.o.text(key), 0)
 
