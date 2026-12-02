@@ -481,6 +481,16 @@ class Startup:
             ignore = ("_malloc", "_free", "__ZdlPv", "__Znam", "__Znwm", "__tlv_bootstrap")
             useful = [row for row in recent if not row[1].endswith(ignore)]
             self.badmem["recent_nontrivial_abi"] = [self.trace.describe(row) for row in useful[-8:]]
+            # A pthread can run nested inside another thread's ABI call. Keep
+            # a bounded record of the other threads' last transitions, without
+            # interpreting these observations as a causal backtrace.
+            others = [(tid, rows) for tid, rows in self.trace.by_thread.items()
+                      if tid != self.trace.tid() and rows]
+            others.sort(key=lambda item: item[1][-1][0], reverse=True)
+            self.badmem["other_threads"] = [
+                {"thread": tid, "recent": [self.trace.describe(row) for row in list(rows)[-8:]]}
+                for tid, rows in others[:3]
+            ]
             self.badmem["xmm_low64"] = [hex(self.c.r(18+i) & ((1 << 64)-1)) for i in range(4)]
         except (ValueError, OSError):
             pass

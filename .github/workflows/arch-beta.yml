@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'publisher-focused.json', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'thread-focus.json', 'publisher-focused.json', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -284,6 +284,10 @@ jobs:
                       'budget_limit':budget.get('last_limit'), 'top':(windows[-1].get('top') or [])[:3] if windows else [],
                       'vm_refusals':[v for v in (d.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]}
               (out/'publisher-focused.json').write_text(json.dumps(focused,indent=2))
+              dpath=out/'utility-6-runtime.json'
+              if dpath.exists():
+                  d=json.loads(dpath.read_text()); mem=d.get('memory_stop') or {}
+                  (out/'thread-focus.json').write_text(json.dumps({'stop':d.get('stopped'), 'pc':mem.get('pc_location'), 'other_threads':mem.get('other_threads')},indent=2))
               handbrake=out/'utility-5-runtime.json'
               if handbrake.exists():
                   h=json.loads(handbrake.read_text())
