@@ -57,7 +57,7 @@ jobs:
           with (out/'heavy-summary.txt').open('w') as f:
               print('Launch/window observation only; not a functional or interactive pass.',file=f)
               for name,r in zip(names,results):
-                  print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','elapsed','new_journal_rows','runtime_stop','observation_error','timed_out','process_samples','observed_owned_clients')}}),file=f)
+                  print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','elapsed','new_journal_rows','runtime_stop','last_rejected_abi','observation_error','timed_out','process_samples','observed_owned_clients')}}),file=f)
           # This is only a launch/window smoke gate, not a functional verdict.
           # Treat recovery, alerts, shim menus, a later crash or timeout as failure.
           import sys

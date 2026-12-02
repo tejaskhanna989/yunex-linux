@@ -2,7 +2,7 @@
 
 from image import Unsupported
 
-MAX_IMAGES = 48
+MAX_IMAGES = 96
 MAX_VM = 400 << 20
 
 

@@ -567,6 +567,28 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 changed,
             )
         elif mode == "general":
+            from startup import Startup
+            from image_budget import MAX_IMAGES, MAX_VM, ImageLimit
+            from types import SimpleNamespace
+            loader = Startup.__new__(Startup)
+            loader.mods = {str(i): None for i in range(MAX_IMAGES - 1)}
+            loader.totalmem = 0
+            loader.advance = lambda m: None
+            loader.admit(SimpleNamespace(path="last", size=1))
+            try:
+                loader.admit(SimpleNamespace(path="overflow", size=1))
+            except ImageLimit:
+                pass
+            else:
+                raise AssertionError("image count bound not enforced")
+            loader.mods = {}
+            loader.totalmem = MAX_VM
+            try:
+                loader.admit(SimpleNamespace(path="oversize", size=1))
+            except ImageLimit:
+                pass
+            else:
+                raise AssertionError("image byte bound not enforced")
             from display_contract import check as display_contract
             display_contract()
             from image_contract import check as image_contract

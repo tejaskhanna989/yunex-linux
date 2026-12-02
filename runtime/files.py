@@ -82,7 +82,7 @@ class Files:
         parts = [part(x) for x in rel.split("/")]
         if rel in self.files:
             return self.files[rel]
-        need(len(self.files) < 64, "File cache budget")
+        need(len(self.files) < 128, "File cache budget")
         b = self.g.b
         cap = min(512 << 20, (720 << 20) - self.total)
         f = tempfile.TemporaryFile()

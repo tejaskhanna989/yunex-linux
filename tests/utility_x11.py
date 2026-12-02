@@ -162,6 +162,7 @@ for i, name in enumerate(sys.argv[1:], 1):
             iter(r.get("objective_c", {}).get("selector_defaults", [])), None
         ),
         active_stage=r.get("active_stage"),
+        last_rejected_abi=r.get("last_rejected_abi"),
         host_pid=p.pid,
         launcher_exit=p.returncode,
         observed_owned_clients=seen,
