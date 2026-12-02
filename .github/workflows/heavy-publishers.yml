@@ -56,6 +56,14 @@ jobs:
               print('Launch/window observation only; not a functional or interactive pass.',file=f)
               for name,r in zip(names,results):
                   print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','elapsed','new_journal_rows','runtime_stop','observation_error','timed_out','observed_owned_clients')}}),file=f)
+          # This is only a launch/window smoke gate, not a functional verdict.
+          # Treat recovery, alerts, shim menus, a later crash or timeout as failure.
+          import sys
+          def passed(r):
+              windows=(r.get('observed_owned_clients') or {}).values()
+              real=any(w.get('mapped') and not (w.get('recovery') or w.get('guest_alert') or w.get('shim_menu')) for w in windows)
+              return real and r.get('launcher_exit') == 0 and not r.get('timed_out') and not r.get('observation_error') and not r.get('runtime_stop')
+          sys.exit(0 if len(results)==len(names) and all(map(passed,results)) else 1)
           SUMMARY
           SCRIPT
           runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-heavy-test.sh > "$LOGDIR/run.txt" 2>&1
