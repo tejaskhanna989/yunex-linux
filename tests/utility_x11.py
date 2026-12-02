@@ -36,9 +36,30 @@ for i, name in enumerate(sys.argv[1:], 1):
     captured = set()
     close_sent = False
     observation_error = None
+    samples = []
     p = sp.Popen([exe, "--report", report, name], start_new_session=True)
     try:
         while time.monotonic() - started < 180:
+            if os.environ.get("YUNX_PROCESS_DIAG") and len(samples) < 3 and time.monotonic() - started >= (30, 90, 150)[len(samples)]:
+                # /proc snapshots are observational and only include the
+                # launched supervisor and its descendants on this runner.
+                rows = {}
+                for proc in P("/proc").iterdir():
+                    if not proc.name.isdigit():
+                        continue
+                    try:
+                        stat = (proc / "stat").read_text()
+                        rest = stat[stat.rfind(")") + 2:].split()
+                        rows[int(proc.name)] = (int(rest[1]), rest[0], (proc / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace")[:300])
+                    except (OSError, ValueError, IndexError):
+                        continue
+                descendants = {p.pid}
+                for _ in range(8):
+                    more = {pid for pid, (parent, _, _) in rows.items() if parent in descendants}
+                    if more <= descendants:
+                        break
+                    descendants |= more
+                samples.append({"elapsed": round(time.monotonic()-started, 2), "processes": [{"pid": pid, "parent": rows[pid][0], "state": rows[pid][1], "command": rows[pid][2]} for pid in sorted(descendants) if pid in rows][:32]})
             for w in clients() - before:
                 if w not in seen:
                     pid = cmd("xdotool", "getwindowpid", w)
@@ -145,6 +166,7 @@ for i, name in enumerate(sys.argv[1:], 1):
         launcher_exit=p.returncode,
         observed_owned_clients=seen,
         timed_out=timed,
+        process_samples=samples,
         close_gesture=close_sent,
         observation_error=observation_error,
         runtime_stop=r.get("stopped"),
