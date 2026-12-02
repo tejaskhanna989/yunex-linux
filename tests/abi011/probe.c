@@ -88,7 +88,7 @@ static void *tls_child(void *value) {
   if (pthread_setspecific(*key,child_struct) || pthread_getspecific(*key)!=child_struct) return (void *)3;
   return value;
 }
-extern int chdir(const char *), open(const char *,int,...);
+extern int chdir(const char *), open(const char *,int,...), mkdir(const char *,unsigned);
 extern char *getcwd(char *,U);
 extern int execve(const char *,char *const *,char *const *);
 extern int *__error(void);
@@ -224,6 +224,7 @@ int main(int argc, char **argv) {
   if (wassign(wide_a,((unsigned *)wide_a[2])+1,3)!=wide_a || wide_a[1]!=3 || ((unsigned *)wide_a[2])[0]!=66 || ((unsigned *)wide_a[2])[3]!=0) return 83;
   if (wcopy(wide_b,wide_b)!=wide_b || wide_b[1]!=8) return 84;
   free((void *)wide_a[2]); free((void *)wide_b[2]);
+  if (mkdir("",0700)!=-1 || *__error()!=2) return 119;
   unsigned cv[4]={9,9,9,9}; char cb[4]={9,9,9,9};
   if (mbstowcs(0,"ab",0)!=2 || mbstowcs(cv,"ab",1)!=1 || cv[0]!=97 || cv[1]!=9) return 114;
   if (mbstowcs(cv,"ab",4)!=2 || cv[2] || wcstombs(0,cv,0)!=2 || wcstombs(cb,cv,1)!=1 || cb[1]!=9) return 115;

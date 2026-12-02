@@ -22,9 +22,9 @@ class Bundles:
         h["NSBundle", True, "bundleForClass:"] = self.for_class
         for s, f in {
             "bundlePath": lambda p, *_: o.string(self.path(p)),
-            "resourcePath": lambda p, *_: o.string(self.path(p) + "/Contents/Resources"),
-            "sharedSupportPath": lambda p, *_: o.string(self.path(p) + "/Contents/SharedSupport"),
-            "builtInPlugInsPath": lambda p, *_: o.string(self.path(p) + "/Contents/PlugIns"),
+            "resourcePath": lambda p, *_: o.string(self.path(p) + ("/Resources" if self.path(p).endswith(".framework") else "/Contents/Resources")),
+            "sharedSupportPath": lambda p, *_: o.string(self.path(p) + ("/SharedSupport" if self.path(p).endswith(".framework") else "/Contents/SharedSupport")),
+            "builtInPlugInsPath": lambda p, *_: o.string(self.path(p) + ("/PlugIns" if self.path(p).endswith(".framework") else "/Contents/PlugIns")),
             "bundleURL": lambda p, *_: o.autorel(o.core.url(self.path(p))),
             "bundleIdentifier": lambda p, *_: self.key(
                 p, o.string("CFBundleIdentifier")

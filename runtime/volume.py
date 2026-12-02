@@ -223,7 +223,10 @@ class Volume:
         return self.k.fail(13) if mode & 2 and not self.private(s) else 0
 
     def mkdir(self, p, mode, *_):
-        s = self.norm(p)
+        path = self.k.c.string(p)
+        if not path:
+            return self.k.fail(2)  # ENOENT for an empty path
+        s = self.norm_string(path)
         if not self.private(s):
             return self.k.fail(30)
         if s in self.nodes:
