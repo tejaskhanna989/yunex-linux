@@ -8,13 +8,13 @@ from fault_trace import peek
 
 class CallBudget:
     def __init__(self):
-        raw = os.environ.get("YUNX_CALL_BUDGET", "250000")
+        raw = os.environ.get("YUNX_CALL_BUDGET", "1000000")
         demand(
             raw.isascii()
             and raw.isdecimal()
-            and len(raw) <= 6
-            and 1 <= int(raw) <= 250000,
-            "YUNX_CALL_BUDGET must be an integer in [1,250000]",
+            and len(raw) <= 7
+            and 1 <= int(raw) <= 1000000,
+            "YUNX_CALL_BUDGET must be an integer in [1,1000000]",
         )
         self.limit = int(raw)
         self.windows = deque(maxlen=32)
@@ -29,7 +29,7 @@ class CallBudget:
     def report(self):
         return dict(
             per_invocation=self.limit,
-            startup_total=250000,
+            startup_total=1000000,
             startup_seconds=150,
             event_dispatch_allowance=1800000,
             event_seconds=24,
@@ -57,7 +57,7 @@ class Sample:
             time_left > 1
             and (-i) % 32000 >= 256
             and budget - i >= 256
-            and getattr(cpu, "block_limit", 250000) - cpu.blocks >= 256
+            and getattr(cpu, "block_limit", 1000000) - cpu.blocks >= 256
         ):
             if self.rows:
                 self.flush("checkpoint")

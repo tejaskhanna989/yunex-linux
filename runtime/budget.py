@@ -47,7 +47,7 @@ class StartupCPU(CPU):
             for i in range(1, self.budget.limit + 1):
                 time_left = self.deadline - time.monotonic()
                 if (
-                    self.blocks >= getattr(self, "block_limit", 250000)
+                    self.blocks >= getattr(self, "block_limit", 1000000)
                     or time_left <= 0
                 ):
                     reason = (
