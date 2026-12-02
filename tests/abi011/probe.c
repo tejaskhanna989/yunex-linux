@@ -93,6 +93,10 @@ static void *tls_child(void *value) {
   return value;
 }
 extern int chdir(const char *), open(const char *,int,...), mkdir(const char *,unsigned);
+struct guest_statfs { unsigned bsize, iosize; U blocks,bfree,bavail,files,ffree;
+  unsigned fsid[2],owner,type,flags,subtype; char name[16],mount[1024],from[1024];
+  unsigned flags_ext,reserved[7]; };
+extern int guest_statfs(const char *,struct guest_statfs *) __asm__("_statfs$INODE64");
 extern char *getcwd(char *,U);
 extern int execve(const char *,char *const *,char *const *);
 extern int *__error(void);
@@ -232,6 +236,11 @@ int main(int argc, char **argv) {
   if (cfind(cs,'b',0)!=1 || cfind(cs,'z',0)!=(U)-1 || cfind(cs,'a',4)!=(U)-1 || crfind(cs,'b',~0UL)!=3 || crfind(cs,'z',~0UL)!=(U)-1) return 120;
   if (ccompare(cs,"abcb") || ccompare(cs,"abc")<=0 || ccompare(cs,"z")>=0) return 121;
   if (cerase(cs,1,2)!=cs || cs[0]!=4 || cs[1]!='a' || cs[2]!='b' || cs[3]) return 122;
+  struct guest_statfs fs;
+  if (guest_statfs("/Users/guest",&fs) || fs.bsize!=4096 || fs.blocks!=4096 || fs.bavail>fs.blocks || fs.files!=4096 || fs.name[0]!='y' || fs.mount[0]!='/') return 123;
+  fs.bsize=17;
+  if (guest_statfs("/not-present",&fs)!=-1 || *__error()!=2 || fs.bsize!=17) return 124;
+  if (guest_statfs("",&fs)!=-1 || *__error()!=2 || fs.bsize!=17) return 125;
   if (mkdir("",0700)!=-1 || *__error()!=2) return 119;
   unsigned cv[4]={9,9,9,9}; char cb[4]={9,9,9,9};
   if (mbstowcs(0,"ab",0)!=2 || mbstowcs(cv,"ab",1)!=1 || cv[0]!=97 || cv[1]!=9) return 114;

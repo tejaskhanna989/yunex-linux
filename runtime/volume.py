@@ -99,6 +99,7 @@ class Volume:
         for n in ("_stat$INODE64", "_lstat$INODE64"):
             k.functions[SYS, n] = self.stat
         k.functions[SYS, "_fstat$INODE64"] = self.fstat
+        k.functions[SYS, "_statfs$INODE64"] = self.statfs
         k.functions[CS, "_FSFindFolder"] = self.folder
         k.functions[CS, "_FSRefMakePath"] = self.refpath
 
@@ -317,6 +318,32 @@ class Volume:
             return self.k.fail(92)  # EILSEQ on a UTF-8 guest volume
         v = self.lookup(self.norm_string(path))
         return self.statout(v, p) if v else self.k.fail(2)
+
+    def statfs(self, path, out, *_):
+        raw = self.k.cbytes(path, 4096)
+        if not raw:
+            return self.k.fail(2)
+        try:
+            name = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            return self.k.fail(92)
+        if not self.lookup(self.norm_string(name)):
+            return self.k.fail(2)
+        # One synthetic filesystem with the actual ephemeral volume quotas;
+        # this does not reveal the Linux host's filesystem or disk capacity.
+        capacity = 16 << 20
+        block = 4096
+        free = max(0, capacity - self.size) // block
+        buf = bytearray(2176)  # Darwin x86-64 statfs$INODE64
+        struct.pack_into("<IIQQQQQ", buf, 0, block, block, capacity // block,
+                         free, free, 4096, max(0, 4096 - len(self.nodes)))
+        struct.pack_into("<II", buf, 56, 1, 1)  # virtual fsid
+        struct.pack_into("<I", buf, 64, 501)  # virtual guest owner
+        buf[80:85] = b"yunx\0"
+        buf[96:98] = b"/\0"
+        buf[1120:1125] = b"yunx\0"
+        self.k.c.wr(out, bytes(buf))
+        return 0
 
     def fstat(self, fd, p, *_):
         v = self.k.fds.get(fd)
