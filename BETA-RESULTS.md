@@ -38,3 +38,11 @@ Removed: `libSystem.B.dylib`, `_pthread_mutex_trylock` (now implemented rather t
 ## Remaining release blockers
 
 Implement and prove real nonlocal jump/signal-mask/vector restoration; diagnose Firefox’s later self-hosted initialization failure and Drawpile’s execute fault; establish real mutex owner/error evidence and Intel guest negative/positive tests; implement untitled document creation, nested editing and interaction; repeat EdenMath/Puzzles and full publisher interactions and graphics from the packaged installation; update old site gates with direct evidence; freeze and independently replay the exact packaged candidate; separate publishing permissions and produce the required report. The original release archive and publisher media have not been staged as a replayable release asset. No 0.1.1 prerelease has been published.
+
+## Subsequent control run
+
+[Run 46833292263](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46833292263) tested commit [ca767fe](https://github.com/tejaskhanna989/yunex-linux/commit/ca767fe43d91c82897074bb693ecf73c8817b9c0). GCC and Clang each passed 10/10 CTests, now including an SDK-free Intel guest exercising readable mapped ARC retain/release and unmapped negatives, actual mutex trylock, contention and foreign/double-unlock rejection. The test fixture is generated in runner scratch; `clang` and `ld64.lld` are required for CTest.
+
+The original EdenMath and Puzzles media were downloaded and hash-verified in scratch before the ordered publishers. EdenMath displayed 56; Puzzles Flip moved, undid, saved 364 bytes, reloaded in a fresh process and undid again. Fifteen restored tile interiors, gap and counter. Screenshots and reports are in the Actions artifacts.
+
+At Firefox's historical `libmozglue +0x3cc2b` unlock site, the newly recorded successful trylock of `0x8082adc60` by thread `0x400000490` was followed by an unlock of that same mutex by its tracked owner, result 0. This is direct evidence for that occurrence, not evidence of a working browser. Publisher results otherwise match the earlier partial run. The workflow remains **failed** because the positive Firefox browser gate and independent baseline control fail, not because of CTest.

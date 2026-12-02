@@ -36,7 +36,7 @@ For a failed store inspect `write_faults.events` in the launch report or `$XDG_R
 ## Build and repeat
 
 ```sh
-sudo pacman -S --needed base-devel clang cmake capstone vulkan-headers vulkan-icd-loader
+sudo pacman -S --needed base-devel clang lld cmake capstone vulkan-headers vulkan-icd-loader
 for cxx in g++ clang++; do
   cmake -S . -B "build-$cxx" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="$cxx"
   cmake --build "build-$cxx" --parallel 1
@@ -54,3 +54,5 @@ YUNX_EVIDENCE_DIR="$PWD/proofs/full" bash scripts/verify.sh \
 ```
 
 The Firefox gate requires a mapped browser, renderer IPC and rendered, navigable local HTML; it is not relaxed to accept startup progress. The [0.9.0 measurements and replay](evidence/history/0.9.0/VERIFICATION.md) and the earlier downloads are unchanged.
+
+The `guest-general` CTest builds an SDK-free Intel Darwin ABI fixture in temporary scratch using `clang` and `ld64.lld`; both are required even when the host build uses GCC.
