@@ -111,3 +111,6 @@ Run [46865309959](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46866406438](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46866406438) passed 10/10 CTests on both compilers and the X11 fixture suite. Drawpile advanced to a real mapped PID-owned `Untitled` guest window after 61.8 seconds, then exited 69 on a libqcocoa read fault at `0x234031ee7` (address `0x20461d00b`); the observation does not establish successful interaction. Added bounded selective recent ABI and XMM/VM diagnostics for the next run. HandBrake still hits the dispatch limit; Firefox still crashes and requests denied RX promotion. All publisher, interaction and release gates remain open.
+
+
+Drawpile run [46867610227](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46867610227) reproduced the libqcocoa read fault after mapping a guest window. Qt 5.15 source shows its drawRect implementation calls `getRectsBeingDrawn:count:` and iterates both outputs; a scalar fallback left those guest output pointers uninitialized. Added real per-view, per-callback dirty-rectangle output, with empty results outside drawing, scoped lifetime, host nested-view checks and Intel guest output tests. Pending full CI and publisher validation; no interactive-success claim.

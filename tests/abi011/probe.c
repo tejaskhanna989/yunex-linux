@@ -81,6 +81,13 @@ int main(int argc, char **argv) {
   window=((window_init)objc_msgSend)(window,sel_registerName("initWithContentRect:styleMask:backing:defer:screen:"),rect,0,2,0,0);
   if (!window || !objc_msgSend(window,sel_registerName("contentView"))) return 39;
   objc_release(window);
+  void *view=objc_msgSend(objc_getClass("NSView"),sel_registerName("alloc"));
+  typedef void *(*view_init)(void *,void *,struct rect);
+  view=((view_init)objc_msgSend)(view,sel_registerName("initWithFrame:"),rect);
+  void *rects=(void *)1; U count=17;
+  objc_msgSend(view,sel_registerName("getRectsBeingDrawn:count:"),&rects,&count);
+  if (rects || count) return 40;
+  objc_release(view);
   U opaque=0x123456789abcdef0UL;
   if (objc_retain(&opaque)!=&opaque) return 1;
   objc_release(&opaque);

@@ -31,3 +31,17 @@ def check():
         pass
     else:
         raise AssertionError("unbounded resize accepted")
+
+    class GuestMemory:
+        def __init__(self): self.values = {}
+        def check(self, p, n, mode): assert p in (8, 16) and n == 8 and mode == 2
+        def pq(self, p, value): self.values[p] = value
+    tree.c = memory = GuestMemory()
+    tree.draw_stack = []
+    tree.get_draw_rects(2, 8, 16)
+    assert memory.values == {8: 0, 16: 0}
+    tree.draw_stack.append((2, 0x1230))
+    tree.get_draw_rects(2, 8, 16)
+    assert memory.values == {8: 0x1230, 16: 1}
+    tree.get_draw_rects(1, 8, 16)
+    assert memory.values == {8: 0, 16: 0}

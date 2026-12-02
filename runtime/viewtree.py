@@ -11,6 +11,7 @@ class Tree:
         self.c = o.c
         self.timers = {}
         self.capture = {}
+        self.draw_stack = []
         o.struct_results = {
             ("NSView", False, "frame"): lambda p, *_: struct.pack(
                 "<4d", *self.frame(p)
@@ -27,6 +28,7 @@ class Tree:
             setFrame_=self.setframe,
             convertPoint_fromView_=self.frompoint,
             setNeedsDisplayInRect_=lambda p, *_: v.invalidate(p, 1),
+            getRectsBeingDrawn_count_=self.get_draw_rects,
         )
         reg(
             "NSWindow",
@@ -182,6 +184,13 @@ class Tree:
         d["frame"] = (*self.frame(p)[:2], math.ceil(w) + 8, math.ceil(h) + 6)
         self.v.invalidate(p, 1)
 
+    def get_draw_rects(self, p, rects_out, count_out, *_):
+        self.c.check(rects_out, 8, 2)
+        self.c.check(count_out, 8, 2)
+        match = next((address for view, address in reversed(self.draw_stack) if view == p), 0)
+        self.c.pq(rects_out, match)
+        self.c.pq(count_out, 1 if match else 0)
+
     def draw(self, p, s, depth=0):
         need(depth < 32, "View tree depth")
         o = self.o
@@ -200,7 +209,15 @@ class Tree:
             if d.get("layer"):
                 v.desktop.paint(d["layer"], s, w, h)
             if o.lookup(o.classof(p), "drawRect:", False):
-                v.send(p, "drawRect:", blob=struct.pack("<4d", 0, 0, w, h))
+                rect = struct.pack("<4d", 0, 0, w, h)
+                if "dirty_rect" not in d:
+                    d["dirty_rect"] = self.c.alloc(32)
+                self.c.wr(d["dirty_rect"], rect)
+                self.draw_stack.append((p, d["dirty_rect"]))
+                try:
+                    v.send(p, "drawRect:", blob=rect)
+                finally:
+                    self.draw_stack.pop()
             elif d.get("image"):
                 src = o.obj[d["image"]]
                 if "cg" in src:
