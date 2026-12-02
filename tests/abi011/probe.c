@@ -12,6 +12,9 @@ struct zs { const unsigned char *next_in; unsigned avail_in; U total_in;
   unsigned char *next_out; unsigned avail_out; U total_out;
   void *msg,*state,*zalloc,*zfree,*opaque; int data_type; U adler,reserved; };
 extern int inflateInit_(struct zs *,const char *,int), inflate(struct zs *,int), inflateEnd(struct zs *);
+struct rect { double x,y,w,h; };
+extern void *objc_getClass(const char *), *sel_registerName(const char *);
+extern void *objc_msgSend(void *,void *,...);
 extern void *objc_retain(void *);
 extern void objc_release(void *);
 extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
@@ -71,6 +74,13 @@ int main(int argc, char **argv) {
   if (malloc((16UL<<20)+1) || calloc(~0UL,2)) return 37;
   if (!NSPDFPboardType || !NSURLPboardType || !NSInkTextPboardType ||
       NSPDFPboardType==NSURLPboardType) return 38;
+  void *windowclass=objc_getClass("NSWindow");
+  void *window=objc_msgSend(windowclass,sel_registerName("alloc"));
+  struct rect rect={0,0,100,80};
+  typedef void *(*window_init)(void *,void *,struct rect,U,U,U,void *);
+  window=((window_init)objc_msgSend)(window,sel_registerName("initWithContentRect:styleMask:backing:defer:screen:"),rect,0,2,0,0);
+  if (!window || !objc_msgSend(window,sel_registerName("contentView"))) return 39;
+  objc_release(window);
   U opaque=0x123456789abcdef0UL;
   if (objc_retain(&opaque)!=&opaque) return 1;
   objc_release(&opaque);

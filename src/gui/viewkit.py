@@ -49,6 +49,7 @@ class Views:
             "NSWindow",
             False,
             initWithContentRect_styleMask_backing_defer_=self.window,
+            initWithContentRect_styleMask_backing_defer_screen_=self.window,
             setTitle_=self.title,
             setDelegate_=self.delegate,
             delegate=lambda p, *_: o.obj[p].get("delegate", 0),

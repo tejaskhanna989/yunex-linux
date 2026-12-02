@@ -105,3 +105,6 @@ Run [46860856031](https://github.com/tejaskhanna989/yunex-linux/actions/runs/468
 
 
 Run [46862756156](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46862756156) passed GCC/Clang 10/10 and X11 fixture tests. Drawpile advanced to `arrayWithObjects:count:` rejecting nil entries; its plugin had read missing AppKit legacy pasteboard-type globals as zero. Added distinct legacy pasteboard type tokens with Intel guest global-binding checks. This exposes type names only, not support for arbitrary payload formats or proof of clipboard synchronization; CI pending. HandBrake and Firefox remain blocked.
+
+
+Run [46865309959](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46865309959) identified Drawpile calling `contentView` on an uninitialized NSWindow. Qt Cocoa source uses the standard five-argument `initWithContentRect:styleMask:backing:defer:screen:` superclass initializer, which had fallen back without initializing; registered it through the existing window initializer and added an SDK-free Intel guest probe. This is pending CI and does not establish a mapped publisher window.

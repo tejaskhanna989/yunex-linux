@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as tmp:
     system=stub('system','_malloc _calloc _realloc _free _malloc_size _logf _exp _fmod ___fpclassifyd __setjmp __longjmp _setjmp _longjmp _sigsetjmp _siglongjmp _sigprocmask _pthread_sigmask _pthread_mutex_init _pthread_mutex_lock _pthread_mutex_trylock _pthread_mutex_unlock _pthread_mutex_destroy _pthread_cond_init _pthread_cond_timedwait _pthread_cond_destroy _pthread_create _pthread_join dyld_stub_binder','/usr/lib/libSystem.B.dylib')
     zlib=stub('zlib','_crc32 _inflateInit_ _inflate _inflateEnd','/usr/lib/libz.1.dylib')
     appkit=stub('appkit','_NSPDFPboardType _NSURLPboardType _NSInkTextPboardType','/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit')
-    objc=stub('objc','_objc_retain _objc_release','/usr/lib/libobjc.A.dylib')
+    objc=stub('objc','_objc_retain _objc_release _objc_getClass _sel_registerName _objc_msgSend','/usr/lib/libobjc.A.dylib')
     cc=shutil.which('clang'); ld=shutil.which('ld64.lld')
     if not cc or not ld: raise RuntimeError('Intel ABI probe requires clang and ld64.lld')
     subprocess.run([cc,'-target','x86_64-apple-macos12','-O1','-nostdinc','-ffreestanding','-fno-builtin','-fno-stack-protector','-c',src/'probe.c','-o',tmp/'probe.o'],check=True)
