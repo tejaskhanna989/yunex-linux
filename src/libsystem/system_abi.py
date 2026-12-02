@@ -2175,8 +2175,17 @@ class ABI:
         need(dynamic_type, "Invalid dynamic C++ RTTI type")
         c.check(dynamic_type, 16, 1)
         signed_hint = (hint + (1 << 63)) % (1 << 64) - (1 << 63)
-        need(dynamic_type == dst_type and 0 <= signed_hint <= 1 << 20,
-             "Unsupported C++ dynamic cast hierarchy")
+        if dynamic_type != dst_type or not 0 <= signed_hint <= 1 << 20:
+            # Bounded type names and vtable identities identify which RTTI
+            # hierarchy must be implemented; never turn it into a guessed cast.
+            def describe(t):
+                vt = c.q(t)
+                pair = self.g.missing.by_addr.get((vt - 16) & ~65535)
+                name = self.cbytes(c.q(t + 8), 256).decode("ascii", "replace")
+                return name + "@" + hex(vt) + ":" + str(pair)
+            raise Unsupported("Unsupported C++ dynamic cast hierarchy: " +
+                              " / ".join(describe(t) for t in (dynamic_type, static_type, dst_type)) +
+                              " hint=" + str(signed_hint))
         return top if obj - top == signed_hint else 0
 
     def wide_data(self, p):
