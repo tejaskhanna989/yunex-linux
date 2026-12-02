@@ -12,6 +12,8 @@ extern void _longjmp(void *,int) __attribute__((noreturn));
 extern int sigsetjmp(void *,int) __attribute__((returns_twice));
 extern void siglongjmp(void *,int) __attribute__((noreturn));
 static U jumpbuf[20];
+static U pattern[2]={0x123456789abcdef0UL,0xfedcba9876543210UL}, vector_out[2];
+static void *crossjump(void *x) { _longjmp(jumpbuf, 2); }
 __attribute__((noinline)) static void dojump(int n) { _longjmp(jumpbuf,n); }
 struct timespec { long sec, nsec; };
 static U condition[6];
@@ -24,6 +26,7 @@ static void *other(void *x) {
 }
 int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
+  if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='s') { sigsetjmp(jumpbuf,1); return 92; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
@@ -46,9 +49,11 @@ int main(int argc, char **argv) {
   if (pthread_cond_timedwait(condition,lock,&expired)!=60) return 12;
   if (pthread_mutex_trylock(lock)!=16) return 13; /* timeout reacquired mutex */
   if (pthread_cond_destroy(condition) || pthread_mutex_unlock(lock) || pthread_mutex_destroy(lock)) return 14;
+  __asm__ volatile("movdqu %0, %%xmm7" : : "m"(pattern) : "xmm7");
   int v=_setjmp(jumpbuf);
-  if (!v) dojump(7);
-  if (v!=7) return 15;
+  if (!v) { __asm__ volatile("pxor %%xmm7, %%xmm7" : : : "xmm7"); dojump(7); }
+  __asm__ volatile("movdqu %%xmm7, %0" : "=m"(vector_out));
+  if (v!=7 || vector_out[0]!=pattern[0] || vector_out[1]!=pattern[1]) return 15;
   v=sigsetjmp(jumpbuf,0);
   if (!v) siglongjmp(jumpbuf,0);
   if (v!=1) return 16;

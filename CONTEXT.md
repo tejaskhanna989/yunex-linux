@@ -54,3 +54,8 @@ GitHub Actions run [46835610540](https://github.com/tejaskhanna989/yunex-linux/a
 ### Nonlocal jump work in progress
 
 Added hosted `_setjmp`/`_longjmp` and signal-mask-free `sigsetjmp`/`siglongjmp`, with CPU/vector snapshots, callback unwinding, and invalid/expired/cross-thread rejection. Signal-mask-saving variants remain explicitly unsupported. Intel guest positive and negative probes were added. This is unverified until CI completes and does not establish Drawpile functionality or release readiness.
+
+
+### Arch validation of jump work
+
+Run [46841312970](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46841312970) exposed that `StartupCPU` overrides the base execution loop; corrected it in `42cc197`. Run [46842184815](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46842184815) then passed all 10 CTests under both GCC and Clang and the X11 fixture job; Firefox baseline and publisher jobs failed. Drawpile still stopped with an execute fault, HandBrake hit the cumulative dispatch limit, and Firefox still hit the NULL write; this partial jump feature does not resolve those publisher gates. Added additional Intel XMM restoration and cross-thread rejection probes, pending validation.
