@@ -190,9 +190,10 @@ class Trace:
         self.by_thread.setdefault(tid, collections.deque(maxlen=128)).append(r)
         if r[1].split(":")[-1] in ("_fork", "_vfork", "_posix_spawn", "_posix_spawnp",
                                      "_execve", "_waitpid", "_pipe", "_socketpair",
-                                     "_read", "_write", "_close", "_close$NOCANCEL"):
+                                     "_read", "_write", "_close", "_close$NOCANCEL", "_getxattr", "_setxattr"):
             self.process_history.append({"seq": r[0], "entry": r[1],
-                "arguments": [hex(x) for x in r[3][:4]],
+                "arguments": [hex(x) for x in r[3][:6]],
+                "return_site": self.locate(r[2]),
                 "result": hex(ret & ((1 << 64) - 1)) if isinstance(ret, int) else None})
         # Bounded guest path/return diagnostics, never file contents. Preserve
         # them across UI setup so an app-authored error can be investigated.
