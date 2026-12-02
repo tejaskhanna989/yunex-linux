@@ -16,6 +16,10 @@ struct zs { const unsigned char *next_in; unsigned avail_in; U total_in;
   void *msg,*state,*zalloc,*zfree,*opaque; int data_type; U adler,reserved; };
 extern int inflateInit_(struct zs *,const char *,int), inflate(struct zs *,int), inflateEnd(struct zs *);
 struct rect { double x,y,w,h; };
+extern void *kCGColorSpaceGenericRGB;
+extern void *CGColorSpaceCreateWithName(void *), *CGBitmapContextCreate(void *,U,U,U,U,void *,unsigned);
+extern void *CGBitmapContextGetData(void *);
+extern void CGColorSpaceRelease(void *), CGContextRelease(void *), CGContextSetRGBFillColor(void *,double,double,double,double), CGContextFillRect(void *,struct rect);
 extern void *objc_getClass(const char *), *sel_registerName(const char *);
 extern void *objc_msgSend(void *,void *,...);
 extern void *objc_retain(void *);
@@ -99,6 +103,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='b') { void *cs=CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB); CGBitmapContextCreate(0,2,2,8,7,cs,6); return 98; }
   if (argc>1 && argv[1][0]=='v') { strdup((void *)0); return 97; }
   if (argc>1 && argv[1][0]=='w') { U string[3]={0}; wassign(string,(void *)1,524289); return 96; }
   if (argc>1 && argv[1][0]=='f') { CTFontCreateUIFontForLanguage(3,0,0); return 95; }
@@ -160,6 +165,14 @@ int main(int argc, char **argv) {
   char *dup=strdup(source_bytes);
   if (!dup || dup==source_bytes || (unsigned char)dup[0]!=255 || dup[1]!='x' || dup[2] || malloc_size(dup)!=3) return 85;
   source_bytes[1]='y'; if (dup[1]!='x') return 86; free(dup);
+  unsigned char pixels[24]={1,0,0,0,2,0,0,0,9,9,9,9,3,0,0,0,4,0,0,0,8,8,8,8};
+  void *space=CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB);
+  void *bitmap=CGBitmapContextCreate(pixels,2,2,8,12,space,6);
+  if (!bitmap || CGBitmapContextGetData(bitmap)!=pixels) return 87;
+  CGContextSetRGBFillColor(bitmap,1,0,0,1);
+  CGContextFillRect(bitmap,(struct rect){0,0,2,2});
+  if (pixels[0]!=1 || pixels[1]!=255 || pixels[2] || pixels[3] || pixels[5]!=255 || pixels[9]!=9 || pixels[12]!=3 || pixels[13]!=255 || pixels[21]!=8) return 88;
+  CGContextRelease(bitmap); CGColorSpaceRelease(space);
   unsigned input[]={65,66,67,68,69,70,71,72};
   U wide_a[3]={0},wide_b[3]={0};
   if (wassign(wide_a,input,3)!=wide_a || ((unsigned char *)wide_a)[0]!=6 || ((unsigned *)wide_a)[1]!=65 || ((unsigned *)wide_a)[4]!=0) return 80;

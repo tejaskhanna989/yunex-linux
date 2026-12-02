@@ -115,6 +115,8 @@ class Pixels:
         self.pos = (0, 0)
         self.guest = 0
         self.stride = w * 4
+        self.guest_stride = w * 4
+        self.guest_format = 0x2002
         self.positions = []
 
     def data(self):
@@ -176,6 +178,9 @@ class Drawing:
                 o.g.abi.functions[CG if n.startswith("CG") else CT, "_" + n] = getattr(
                     self, n
                 )
+        rgb_name = o.c.alloc(8)
+        o.c.pq(rgb_name, o.string("CGColorSpaceGenericRGB"))
+        o.g.abi.globals[CG, "_kCGColorSpaceGenericRGB"] = rgb_name
         for s, v in {
             "_kCTFontAttributeName": "NSFont",
             "_kCTForegroundColorFromContextAttributeName": "CTForegroundColorFromContext",
@@ -217,15 +222,37 @@ class Drawing:
         self.surfaces.clear()
 
     def flush(self, s):
-        if s.guest:
-            self.c.wr(s.guest, s.data())
+        if not s.guest:
+            return
+        b = s.data()
+        rowbytes = s.w * 4
+        for y in range(s.h):
+            row = b[y * rowbytes:(y + 1) * rowbytes]
+            if s.guest_format == 6:
+                # Default-order none-skip-first is X,R,G,B; Cairo is
+                # little-endian premultiplied B,G,R,A. Preserve ignored X.
+                out = bytearray(self.c.rd(s.guest + y * s.guest_stride, rowbytes))
+                for x in range(0, rowbytes, 4):
+                    out[x+1:x+4] = bytes((row[x+2], row[x+1], row[x]))
+                row = out
+            self.c.wr(s.guest + y * s.guest_stride, bytes(row))
 
     def sync_in(self, s):
-        if s.guest:
-            s.n.cairo_surface_flush(s.surface)
-            b = self.c.rd(s.guest, s.w * s.h * 4)
-            T.memmove(s.n.cairo_image_surface_get_data(s.surface), b, len(b))
-            s.n.cairo_surface_mark_dirty(s.surface)
+        if not s.guest:
+            return
+        s.n.cairo_surface_flush(s.surface)
+        rowbytes = s.w * 4
+        out = bytearray(rowbytes * s.h)
+        for y in range(s.h):
+            row = self.c.rd(s.guest + y * s.guest_stride, rowbytes)
+            if s.guest_format == 6:
+                converted = bytearray(rowbytes)
+                for x in range(0, rowbytes, 4):
+                    converted[x:x+4] = bytes((row[x+3], row[x+2], row[x+1], 255))
+                row = converted
+            out[y * rowbytes:(y + 1) * rowbytes] = row
+        T.memmove(s.n.cairo_image_surface_get_data(s.surface), bytes(out), len(out))
+        s.n.cairo_surface_mark_dirty(s.surface)
 
     def rect(self):
         v = struct.unpack("<4d", self.c.rd(self.c.r(SP) + 8, 32))
@@ -288,27 +315,33 @@ class Drawing:
     def CGColorSpaceCreateDeviceRGB(self, *_):
         return self.o.create(self.o.names["NSObject"], colorspace="RGB")
 
+    def CGColorSpaceCreateWithName(self, name, *_):
+        # Generic RGB is represented by the existing device RGB pipeline;
+        # ICC color-profile conversion is not yet implemented.
+        need(name and self.o.text(name) == "CGColorSpaceGenericRGB", "Unsupported named color space")
+        return self.o.create(self.o.names["NSObject"], colorspace="RGB")
+
     def CGColorSpaceRelease(self, p, *_):
         self.o.o__objc_release(p)
 
     def CGBitmapContextCreate(self, data, w, h, bpc, stride, cs):
         flags = self.c.arg(6)
+        stride = stride or w * 4
         need(
-            bpc == 8
-            and flags == 0x2002
-            and stride in (0, w * 4)
+            bpc == 8 and flags in (0x2002, 6)
+            and 1 <= w <= 2048 and 1 <= h <= 2048
+            and w * 4 <= stride <= w * 4 + 4096 and stride * h <= 16 << 20
             and self.o.obj.get(cs, {}).get("colorspace") == "RGB",
-            "Only premultiplied-first 32-bit little-endian RGB bitmaps",
+            "Unsupported RGB bitmap format or stride",
         )
+        if data:
+            self.c.check(data, stride * h, 3)
         p = self.make(w, h)
         s = self.surface(p)
-        size = w * h * 4
-        s.guest = data or self.c.alloc(size)
-        self.c.check(s.guest, size, 3)
-        T.memmove(
-            s.n.cairo_image_surface_get_data(s.surface), self.c.rd(s.guest, size), size
-        )
-        s.n.cairo_surface_mark_dirty(s.surface)
+        s.guest_stride, s.guest_format = stride, flags
+        s.guest = data or self.c.alloc(stride * h)
+        self.c.check(s.guest, stride * h, 3)
+        self.sync_in(s)
         return p
 
     def CGBitmapContextGetData(self, p, *_):

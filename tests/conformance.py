@@ -630,7 +630,7 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
             abi_report = launch(abi_probe)
             assert abi_report["mapped_arc"]["retain"] == 1
             assert abi_report["mapped_arc"]["release"] == 1
-            for arg, reason in (("j", "Invalid jump buffer"), ("x", "Cross-thread longjmp"), ("t", "Invalid std::thread detach"), ("c", "Unsupported mutable CF dictionary"), ("f", "Unsupported CoreText UI font"), ("w", "Wide string assignment budget"), ("v", "Invalid C string pointer")):
+            for arg, reason in (("j", "Invalid jump buffer"), ("x", "Cross-thread longjmp"), ("t", "Invalid std::thread detach"), ("c", "Unsupported mutable CF dictionary"), ("f", "Unsupported CoreText UI font"), ("w", "Wide string assignment budget"), ("v", "Invalid C string pointer"), ("b", "Unsupported RGB bitmap format or stride")):
                 negative = d / ("abi-jump-invalid-" + arg + ".json")
                 proc_negative = sp.run([bindir / "yunx", "--report", negative, abi_probe, "--", arg], timeout=15)
                 result = json.loads(negative.read_text())
