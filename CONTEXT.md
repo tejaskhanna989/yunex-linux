@@ -186,3 +186,6 @@ Run [46916904117](https://github.com/tejaskhanna989/yunex-linux/actions/runs/469
 
 
 [Heavy run 46924264979](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46924264979): Audacity passed destructor registration and reached CFStringGetBytes with UTF-32LE (0x1c000100); no window. GCC/Clang 10/10 and X11 passed in associated run 46924259299 while publisher in progress. Added bounded UTF-32LE conversion with correct UTF-16 input-unit counts, capacity and query behavior, and Intel guest coverage of supplementary characters and partial buffers. OBS still explicitly rejects declared 10.15.7 ABI. Pending validation.
+
+
+Run 46924862733 failed GCC/Clang guest tests because the prior UTF-32 change mistakenly edited `runtime/platform_cf.py` rather than the actual `src/libsystem/cfservices.py` implementation; heavy run 46924868177 still hit the same conversion guard. Corrected the actual implementation and kept the failing Intel contract intact; validation pending.

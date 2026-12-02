@@ -530,12 +530,12 @@ class CFServices:
         return lo
 
     def api_CFStringGetMaximumSizeForEncoding(self, n, enc, *_):
-        width = {0x600: 1, 0x08000100: 3, 0x100: 2}.get(enc)
+        width = {0x600: 1, 0x08000100: 3, 0x100: 2, 0x1c000100: 4}.get(enc)
         need(width, "Unimplemented string encoding")
         return n * width if n < (1 << 63) // width else -1
 
     def api_CFStringGetBytes(self, s, start, n, enc, loss, external):
-        need(enc in (0x600, 0x08000100) and not external, "Unsupported CF conversion")
+        need(enc in (0x600, 0x08000100, 0x1c000100) and not external, "Unsupported CF conversion")
         blob = self.o.text(s).encode("utf-16-le")
         need(
             start + n <= len(blob) // 2 and len(blob) <= 1 << 20, "String range bounds"
@@ -546,9 +546,9 @@ class CFServices:
         count = 0
         for ch in v:
             try:
-                b = ch.encode("utf-8" if enc == 0x08000100 else "ascii")
+                b = ch.encode({0x08000100: "utf-8", 0x600: "ascii", 0x1c000100: "utf-32-le"}[enc])
             except UnicodeEncodeError:
-                if not loss:
+                if not loss or enc == 0x1c000100:
                     break
                 b = bytes([loss & 255])
             if out and len(res) + len(b) > cap:
