@@ -5,6 +5,7 @@ extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
 extern char *strdup(const char *);
 extern int test_rtti(int);
+extern void *dynamic_cast_abi(void *,void *,void *,long) __asm__("___dynamic_cast");
 extern void bzero(void *,U);
 extern U malloc_size(const void *);
 extern int posix_memalign(void **,U,U);
@@ -105,7 +106,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
-  if (argc>1 && argv[1][0]=='h') { test_rtti(1); return 101; }
+  if (argc>1 && argv[1][0]=='h') { U a[2]={0},b[2]={0},vt[3]={0,(U)a,0},obj=(U)(vt+2); dynamic_cast_abi(&obj,a,b,0); return 101; }
   if (argc>1 && argv[1][0]=='z') { bzero((void *)0,4); return 99; }
   if (argc>1 && argv[1][0]=='b') { void *cs=CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB); CGBitmapContextCreate(0,2,2,8,7,cs,6); return 98; }
   if (argc>1 && argv[1][0]=='v') { strdup((void *)0); return 97; }
@@ -165,7 +166,7 @@ int main(int argc, char **argv) {
   void *smallfont=CTFontCreateUIFontForLanguage(4,0,0);
   if (!smallfont || CTFontGetSize(smallfont)!=10.0) return 79;
   CFRelease(smallfont);
-  if (!test_rtti(0)) return 102;
+  if (!test_rtti(0) || !test_rtti(1)) return 102;
   unsigned char zero_buf[]={1,2,3,4,5};
   bzero(zero_buf+1,3); bzero((void *)0,0);
   if (zero_buf[0]!=1 || zero_buf[1] || zero_buf[2] || zero_buf[3] || zero_buf[4]!=5) return 100;

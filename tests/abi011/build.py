@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as tmp:
     if not cc or not ld: raise RuntimeError('Intel ABI probe requires clang and ld64.lld')
     subprocess.run([cc,'-target','x86_64-apple-macos12','-O1','-nostdinc','-ffreestanding','-fno-builtin','-fno-stack-protector','-c',src/'probe.c','-o',tmp/'probe.o'],check=True)
     rtti=tmp/'rtti.cpp'
-    rtti.write_text('class Base { public: virtual int value(){return 1;} }; class Derived: public Base { public: int value() override {return 2;} }; class Other: public Base {}; __attribute__((noinline)) Derived *cast(Base *p) { return dynamic_cast<Derived *>(p); } extern "C" int test_rtti(int fail) { Derived d; Other o; Base *p=fail ? static_cast<Base *>(&o) : static_cast<Base *>(&d); return cast(p)==&d; }')
+    rtti.write_text('class Base { public: virtual int value(){return 1;} }; class Mid: public Base {}; class Derived: public Mid { public: int value() override {return 2;} }; class Other: public Base {}; __attribute__((noinline)) Derived *cast(Base *p) { return dynamic_cast<Derived *>(p); } __attribute__((noinline)) Mid *cast_mid(Base *p) { return dynamic_cast<Mid *>(p); } extern "C" int test_rtti(int fail) { Derived d; Other o; Base *p=fail ? static_cast<Base *>(&o) : static_cast<Base *>(&d); if (fail) return cast(p)==0; return cast(p)==&d && cast_mid(p)==&d; }')
     subprocess.run([cc,'-x','c++','-target','x86_64-apple-macos12','-O1','-nostdinc','-ffreestanding','-fno-exceptions','-fno-stack-protector','-c',rtti,'-o',tmp/'rtti.o'],check=True)
     subprocess.run([ld,'-arch','x86_64','-platform_version','macos','12','12','-no_uuid','-fixup_chains',tmp/'probe.o',tmp/'rtti.o',system,objc,zlib,appkit,cxx,cf,ct,cg,'-o',mac/'Probe'],check=True)
     next_src=tmp/'next.c'

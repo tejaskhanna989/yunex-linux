@@ -2175,18 +2175,32 @@ class ABI:
         need(dynamic_type, "Invalid dynamic C++ RTTI type")
         c.check(dynamic_type, 16, 1)
         signed_hint = (hint + (1 << 63)) % (1 << 64) - (1 << 63)
-        if dynamic_type != dst_type or not 0 <= signed_hint <= 1 << 20:
-            # Bounded type names and vtable identities identify which RTTI
-            # hierarchy must be implemented; never turn it into a guessed cast.
-            def describe(t):
-                vt = c.q(t)
-                pair = self.g.missing.by_addr.get((vt - 16) & ~65535)
-                name = self.cbytes(c.q(t + 8), 256).decode("ascii", "replace")
-                return name + "@" + hex(vt) + ":" + str(pair)
-            raise Unsupported("Unsupported C++ dynamic cast hierarchy: " +
-                              " / ".join(describe(t) for t in (dynamic_type, static_type, dst_type)) +
-                              " hint=" + str(signed_hint))
-        return top if obj - top == signed_hint else 0
+        if dynamic_type == dst_type and 0 <= signed_hint <= 1 << 20:
+            return top if obj - top == signed_hint else 0
+        # Traverse only the Itanium single-public-base RTTI chain. Such bases
+        # are nonvirtual at offset zero; multiple/virtual hierarchies need a
+        # separate complete algorithm and are explicitly rejected.
+        need(offset == 0, "Unsupported C++ dynamic cast hierarchy: adjusted source")
+        current, seen = dynamic_type, set()
+        found_src = found_dst = False
+        for _ in range(64):
+            need(current and current not in seen, "Invalid C++ RTTI chain")
+            c.check(current, 16, 1)
+            seen.add(current)
+            found_src |= current == static_type
+            found_dst |= current == dst_type
+            if found_src and found_dst:
+                return top
+            vt = c.q(current)
+            pair = self.g.missing.by_addr.get((vt - 16) & ~65535)
+            need(pair and pair[0] == CXX, "Unsupported C++ dynamic cast hierarchy: unknown RTTI vtable")
+            if pair[1] == "__ZTVN10__cxxabiv117__class_type_infoE":
+                need(found_src, "Unsupported C++ dynamic cast hierarchy: unknown source")
+                return 0
+            need(pair[1] == "__ZTVN10__cxxabiv120__si_class_type_infoE",
+                 "Unsupported C++ dynamic cast hierarchy: multiple or virtual inheritance")
+            current = c.q(current + 16)
+        raise Unsupported("C++ RTTI hierarchy depth limit")
 
     def wide_data(self, p):
         c = self.c
