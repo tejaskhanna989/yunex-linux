@@ -106,6 +106,21 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 r["stack_pool"],
             )
         elif mode == "media":
+            from dmginput import hfs_spec
+            def entry(i, name, size, packed):
+                return f"Path = {i}.{name}\nSize = {size}\nPacked Size = {packed}"
+            gpt = "\n\n".join([entry(0, "MBR", 512, 51),
+                entry(1, "Primary GPT Header", 512, 108),
+                entry(2, "Primary GPT Table", 16384, 225),
+                entry(3, "free", 3072, 0),
+                entry(4, "hfs", 542466048, 196860435),
+                entry(5, "Backup GPT Table", 16384, 225),
+                entry(6, "Backup GPT Header", 512, 108)])
+            assert hfs_spec(gpt) == ("4.hfs", 542466048)
+            assert hfs_spec(gpt + "\n\n" + entry(7,"hfs",4096,4096)) is None
+            assert hfs_spec(gpt.replace("Primary GPT Header", "Unknown GPT Header")) is None
+            assert hfs_spec(gpt.replace("Size = 512", "Size = 999999999", 1)) is None
+            assert hfs_spec(gpt + "\n\n" + entry(4,"free",512,20)) is None
             bz = d / "bzip2.dmg"
             sp.run(
                 [sys.executable, "-IB", src / "tests/media/repack.py", "bz2", bz],

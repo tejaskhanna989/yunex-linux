@@ -7,7 +7,8 @@ workers read the same immutable volume; member checks remain in force.
 import os, re, shutil, tempfile
 from bundles import Disk, demand
 
-AUX = {"ddm", "Apple_partition_map", "Apple_Driver_ATAPI", "Apple_Free", "free"}
+AUX = {"ddm", "Apple_partition_map", "Apple_Driver_ATAPI", "Apple_Free", "free",
+       "MBR", "Primary GPT Header", "Primary GPT Table", "Backup GPT Header", "Backup GPT Table"}
 
 
 def hfs_spec(listing):
@@ -26,7 +27,7 @@ def hfs_spec(listing):
                 return None
             fields[k] = v
         name = fields.get("Path", "")
-        m = re.fullmatch(r"([0-9]{1,3})\.([A-Za-z_0-9]+)", name)
+        m = re.fullmatch(r"([0-9]{1,3})\.([A-Za-z_0-9 ]+)", name)
         if not m or int(m[1]) in ids:
             return None
         ids.add(int(m[1]))
