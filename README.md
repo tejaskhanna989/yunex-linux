@@ -7,7 +7,7 @@ The four specific 0.9.0 stops were cleared on the original DMGs. Clipy 1.4.2 now
 ## Run the packaged Arch installation
 
 ```sh
-sudo pacman -S --needed python tk 7zip cairo pango libx11 libglvnd mesa capstone sqlite openssl-3 vulkan-icd-loader vulkan-swrast
+sudo pacman -S --needed python tk 7zip cairo pango fontconfig ttf-dejavu libx11 libglvnd mesa capstone sqlite openssl-3 vulkan-icd-loader vulkan-swrast
 tar -xzf YunX-0.10.0-arch-x86_64.tar.gz
 cd YunX-0.10.0
 sha256sum --quiet -c SHA256SUMS

@@ -180,6 +180,7 @@ class Drawing:
             "_kCTFontAttributeName": "NSFont",
             "_kCTForegroundColorFromContextAttributeName": "CTForegroundColorFromContext",
             "_kCTFontFamilyNameAttribute": "NSFontFamilyAttribute",
+            "_kCTFontNameAttribute": "CTFontName",
             "_kCTFontSizeAttribute": "CTFontSize",
             "_kCTFontTraitsAttribute": "CTFontTraits",
             "_kCTFontWeightTrait": "CTFontWeight",

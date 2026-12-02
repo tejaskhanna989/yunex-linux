@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Arch build dependencies
-        run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa
+        run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa fontconfig ttf-dejavu
       - name: Build and test as an unprivileged user
         shell: bash
         run: |
@@ -106,7 +106,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install fixture dependencies
-        run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa vulkan-swrast vulkan-validation-layers xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+        run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa fontconfig ttf-dejavu vulkan-swrast vulkan-validation-layers xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
       - name: Build and run isolated fixture as unprivileged user
         shell: bash
         run: |
