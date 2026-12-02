@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -251,6 +251,20 @@ jobs:
                   site=[x for x in rows if x.get('return_site',{}).get('offset') == '0x3cc2b' and x.get('return_site',{}).get('image','').endswith('/libmozglue.dylib')]
                   trylock=[x for x in rows if x.get('operation','').endswith('_pthread_mutex_trylock')]
                   (out/'mutex-summary.json').write_text(json.dumps({'old_site':site,'trylock':trylock},indent=2))
+              # Keep publisher-stop diagnostics bounded and independent of
+              # the qualification verdict. No guest address is made valid.
+              stops={}
+              for label, filename in [('handbrake','utility-5-runtime.json'),('drawpile','utility-6-runtime.json')]:
+                  path=out/filename
+                  if not path.exists(): continue
+                  d=json.loads(path.read_text())
+                  mem=d.get('memory_stop') or {}
+                  native=d.get('native_execution') or {}
+                  stops[label]={'stopped':d.get('stopped'),'phase':d.get('phase'),
+                      'memory_stop':mem, 'last_rejected_abi':d.get('last_rejected_abi'),
+                      'missing_first_use_tail':(d.get('missing_first_use') or [])[-6:],
+                      'budget':native.get('budget'), 'dispatch_returns':native.get('dispatch_returns')}
+              (out/'publisher-stops.json').write_text(json.dumps(stops,indent=2))
               handbrake=out/'utility-5-runtime.json'
               if handbrake.exists():
                   h=json.loads(handbrake.read_text())
