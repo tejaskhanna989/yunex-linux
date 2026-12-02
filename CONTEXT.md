@@ -168,3 +168,6 @@ Run [46916904117](https://github.com/tejaskhanna989/yunex-linux/actions/runs/469
 
 
 [Heavy run 46920611148](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46920611148) got Audacity past the wx wide-string loop to wxGzipClassFactory constructor; it passed NULL to strchr. wxWidgets source `src/common/zstream.cpp` shows `CanHandleGZip` calls `strchr(zlibVersion(), '.')`: the deferred zlibVersion had returned NULL. Added a stable guest string reporting the real host zlib runtime version used by the bridge, plus Intel checks; pending real-app and compiler tests. OBS remains blocked by joinable std::thread destruction.
+
+
+[Heavy run 46921220403](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46921220403) passed GCC/Clang and X11 in associated Arch run while publisher still running, but Audacity still calls strchr(NULL) at the same wx constructor despite implementing `_zlibVersion` in canonical libz. Actual import namespace/binding needs inspection; added bounded prior ABI transitions to rejection reports and included the per-app missing-symbol journal in focused Actions check to identify it, rather than assuming the root cause or accepting NULL strings. OBS unchanged.

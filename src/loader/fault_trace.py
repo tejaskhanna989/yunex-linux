@@ -268,6 +268,7 @@ class Trace:
         try:
             self.rejection = dict(
                 reason=reason[:384],
+                recent=[self.describe(r) for r in list(self.by_thread.get(token[0], ()))[-8:]],
                 call=self.describe(token[1]),
                 enclosing=[
                     self.describe(r) for r in self.active.get(token[0], [])[-4:-1]

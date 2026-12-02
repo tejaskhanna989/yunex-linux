@@ -110,7 +110,7 @@ jobs:
           import json, os, pathlib, urllib.request
           root=pathlib.Path('logs/real-heavy-apps-observation')
           parts=[]
-          for name in ('heavy-summary.txt','heavy-diagnostics.json','obs-dmg-layout.txt','observe.log','run.txt','build.txt'):
+          for name in ('utility-1-journal.log','heavy-summary.txt','heavy-diagnostics.json','obs-dmg-layout.txt','observe.log','run.txt','build.txt'):
               p=root/name
               if p.exists(): parts.append('### '+name+'\n```\n'+p.read_text(errors='replace')[:10000]+'\n```')
           data=json.dumps({'name':'Heavy Mac app observation','head_sha':os.environ['HEAD_SHA'],'status':'completed','conclusion':'neutral','output':{'title':'Launch observations, not functional certification','summary':('\n\n'.join(parts) or 'No observation logs available.')[:60000]}}).encode()
