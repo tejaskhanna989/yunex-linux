@@ -118,6 +118,10 @@ class ABI:
         from zlib_guest import Inflate
         self.zinflate = Inflate(c)
         zlib_name = "/usr/lib/libz.1.dylib"
+        # Report the version of the same host zlib used by the bounded bridge.
+        import zlib
+        zlib_version = c.txt(zlib.ZLIB_RUNTIME_VERSION)
+        self.functions[zlib_name, "_zlibVersion"] = lambda *_: zlib_version
         self.functions[zlib_name, "_crc32"] = self.zlib_crc32
         self.functions[zlib_name, "_inflateInit2_"] = self.zinflate.init
         self.functions[zlib_name, "_inflateInit_"] = self.zinflate.init_default

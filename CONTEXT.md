@@ -165,3 +165,6 @@ Run [46916904117](https://github.com/tejaskhanna989/yunex-linux/actions/runs/469
 
 
 [Heavy run 46919691802](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46919691802) identifies Audacity startup loop in wxString::Replace: deferred libc++ `basic_string<wchar_t>::find(wchar_t,size_t)` returned a generic zero repeatedly. Added general bounded Darwin 32-bit wchar find for libc++ legacy short/long string layouts with SDK-free Intel tests for offsets, embedded zero, 32-bit units and npos. OBS reaches exit handlers and correctly refuses destruction of a joinable thread; no suppression. Pending runner validation.
+
+
+[Heavy run 46920611148](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46920611148) got Audacity past the wx wide-string loop to wxGzipClassFactory constructor; it passed NULL to strchr. wxWidgets source `src/common/zstream.cpp` shows `CanHandleGZip` calls `strchr(zlibVersion(), '.')`: the deferred zlibVersion had returned NULL. Added a stable guest string reporting the real host zlib runtime version used by the bridge, plus Intel checks; pending real-app and compiler tests. OBS remains blocked by joinable std::thread destruction.
