@@ -326,7 +326,7 @@ class Drawing:
         self.o.o__objc_release(p)
 
     def CGBitmapContextCreate(self, data, w, h, bpc, stride, cs):
-        flags = self.c.arg(6)
+        flags = self.c.arg(6) & 0xffffffff  # CGBitmapInfo is uint32_t
         stride = stride or w * 4
         need(
             bpc == 8 and flags in (0x2002, 6)

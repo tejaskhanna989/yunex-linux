@@ -37,6 +37,8 @@ struct rect { double x,y,w,h; };
 extern void *kCGColorSpaceGenericRGB,*kCGColorSpaceSRGB;
 extern void *CGColorSpaceCreateWithName(void *), *CGBitmapContextCreate(void *,U,U,U,U,void *,unsigned);
 extern void *CGBitmapContextGetData(void *);
+extern void *bitmap_flags_upper(void *,U,U,U,U,void *,unsigned);
+__asm__(".globl _bitmap_flags_upper\n_bitmap_flags_upper:\n movabsq $0x400000006, %rax\n movq %rax, 8(%rsp)\n jmp _CGBitmapContextCreate\n");
 extern void CGColorSpaceRelease(void *), CGContextRelease(void *), CGContextSetRGBFillColor(void *,double,double,double,double), CGContextFillRect(void *,struct rect);
 extern void *objc_getClass(const char *), *sel_registerName(const char *);
 extern void *objc_msgSend(void *,void *,...);
@@ -204,6 +206,9 @@ int main(int argc, char **argv) {
   CGContextSetRGBFillColor(bitmap,1,0,0,1);
   CGContextFillRect(bitmap,(struct rect){0,0,2,2});
   if (pixels[0]!=1 || pixels[1]!=255 || pixels[2] || pixels[3] || pixels[5]!=255 || pixels[9]!=9 || pixels[12]!=3 || pixels[13]!=255 || pixels[21]!=8) return 88;
+  CGContextRelease(bitmap);
+  bitmap=bitmap_flags_upper(pixels,2,2,8,12,space,6);
+  if (!bitmap || CGBitmapContextGetData(bitmap)!=pixels) return 117;
   CGContextRelease(bitmap); CGColorSpaceRelease(space);
   unsigned input[]={65,66,67,68,69,70,71,72};
   U wide_a[3]={0},wide_b[3]={0};
