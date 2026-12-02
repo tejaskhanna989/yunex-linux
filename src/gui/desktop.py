@@ -30,8 +30,18 @@ class Desktop:
             stringForType_=self.read,
             changeCount=lambda p, *_: o.obj[p]["serial"],
         )
-        for sym, val in [
-            ("_NSStringPboardType", "NSStringPboardType"),
+        # Legacy pasteboard type names are tokens, not a claim that every
+        # payload format is implemented. Preserve distinct types; never turn
+        # a missing token into nil inside guest collection literals.
+        legacy_types = (
+            "NSString", "NSColor", "NSFileContents", "NSFilenames", "NSFont",
+            "NSRuler", "NSPostScript", "NSTabularText", "NSRTF", "NSRTFD",
+            "NSTIFF", "NSDataLink", "NSGeneral", "NSPDF", "NSPICT", "NSURL",
+            "NSHTML", "NSVCard", "NSFilesPromise", "NSInkText",
+            "NSMultipleTextSelection",
+        )
+        for sym, val in [("_" + name + "PboardType", name + "PboardType")
+                         for name in legacy_types] + [
             ("_NSPasteboardTypeString", "public.utf8-plain-text"),
         ]:
             p = c.alloc(8)

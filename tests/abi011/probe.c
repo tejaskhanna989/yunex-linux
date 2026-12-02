@@ -1,5 +1,6 @@
 /* SDK-free Intel Darwin guest: ARC pass-through and actual mutex ownership. */
 typedef unsigned long U;
+extern void *NSPDFPboardType, *NSURLPboardType, *NSInkTextPboardType;
 extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
 extern U malloc_size(const void *);
@@ -68,6 +69,8 @@ int main(int argc, char **argv) {
   if (!large || large[0] || large[(3UL<<20)-1]) return 36;
   free(large);
   if (malloc((16UL<<20)+1) || calloc(~0UL,2)) return 37;
+  if (!NSPDFPboardType || !NSURLPboardType || !NSInkTextPboardType ||
+      NSPDFPboardType==NSURLPboardType) return 38;
   U opaque=0x123456789abcdef0UL;
   if (objc_retain(&opaque)!=&opaque) return 1;
   objc_release(&opaque);
