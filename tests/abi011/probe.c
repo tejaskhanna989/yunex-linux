@@ -123,6 +123,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='p') { void *cs=CGColorSpaceCreateWithName(kCGColorSpaceSRGB); for (int i=0;i<513;i++) CGBitmapContextCreate(0,1,1,8,4,cs,6); return 118; }
   if (argc>1 && argv[1][0]=='g') { U s[3]={0}; wgrow(s,4,1,0,1,0,0); return 114; }
   if (argc>1 && argv[1][0]=='n') { CFStringNormalize((void *)0,2); return 112; }
   if (argc>1 && argv[1][0]=='y') { U s[3]={0}; werase(s,1,1); return 108; }
@@ -209,7 +210,11 @@ int main(int argc, char **argv) {
   CGContextRelease(bitmap);
   bitmap=bitmap_flags_upper(pixels,2,2,8,12,space,6);
   if (!bitmap || CGBitmapContextGetData(bitmap)!=pixels) return 117;
-  CGContextRelease(bitmap); CGColorSpaceRelease(space);
+  CGContextRelease(bitmap);
+  void *icons[40];
+  for (int i=0;i<40;i++) { icons[i]=CGBitmapContextCreate(0,1,1,8,4,space,6); if (!icons[i]) return 119; }
+  for (int i=0;i<40;i++) CGContextRelease(icons[i]);
+  CGColorSpaceRelease(space);
   unsigned input[]={65,66,67,68,69,70,71,72};
   U wide_a[3]={0},wide_b[3]={0};
   if (wassign(wide_a,input,3)!=wide_a || ((unsigned char *)wide_a)[0]!=6 || ((unsigned *)wide_a)[1]!=65 || ((unsigned *)wide_a)[4]!=0) return 80;

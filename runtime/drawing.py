@@ -203,7 +203,9 @@ class Drawing:
             1 <= w <= 2048
             and 1 <= h <= 2048
             and self.area + w * h <= 4 << 20
-            and len(self.surfaces) < 32,
+            # Many small icon bitmaps remain bounded by the independent
+            # aggregate pixel budget above.
+            and len(self.surfaces) < 512,
             "Pixel surface budget",
         )
         self.backend = self.backend or Native()
