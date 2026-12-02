@@ -34,6 +34,7 @@ for i, name in enumerate(sys.argv[1:], 1):
     timed = False
     sent = set()
     captured = set()
+    capture_attempts = {}
     close_sent = False
     observation_error = None
     samples = []
@@ -121,12 +122,23 @@ for i, name in enumerate(sys.argv[1:], 1):
                 ):
                     seen[w]["vanished_before_" + act] = True
                     return False
+                if act == "capture" and "BadMatch" in q.stderr:
+                    # XGetImage can fail for a transient or off-screen mapped
+                    # client. Record the failure, retry, and keep observing
+                    # other windows; never count a failed capture as evidence.
+                    seen[w]["capture_error"] = q.stderr[:300]
+                    return False
                 raise RuntimeError(f"{act} {w}: {q.returncode} {q.stderr[:300]}")
 
             for w in eligible:
                 if w not in captured:
-                    operate("capture", w)
-                    captured.add(w)
+                    capture_attempts[w] = capture_attempts.get(w, 0) + 1
+                    if operate("capture", w):
+                        seen[w].pop("capture_error", None)
+                        seen[w]["capture_ok"] = True
+                        captured.add(w)
+                    elif capture_attempts[w] >= 3 or w not in clients():
+                        captured.add(w)
             for w in eligible:
                 if (
                     w not in sent
@@ -150,6 +162,8 @@ for i, name in enumerate(sys.argv[1:], 1):
             except sp.TimeoutExpired:
                 os.killpg(p.pid, signal.SIGKILL)
                 p.wait()
+    if observation_error is None and any(q.get("capture_error") for q in seen.values()):
+        observation_error = "One or more owned windows could not be captured"
     r = json.loads(report.read_text()) if report.exists() else {}
     tail = journal.read_bytes()[before_bytes:] if journal.exists() else b""
     (out / (tag + "-journal.log")).write_bytes(tail)
