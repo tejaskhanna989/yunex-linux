@@ -370,6 +370,24 @@ class CFServices:
     def api_CFArrayGetValueAtIndex(self, p, i, *_):
         return self.array_at(p, i, "CFArray index misses")
 
+    def api_CFStringCreateMutableCopy(self, alloc, capacity, src, *_):
+        self.alloc(alloc)
+        text = self.o.text(src)
+        need(capacity <= 1 << 17 and len(text.encode("utf-16-le", "surrogatepass")) <= 1 << 18,
+             "Mutable CF string budget")
+        return self.obj("NSMutableString", value=text, cf_mutable=True)
+
+    def api_CFStringNormalize(self, p, form, *_):
+        import unicodedata
+        d = self.o.obj.get(p, {})
+        need(d.get("cf_mutable") and form in (0, 1, 2, 3), "Invalid CF string normalization")
+        text = unicodedata.normalize(("NFD", "NFKD", "NFC", "NFKC")[form], d["value"])
+        need(len(text.encode("utf-16-le", "surrogatepass")) <= 1 << 18, "Mutable CF string budget")
+        d["value"] = text
+
+    def api_CFStringIsEncodingAvailable(self, encoding, *_):
+        return int(encoding in (0x600, 0x08000100, 0x1c000100))
+
     def api_CFStringCreateWithBytes(self, alloc, buf, n, encoding, external, *_):
         self.alloc(alloc)
         codecs = {0x600: "ascii", 0x08000100: "utf-8", 0x1c000100: "utf-32-le"}

@@ -11,6 +11,9 @@ extern U wcslen(const unsigned *);
 extern unsigned *wcsncpy(unsigned *,const unsigned *,U), *wmemchr(const unsigned *,unsigned,U);
 extern void *werase(void *,U,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5eraseEmm");
 extern void *CFStringCreateWithBytes(void *,const unsigned char *,long,unsigned,unsigned char);
+extern void *CFStringCreateMutableCopy(void *,long,void *);
+extern void CFStringNormalize(void *,int);
+extern int CFStringIsEncodingAvailable(unsigned);
 extern void *wassignz(void *,const unsigned *) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw");
 extern void *wappend(void *,const unsigned *,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwm");
 extern void wreserve(void *,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEm");
@@ -117,6 +120,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='n') { CFStringNormalize((void *)0,2); return 112; }
   if (argc>1 && argv[1][0]=='y') { U s[3]={0}; werase(s,1,1); return 108; }
   if (argc>1 && argv[1][0]=='q') { for (int i=0;i<4097;i++) __cxa_atexit(finalizer,0,0); return 103; }
   if (argc>1 && argv[1][0]=='h') { U a[2]={0},b[2]={0},vt[3]={0,(U)a,0},obj=(U)(vt+2); dynamic_cast_abi(&obj,a,b,0); return 101; }
@@ -214,6 +218,16 @@ int main(int argc, char **argv) {
   void *frombytes=CFStringCreateWithBytes(0,utf,5,0x08000100,0);
   if (!frombytes || CFStringGetLength(frombytes)!=3 || CFStringCreateWithBytes(0,utf+1,1,0x08000100,0)) return 110;
   CFRelease(frombytes);
+  unsigned short decomposed[]={0x65,0x301};
+  void *original=CFStringCreateWithCharacters(0,decomposed,2);
+  void *normalized=CFStringCreateMutableCopy(0,0,original);
+  CFStringNormalize(normalized,2);
+  unsigned char encoded[4]={0}; long converted=0;
+  if (CFStringGetLength(original)!=2 || CFStringGetLength(normalized)!=1 ||
+      CFStringGetBytes(normalized,(struct range){0,1},0x08000100,0,0,encoded,4,&converted)!=1 ||
+      converted!=2 || encoded[0]!=0xc3 || encoded[1]!=0xa9 ||
+      !CFStringIsEncodingAvailable(0x1c000100) || CFStringIsEncodingAvailable(12345)) return 113;
+  CFRelease(normalized); CFRelease(original);
   U wide_c[3]={0}; wassignz(wide_c,wz); wreserve(wide_c,20);
   if (!(wide_c[0]&1) || wide_c[1]!=2) return 106;
   if (wappend(wide_c,wz,2)!=wide_c || wide_c[1]!=4 || wrfind(wide_c,65,~0UL)!=2 || wcompare(wide_c,wz)<=0) return 107;
