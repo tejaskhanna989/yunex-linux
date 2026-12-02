@@ -145,7 +145,7 @@ class ImageKit:
 
     def image(self, p, *_):
         w, h = self.point()
-        need(0 < w <= 2048 and 0 < h <= 2048, "NSImage dimensions")
+        need(0 < w <= 2048 and 0 < h <= 2048, f"NSImage dimensions ({w!r}, {h!r})")
         cg = self.dr.make(math.ceil(w), math.ceil(h))
         ctx = self.o.create(self.o.names["NSGraphicsContext"], cg=cg)
         self.o.obj[p].update(cg=cg, ctx=ctx)
