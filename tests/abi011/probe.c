@@ -273,6 +273,7 @@ int main(int argc, char **argv) {
   if (!sb[0] || !sb[1] || sb[6] || sb[7]) return 131;
   sv[13]=(U)overflow_char; sb[0]=(U)sv;
   if (stream_put(sb,"abc",3)!=3 || stream_n!=3 || stream_capture[1]!='b') return 132;
+  stream_n=32; if (stream_put(sb,"!",1)!=0) return 138;
   sv[12]=(U)capture_write; stream_n=0; ios_init(ios,sb);
   if (stream_int(ios,-42)!=ios || stream_n!=3 || stream_capture[0]!='-' || stream_capture[1]!='4' || stream_capture[2]!='2') return 133;
   stream_n=0; if (stream_uint64(ios,18446744073709551615UL)!=ios || stream_n!=20 || stream_capture[0]!='1' || stream_capture[19]!='5') return 137;

@@ -590,6 +590,7 @@ class Startup:
             "phase": self.phase,
             "stopped": stopped,
             "memory_stop": self.badmem,
+            "recent_filesystem": list(self.trace.fs_history)[-64:],
             "write_faults": self.trace.report(),
             "last_rejected_abi": self.trace.rejection,
             "compatibility_guards": dict(self.objc.core.guards),

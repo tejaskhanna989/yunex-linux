@@ -73,6 +73,7 @@ jobs:
               windows=budget.get('windows') or []
               details[name]={'phase':report.get('phase'), 'stopped':report.get('stopped'),
                   'active_stage':report.get('active_stage'), 'last_rejected_abi':report.get('last_rejected_abi'), 'memory_stop':report.get('memory_stop'),
+                  'recent_filesystem':report.get('recent_filesystem'),
                   'budget_limit':budget.get('last_limit'), 'top':(windows[-1].get('top') or [])[:6] if windows else [],
                   'image_table':report.get('image_table'), 'guest_execs':report.get('guest_execs'),
                   'guest_alerts':[x for x in report.get('view_service',[]) if x.get('origin')=='guest alert']}
