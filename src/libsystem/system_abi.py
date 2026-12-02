@@ -35,6 +35,7 @@ class ABI:
         self.mutex = {}
         self.owners = {}
         self.lock_observations = {}
+        self.trylock_owned = set()
         self.attrs = {}
         from null_mutex import NullMutex
         from dispatch_handles import Handles
@@ -197,6 +198,13 @@ class ABI:
                 state, owner = before
                 depth = state[1] if state else 0
                 category = "unlocked" if not depth else "self" if owner == self.th else "foreign"
+                if category == "self" and lockp in self.trylock_owned:
+                    category = "self-after-trylock"
+                if k.endswith("_pthread_mutex_trylock") and rv == 0:
+                    if len(self.trylock_owned) < 4096:
+                        self.trylock_owned.add(lockp)
+                elif k.endswith("_pthread_mutex_unlock") and rv == 0 and not self.mutex.get(lockp, (0, 0))[1]:
+                    self.trylock_owned.discard(lockp)
                 key = (k, token[1][4], rv, category)
                 if key in self.lock_observations:
                     self.lock_observations[key]["count"] += 1
