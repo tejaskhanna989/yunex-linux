@@ -19,6 +19,7 @@ class Node:
     mode: int
     data: bytearray = field(default_factory=bytearray)
     locks: list = field(default_factory=list)
+    xattrs: dict = field(default_factory=dict)
     flags: int = 0
 
 
@@ -100,6 +101,9 @@ class Volume:
             k.functions[SYS, n] = self.stat
         k.functions[SYS, "_fstat$INODE64"] = self.fstat
         k.functions[SYS, "_statfs$INODE64"] = self.statfs
+        k.functions[SYS, "_getxattr"] = self.getxattr
+        k.functions[SYS, "_setxattr"] = self.setxattr
+        k.functions[SYS, "_removexattr"] = self.removexattr
         k.functions[CS, "_FSFindFolder"] = self.folder
         k.functions[CS, "_FSRefMakePath"] = self.refpath
 
@@ -318,6 +322,76 @@ class Volume:
             return self.k.fail(92)  # EILSEQ on a UTF-8 guest volume
         v = self.lookup(self.norm_string(path))
         return self.statout(v, p) if v else self.k.fail(2)
+
+    def xattr_target(self, path, key, options):
+        if options & ~1:  # XATTR_NOFOLLOW; no guest symlinks in this volume
+            return None, None, 22
+        raw = self.k.cbytes(path, 4096)
+        if not raw:
+            return None, None, 2
+        try:
+            name = self.norm_string(raw.decode("utf-8"))
+        except UnicodeDecodeError:
+            return None, None, 92
+        node = self.lookup(name)
+        if not node:
+            return None, None, 2
+        attr = self.k.cbytes(key, 128)
+        if not attr or len(attr) > 127:
+            return None, None, 22
+        return name, (node, attr), 0
+
+    def getxattr(self, path, key, value, size, position, options):
+        _, target, error = self.xattr_target(path, key, options)
+        if error:
+            return self.k.fail(error)
+        if position:
+            return self.k.fail(22)
+        node, attr = target
+        data = node.xattrs.get(attr) if isinstance(node, Node) else None
+        if data is None:
+            return self.k.fail(93)  # Darwin ENOATTR
+        if not value:
+            return len(data)
+        if size < len(data):
+            return self.k.fail(34)
+        if data:
+            self.k.c.wr(value, data)
+        return len(data)
+
+    def setxattr(self, path, key, value, size, position, options):
+        name, target, error = self.xattr_target(path, key, options & ~6)
+        if error:
+            return self.k.fail(error)
+        if options & ~7 or (options & 6) == 6 or position:
+            return self.k.fail(22)
+        node, attr = target
+        if not self.private(name) or not isinstance(node, Node):
+            return self.k.fail(30)
+        exists = attr in node.xattrs
+        if options & 2 and exists:
+            return self.k.fail(17)
+        if options & 4 and not exists:
+            return self.k.fail(93)
+        if size > 65536 or (not exists and len(node.xattrs) >= 32):
+            return self.k.fail(7)
+        used = sum(len(v) for n in self.nodes.values() for v in n.xattrs.values())
+        if used - len(node.xattrs.get(attr, b"")) + size > 256 << 10:
+            return self.k.fail(28)
+        node.xattrs[attr] = self.k.c.rd(value, size) if size else b""
+        return 0
+
+    def removexattr(self, path, key, options, *_):
+        name, target, error = self.xattr_target(path, key, options)
+        if error:
+            return self.k.fail(error)
+        node, attr = target
+        if not self.private(name) or not isinstance(node, Node):
+            return self.k.fail(30)
+        if attr not in node.xattrs:
+            return self.k.fail(93)
+        del node.xattrs[attr]
+        return 0
 
     def statfs(self, path, out, *_):
         raw = self.k.cbytes(path, 4096)

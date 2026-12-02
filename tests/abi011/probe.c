@@ -116,6 +116,9 @@ static void *tls_child(void *value) {
   return value;
 }
 extern int chdir(const char *), open(const char *,int,...), mkdir(const char *,unsigned), close(int), unlink(const char *);
+extern long getxattr(const char *,const char *,void *,U,unsigned,int);
+extern int setxattr(const char *,const char *,const void *,U,unsigned,int), removexattr(const char *,const char *,int);
+
 struct guest_statfs { unsigned bsize, iosize; U blocks,bfree,bavail,files,ffree;
   unsigned fsid[2],owner,type,flags,subtype; char name[16],mount[1024],from[1024];
   unsigned flags_ext,reserved[7]; };
@@ -174,7 +177,12 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
   if (open("",0)!=-1 || *__error()!=2 || open("",0x200,0600)!=-1 || *__error()!=2) return 71;
   int noctl=open("/Users/guest/open-noctty-test",0x1020a02,0600);
-  if (noctl<0 || close(noctl) || open("/Users/guest/open-noctty-test",0x1020a02,0600)!=-1 || *__error()!=17 || unlink("/Users/guest/open-noctty-test")) return 139;
+  if (noctl<0 || close(noctl) || open("/Users/guest/open-noctty-test",0x1020a02,0600)!=-1 || *__error()!=17) return 139;
+  const char *xp="/Users/guest/open-noctty-test"; char xv[4]={0};
+  if (getxattr(xp,"user.test",0,0,0,0)!=-1 || *__error()!=93) return 146;
+  if (setxattr(xp,"user.test","abc",3,0,2) || getxattr(xp,"user.test",0,0,0,0)!=3) return 147;
+  if (getxattr(xp,"user.test",xv,2,0,0)!=-1 || *__error()!=34 || getxattr(xp,"user.test",xv,4,0,0)!=3 || xv[2]!='c') return 148;
+  if (setxattr(xp,"user.test","x",1,0,2)!=-1 || *__error()!=17 || removexattr(xp,"user.test",0) || removexattr(xp,"user.test",0)!=-1 || *__error()!=93 || unlink(xp)) return 149;
 
   char before[128],after[128];
   if (!getcwd(before,sizeof(before)) || chdir("")!=-1 || *__error()!=2 || !getcwd(after,sizeof(after))) return 67;
