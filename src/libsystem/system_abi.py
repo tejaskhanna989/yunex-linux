@@ -355,6 +355,19 @@ class ABI:
         self.p32(self.err, n)
         return -1
 
+    def sys__mach_error_string(self, error, *_):
+        # Stable guest-owned text; unknown Mach subsystems are not decoded as
+        # Linux errno or allowed to return a NULL string to the caller.
+        code = error & 0xffffffff
+        messages = {0: "success", 4: "invalid argument", 15: "invalid name",
+                    16: "invalid task", 17: "invalid right", 19: "user-reference overflow",
+                    46: "operation not supported"}
+        text = messages.get(code, "unknown error code")
+        key = "mach-error:" + text
+        if key not in self.opaque:
+            self.opaque[key] = self.c.txt(text)
+        return self.opaque[key]
+
     def sys____error(self, *_):
         return self.err
 

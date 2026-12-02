@@ -5,6 +5,7 @@ extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
 extern char *strdup(const char *), *strstr(const char *,const char *);
 extern int test_rtti(int);
+extern const char *mach_error_string(int);
 extern int mach_port_allocate(unsigned,int,unsigned *), mach_port_extract_right(unsigned,unsigned,unsigned,unsigned *,unsigned *);
 extern int mach_port_deallocate(unsigned,unsigned), mach_port_mod_refs(unsigned,unsigned,int,int);
 extern int mach_port_request_notification(unsigned,unsigned,int,unsigned,unsigned,int,unsigned *);
@@ -265,6 +266,7 @@ int main(int argc, char **argv) {
   if (cs[0]!=10 || cs[1]!='a' || cs[2]!='b' || cs[3]!='x' || cs[4]!='x' || cs[5]!='z' || cs[6]) return 135;
   cresize(cs,1,'q'); if (cs[0]!=2 || cs[1]!='a' || cs[2]) return 136;
 
+  if (!strstr(mach_error_string(46),"not supported") || !strstr(mach_error_string(-1),"unknown")) return 145;
   unsigned port=0, extracted=0, right=0, notify=0, previous=99;
   if (mach_port_allocate(1,1,&port) || mach_port_extract_right(1,port,20,&extracted,&right) || extracted!=port || right!=17) return 140;
   extracted=99; right=99;
