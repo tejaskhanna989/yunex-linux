@@ -43,6 +43,13 @@ static void *other(void *x) {
   forbidden=pthread_mutex_unlock(lock);
   return x;
 }
+static volatile int child_acquired;
+static void *locking_child(void *x) {
+  if (pthread_mutex_lock(lock)) return (void *)1;
+  child_acquired=1;
+  if (pthread_mutex_unlock(lock)) return (void *)2;
+  return x;
+}
 int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
@@ -108,6 +115,11 @@ int main(int argc, char **argv) {
   if (pthread_create(&thread,0,other,(void *)42) || pthread_join(thread,&result)) return 5;
   if (result!=(void *)42 || busy!=16 || forbidden!=1) return 6;
   if (pthread_mutex_unlock(lock) || pthread_mutex_unlock(lock)!=1) return 7;
+  if (pthread_mutex_lock(lock)) return 45;
+  result=0; child_acquired=0;
+  if (pthread_create(&thread,0,locking_child,(void *)77)) return 46;
+  if (pthread_mutex_unlock(lock) || pthread_join(thread,&result)) return 47;
+  if (!child_acquired || result!=(void *)77) return 48;
   if (pthread_mutex_trylock(lock)) return 8;
   if (pthread_cond_init(condition,0)) return 9;
   struct timespec invalid={0,1000000000}, expired={0,0};
