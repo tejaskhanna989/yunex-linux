@@ -198,10 +198,12 @@ class ABI:
                 return JUMP
             rv = (0 if ret is None else ret) & MASK
             self.c.w(AX, rv)
-        except Unsupported as e:
+        except Exception as e:
+            # Preserve the original exception while identifying unexpected
+            # hosted failures as well as explicit compatibility rejections.
             if not hasattr(e, "yx_site"):
                 e.yx_site = True
-                trace.reject(token, str(e))
+                trace.reject(token, type(e).__name__ + ": " + str(e))
             raise
         finally:
             if lockop and isinstance(rv, int):
