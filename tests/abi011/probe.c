@@ -20,6 +20,8 @@ extern void *locale_facet(void *,void *) __asm__("__ZNKSt3__16locale9use_facetER
 extern void locale_destroy(void *) __asm__("__ZNSt3__16localeD1Ev");
 extern void sentry_init(void *,void *) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3_");
 extern void sentry_destroy(void *) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev");
+extern void cresize(void *,U,int) __asm__("__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6resizeEmc");
+extern void cpush(void *,int) __asm__("__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc");
 extern U cfind(const void *,int,U) __asm__("__ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEcm");
 extern U crfind(const void *,int,U) __asm__("__ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcm");
 extern void *cerase(void *,U,U) __asm__("__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5eraseEmm");
@@ -251,6 +253,10 @@ int main(int argc, char **argv) {
   if (cfind(cs,'b',0)!=1 || cfind(cs,'z',0)!=(U)-1 || cfind(cs,'a',4)!=(U)-1 || crfind(cs,'b',~0UL)!=3 || crfind(cs,'z',~0UL)!=(U)-1) return 120;
   if (ccompare(cs,"abcb") || ccompare(cs,"abc")<=0 || ccompare(cs,"z")>=0) return 121;
   if (cerase(cs,1,2)!=cs || cs[0]!=4 || cs[1]!='a' || cs[2]!='b' || cs[3]) return 122;
+  cresize(cs,4,'x'); cpush(cs,'z');
+  if (cs[0]!=10 || cs[1]!='a' || cs[2]!='b' || cs[3]!='x' || cs[4]!='x' || cs[5]!='z' || cs[6]) return 135;
+  cresize(cs,1,'q'); if (cs[0]!=2 || cs[1]!='a' || cs[2]) return 136;
+
   U ios[20]={0}, vt[4]={0}, sentry[2]={0}, loc=0;
   vt[0]=0; ios[0]=(U)&vt[3]; ios_init(ios,(void *)1);
   if ((unsigned)ios[1]!=0x1002 || ios[2]!=6 || ios[4] || ios[5]!=1) return 126;

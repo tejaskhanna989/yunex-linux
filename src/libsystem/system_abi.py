@@ -2494,6 +2494,19 @@ class ABI:
                 self.heapop("_free", old)
         return p
 
+    def cxx___ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6resizeEmc(self, p, count, ch, *_):
+        q, length, _, _ = self.strdata(p)
+        need(count <= 1 << 19, "String resize budget")
+        raw = self.c.rd(q, min(length, count)) if count else b""
+        if count > length:
+            raw += bytes([ch & 255]) * (count - length)
+        self.assignstr(p, raw)
+
+    def cxx___ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc(self, p, ch, *_):
+        q, length, _, _ = self.strdata(p)
+        need(length < 1 << 19, "String append budget")
+        self.assignstr(p, self.c.rd(q, length) + bytes([ch & 255]))
+
     def cxx___ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_(
         self, p, src, *_
     ):

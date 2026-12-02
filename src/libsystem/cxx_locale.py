@@ -136,7 +136,7 @@ def install(k):
             return os
         flags = struct.unpack("<I", c.rd(base + 8, 4))[0]
         # Narrow, explicitly bounded num_put subset; other formatting traps.
-        need(not flags & (0x1 | 0x4 | 0x100), "Unsupported integer stream format")
+        need(not flags & (0x1 | 0x4 | 0x10 | 0x100), "Unsupported integer stream format")
         value = raw & 0xffffffff
         signed = value if value < 0x80000000 else value - 0x100000000
         kind = flags & 0x4a
