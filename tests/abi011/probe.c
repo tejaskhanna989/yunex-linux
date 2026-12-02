@@ -9,6 +9,7 @@ extern void *dynamic_cast_abi(void *,void *,void *,long) __asm__("___dynamic_cas
 extern void bzero(void *,U);
 extern U wcslen(const unsigned *);
 extern unsigned *wcsncpy(unsigned *,const unsigned *,U), *wmemchr(const unsigned *,unsigned,U);
+extern void wgrow(void *,U,U,U,U,U,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEmmmmmm");
 extern void *werase(void *,U,U) __asm__("__ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5eraseEmm");
 extern void *CFStringCreateWithBytes(void *,const unsigned char *,long,unsigned,unsigned char);
 extern void *CFStringCreateMutableCopy(void *,long,void *);
@@ -120,6 +121,7 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='g') { U s[3]={0}; wgrow(s,4,1,0,1,0,0); return 114; }
   if (argc>1 && argv[1][0]=='n') { CFStringNormalize((void *)0,2); return 112; }
   if (argc>1 && argv[1][0]=='y') { U s[3]={0}; werase(s,1,1); return 108; }
   if (argc>1 && argv[1][0]=='q') { for (int i=0;i<4097;i++) __cxa_atexit(finalizer,0,0); return 103; }
@@ -228,6 +230,11 @@ int main(int argc, char **argv) {
       converted!=2 || encoded[0]!=0xc3 || encoded[1]!=0xa9 ||
       !CFStringIsEncodingAvailable(0x1c000100) || CFStringIsEncodingAvailable(12345)) return 113;
   CFRelease(normalized); CFRelease(original);
+  U growstr[3]={0}; unsigned abc[]={65,66,67}; wassign(growstr,abc,3);
+  wgrow(growstr,4,4,3,1,1,2);
+  if (!(growstr[0]&1) || ((unsigned *)growstr[2])[0]!=65 || ((unsigned *)growstr[2])[3]!=67) return 115;
+  growstr[1]=4; ((unsigned *)growstr[2])[1]=88; ((unsigned *)growstr[2])[2]=89; ((unsigned *)growstr[2])[4]=0;
+  if (wfind(growstr,67,0)!=3) return 116; free((void *)growstr[2]);
   U wide_c[3]={0}; wassignz(wide_c,wz); wreserve(wide_c,20);
   if (!(wide_c[0]&1) || wide_c[1]!=2) return 106;
   if (wappend(wide_c,wz,2)!=wide_c || wide_c[1]!=4 || wrfind(wide_c,65,~0UL)!=2 || wcompare(wide_c,wz)<=0) return 107;

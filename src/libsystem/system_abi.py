@@ -2250,6 +2250,29 @@ class ABI:
         need(count <= capacity <= 1 << 20, "Malformed libc++ wide string extent")
         return ptr, count, capacity, is_long
 
+    def cxx___ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEmmmmmm(self, p, old_cap, delta, old_size, keep, remove):
+        # libc++ ABI v1 __grow_by copies the two retained ranges around an
+        # uninitialized insertion gap; caller writes the size and terminator.
+        add = self.c.arg(6)
+        old, _, cap, is_long = self.wide_data(p)
+        need(old_cap == cap and old_cap <= 1 << 19 and delta <= 1 << 19 and
+             old_cap + delta <= 1 << 19 and old_size <= old_cap and
+             keep <= old_size and remove <= old_size - keep and
+             old_size - remove + add <= 1 << 19, "Invalid wide string growth")
+        units = (max(old_cap + delta, 2 * old_cap, old_size - remove + add) + 4) & ~3
+        raw = self.c.rd(old, old_size * 4) if old_size else b""
+        new = self.heapop("_malloc", units * 4)
+        need(new, "Wide string allocation failed")
+        if keep:
+            self.c.wr(new, raw[:keep * 4])
+        suffix = raw[(keep + remove) * 4:]
+        if suffix:
+            self.c.wr(new + (keep + add) * 4, suffix)
+        self.c.pq(p, units | 1)
+        self.c.pq(p + 16, new)
+        if is_long:
+            self.heapop("_free", old)
+
     def wide_assign(self, p, raw):
         c = self.c
         need(len(raw) % 4 == 0 and len(raw) // 4 <= 1 << 19, "Wide string assignment budget")
