@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -178,6 +178,11 @@ jobs:
           cmake --install /tmp/yunx-publisher-build --prefix /tmp/yunx-publisher-install >> "$LOGDIR/build.txt" 2>&1
           cd /tmp/yunx-publisher-work
           fetch() { curl -fL --retry 2 --connect-timeout 30 --max-time 600 "$1" -o "$2"; echo "$3  $2" | sha256sum -c -; }
+          # Edenwaith currently serves an incomplete TLS chain; enforce the
+          # historical content hash independently before use.
+          curl -fkL --retry 2 --connect-timeout 30 --max-time 600 https://www.edenwaith.com/downloads/edenmath.dmg -o /tmp/yunx-publisher-source/examples/EdenMath-1.2.2.dmg
+          echo "d171214b7b8d8e07cc855cb78b094064bd440d826243170afac3c11b89a6cf7a  /tmp/yunx-publisher-source/examples/EdenMath-1.2.2.dmg" | sha256sum -c -
+          fetch https://archive.org/download/puzzles-20200610/Puzzles.dmg /tmp/yunx-publisher-source/examples/Puzzles-20200610.dmg b2e639f3570797de727b306f6617e3685127d2a14b154aabf44708ec33065125
           fetch https://www.bean-osx.com/releases/Bean-Install-3-1-1.zip bean.zip a6714c28d523809c871d900951fd8bb92beefdd4bd7905fa47dc8322bbae6240
           fetch https://github.com/HexFiend/HexFiend/releases/download/v2.17.1/Hex_Fiend_2.17.1.dmg hex.dmg 4291a6a710e9752fac26db0db69d1548077d5895da6622931f8c83b032bc1529
           fetch https://github.com/sveinbjornt/Sloth/releases/download/3.6/sloth-3.6.zip sloth.zip d3997c364c0b5f58e8676d336b78943cfcbc54e6c78cab348bd1580c29332da6
@@ -205,6 +210,7 @@ jobs:
           for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
           "$YUNX_BIN/yunxd" > "$LOGDIR/broker.log" 2>&1 & broker=$!
           cd /tmp/yunx-publisher-source
+          python -uIB tests/tier1.py "$YUNX_BIN/yunx" "$LOGDIR" /tmp/yunx-publisher-work/tier1 > "$LOGDIR/tier1.log" 2>&1
           python -uIB tests/utility_x11.py "$bean" /tmp/yunx-publisher-work/hex.dmg "$sloth" /tmp/yunx-publisher-work/clipy.dmg /tmp/yunx-publisher-work/handbrake.dmg /tmp/yunx-publisher-work/drawpile.dmg > "$LOGDIR/utilities.log" 2>&1
           status=0
           python -uIB tests/firefox_gui.py > "$LOGDIR/firefox-test.log" 2>&1 || status=$?
