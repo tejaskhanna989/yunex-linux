@@ -26,6 +26,10 @@ extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_cond_destroy(void *), pthread_cond_timedwait(void *,void *,const void *);
 extern void thread_detach(U *) __asm__("__ZNSt3__16thread6detachEv");
 extern void thread_destroy(U *) __asm__("__ZNSt3__16threadD1Ev");
+struct range { long location,length; };
+extern void *CFStringCreateWithCharacters(void *,const unsigned short *,long);
+extern long CFStringGetBytes(void *,struct range,unsigned,unsigned char,unsigned char,unsigned char *,long,long *);
+extern void CFRelease(void *);
 extern U wfind(const void *,unsigned,U) __asm__("__ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEwm");
 extern U *thread_local_data(void) __asm__("__ZNSt3__119__thread_local_dataEv");
 extern void thread_struct_init(void *) __asm__("__ZNSt3__115__thread_structC1Ev");
@@ -81,6 +85,15 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  unsigned short chars[]={65,0xd83d,0xde00,66};
+  void *cf=CFStringCreateWithCharacters(0,chars,4);
+  unsigned wide[4]={9,9,9,9}; long used=-1;
+  if (!cf || CFStringGetBytes(cf,(struct range){0,4},0x1c000100,0,0,(unsigned char *)wide,12,&used)!=4 || used!=12 || wide[0]!=65 || wide[1]!=0x1f600 || wide[2]!=66) return 64;
+  used=-1;
+  if (CFStringGetBytes(cf,(struct range){0,4},0x1c000100,0,0,(unsigned char *)wide,4,&used)!=1 || used!=4) return 65;
+  used=-1;
+  if (CFStringGetBytes(cf,(struct range){0,4},0x1c000100,0,0,0,0,&used)!=4 || used!=12) return 66;
+  CFRelease(cf);
   U detached=0;
   if (pthread_create(&detached,0,simple_thread,(void *)42)) return 62;
   thread_detach(&detached);
