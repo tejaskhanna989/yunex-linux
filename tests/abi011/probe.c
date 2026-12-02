@@ -8,6 +8,7 @@ extern int test_rtti(int);
 extern void stream_init(void *) __asm__("__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEEC2Ev");
 extern long stream_put(void *,const char *,long) __asm__("__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsputnEPKcl");
 extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi");
+extern void *stream_uint64(void *,U) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy");
 extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
 static char stream_capture[32]; static int stream_n;
 static int overflow_char(void *p,int ch) { (void)p; if (stream_n>=32) return -1; stream_capture[stream_n++]=ch; return ch; }
@@ -274,6 +275,7 @@ int main(int argc, char **argv) {
   if (stream_put(sb,"abc",3)!=3 || stream_n!=3 || stream_capture[1]!='b') return 132;
   sv[12]=(U)capture_write; stream_n=0; ios_init(ios,sb);
   if (stream_int(ios,-42)!=ios || stream_n!=3 || stream_capture[0]!='-' || stream_capture[1]!='4' || stream_capture[2]!='2') return 133;
+  stream_n=0; if (stream_uint64(ios,18446744073709551615UL)!=ios || stream_n!=20 || stream_capture[0]!='1' || stream_capture[19]!='5') return 137;
   ios_clear(ios,4); stream_n=0;
   if (stream_int(ios,7)!=ios || stream_n || (unsigned)ios[4]!=4) return 134;
   struct guest_statfs fs;

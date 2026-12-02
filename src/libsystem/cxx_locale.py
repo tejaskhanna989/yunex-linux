@@ -128,7 +128,7 @@ def install(k):
         c.pq(p + 8, locale)
         c.wr(p + 16, bytes(48))
 
-    def insert_int(os, raw, *_):
+    def insert_int(os, raw, *_, bits=32, signed_type=True):
         base = ios(os)
         need(not c.q(base + 136), "Tied ostream flushing is not supported")
         state = struct.unpack("<I", c.rd(base + 32, 4))[0]
@@ -137,12 +137,12 @@ def install(k):
         flags = struct.unpack("<I", c.rd(base + 8, 4))[0]
         # Narrow, explicitly bounded num_put subset; other formatting traps.
         need(not flags & (0x1 | 0x4 | 0x10 | 0x100), "Unsupported integer stream format")
-        value = raw & 0xffffffff
-        signed = value if value < 0x80000000 else value - 0x100000000
+        value = raw & ((1 << bits) - 1)
+        signed = value if not signed_type or value < (1 << (bits - 1)) else value - (1 << bits)
         kind = flags & 0x4a
         if kind == 2:
             text = str(signed)
-            if signed >= 0 and flags & 0x800:
+            if signed_type and signed >= 0 and flags & 0x800:
                 text = "+" + text
         elif kind == 8:
             text = format(value, "X" if flags & 0x4000 else "x")
@@ -184,6 +184,11 @@ def install(k):
         "__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsputnEPKcl": xsputn,
         "__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE8overflowEi": base_overflow,
         "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi": insert_int,
+        "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEj": lambda os, value, *_: insert_int(os, value, bits=32, signed_type=False),
+        "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEl": lambda os, value, *_: insert_int(os, value, bits=64),
+        "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEx": lambda os, value, *_: insert_int(os, value, bits=64),
+        "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEm": lambda os, value, *_: insert_int(os, value, bits=64, signed_type=False),
+        "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy": lambda os, value, *_: insert_int(os, value, bits=64, signed_type=False),
         "__ZNKSt3__18ios_base6getlocEv": getloc,
         "__ZNKSt3__16locale9use_facetERNS0_2idE": use_facet,
         "__ZNSt3__16localeD1Ev": locale_destroy,
