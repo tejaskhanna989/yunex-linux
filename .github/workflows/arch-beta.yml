@@ -279,7 +279,7 @@ jobs:
                   if not path.exists(): continue
                   d=json.loads(path.read_text()); mem=d.get('memory_stop') or {}; budget=(d.get('native_execution') or {}).get('budget') or {}
                   windows=budget.get('windows') or []
-                  focused[label]={'stop':d.get('stopped'), 'rejected_call':(d.get('last_rejected_abi') or {}).get('call'), 'pc':mem.get('pc_location'), 'registers':mem.get('registers'),
+                  focused[label]={'stop':d.get('stopped'), 'missing_font': [x for x in (d.get('missing_first_use') or []) if 'Font' in x.get('symbol','')][:20], 'rejected_call':(d.get('last_rejected_abi') or {}).get('call'), 'pc':mem.get('pc_location'), 'registers':mem.get('registers'),
                       'xmm_low64':mem.get('xmm_low64'), 'recent':mem.get('recent_nontrivial_abi'),
                       'budget_limit':budget.get('last_limit'), 'top':(windows[-1].get('top') or [])[:3] if windows else [],
                       'vm_refusals':[v for v in (d.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]}
