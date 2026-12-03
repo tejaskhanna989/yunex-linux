@@ -257,7 +257,8 @@ int main(int argc, char **argv) {
   void *boldfont=CTFontCreateUIFontForLanguage(3,0,0), *bolddesc=CTFontCopyFontDescriptor(boldfont);
   void *boldtraits=CTFontDescriptorCopyAttribute(bolddesc,kCTFontTraitsAttribute); int boldsymbol=0;
   if (!boldfont || !bolddesc || !boldtraits || !CFNumberGetValue(CFDictionaryGetValue(boldtraits,kCTFontSymbolicTrait),3,&boldsymbol) || !(boldsymbol & 2)) return 160;
-  void *boldcopy=CTFontCreateWithFontDescriptor(bolddesc,14,0), *boldcopydesc=CTFontCopyFontDescriptor(boldcopy);
+  double identity[6]={1,0,0,1,0,0};
+  void *boldcopy=CTFontCreateWithFontDescriptor(bolddesc,14,identity), *boldcopydesc=CTFontCopyFontDescriptor(boldcopy);
   void *boldcopytraits=CTFontDescriptorCopyAttribute(boldcopydesc,kCTFontTraitsAttribute); int copy_symbol=0;
   if (!boldcopy || CTFontGetSize(boldcopy)!=14 || !boldcopytraits || !CFNumberGetValue(CFDictionaryGetValue(boldcopytraits,kCTFontSymbolicTrait),3,&copy_symbol) || !(copy_symbol & 2)) return 161;
   CFRelease(boldcopytraits); CFRelease(boldcopydesc); CFRelease(boldcopy);

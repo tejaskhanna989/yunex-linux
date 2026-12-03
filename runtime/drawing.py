@@ -445,7 +445,11 @@ class Drawing:
 
     def CTFontCreateWithFontDescriptor(self, p, mat, *_):
         desc = self.o.obj.get(p, {}).get("ct_descriptor")
-        need(desc is not None and not mat, "Invalid or transformed CoreText font descriptor")
+        need(desc is not None, "Invalid CoreText font descriptor")
+        if mat:
+            transform = struct.unpack("<6d", self.c.rd(mat, 48))
+            need(transform == (1.0, 0.0, 0.0, 1.0, 0.0, 0.0),
+                 "Unsupported transformed CoreText font descriptor: " + repr(transform))
         family, default_size, weight, width, slant, symbolic = desc
         size = self.num(0) or default_size
         need(0 < size <= 512 and width == 0 and slant == 0 and not (symbolic & 1),
