@@ -135,6 +135,7 @@ def duplicate(procs):
         g.trace.active.clear()
         g.trace.by_thread.clear()
         g.trace.rows.clear()
+        g.trace.process_history.clear()
         g.trace.log_status = None
         g.depth = getattr(g, "depth", 0) + 1
         g.allow_gui = False
@@ -191,6 +192,8 @@ def duplicate(procs):
             service_endpoint_calls=dict(k.services.calls),
             distributed_notifications=dict(g.objc.distributed.stats),
             ipc_bytes=k.ipc.traffic,
+            recent_process_calls=list(g.trace.process_history)[-24:],
+            child_processes=procs.evidence(),
             output=k.output[:2048],
         )
         os.write(result.fileno(), json.dumps(r).encode())
