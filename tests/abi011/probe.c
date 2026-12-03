@@ -251,6 +251,9 @@ int main(int argc, char **argv) {
   void *smallfont=CTFontCreateUIFontForLanguage(4,0,0);
   if (!smallfont || CTFontGetSize(smallfont)!=10.0) return 79;
   CFRelease(smallfont);
+  void *menufont=CTFontCreateUIFontForLanguage(12,0,0);
+  if (!menufont || CTFontGetSize(menufont)!=12.0) return 159;
+  CFRelease(menufont);
   for (int i=0;i<1100;i++) if (__cxa_atexit(finalizer,0,0)) return 104;
   if (!test_rtti(0) || !test_rtti(1)) return 102;
   unsigned char zero_buf[]={1,2,3,4,5};
