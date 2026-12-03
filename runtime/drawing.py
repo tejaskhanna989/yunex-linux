@@ -189,6 +189,9 @@ class Drawing:
             "_kCTFontNameAttribute": "CTFontName",
             "_kCTFontSizeAttribute": "CTFontSize",
             "_kCTFontTraitsAttribute": "CTFontTraits",
+            # Language coverage is not inferred from Pango; the attribute is
+            # absent for our bounded descriptors rather than fabricated.
+            "_kCTFontLanguagesAttribute": "CTFontLanguages",
             "_kCTFontWeightTrait": "CTFontWeight",
             "_kCTFontWidthTrait": "CTFontWidth",
             "_kCTFontSlantTrait": "CTFontSlant",
