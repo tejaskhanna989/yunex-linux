@@ -245,6 +245,12 @@ class Drawing:
                 for x in range(0, rowbytes, 4):
                     out[x+1:x+4] = bytes((row[x+2], row[x+1], row[x]))
                 row = out
+            elif s.guest_format == 0x2006:
+                # Little-endian skip-first is B,G,R,X; keep guest X intact.
+                out = bytearray(self.c.rd(s.guest + y * s.guest_stride, rowbytes))
+                for x in range(0, rowbytes, 4):
+                    out[x:x+3] = row[x:x+3]
+                row = out
             self.c.wr(s.guest + y * s.guest_stride, bytes(row))
 
     def sync_in(self, s):
@@ -259,6 +265,11 @@ class Drawing:
                 converted = bytearray(rowbytes)
                 for x in range(0, rowbytes, 4):
                     converted[x:x+4] = bytes((row[x+3], row[x+2], row[x+1], 255))
+                row = converted
+            elif s.guest_format == 0x2006:
+                converted = bytearray(row)
+                for x in range(0, rowbytes, 4):
+                    converted[x+3] = 255
                 row = converted
             out[y * rowbytes:(y + 1) * rowbytes] = row
         T.memmove(s.n.cairo_image_surface_get_data(s.surface), bytes(out), len(out))
@@ -338,7 +349,7 @@ class Drawing:
         flags = self.c.arg(6) & 0xffffffff  # CGBitmapInfo is uint32_t
         stride = stride or w * 4
         need(
-            bpc == 8 and flags in (0x2002, 6)
+            bpc == 8 and flags in (0x2002, 0x2006, 6)
             and 1 <= w <= 2048 and 1 <= h <= 2048
             and w * 4 <= stride <= w * 4 + 4096 and stride * h <= 16 << 20
             and self.o.obj.get(cs, {}).get("colorspace") == "RGB",

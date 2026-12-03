@@ -288,6 +288,12 @@ int main(int argc, char **argv) {
   CGContextFillRect(bitmap,(struct rect){0,0,2,2});
   if (pixels[0]!=1 || pixels[1]!=255 || pixels[2] || pixels[3] || pixels[5]!=255 || pixels[9]!=9 || pixels[12]!=3 || pixels[13]!=255 || pixels[21]!=8) return 88;
   CGContextRelease(bitmap);
+  unsigned char bgrx[4]={1,2,3,77};
+  bitmap=CGBitmapContextCreate(bgrx,1,1,8,4,space,0x2006);
+  if (!bitmap) return 164;
+  CGContextSetRGBFillColor(bitmap,1,0,0,1); CGContextFillRect(bitmap,(struct rect){0,0,1,1});
+  if (bgrx[0] || bgrx[1] || bgrx[2]!=255 || bgrx[3]!=77) return 165;
+  CGContextRelease(bitmap);
   bitmap=bitmap_flags_upper(pixels,2,2,8,12,space,6);
   if (!bitmap || CGBitmapContextGetData(bitmap)!=pixels) return 117;
   CGContextRelease(bitmap);
