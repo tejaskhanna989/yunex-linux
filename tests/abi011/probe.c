@@ -265,6 +265,8 @@ int main(int argc, char **argv) {
   void *tooltipfont=CTFontCreateUIFontForLanguage(25,0,0);
   if (!tooltipfont || CTFontGetSize(tooltipfont)!=12) return 162;
   CFRelease(tooltipfont);
+  int roles[]={8,15,16,22};
+  for (int i=0;i<4;i++) { void *rolefont=CTFontCreateUIFontForLanguage(roles[i],0,0); if (!rolefont || CTFontGetSize(rolefont)!=(roles[i]==22 ? 10 : 12)) return 163; CFRelease(rolefont); }
   for (int i=0;i<1100;i++) if (__cxa_atexit(finalizer,0,0)) return 104;
   if (!test_rtti(0) || !test_rtti(1)) return 102;
   unsigned char zero_buf[]={1,2,3,4,5};
