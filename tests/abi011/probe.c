@@ -176,7 +176,7 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='b') { void *cs=CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB); CGBitmapContextCreate(0,2,2,8,7,cs,6); return 98; }
   if (argc>1 && argv[1][0]=='v') { strdup((void *)0); return 97; }
   if (argc>1 && argv[1][0]=='w') { U string[3]={0}; wassign(string,(void *)1,524289); return 96; }
-  if (argc>1 && argv[1][0]=='f') { CTFontCreateUIFontForLanguage(3,0,0); return 95; }
+  if (argc>1 && argv[1][0]=='f') { CTFontCreateUIFontForLanguage(5,0,0); return 95; }
   if (argc>1 && argv[1][0]=='c') { CFDictionaryCreateMutable(0,1,(void *)7,(void *)9); return 94; }
   if (argc>1 && argv[1][0]=='t') { U empty=0; thread_detach(&empty); return 92; }
   if (argc>1 && argv[1][0]=='j') { _longjmp(jumpbuf,2); }
@@ -254,6 +254,10 @@ int main(int argc, char **argv) {
   void *menufont=CTFontCreateUIFontForLanguage(12,0,0);
   if (!menufont || CTFontGetSize(menufont)!=12.0) return 159;
   CFRelease(menufont);
+  void *boldfont=CTFontCreateUIFontForLanguage(3,0,0), *bolddesc=CTFontCopyFontDescriptor(boldfont);
+  void *boldtraits=CTFontDescriptorCopyAttribute(bolddesc,kCTFontTraitsAttribute); int boldsymbol=0;
+  if (!boldfont || !bolddesc || !boldtraits || !CFNumberGetValue(CFDictionaryGetValue(boldtraits,kCTFontSymbolicTrait),3,&boldsymbol) || !(boldsymbol & 2)) return 160;
+  CFRelease(boldtraits); CFRelease(bolddesc); CFRelease(boldfont);
   for (int i=0;i<1100;i++) if (__cxa_atexit(finalizer,0,0)) return 104;
   if (!test_rtti(0) || !test_rtti(1)) return 102;
   unsigned char zero_buf[]={1,2,3,4,5};

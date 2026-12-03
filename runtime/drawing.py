@@ -85,6 +85,7 @@ class Native:
                 ("pango_font_description_new", P, []),
                 ("pango_font_description_set_absolute_size", None, [P, D]),
                 ("pango_font_description_set_family", None, [P, S]),
+                ("pango_font_description_set_weight", None, [P, I]),
                 ("pango_font_description_free", None, [P]),
                 ("pango_layout_set_font_description", None, [P, P]),
                 ("pango_layout_set_text", None, [P, S, I]),
@@ -149,6 +150,8 @@ class Pixels:
         f = n.pango_font_description_new()
         n.pango_font_description_set_family(f, font[0].encode())
         n.pango_font_description_set_absolute_size(f, font[1] * 1024)
+        if len(font) > 2:
+            n.pango_font_description_set_weight(f, font[2])
         n.pango_layout_set_font_description(p, f)
         n.pango_font_description_free(f)
         b = text.encode()
@@ -368,13 +371,13 @@ class Drawing:
         self.o.o__objc_release(p)
 
     def CTFontCreateUIFontForLanguage(self, kind, language, *_):
-        # Approximate unlocalized normal system and menu-item roles with
-        # Pango Sans; this is not a claim of native macOS metrics or coverage.
-        # Emphasized roles and language-specific selection remain unsupported.
-        need(kind in (2, 4, 12) and not language, "Unsupported CoreText UI font role or language")
+        # Pango Sans is an approximation, not a native macOS font. Preserve
+        # emphasized-system weight in descriptor resolution and text layout.
+        need(kind in (2, 3, 4, 12) and not language, "Unsupported CoreText UI font role or language")
         size = self.num(0)
         need(0 <= size <= 512, "Invalid CoreText UI font size")
-        return self.o.create(self.o.names["NSFont"], font=("Sans", size or (10.0 if kind == 4 else 12.0)))
+        return self.o.create(self.o.names["NSFont"], font=("Sans", size or (10.0 if kind == 4 else 12.0)),
+                             font_weight=700 if kind == 3 else 400)
 
     def CTFontCopyFontDescriptor(self, p, *_):
         d = self.o.obj.get(p, {})
@@ -394,6 +397,7 @@ class Drawing:
         try:
             n.pango_font_description_set_family(desc, family.encode())
             n.pango_font_description_set_absolute_size(desc, size * 1024)
+            n.pango_font_description_set_weight(desc, d.get("font_weight", 400))
             font = n.pango_context_load_font(ctx, desc)
             need(font, "Pango could not resolve font")
             actual = n.pango_font_describe(font)
@@ -457,7 +461,9 @@ class Drawing:
             and set(d["style"]) <= {"NSFont", "CTForegroundColorFromContext"},
             "Unsupported attributed line",
         )
-        font = self.o.obj.get(d["style"].get("NSFont"), {}).get("font", ("Sans", 12))
+        font_data = self.o.obj.get(d["style"].get("NSFont"), {})
+        font = font_data.get("font", ("Sans", 12))
+        font = (*font, font_data.get("font_weight", 400))
         return self.o.create(self.o.names["NSObject"], line=(d["text"], font))
 
     def CTLineGetTypographicBounds(self, p, asc, desc, lead, *_):
