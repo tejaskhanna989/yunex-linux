@@ -373,7 +373,7 @@ class Drawing:
     def CTFontCreateUIFontForLanguage(self, kind, language, *_):
         # Pango Sans is an approximation, not a native macOS font. Preserve
         # emphasized-system weight in descriptor resolution and text layout.
-        need(kind in (2, 3, 4, 12) and not language, "Unsupported CoreText UI font role or language")
+        need(kind in (2, 3, 4, 12, 25) and not language, "Unsupported CoreText UI font role or language")
         size = self.num(0)
         need(0 <= size <= 512, "Invalid CoreText UI font size")
         return self.o.create(self.o.names["NSFont"], font=("Sans", size or (10.0 if kind == 4 else 12.0)),
@@ -440,6 +440,17 @@ class Drawing:
                                          ("CTFontSlant", slant), ("CTFontSymbolic", symbolic))}
             return self.o.create(self.o.names["NSDictionary"], values=values, cfretain=True)
         return 0  # attribute absent from this descriptor
+
+    def CTFontCreateWithFontDescriptor(self, p, mat, *_):
+        desc = self.o.obj.get(p, {}).get("ct_descriptor")
+        need(desc is not None and not mat, "Invalid or transformed CoreText font descriptor")
+        family, default_size, weight, width, slant, symbolic = desc
+        size = self.num(0) or default_size
+        need(0 < size <= 512 and width == 0 and slant == 0 and not (symbolic & 1),
+             "Unsupported CoreText font descriptor traits")
+        pango_weight = round(400 + weight * (600 if weight >= 0 else 300))
+        need(100 <= pango_weight <= 1000, "Invalid CoreText font weight")
+        return self.o.create(self.o.names["NSFont"], font=(family, size), font_weight=pango_weight)
 
     def CTFontGetSize(self, p, *_):
         d = self.o.obj.get(p, {})

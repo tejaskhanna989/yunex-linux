@@ -98,7 +98,7 @@ extern long CFStringGetBytes(void *,struct range,unsigned,unsigned char,unsigned
 extern void CFRelease(void *);
 extern void *CTFontCreateUIFontForLanguage(unsigned,double,void *);
 extern double CTFontGetSize(void *);
-extern void *CTFontCopyFontDescriptor(void *), *CTFontDescriptorCopyAttribute(void *,void *);
+extern void *CTFontCopyFontDescriptor(void *), *CTFontDescriptorCopyAttribute(void *,void *), *CTFontCreateWithFontDescriptor(void *,double,void *);
 extern void *kCTFontSizeAttribute,*kCTFontFamilyNameAttribute,*kCTFontTraitsAttribute,*kCTFontWeightTrait,*kCTFontSymbolicTrait,*kCTFontLanguagesAttribute,*kCTFontStyleNameAttribute;
 extern int CFNumberGetValue(void *,int,void *);
 extern void *kCTFontAttributeName;
@@ -257,7 +257,14 @@ int main(int argc, char **argv) {
   void *boldfont=CTFontCreateUIFontForLanguage(3,0,0), *bolddesc=CTFontCopyFontDescriptor(boldfont);
   void *boldtraits=CTFontDescriptorCopyAttribute(bolddesc,kCTFontTraitsAttribute); int boldsymbol=0;
   if (!boldfont || !bolddesc || !boldtraits || !CFNumberGetValue(CFDictionaryGetValue(boldtraits,kCTFontSymbolicTrait),3,&boldsymbol) || !(boldsymbol & 2)) return 160;
+  void *boldcopy=CTFontCreateWithFontDescriptor(bolddesc,14,0), *boldcopydesc=CTFontCopyFontDescriptor(boldcopy);
+  void *boldcopytraits=CTFontDescriptorCopyAttribute(boldcopydesc,kCTFontTraitsAttribute); int copy_symbol=0;
+  if (!boldcopy || CTFontGetSize(boldcopy)!=14 || !boldcopytraits || !CFNumberGetValue(CFDictionaryGetValue(boldcopytraits,kCTFontSymbolicTrait),3,&copy_symbol) || !(copy_symbol & 2)) return 161;
+  CFRelease(boldcopytraits); CFRelease(boldcopydesc); CFRelease(boldcopy);
   CFRelease(boldtraits); CFRelease(bolddesc); CFRelease(boldfont);
+  void *tooltipfont=CTFontCreateUIFontForLanguage(25,0,0);
+  if (!tooltipfont || CTFontGetSize(tooltipfont)!=12) return 162;
+  CFRelease(tooltipfont);
   for (int i=0;i<1100;i++) if (__cxa_atexit(finalizer,0,0)) return 104;
   if (!test_rtti(0) || !test_rtti(1)) return 102;
   unsigned char zero_buf[]={1,2,3,4,5};
