@@ -187,6 +187,7 @@ class Drawing:
             "_kCTForegroundColorFromContextAttributeName": "CTForegroundColorFromContext",
             "_kCTFontFamilyNameAttribute": "NSFontFamilyAttribute",
             "_kCTFontNameAttribute": "CTFontName",
+            "_kCTFontStyleNameAttribute": "CTFontStyleName",
             "_kCTFontSizeAttribute": "CTFontSize",
             "_kCTFontTraitsAttribute": "CTFontTraits",
             # Language coverage is not inferred from Pango; the attribute is

@@ -99,7 +99,7 @@ extern void CFRelease(void *);
 extern void *CTFontCreateUIFontForLanguage(unsigned,double,void *);
 extern double CTFontGetSize(void *);
 extern void *CTFontCopyFontDescriptor(void *), *CTFontDescriptorCopyAttribute(void *,void *);
-extern void *kCTFontSizeAttribute,*kCTFontFamilyNameAttribute,*kCTFontTraitsAttribute,*kCTFontWeightTrait,*kCTFontSymbolicTrait,*kCTFontLanguagesAttribute;
+extern void *kCTFontSizeAttribute,*kCTFontFamilyNameAttribute,*kCTFontTraitsAttribute,*kCTFontWeightTrait,*kCTFontSymbolicTrait,*kCTFontLanguagesAttribute,*kCTFontStyleNameAttribute;
 extern int CFNumberGetValue(void *,int,void *);
 extern void *kCTFontAttributeName;
 extern void *CFAttributedStringCreate(void *,void *,void *);
@@ -230,6 +230,7 @@ int main(int argc, char **argv) {
   void *familyattr=CTFontDescriptorCopyAttribute(descriptor,kCTFontFamilyNameAttribute);
   void *traits=CTFontDescriptorCopyAttribute(descriptor,kCTFontTraitsAttribute);
   if (!kCTFontLanguagesAttribute || CTFontDescriptorCopyAttribute(descriptor,kCTFontLanguagesAttribute)) return 157;
+  if (!kCTFontStyleNameAttribute || CTFontDescriptorCopyAttribute(descriptor,kCTFontStyleNameAttribute)) return 158;
   double font_size=0, weight=2; int symbolic=-1;
   if (!descriptor || !sizeattr || !familyattr || !traits || CFStringGetLength(familyattr)<1 ||
       !CFNumberGetValue(sizeattr,6,&font_size) || font_size!=13.5 ||
