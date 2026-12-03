@@ -27,6 +27,8 @@ class Stdio:
             "putchar",
             "fprintf",
             "vfprintf",
+            "vsnprintf",
+            "snprintf",
             "printf",
             "setbuf",
         ):
@@ -139,6 +141,22 @@ class Stdio:
         p = self.k.c.alloc(len(b))
         self.k.c.wr(p, b)
         return self.k.ipc.write(fd, p, len(b))
+
+    def bounded_buffer(self, dst, size, data):
+        # C99 returns the full formatted length, even when truncating. A zero
+        # size never dereferences dst; unsupported conversions trap in format().
+        need(size <= 1 << 20, "Guest snprintf size limit")
+        if size:
+            need(dst, "Null snprintf destination")
+            clipped = data[:size - 1] + b"\0"
+            self.k.c.wr(dst, clipped)
+        return len(data)
+
+    def vsnprintf(self, dst, size, fmt, va, *_):
+        return self.bounded_buffer(dst, size, self.format(fmt, 0, self.k.classic.va(va)))
+
+    def snprintf(self, dst, size, fmt, *_):
+        return self.bounded_buffer(dst, size, self.format(fmt, 3))
 
     def printf(self, f, *_):
         return self.printto(1, f, 1)

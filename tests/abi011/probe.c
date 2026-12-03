@@ -5,6 +5,10 @@ extern void *malloc(U), *calloc(U,U), *realloc(void *,U);
 extern void free(void *);
 extern char *strdup(const char *), *strstr(const char *,const char *);
 extern int test_rtti(int);
+typedef __builtin_va_list guest_va;
+extern int vsnprintf(char *,U,const char *,guest_va), snprintf(char *,U,const char *,...);
+static int vformat(char *p,U n,const char *f,...) { guest_va ap; __builtin_va_start(ap,f); int r=vsnprintf(p,n,f,ap); __builtin_va_end(ap); return r; }
+
 extern void uuid_generate(unsigned char *);
 extern int ftruncate(int,long);
 extern long lseek(int,long,int);
@@ -183,6 +187,10 @@ int main(int argc, char **argv) {
   if (noctl<0 || ftruncate(noctl,20) || lseek(noctl,0,2)!=20 || ftruncate(noctl,5) || lseek(noctl,0,2)!=5) return 139;
   if (ftruncate(noctl,-1)!=-1 || *__error()!=22 || ftruncate(noctl,17L<<20)!=-1 || *__error()!=28 || lseek(noctl,0,2)!=5) return 150;
   if (close(noctl) || ftruncate(noctl,1)!=-1 || *__error()!=9 || open("/Users/guest/open-noctty-test",0x1020a02,0600)!=-1 || *__error()!=17) return 151;
+  char pf[32]={0};
+  if (vformat(pf,sizeof(pf),"%s.%s","org","name")!=8 || pf[0]!='o' || pf[3]!='.' || pf[7]!='e' || pf[8]) return 153;
+  if (vformat(pf,4,"%s", "hello")!=5 || pf[2]!='l' || pf[3] || vformat(0,0,"%s", "hello")!=5) return 154;
+  if (snprintf(pf,sizeof(pf),"%s %d", "x",42)!=4 || pf[0]!='x' || pf[2]!='4' || pf[3]!='2' || pf[4]) return 155;
   unsigned char uuid[16]={0}; uuid_generate(uuid);
   if ((uuid[6]&0xf0)!=0x40 || (uuid[8]&0xc0)!=0x80) return 152;
   const char *xp="/Users/guest/open-noctty-test"; char xv[4]={0};
