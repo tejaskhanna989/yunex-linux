@@ -373,10 +373,12 @@ class Drawing:
     def CTFontCreateUIFontForLanguage(self, kind, language, *_):
         # Pango Sans is an approximation, not a native macOS font. Preserve
         # emphasized-system weight in descriptor resolution and text layout.
-        need(kind in (2, 3, 4, 8, 12, 15, 16, 22, 25) and not language, "Unsupported CoreText UI font role or language")
+        need(kind in (1, 2, 3, 4, 6, 8, 12, 15, 16, 22, 25) and not language, "Unsupported CoreText UI font role or language")
         size = self.num(0)
         need(0 <= size <= 512, "Invalid CoreText UI font size")
-        return self.o.create(self.o.names["NSFont"], font=("Sans", size or (10.0 if kind in (4, 22) else 12.0)),
+        family = "Monospace" if kind == 1 else "Sans"
+        fallback_size = 9.0 if kind == 6 else 10.0 if kind in (4, 22) else 12.0
+        return self.o.create(self.o.names["NSFont"], font=(family, size or fallback_size),
                              font_weight=700 if kind == 3 else 400)
 
     def CTFontCopyFontDescriptor(self, p, *_):
