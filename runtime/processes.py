@@ -167,6 +167,16 @@ class Processes:
 
         return duplicate(self)
 
+    def sys_execvp(self, path, av, *_):
+        # Never search the host PATH. Absolute guest bundle paths share the
+        # same validated replacement policy as execve and inherit guest env.
+        name = self.k.c.string(path)
+        if not name:
+            return self.k.fail(2)
+        if not name.startswith("/"):
+            return self.k.fail(45)
+        return self.sys_execve(path, av, self.k.g.argv[2])
+
     def sys_execve(self, path, av, env, *_):
         k, g, c = self.k, self.k.g, self.k.c
         name = c.string(path)
