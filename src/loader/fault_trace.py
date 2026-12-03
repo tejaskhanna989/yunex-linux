@@ -190,7 +190,7 @@ class Trace:
         self.by_thread.setdefault(tid, collections.deque(maxlen=128)).append(r)
         if r[1].split(":")[-1] in ("_fork", "_vfork", "_posix_spawn", "_posix_spawnp",
                                      "_execve", "_waitpid", "_pipe", "_socketpair",
-                                     "_read", "_write", "_close", "_close$NOCANCEL", "_getxattr", "_setxattr") or ("basic_stringIc" in r[1] and "crashpad" in self.locate(r[4]).get("symbol", "").lower()):
+                                     "_read", "_write", "_close", "_close$NOCANCEL", "_getxattr", "_setxattr") or (r[1].split(":")[-1] in ("_memcpy", "_memmove", "_memset", "_malloc", "__Znwm") and any(x in self.locate(r[4]).get("symbol", "") for x in ("StrCat", "XattrName"))):
             row = {"seq": r[0], "entry": r[1],
                 "arguments": [hex(x) for x in r[3][:6]],
                 "return_site": self.locate(r[4]),
