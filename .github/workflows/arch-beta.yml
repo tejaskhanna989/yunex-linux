@@ -51,6 +51,7 @@ jobs:
             cmake --build /tmp/yunx-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1 || exit 1
             cmake --install /tmp/yunx-build --prefix /tmp/yunx-install >> "$LOGDIR/build.txt" 2>&1 || exit 1
             find /tmp/yunx-install -type f -print0 | sort -z | xargs -0 sha256sum > "$LOGDIR/install.sha256"
+            bash /tmp/yunx-source/tests/kernel/build.sh /tmp/yunx-source/tests/fixtures/KernelProbe.app >> "$LOGDIR/build.txt" 2>&1 || exit 1
             ctest --test-dir /tmp/yunx-build --output-on-failure > "$LOGDIR/ctest.txt" 2>&1
           '
       - name: Upload logs even on failure
