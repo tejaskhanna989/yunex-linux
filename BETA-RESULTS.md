@@ -86,3 +86,5 @@ Arch validation [46949554140](https://github.com/tejaskhanna989/yunex-linux/acti
 ### C locale object construction
 
 [47517676490](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47517676490) passed GCC, Clang and X11 with bounded C-locale default/copy constructors and assignment. Clipy now stops with invalid guest memory access instead of unsupported locale destruction; the cause remains unproven. Firefox and publisher still fail; Drawpile maps a window then hits its invocation budget. The C-locale implementation does not claim support for named or dynamically installed facets.
+
+[47518121511](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47518121511) identified Clipy's invalid access as a copy constructor receiving a null locale reference. Implementing `locale::classic()` as a stable reference to the supported immutable C locale yielded [47518858476](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47518858476): GCC/Clang and X11 passed; Clipy exited 0 with no observed window, not an interactive or functional pass. Publisher and Firefox gates still failed. The original null's provenance was not independently established.
