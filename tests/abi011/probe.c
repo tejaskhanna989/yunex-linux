@@ -26,6 +26,7 @@ extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
 struct cfrange { long location,length; };
 extern void *CFArrayCreateMutable(void *,long,const void *);
 extern void CFArrayAppendValue(void *,const void *), CFArrayAppendArray(void *,const void *,struct cfrange);
+extern void *CFNumberCreate(void *,int,const void *);
 extern long CFArrayGetCount(const void *);
 extern const void *CFArrayGetValueAtIndex(const void *,long);
 static char stream_capture[32]; static int stream_n;
@@ -353,6 +354,10 @@ int main(int argc, char **argv) {
   if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
   if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
   if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
+  long input_number=-123456789, number_out=0; double input_double=3.25, double_out=0;
+  void *number=CFNumberCreate(0,4,&input_number), *number2=CFNumberCreate(0,6,&input_double);
+  if (!number || !number2 || !CFNumberGetValue(number,4,&number_out) || number_out!=input_number || !CFNumberGetValue(number2,6,&double_out) || double_out!=input_double) return 176;
+  CFRelease(number); CFRelease(number2);
   void *ar=CFArrayCreateMutable(0,0,0), *br=CFArrayCreateMutable(0,0,0);
   CFArrayAppendValue(ar,(void *)11); CFArrayAppendValue(ar,(void *)22); CFArrayAppendValue(ar,(void *)33);
   CFArrayAppendArray(br,ar,(struct cfrange){1,2});
