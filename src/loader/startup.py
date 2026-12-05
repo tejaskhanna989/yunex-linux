@@ -487,7 +487,20 @@ class Startup:
             if loc.get("function"):
                 start = int(loc["function"], 16)
                 if 0 <= self.c.r(IP) - start <= 512:
-                    self.badmem["function_prefix"] = peek(self.c, start, min(512, self.c.r(IP) - start + 32)).hex()
+                    code = peek(self.c, start, min(512, self.c.r(IP) - start + 32))
+                    self.badmem["function_prefix"] = code.hex()
+                    # Candidate RIP-relative string literals only, not a
+                    # disassembly or a claim about fault causation.
+                    literals = []
+                    for i in range(max(0, len(code) - 6)):
+                        if code[i:i+3] != b"\x48\x8d\x05":
+                            continue
+                        address = start + i + 7 + int.from_bytes(code[i+3:i+7], "little", signed=True)
+                        raw = peek(self.c, address, 256)
+                        end = raw.find(b"\0")
+                        if 0 < end < 256 and all(32 <= v < 127 for v in raw[:end]):
+                            literals.append({"address": hex(address), "text": raw[:end].decode("ascii")})
+                    self.badmem["candidate_literals"] = literals[:8]
             self.badmem["registers"] = [hex(self.c.r(i)) for i in range(16)]
             recent = self.trace.by_thread.get(self.trace.tid(), ())
             self.badmem["recent_abi"] = [self.trace.describe(row) for row in list(recent)[-8:]]
