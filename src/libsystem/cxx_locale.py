@@ -49,6 +49,19 @@ def install(k):
         need(c.q(p) == locale and which == ident, "Unsupported locale facet")
         return facet
 
+    def locale_default(p, *_):
+        # The runtime exposes only the immutable C locale; no process-global
+        # host locale is changed and the singleton needs no reference count.
+        c.pq(p, locale)
+
+    def locale_copy(p, src, *_):
+        need(c.q(src) == locale, "Unsupported locale copy")
+        c.pq(p, locale)
+
+    def locale_assign(p, src, *_):
+        need(c.q(p) == locale and c.q(src) == locale, "Unsupported locale assignment")
+        return p
+
     def locale_destroy(p, *_):
         need(c.q(p) == locale, "Unsupported locale destruction")
 
@@ -191,6 +204,11 @@ def install(k):
         "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy": lambda os, value, *_: insert_int(os, value, bits=64, signed_type=False),
         "__ZNKSt3__18ios_base6getlocEv": getloc,
         "__ZNKSt3__16locale9use_facetERNS0_2idE": use_facet,
+        "__ZNSt3__16localeC1Ev": locale_default,
+        "__ZNSt3__16localeC2Ev": locale_default,
+        "__ZNSt3__16localeC1ERKS0_": locale_copy,
+        "__ZNSt3__16localeC2ERKS0_": locale_copy,
+        "__ZNSt3__16localeaSERKS0_": locale_assign,
         "__ZNSt3__16localeD1Ev": locale_destroy,
         "__ZNSt3__16localeD2Ev": locale_destroy,
         "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3_": sentry,
