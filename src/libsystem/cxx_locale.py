@@ -10,6 +10,8 @@ from macho import CXX, need
 def install(k):
     c = k.c
     locale = c.alloc(8)
+    classic = c.alloc(8)
+    c.pq(classic, locale)
     ident = c.alloc(8)
     facet = c.alloc(32)
     table = c.alloc(10 * 8)
@@ -204,6 +206,7 @@ def install(k):
         "__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy": lambda os, value, *_: insert_int(os, value, bits=64, signed_type=False),
         "__ZNKSt3__18ios_base6getlocEv": getloc,
         "__ZNKSt3__16locale9use_facetERNS0_2idE": use_facet,
+        "__ZNSt3__16locale7classicEv": lambda *_: classic,
         "__ZNSt3__16localeC1Ev": locale_default,
         "__ZNSt3__16localeC2Ev": locale_default,
         "__ZNSt3__16localeC1ERKS0_": locale_copy,

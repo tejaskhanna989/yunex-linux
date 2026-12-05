@@ -281,7 +281,7 @@ jobs:
                   windows=budget.get('windows') or []
                   focused[label]={'stop':d.get('stopped'), 'instruction':mem.get('instruction_prefix'), 'rejected_call':(d.get('last_rejected_abi') or {}).get('call'), 'pc':mem.get('pc_location'), 'registers':mem.get('registers'),
                       'xmm_low64':mem.get('xmm_low64'), 'recent':mem.get('recent_nontrivial_abi'),
-                      'budget_limit':budget.get('last_limit'), 'top':(windows[-1].get('top') or [])[:3] if windows else [],
+                      'budget_limit':budget.get('last_limit'), 'missing_tail': (d.get('missing_first_use') or [])[-12:], 'top':(windows[-1].get('top') or [])[:3] if windows else [],
                       'vm_refusals':[v for v in (d.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]}
               (out/'publisher-focused.json').write_text(json.dumps(focused,indent=2))
               dpath=out/'utility-6-runtime.json'

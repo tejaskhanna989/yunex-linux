@@ -32,6 +32,7 @@ extern void ios_init(void *,void *) __asm__("__ZNSt3__18ios_base4initEPv");
 extern void ios_getloc(void *,void *) __asm__("__ZNKSt3__18ios_base6getlocEv");
 extern void *locale_facet(void *,void *) __asm__("__ZNKSt3__16locale9use_facetERNS0_2idE");
 extern void locale_destroy(void *) __asm__("__ZNSt3__16localeD1Ev");
+extern const void *locale_classic(void) __asm__("__ZNSt3__16locale7classicEv");
 extern void locale_default(void *) __asm__("__ZNSt3__16localeC1Ev");
 extern void locale_copy(void *,const void *) __asm__("__ZNSt3__16localeC1ERKS0_");
 extern void *locale_assign(void *,const void *) __asm__("__ZNSt3__16localeaSERKS0_");
@@ -354,7 +355,7 @@ int main(int argc, char **argv) {
   if (((widenfn)vtable[7])(facet,' ')!=' ') return 128;
   sentry_init(sentry,ios); if (((unsigned char *)sentry)[0]!=1 || sentry[1]!=(U)ios) return 129;
   sentry_destroy(sentry);
-  U loc2=0,loc3=0; locale_default(&loc2); locale_copy(&loc3,&loc2);
+  U loc2=0,loc3=0; locale_default(&loc2); locale_copy(&loc3,locale_classic());
   if (!loc2 || loc2!=loc || loc3!=loc || locale_assign(&loc2,&loc3)!=&loc2 || locale_facet(&loc3,ctype_id)!=facet) return 173;
   locale_destroy(&loc3); locale_destroy(&loc2); locale_destroy(&loc);
   ios_init(ios,0); sentry_init(sentry,ios); if (((unsigned char *)sentry)[0]) return 130;
