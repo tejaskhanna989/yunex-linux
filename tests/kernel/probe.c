@@ -158,6 +158,9 @@ int main(int argc, char **argv) {
   void *rc = 0;
   if (pthread_create(&handle, 0, waiter, (void *)12))
     return 26;
+  /* Drive the scheduler before changing the wait word. */
+  extern int sched_yield(void);
+  if (sched_yield()) return 68;
   word = 9;
   if (__ulock_wake(1, &word, 0) || pthread_join(handle, &rc) ||
       rc != (void *)12 || !woke)

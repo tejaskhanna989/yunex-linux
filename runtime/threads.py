@@ -128,7 +128,7 @@ class Threads:
         if self.k.dispatch_handles.pending and not self.k.dispatch_handles.active:
             self.k.dispatch_handles.drain()
         for t in list(self.ts.values()):
-            if t.state == "parked" and t.wake():
+            if t.state == "ready" or (t.state == "parked" and t.wake()):
                 self.run(t)
 
     def create(self, out, attr, fn, arg, *_):
@@ -181,7 +181,8 @@ class Threads:
             sigmask=self.running.sigmask,
         )
         c.pq(out, h)
-        self.run(t)
+        # Start at a cooperative scheduling point, not nested inside create:
+        # the creator may still hold a guest user-space lock.
         return 0
 
     def join(self, h, out, *_):
