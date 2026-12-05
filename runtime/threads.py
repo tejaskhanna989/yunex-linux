@@ -125,6 +125,10 @@ class Threads:
                 self.reclaimed += 1
 
     def ready(self):
+        # Leave work queued at the nesting limit; a caller returning to an
+        # outer scheduling frame can run it without exceeding the stack bound.
+        if self.depth >= 4:
+            return
         if self.k.dispatch_handles.pending and not self.k.dispatch_handles.active:
             self.k.dispatch_handles.drain()
         for t in list(self.ts.values()):
