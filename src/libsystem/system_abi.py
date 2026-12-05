@@ -2029,7 +2029,9 @@ class ABI:
         self.c.check(out, 8, 2)
         if alignment < 8 or alignment & (alignment - 1):
             return 22
-        if n > 16 << 20 or alignment > 1 << 20:
+        # SIMD image pools can exceed the ordinary 16 MiB object limit.
+        # Still cap them at 64 MiB and enforce the shared 96 MiB heap arena.
+        if n > 64 << 20 or alignment > 1 << 20:
             return 12
         cls = max(16, (n + 15) & ~15)
         freed = self.available_allocs.setdefault(cls, [])

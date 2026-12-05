@@ -472,7 +472,9 @@ int main(int argc, char **argv) {
   if (posix_memalign(&aligned,4096,3UL<<20) || !aligned || ((U)aligned&4095)) return 43;
   ((unsigned char *)aligned)[(3UL<<20)-1]=99; free(aligned);
   aligned=(void *)1;
-  if (posix_memalign(&aligned,32,(16UL<<20)+1)!=12 || aligned!=(void *)1) return 44;
+  if (posix_memalign(&aligned,32,(64UL<<20)+1)!=12 || aligned!=(void *)1) return 44;
+  if (posix_memalign(&aligned,32,(32UL<<20)+32768) || !aligned || ((U)aligned&31) || malloc_size(aligned)!=(32UL<<20)+32768) return 166;
+  free(aligned);
   U opaque=0x123456789abcdef0UL;
   if (objc_retain(&opaque)!=&opaque) return 1;
   objc_release(&opaque);
