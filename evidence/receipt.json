@@ -1,0 +1,281 @@
+{
+  "product": "YunX",
+  "version": "0.10.0",
+  "target": "x86-64 Arch Linux / X11",
+  "environment": "Arch userspace, uid 1000; Linux 6.1.189+; Xvfb/Openbox with Mesa llvmpipe. No physical GPU verified.",
+  "baseline": {
+    "version": "0.9.0",
+    "archive_sha256": "b8f05a90379da595fd5cdb80219cbc92d32ef1b8dd99b556ebdbc244c18f4817",
+    "snapshot": "history/0.9.0/receipt.json"
+  },
+  "shipped": "GCC Release, four executables and three shared shims, Python adapters, sources, conformance guests and measured results",
+  "builds": {
+    "gcc": {
+      "compiler": "GCC 16.2.1",
+      "passed": 10,
+      "total": 10,
+      "seconds": 23.48,
+      "installed_entries": 105,
+      "install_manifest_sha256": "9893b0b9c042d924db5c0f0249b5ecf81af665d65ef9d756a1b0ec220c896d0e"
+    },
+    "clang": {
+      "compiler": "Clang 23.1.5",
+      "passed": 10,
+      "total": 10,
+      "seconds": 22.9,
+      "installed_entries": 105,
+      "install_manifest_sha256": "bc3603a9aadf2c32d74c8cf6720f46c0edb050c17ac6b9df203d1e5fd8931b80"
+    }
+  },
+  "source_manifest": {
+    "files": 223,
+    "sha256": "35725b4504364b26a957f53572462a2717a7a987585f74caf472cdfbbeb2a1b4"
+  },
+  "full_x11_exit": 1,
+  "firefox_browser_gate_passed": false,
+  "specific_090_stops_cleared": 4,
+  "stop_evidence": "arch/progress-gate.json",
+  "paired_firefox_cause": "arch/vector-control/comparison.json",
+  "ordinary_launches": [
+    {
+      "input": "Bean 3.1.1",
+      "report": "utility-1-runtime.json",
+      "main_intel_slice": "fabc0799777ad6a7ebbda679581b9afbe8693cbe5c22c5b0e566e5555323568a",
+      "prior_launcher": 0,
+      "launcher": 0,
+      "guest": 0,
+      "prior_rows": 22,
+      "new_rows": 22,
+      "change": 0,
+      "phase": "guest exit",
+      "prior_stop": null,
+      "stop": null,
+      "prior_windows": [
+        "Bean — Application menu",
+        "Bean — YunX partial interface"
+      ],
+      "window_titles": [
+        "Bean — Application menu",
+        "Bean — YunX partial interface"
+      ],
+      "specific_090_stop_cleared": null
+    },
+    {
+      "input": "Hex Fiend 2.17.1",
+      "report": "utility-2-runtime.json",
+      "main_intel_slice": "87bf74e0a8df6ac5c63fbc8ca72dd3387b1fa030269b3d272fddd51e0b45c125",
+      "prior_launcher": 0,
+      "launcher": 0,
+      "guest": 0,
+      "prior_rows": 39,
+      "new_rows": 39,
+      "change": 0,
+      "phase": "main returned",
+      "prior_stop": null,
+      "stop": null,
+      "prior_windows": [
+        "Hex Fiend — Application menu"
+      ],
+      "window_titles": [
+        "Hex Fiend — Application menu"
+      ],
+      "specific_090_stop_cleared": null
+    },
+    {
+      "input": "Sloth 3.6",
+      "report": "utility-3-runtime.json",
+      "main_intel_slice": "5ea61fb008ace9d76ee31d09ab51fa416c6b563357d01d96ea3abf0f4ecb15de",
+      "prior_launcher": 0,
+      "launcher": 0,
+      "guest": 0,
+      "prior_rows": 38,
+      "new_rows": 38,
+      "change": 0,
+      "phase": "main returned",
+      "prior_stop": null,
+      "stop": null,
+      "prior_windows": [
+        "Sloth",
+        "Sloth — Alert"
+      ],
+      "window_titles": [
+        "Sloth",
+        "Sloth — Alert"
+      ],
+      "specific_090_stop_cleared": null
+    },
+    {
+      "input": "Clipy 1.4.2",
+      "report": "utility-4-runtime.json",
+      "main_intel_slice": "41f8152837b84f5a3cdbb50fe9e9d23a8ad32cdefbbe5a8667c14a88cfaebdd1",
+      "prior_launcher": 69,
+      "launcher": 0,
+      "guest": 0,
+      "prior_rows": 15,
+      "new_rows": 25,
+      "change": 10,
+      "phase": "main returned",
+      "prior_stop": "Only serial dispatch queues are modeled",
+      "stop": null,
+      "prior_windows": [],
+      "window_titles": [],
+      "specific_090_stop_cleared": true
+    },
+    {
+      "input": "HandBrake 1.8.2",
+      "report": "utility-5-runtime.json",
+      "main_intel_slice": "79947cc26b2178f3ca614692b3bf2a01e39d0a1b0fe9303f9c3bb15a8b275de1",
+      "prior_launcher": 69,
+      "launcher": 69,
+      "guest": null,
+      "prior_rows": 10,
+      "new_rows": 12,
+      "change": 2,
+      "phase": "LC_MAIN",
+      "prior_stop": "Expected NSString",
+      "stop": "Unmodeled Objective-C receiver 0x6000ffbf8",
+      "prior_windows": [],
+      "window_titles": [],
+      "specific_090_stop_cleared": true
+    },
+    {
+      "input": "Drawpile 2.2.2 (Qt 5 Intel)",
+      "report": "utility-6-runtime.json",
+      "main_intel_slice": "93dbcb4bb45ac304157929d9479a7f1575068af5987a7ef03c937e9d3f647766",
+      "prior_launcher": 69,
+      "launcher": 69,
+      "guest": null,
+      "prior_rows": 56,
+      "new_rows": 64,
+      "change": 8,
+      "phase": "LC_MAIN",
+      "prior_stop": "Dynamic module budget",
+      "stop": "Guest stopped at 0x38001040000: Native guest execute fault at 0x38001040000",
+      "prior_windows": [],
+      "window_titles": [],
+      "specific_090_stop_cleared": true
+    },
+    {
+      "input": "Firefox 161.0",
+      "report": "firefox.json",
+      "main_intel_slice": "ee8d0c4eec44af47106012382617617d0e32f2df7fc4cf0f00626c8687443041",
+      "prior_launcher": 69,
+      "launcher": 69,
+      "guest": null,
+      "prior_rows": 37,
+      "new_rows": 38,
+      "change": 1,
+      "phase": "LC_MAIN",
+      "prior_stop": "Guest stopped at 0x2133a48f6: Native guest write fault at 0x0",
+      "stop": "Unlock of unowned mutex",
+      "prior_windows": [],
+      "window_titles": [],
+      "specific_090_stop_cleared": true
+    }
+  ],
+  "session_journal": {
+    "rows": 238,
+    "prior_rows": 217,
+    "bytes": 17773,
+    "sha256": "a76e5e6a8fccdabff6a42e0b3e37379d5422cc93c106f868104f17087048b397",
+    "additions": 21,
+    "removals": 0,
+    "partitions_concatenate": true
+  },
+  "publisher_terminal_writes": 0,
+  "frames": {
+    "vulkan": {
+      "matched_pixels_per_frame": 15360,
+      "changed_pixels": 15360,
+      "rgb_sha256": [
+        "b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7",
+        "48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a"
+      ],
+      "metal": {
+        "device_requests": 2,
+        "command_commits": 5,
+        "render_encoders": 3,
+        "compute_encoders": 3,
+        "buffer_copies": 1,
+        "drawable_requests": 2,
+        "drawable_presents": 2,
+        "swapchains": 1,
+        "vk_presents": 2,
+        "composition_frames": 0,
+        "vk_compute": 1,
+        "cpu_compute": 0,
+        "render_clears": 1,
+        "requested_backend": "auto",
+        "device_probe": "llvmpipe (LLVM 23.1.5, 256 bits) | type=4 queue=0 image_count=0 extent=0x0",
+        "wsi_device": "llvmpipe (LLVM 23.1.5, 256 bits) | type=4 queue=0 image_count=4 extent=160x96",
+        "canvas_xid": "0x600008"
+      },
+      "compositor": {
+        "egl_draws": 0,
+        "cpu_draws": 0,
+        "commits": 1
+      }
+    },
+    "egl": {
+      "matched_pixels_per_frame": 15360,
+      "changed_pixels": 15360,
+      "rgb_sha256": [
+        "b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7",
+        "48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a"
+      ],
+      "metal": {
+        "device_requests": 2,
+        "command_commits": 5,
+        "render_encoders": 3,
+        "compute_encoders": 3,
+        "buffer_copies": 1,
+        "drawable_requests": 2,
+        "drawable_presents": 2,
+        "swapchains": 0,
+        "vk_presents": 0,
+        "composition_frames": 2,
+        "vk_compute": 0,
+        "cpu_compute": 1,
+        "render_clears": 1,
+        "requested_backend": "auto",
+        "wsi_error": "vkCreateInstance (-9)"
+      },
+      "compositor": {
+        "egl_draws": 2,
+        "cpu_draws": 0,
+        "commits": 1,
+        "backend": "EGL 1.5 X11 / GLES / llvmpipe (LLVM 23.1.5, 256 bits)"
+      }
+    },
+    "raster": {
+      "matched_pixels_per_frame": 15360,
+      "changed_pixels": 15360,
+      "rgb_sha256": [
+        "b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7",
+        "48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a"
+      ],
+      "metal": {
+        "device_requests": 2,
+        "command_commits": 5,
+        "render_encoders": 3,
+        "compute_encoders": 3,
+        "buffer_copies": 1,
+        "drawable_requests": 2,
+        "drawable_presents": 2,
+        "swapchains": 0,
+        "vk_presents": 0,
+        "composition_frames": 2,
+        "vk_compute": 0,
+        "cpu_compute": 1,
+        "render_clears": 1,
+        "requested_backend": "cpu"
+      },
+      "compositor": {
+        "egl_draws": 0,
+        "cpu_draws": 2,
+        "commits": 1,
+        "backend": "CPU / explicit"
+      }
+    }
+  }
+}

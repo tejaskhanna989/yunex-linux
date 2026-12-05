@@ -1,0 +1,2174 @@
+{
+  "input": "Many.app",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1632928,
+  "backend": "native x86-64 / filtered process",
+  "stopped": null,
+  "bundle": {
+    "CFBundleExecutable": "SlotProbe",
+    "CFBundleIdentifier": "org.yunx.slot-probe",
+    "CFBundleShortVersionString": null,
+    "LSMinimumSystemVersion": null,
+    "NSHighResolutionCapable": null,
+    "NSMainNibFile": null,
+    "NSPrincipalClass": null
+  },
+  "application": "Many",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 0,
+    "slice_bytes": 29120,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 16384
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA_CONST",
+        "vmaddr": 4294983680,
+        "vmsize": 4096
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4294987776,
+        "vmsize": 4096
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4294991872,
+        "vmsize": 4544
+      },
+      {
+        "cmd": 2147483682
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 50
+      },
+      {
+        "cmd": 2147483688,
+        "entryoff": 3040
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      },
+      {
+        "cmd": 12,
+        "name": "@loader_path/../PlugIns/u00.dylib"
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "main returned",
+  "memory_stop": null,
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": null,
+  "compatibility_guards": {},
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {
+        "empty image initializer/finalizer": 1,
+        "unpopulated near call": 2,
+        "unpopulated import stub": 1
+      },
+      "unique": 4,
+      "samples": [
+        {
+          "library": "Contents/MacOS/SlotProbe",
+          "symbol": "__mod_init_func slot +0x40c0",
+          "kind": "empty image initializer/finalizer",
+          "instruction": "0x0",
+          "slot": "0x1000040c0",
+          "result": "scalar zero / no-op"
+        },
+        {
+          "library": "Contents/MacOS/SlotProbe",
+          "symbol": "indirect call +0x21ca",
+          "kind": "unpopulated near call",
+          "instruction": "0x1000021ca",
+          "slot": null,
+          "result": "scalar zero / no-op"
+        },
+        {
+          "library": "Contents/MacOS/SlotProbe",
+          "symbol": "hook slot +0x5348",
+          "kind": "unpopulated near call",
+          "instruction": "0x1000021d7",
+          "slot": "0x100005348",
+          "result": "scalar zero / no-op"
+        },
+        {
+          "library": "/usr/lib/libSystem.B.dylib",
+          "symbol": "_yx_optional_hook",
+          "kind": "unpopulated import stub",
+          "instruction": "0x1000023b0",
+          "slot": "0x1000050e0",
+          "result": "scalar zero / no-op"
+        }
+      ],
+      "decoded_bytes": 6830,
+      "installed_sites": 30
+    },
+    "weak_services": [],
+    "cxx_allocations": [],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {},
+      "samples": []
+    },
+    "os_log": {
+      "counts": {},
+      "samples": []
+    }
+  },
+  "runloop_items": {},
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 142,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 47,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 15,
+    "hardware_faults": 0,
+    "vector_state_restarts": 0,
+    "vector_restart_samples": []
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "libSystem.B.dylib:_getpid": 47,
+    "libSystem.B.dylib:__dyld_image_count": 5,
+    "libSystem.B.dylib:_dlopen": 20,
+    "libSystem.B.dylib:_dlsym": 1,
+    "libSystem.B.dylib:_dlclose": 15,
+    "libSystem.B.dylib:_dlerror": 5
+  },
+  "nib_archive": {},
+  "objective_c": {
+    "images": {
+      "Contents/PlugIns/u32.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u31.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u30.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u29.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u28.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u27.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u26.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u25.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u24.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u23.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u22.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u21.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u20.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u19.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u18.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u17.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u16.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u15.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u14.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u13.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u12.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u11.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u10.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u09.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u08.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u07.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u06.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u05.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u04.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u03.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u02.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u01.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u00.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/MacOS/SlotProbe": {
+        "classes": 2,
+        "categories": 0,
+        "guest_methods": 2,
+        "ivars": 0,
+        "constant_strings": 2,
+        "protocols": 0,
+        "selector_references": 7
+      },
+      "Contents/PlugIns/u33.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u34.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u35.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u36.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u37.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u38.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u39.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u40.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u41.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u42.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u43.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u44.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u45.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/PlugIns/u46.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [],
+      "initialized_calls": 0,
+      "once_initializers": 0,
+      "array_storage": {},
+      "set_storage": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": [],
+        "live_sample": []
+      },
+      "incomplete_heap": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": []
+      },
+      "foreign_wrappers": 0,
+      "value_witnesses": {},
+      "rejected_manglings": []
+    },
+    "optional_metadata_skipped": [],
+    "selector_defaults": [],
+    "kvo": {
+      "active": 0
+    },
+    "dispatch_detail": {},
+    "opaque_external_classes": [],
+    "load_methods_returned": [],
+    "unique_selectors": 7,
+    "uncaught_handler": "0x0",
+    "messages": {}
+  },
+  "deferred_strong_symbols": 1,
+  "missing_first_use": [],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/usr/lib/libobjc.A.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 0,
+    "resident": 0,
+    "faults": 0
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 0,
+    "files": []
+  },
+  "file_lock_operations": {},
+  "distributed_notifications": {},
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {},
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 0
+  },
+  "task_port_operations": {},
+  "exception_actions": [],
+  "helper_processes": [],
+  "view_service": [],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {},
+    "samples": [],
+    "work": {},
+    "pending": 0,
+    "live": 1
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 48,
+    "capacity": 48,
+    "bytes": 802816,
+    "byte_limit": 419430400,
+    "dlopen_returns": [
+      {
+        "image": "Contents/PlugIns/u00.dylib",
+        "mode": 133,
+        "handle": "0x40000d6f0",
+        "images": 34,
+        "return_site": {
+          "address": "0x100001290",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x1290",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x6b0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u33.dylib",
+        "mode": 133,
+        "handle": "0x40000d700",
+        "images": 35,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u34.dylib",
+        "mode": 133,
+        "handle": "0x40000d710",
+        "images": 36,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u35.dylib",
+        "mode": 133,
+        "handle": "0x40000d720",
+        "images": 37,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u36.dylib",
+        "mode": 133,
+        "handle": "0x40000d730",
+        "images": 38,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u37.dylib",
+        "mode": 133,
+        "handle": "0x40000d740",
+        "images": 39,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u38.dylib",
+        "mode": 133,
+        "handle": "0x40000d750",
+        "images": 40,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u39.dylib",
+        "mode": 133,
+        "handle": "0x40000d760",
+        "images": 41,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u40.dylib",
+        "mode": 133,
+        "handle": "0x40000d770",
+        "images": 42,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u41.dylib",
+        "mode": 133,
+        "handle": "0x40000d780",
+        "images": 43,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u42.dylib",
+        "mode": 133,
+        "handle": "0x40000d790",
+        "images": 44,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u43.dylib",
+        "mode": 133,
+        "handle": "0x40000d7a0",
+        "images": 45,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u44.dylib",
+        "mode": 133,
+        "handle": "0x40000d7b0",
+        "images": 46,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u45.dylib",
+        "mode": 133,
+        "handle": "0x40000d7c0",
+        "images": 47,
+        "return_site": {
+          "address": "0x1000013d0",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x13d0",
+          "segment": "__TEXT",
+          "function": "0x100000be0",
+          "in_function": "0x7f0",
+          "symbol": "_main"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u46.dylib",
+        "mode": 133,
+        "handle": "0x40000d8b0",
+        "images": 48,
+        "return_site": {
+          "address": "0x100002162",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x2162",
+          "segment": "__TEXT",
+          "function": "0x100002070",
+          "in_function": "0xf2",
+          "symbol": "_open_unit"
+        }
+      },
+      {
+        "image": "Contents/PlugIns/u00.dylib",
+        "mode": 21,
+        "handle": "0x40000d6f0",
+        "images": 48,
+        "return_site": {
+          "address": "0x100002162",
+          "image": "Contents/MacOS/SlotProbe",
+          "offset": "0x2162",
+          "segment": "__TEXT",
+          "function": "0x100002070",
+          "in_function": "0xf2",
+          "symbol": "_open_unit"
+        }
+      }
+    ]
+  },
+  "ownership_dispatch": {},
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 0,
+    "lines_drawn": 0,
+    "lines_measured": 0
+  },
+  "enumerated_urls": [],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 0,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    }
+  ],
+  "ipc_bytes": {
+    "read": 0,
+    "write": 0
+  },
+  "kevents": {
+    "created": 0,
+    "changes": 0,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/PlugIns/u32.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x280000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x280000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u31.dylib",
+      "build_platform": 1,
+      "universal_sha256": "9e8dbc0e1970cb60e6ccc4fe5dc56c3d1e84d727fdbf66b681bd5a6d98fc8f5e",
+      "slice_sha256": "9e8dbc0e1970cb60e6ccc4fe5dc56c3d1e84d727fdbf66b681bd5a6d98fc8f5e",
+      "base": "0x27c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x27c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u30.dylib",
+      "build_platform": 1,
+      "universal_sha256": "b46b907e22f5f1c173600f766d5689d3564df9a2ab87f5e3ab1c0634ee9ad6fd",
+      "slice_sha256": "b46b907e22f5f1c173600f766d5689d3564df9a2ab87f5e3ab1c0634ee9ad6fd",
+      "base": "0x278000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x278000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u29.dylib",
+      "build_platform": 1,
+      "universal_sha256": "40f435734f79eb5bf088b8cfab838e2b96ef50c313ab940c989ba08f5c284da6",
+      "slice_sha256": "40f435734f79eb5bf088b8cfab838e2b96ef50c313ab940c989ba08f5c284da6",
+      "base": "0x274000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x274000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u28.dylib",
+      "build_platform": 1,
+      "universal_sha256": "02030076cabed8a89252fa12ba2d6790124bd93c408a8dad44f3a1ef626b5fc7",
+      "slice_sha256": "02030076cabed8a89252fa12ba2d6790124bd93c408a8dad44f3a1ef626b5fc7",
+      "base": "0x270000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x270000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u27.dylib",
+      "build_platform": 1,
+      "universal_sha256": "b6ef1f4f12da4c49e1d2b1572a4fd8740dd2f6f2b7238e03284541e3cc4ac377",
+      "slice_sha256": "b6ef1f4f12da4c49e1d2b1572a4fd8740dd2f6f2b7238e03284541e3cc4ac377",
+      "base": "0x26c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x26c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u26.dylib",
+      "build_platform": 1,
+      "universal_sha256": "32f220b71237c9e372877daaf6ec5e90d6a2bcbef5a97aa47bfa5158277c44b4",
+      "slice_sha256": "32f220b71237c9e372877daaf6ec5e90d6a2bcbef5a97aa47bfa5158277c44b4",
+      "base": "0x268000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x268000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u25.dylib",
+      "build_platform": 1,
+      "universal_sha256": "95cfaa540ab0a3effec26576379062de1d52b3587baf2cfb77403e1ace2de805",
+      "slice_sha256": "95cfaa540ab0a3effec26576379062de1d52b3587baf2cfb77403e1ace2de805",
+      "base": "0x264000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x264000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u24.dylib",
+      "build_platform": 1,
+      "universal_sha256": "fae19472529759a10ec01aa2b5afacb2fca0450b94526c3545ed365a26b45fed",
+      "slice_sha256": "fae19472529759a10ec01aa2b5afacb2fca0450b94526c3545ed365a26b45fed",
+      "base": "0x260000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x260000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u23.dylib",
+      "build_platform": 1,
+      "universal_sha256": "985fb5c3980fe98ebd7eca74dc801644ce42ada2fcefca235b2e26f3fc8168a2",
+      "slice_sha256": "985fb5c3980fe98ebd7eca74dc801644ce42ada2fcefca235b2e26f3fc8168a2",
+      "base": "0x25c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x25c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u22.dylib",
+      "build_platform": 1,
+      "universal_sha256": "58aa58e3c6121fe103ad82af383f424fd0bbdee62b802aac577291fb5f2262a0",
+      "slice_sha256": "58aa58e3c6121fe103ad82af383f424fd0bbdee62b802aac577291fb5f2262a0",
+      "base": "0x258000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x258000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u21.dylib",
+      "build_platform": 1,
+      "universal_sha256": "0fac0ccf95b4924a981b4dc6e94b4b6c11b63333958d349f4cd8dd711bf14000",
+      "slice_sha256": "0fac0ccf95b4924a981b4dc6e94b4b6c11b63333958d349f4cd8dd711bf14000",
+      "base": "0x254000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x254000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u20.dylib",
+      "build_platform": 1,
+      "universal_sha256": "7f65a7c49c5d2bd58f3bbedacddbecce489c875c7c0c9f328e81e900759a3071",
+      "slice_sha256": "7f65a7c49c5d2bd58f3bbedacddbecce489c875c7c0c9f328e81e900759a3071",
+      "base": "0x250000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x250000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u19.dylib",
+      "build_platform": 1,
+      "universal_sha256": "0ad125721e75cb6943b2ca6088ffd83c68a685c8ec47b4f887cac74f1dccc7c7",
+      "slice_sha256": "0ad125721e75cb6943b2ca6088ffd83c68a685c8ec47b4f887cac74f1dccc7c7",
+      "base": "0x24c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x24c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u18.dylib",
+      "build_platform": 1,
+      "universal_sha256": "9f6fd72ca4db5a988b89e3e3b6452fe7c48736a026d31d3f679427798494e165",
+      "slice_sha256": "9f6fd72ca4db5a988b89e3e3b6452fe7c48736a026d31d3f679427798494e165",
+      "base": "0x248000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x248000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u17.dylib",
+      "build_platform": 1,
+      "universal_sha256": "864604af33e16fee80d2fc43c7cae514ad85e6dd1cc5342a1c4a9f481c33eda1",
+      "slice_sha256": "864604af33e16fee80d2fc43c7cae514ad85e6dd1cc5342a1c4a9f481c33eda1",
+      "base": "0x244000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x244000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u16.dylib",
+      "build_platform": 1,
+      "universal_sha256": "413898845fad94dba2b21728629b4a15971b579cb8aedb282df25cabad2fb7c9",
+      "slice_sha256": "413898845fad94dba2b21728629b4a15971b579cb8aedb282df25cabad2fb7c9",
+      "base": "0x240000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x240000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u15.dylib",
+      "build_platform": 1,
+      "universal_sha256": "a1e94549dda7946cf2d4f7a602c70a93b52307e9bbd8cc1aca704cd6a8e421a1",
+      "slice_sha256": "a1e94549dda7946cf2d4f7a602c70a93b52307e9bbd8cc1aca704cd6a8e421a1",
+      "base": "0x23c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x23c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u14.dylib",
+      "build_platform": 1,
+      "universal_sha256": "b4e8a1bd19e95be54edd58add7034766c3495a3b03186bb893e413b643172429",
+      "slice_sha256": "b4e8a1bd19e95be54edd58add7034766c3495a3b03186bb893e413b643172429",
+      "base": "0x238000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x238000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u13.dylib",
+      "build_platform": 1,
+      "universal_sha256": "db51a668f3c4434d8f5e7dcc5502fb8acc0699ebf669af570aa75f19a009d5b4",
+      "slice_sha256": "db51a668f3c4434d8f5e7dcc5502fb8acc0699ebf669af570aa75f19a009d5b4",
+      "base": "0x234000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x234000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u12.dylib",
+      "build_platform": 1,
+      "universal_sha256": "65a05ae13c686072c936f7c5ecde334b8576ff0deda2e7d91dff2de92171bf3f",
+      "slice_sha256": "65a05ae13c686072c936f7c5ecde334b8576ff0deda2e7d91dff2de92171bf3f",
+      "base": "0x230000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x230000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u11.dylib",
+      "build_platform": 1,
+      "universal_sha256": "67a7756f36129ecbad44fcb02507b0a4bbd45171f3adbfdb86bb81f1467ab563",
+      "slice_sha256": "67a7756f36129ecbad44fcb02507b0a4bbd45171f3adbfdb86bb81f1467ab563",
+      "base": "0x22c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x22c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u10.dylib",
+      "build_platform": 1,
+      "universal_sha256": "699b1757b366476c5f407fe72a64fc00bd809f93f07d0eb353a27dbe3d2f1daa",
+      "slice_sha256": "699b1757b366476c5f407fe72a64fc00bd809f93f07d0eb353a27dbe3d2f1daa",
+      "base": "0x228000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x228000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u09.dylib",
+      "build_platform": 1,
+      "universal_sha256": "ced4d2ecd91a0411ca8906d991fc41de6ee8fb3d6f1624da01f182002574ea6e",
+      "slice_sha256": "ced4d2ecd91a0411ca8906d991fc41de6ee8fb3d6f1624da01f182002574ea6e",
+      "base": "0x224000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x224000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u08.dylib",
+      "build_platform": 1,
+      "universal_sha256": "db55e891a47023feb0054d8cf2d20b505f55d173d32e9cea484c41d0997e7d61",
+      "slice_sha256": "db55e891a47023feb0054d8cf2d20b505f55d173d32e9cea484c41d0997e7d61",
+      "base": "0x220000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x220000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u07.dylib",
+      "build_platform": 1,
+      "universal_sha256": "f4cc0f90d8bdca8c7d4bb2891c4c1e7312bae107e09da88f25c9200f17679666",
+      "slice_sha256": "f4cc0f90d8bdca8c7d4bb2891c4c1e7312bae107e09da88f25c9200f17679666",
+      "base": "0x21c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x21c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u06.dylib",
+      "build_platform": 1,
+      "universal_sha256": "5860cfe3e3829dfe590283558a2466e430cc096b6aa56473394a3c2900ec16dd",
+      "slice_sha256": "5860cfe3e3829dfe590283558a2466e430cc096b6aa56473394a3c2900ec16dd",
+      "base": "0x218000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x218000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u05.dylib",
+      "build_platform": 1,
+      "universal_sha256": "e546f44fef17c4b9dcdd3f912d1757e658cf38e4f2a5faa0c1fc147378c8fc3d",
+      "slice_sha256": "e546f44fef17c4b9dcdd3f912d1757e658cf38e4f2a5faa0c1fc147378c8fc3d",
+      "base": "0x214000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x214000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u04.dylib",
+      "build_platform": 1,
+      "universal_sha256": "de95e1d66cbad0d7d3097f9afaaf286617d03afb1695f4bfa94e37b884c22952",
+      "slice_sha256": "de95e1d66cbad0d7d3097f9afaaf286617d03afb1695f4bfa94e37b884c22952",
+      "base": "0x210000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x210000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u03.dylib",
+      "build_platform": 1,
+      "universal_sha256": "d243975235eff4f1d073f5d27211de2660b8eeb0d1010dd3fdcb145d563cd2ad",
+      "slice_sha256": "d243975235eff4f1d073f5d27211de2660b8eeb0d1010dd3fdcb145d563cd2ad",
+      "base": "0x20c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x20c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u02.dylib",
+      "build_platform": 1,
+      "universal_sha256": "18431f2635de917b19862b872f296f440a6d6ff81cff0f330b61707bb36a70a4",
+      "slice_sha256": "18431f2635de917b19862b872f296f440a6d6ff81cff0f330b61707bb36a70a4",
+      "base": "0x208000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x208000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u01.dylib",
+      "build_platform": 1,
+      "universal_sha256": "c6fc6f9f64fc3567bf16a8e1d54fbd097a3961a92a7d3484fb41d6c476139ac2",
+      "slice_sha256": "c6fc6f9f64fc3567bf16a8e1d54fbd097a3961a92a7d3484fb41d6c476139ac2",
+      "base": "0x204000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x204000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u00.dylib",
+      "build_platform": 1,
+      "universal_sha256": "3ff5519fa58413aab1dd9ae7cb5c2088c136318ecdf57563702c1995fc2ce579",
+      "slice_sha256": "3ff5519fa58413aab1dd9ae7cb5c2088c136318ecdf57563702c1995fc2ce579",
+      "base": "0x200000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x200000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/MacOS/SlotProbe",
+      "build_platform": 1,
+      "universal_sha256": "d7b95f24c9ec7b577274285a3ba1424646c8f2b4c6423b54df880e83dbd2c9f0",
+      "slice_sha256": "d7b95f24c9ec7b577274285a3ba1424646c8f2b4c6423b54df880e83dbd2c9f0",
+      "base": "0x100000000",
+      "entry": "0x100000be0",
+      "entry_convention": "LC_MAIN",
+      "slide": "0x0",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 64,
+        "bind": 22,
+        "weak": 0,
+        "lazy": 29
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u33.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x284000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x284000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u34.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x288000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x288000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u35.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x28c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x28c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u36.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x290000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x290000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u37.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x294000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x294000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u38.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x298000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x298000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u39.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x29c000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x29c000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u40.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x2a0000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x2a0000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u41.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x2a4000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x2a4000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u42.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x2a8000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x2a8000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u43.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x2ac000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x2ac000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u44.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x2b0000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x2b0000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u45.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x2b4000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x2b4000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/PlugIns/u46.dylib",
+      "build_platform": 1,
+      "universal_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "slice_sha256": "2613738c6255b3fa80019d402de2051b92b710fe0feda139b5c51e778541b9eb",
+      "base": "0x2b8000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x2b8000000",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 2,
+        "bind": 1,
+        "weak": 0,
+        "lazy": 1
+      },
+      "bindings_to_bundled_exports": 0
+    }
+  ],
+  "events": [
+    {
+      "dlopen": "Contents/PlugIns/u00.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dlopen": "Contents/PlugIns/u33.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u33.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u34.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u34.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u35.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u35.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u36.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u36.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u37.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u37.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u38.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u38.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u39.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u39.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u40.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u40.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u41.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u41.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u42.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u42.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u43.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u43.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u44.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u44.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u45.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u45.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u47.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dlopen": "Contents/PlugIns/u47.dylib",
+      "mode": {
+        "raw": 21,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": true,
+        "nodelete": false,
+        "first": false
+      }
+    },
+    {
+      "dlopen": "Contents/PlugIns/u48.dylib",
+      "mode": {
+        "raw": 21,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": true,
+        "nodelete": false,
+        "first": false
+      }
+    },
+    {
+      "dlopen": "Contents/PlugIns/u46.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dynamically_initialized": "Contents/PlugIns/u46.dylib"
+    },
+    {
+      "dlopen": "Contents/PlugIns/u48.dylib",
+      "mode": {
+        "raw": 133,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": false,
+        "nodelete": true,
+        "first": false
+      }
+    },
+    {
+      "dlopen": "Contents/PlugIns/u00.dylib",
+      "mode": {
+        "raw": 21,
+        "binding": "lazy",
+        "scope": "local",
+        "noload": true,
+        "nodelete": false,
+        "first": false
+      }
+    }
+  ],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [],
+    "pages_read": 0,
+    "peak_touched_pages": 0
+  },
+  "anonymous_vm": {
+    "lease_counts": {},
+    "samples": [],
+    "reserved_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "peak_touched_pages": 0,
+    "page_faults": 0
+  },
+  "guest_output": "",
+  "guest_returncode": 0,
+  "launcher_exit": 0
+}

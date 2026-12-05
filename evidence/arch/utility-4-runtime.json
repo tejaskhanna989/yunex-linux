@@ -1,0 +1,4377 @@
+{
+  "input": "Clipy.dmg",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1634874,
+  "backend": "native x86-64 / filtered process",
+  "stopped": null,
+  "dmg_sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+  "bundle": {
+    "CFBundleExecutable": "Clipy",
+    "CFBundleIdentifier": "com.clipy-app.Clipy",
+    "CFBundleShortVersionString": "1.4.2",
+    "LSMinimumSystemVersion": "13.0",
+    "NSHighResolutionCapable": null,
+    "NSMainNibFile": null,
+    "NSPrincipalClass": "NSApplication"
+  },
+  "application": "Clipy",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 16384,
+    "slice_bytes": 17416672,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 14127104
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA_CONST",
+        "vmaddr": 4309094400,
+        "vmsize": 536576
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4309630976,
+        "vmsize": 974848
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4310605824,
+        "vmsize": 2097152
+      },
+      {
+        "cmd": 2147483700,
+        "linkedit_offset": 15327232,
+        "linkedit_bytes": 345928,
+        "import_count": 7001
+      },
+      {
+        "cmd": 2147483699,
+        "linkedit_offset": 15673160,
+        "linkedit_bytes": 1034504
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 27
+      },
+      {
+        "cmd": 50
+      },
+      {
+        "cmd": 42
+      },
+      {
+        "cmd": 2147483688,
+        "entryoff": 218352
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libc++.1.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/StoreKit.framework/Versions/A/StoreKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libsqlite3.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libz.1.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreTelephony.framework/Versions/A/CoreTelephony"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/Sparkle.framework/Versions/B/Sparkle"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/System/Library/Frameworks/Charts.framework/Versions/A/Charts"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Combine.framework/Versions/A/Combine"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Vision.framework/Versions/A/Vision"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftAVFoundation.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftAccelerate.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftCompression.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftCore.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftCoreAudio.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftCoreFoundation.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftCoreImage.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftCoreLocation.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftCoreMIDI.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftDarwin.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftDispatch.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftIOKit.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftMetal.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftOSLog.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftObjectiveC.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftObservation.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftQuartzCore.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftSpatial.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftXPC.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswift_Concurrency.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswift_StringProcessing.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftos.dylib"
+      },
+      {
+        "cmd": 2147483672,
+        "name": "/usr/lib/swift/libswiftsimd.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftAppKit.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/swift/libswiftCoreGraphics.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/libswiftCompatibilitySpan.dylib"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "/usr/lib/swift"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "@executable_path/../Frameworks"
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      },
+      {
+        "cmd": 29
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "main returned",
+  "memory_stop": null,
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": null,
+  "compatibility_guards": {},
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {},
+      "unique": 0,
+      "samples": [],
+      "decoded_bytes": 40123,
+      "installed_sites": 428
+    },
+    "weak_services": [
+      {
+        "module": "Contents/MacOS/Clipy",
+        "library": "/usr/lib/libc++.1.dylib",
+        "symbol": "__ZdaPv",
+        "target": "0x500001010"
+      },
+      {
+        "module": "Contents/MacOS/Clipy",
+        "library": "/usr/lib/libc++.1.dylib",
+        "symbol": "__ZdlPv",
+        "target": "0x500001020"
+      },
+      {
+        "module": "Contents/MacOS/Clipy",
+        "library": "/usr/lib/libc++.1.dylib",
+        "symbol": "__Znam",
+        "target": "0x500001030"
+      },
+      {
+        "module": "Contents/MacOS/Clipy",
+        "library": "/usr/lib/libc++.1.dylib",
+        "symbol": "__Znwm",
+        "target": "0x500001040"
+      }
+    ],
+    "cxx_allocations": [
+      {
+        "bytes": 64,
+        "result": "0x400014b10",
+        "return_site": {
+          "address": "0x10079d546",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x79d546",
+          "segment": "__TEXT",
+          "function": "0x10079d4f1",
+          "in_function": "0x55"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014bb0",
+        "return_site": {
+          "address": "0x10079dc65",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x79dc65",
+          "segment": "__TEXT",
+          "function": "0x10079dc23",
+          "in_function": "0x42"
+        }
+      },
+      {
+        "bytes": 24,
+        "result": "0x400014bf0",
+        "return_site": {
+          "address": "0x10079dc94",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x79dc94",
+          "segment": "__TEXT",
+          "function": "0x10079dc23",
+          "in_function": "0x71"
+        }
+      },
+      {
+        "bytes": 24,
+        "result": "0x400014c10",
+        "return_site": {
+          "address": "0x10079dcb3",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x79dcb3",
+          "segment": "__TEXT",
+          "function": "0x10079dc23",
+          "in_function": "0x90"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014cb0",
+        "return_site": {
+          "address": "0x1008b9910",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8b9910",
+          "segment": "__TEXT",
+          "function": "0x1008b98d8",
+          "in_function": "0x38"
+        }
+      },
+      {
+        "bytes": 40,
+        "result": "0x400014cf0",
+        "return_site": {
+          "address": "0x1008b993f",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8b993f",
+          "segment": "__TEXT",
+          "function": "0x1008b98d8",
+          "in_function": "0x67"
+        }
+      },
+      {
+        "bytes": 32,
+        "result": "0x400014d20",
+        "return_site": {
+          "address": "0x1008b9ba5",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8b9ba5",
+          "segment": "__TEXT",
+          "function": "0x1008b9b5e",
+          "in_function": "0x47"
+        }
+      },
+      {
+        "bytes": 32,
+        "result": "0x400014d40",
+        "return_site": {
+          "address": "0x1008ba3c6",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8ba3c6",
+          "segment": "__TEXT",
+          "function": "0x1008ba051",
+          "in_function": "0x375"
+        }
+      },
+      {
+        "bytes": 26,
+        "result": "0x400014d60",
+        "return_site": {
+          "address": "0x1008ba652",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8ba652",
+          "segment": "__TEXT",
+          "function": "0x1008ba051",
+          "in_function": "0x601"
+        }
+      },
+      {
+        "bytes": 32,
+        "result": "0x400014d80",
+        "return_site": {
+          "address": "0x1008ba691",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8ba691",
+          "segment": "__TEXT",
+          "function": "0x1008ba051",
+          "in_function": "0x640"
+        }
+      },
+      {
+        "bytes": 32,
+        "result": "0x400014da0",
+        "return_site": {
+          "address": "0x1008ba6d7",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8ba6d7",
+          "segment": "__TEXT",
+          "function": "0x1008ba051",
+          "in_function": "0x686"
+        }
+      },
+      {
+        "bytes": 32,
+        "result": "0x400014dc0",
+        "return_site": {
+          "address": "0x1008ba788",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8ba788",
+          "segment": "__TEXT",
+          "function": "0x1008ba051",
+          "in_function": "0x737"
+        }
+      },
+      {
+        "bytes": 32,
+        "result": "0x400014de0",
+        "return_site": {
+          "address": "0x1008ba821",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8ba821",
+          "segment": "__TEXT",
+          "function": "0x1008ba051",
+          "in_function": "0x7d0"
+        }
+      },
+      {
+        "bytes": 32,
+        "result": "0x400014e00",
+        "return_site": {
+          "address": "0x1008ba867",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x8ba867",
+          "segment": "__TEXT",
+          "function": "0x1008ba051",
+          "in_function": "0x816"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014e20",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014e60",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014ea0",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014ee0",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014f20",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014f60",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014fa0",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400014fe0",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400015020",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400015060",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x4000150a0",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x4000150e0",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400015120",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400015160",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x4000151a0",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x4000151e0",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400015220",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      },
+      {
+        "bytes": 64,
+        "result": "0x400015260",
+        "return_site": {
+          "address": "0x100878013",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x878013",
+          "segment": "__TEXT",
+          "function": "0x100877fee",
+          "in_function": "0x25"
+        }
+      }
+    ],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {},
+      "samples": []
+    },
+    "os_log": {
+      "counts": {},
+      "samples": []
+    }
+  },
+  "runloop_items": {},
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 1444,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 92,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 22,
+    "hardware_faults": 21,
+    "vector_state_restarts": 0,
+    "vector_restart_samples": []
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "libobjc.A.dylib:_objc_msgSend": 102,
+    "libobjc.A.dylib:_objc_retain": 67,
+    "libobjc.A.dylib:_objc_retainAutoreleasedReturnValue": 48,
+    "deferred /usr/lib/libobjc.A.dylib!_objc_opt_respondsToSelector": 2,
+    "libSystem.B.dylib:_dispatch_once": 10,
+    "libobjc.A.dylib:_objc_alloc_init": 14,
+    "libobjc.A.dylib:_objc_release": 135,
+    "libobjc.A.dylib:_objc_storeStrong": 2,
+    "libSystem.B.dylib:_dispatch_queue_create": 6,
+    "libSystem.B.dylib:_dispatch_get_global_queue": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_dispatch_set_target_queue": 1,
+    "libobjc.A.dylib:_objc_alloc": 4,
+    "deferred /usr/lib/libSystem.B.dylib!_dispatch_async": 15,
+    "libswiftCore.dylib:_swift_once": 1,
+    "libswiftCore.dylib:_swift_getTypeByMangledNameInContext": 3,
+    "libswiftCore.dylib:_swift_allocObject": 1,
+    "libswiftCore.dylib:_swift_slowAlloc": 1,
+    "fallback Swift set-storage:initTake": 1,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_beginAccess": 1,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_$ss6HasherV5_seedABSi_tcfC": 2,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_$ss6HasherV8_combineyySuF": 2,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_$ss6HasherV9_finalizeSiyF": 2,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_isUniquelyReferenced_nonNull_native": 1,
+    "libswiftCore.dylib:_$ss11_SetStorageC6resize8original8capacity4moveAByxGs05__RawaB0C_SiSbtFZ": 1,
+    "libswiftCore.dylib:_swift_release": 1,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_endAccess": 1,
+    "libobjc.A.dylib:_objc_msgSendSuper2": 9,
+    "libobjc.A.dylib:_objc_retainAutoreleaseReturnValue": 25,
+    "libobjc.A.dylib:_objc_initWeak": 11,
+    "libobjc.A.dylib:_objc_copyWeak": 11,
+    "libobjc.A.dylib:_objc_destroyWeak": 22,
+    "libobjc.A.dylib:_objc_unsafeClaimAutoreleasedReturnValue": 2,
+    "libobjc.A.dylib:_objc_autoreleasePoolPush": 38,
+    "libSystem.B.dylib:___cxa_atexit": 175,
+    "libobjc.A.dylib:_objc_autoreleasePoolPop": 38,
+    "deferred /usr/lib/libobjc.A.dylib!_objc_opt_new": 1,
+    "libc++.1.dylib:__Znwm": 75,
+    "libc++.1.dylib:__ZdlPv": 65,
+    "libSystem.B.dylib:_strtol": 12,
+    "libSystem.B.dylib:_getenv": 2,
+    "deferred /usr/lib/libc++.1.dylib!__ZNSt3__113random_deviceC1ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE": 1,
+    "deferred /usr/lib/libc++.1.dylib!__ZNSt3__113random_deviceclEv": 3,
+    "deferred /usr/lib/libc++.1.dylib!__ZNSt3__113random_deviceD1Ev": 1,
+    "libSystem.B.dylib:_sysconf": 1,
+    "libSystem.B.dylib:_pthread_mutex_init": 2,
+    "deferred /usr/lib/libc++.1.dylib!__ZNSt3__16locale7classicEv": 1,
+    "deferred /usr/lib/libc++.1.dylib!__ZNSt3__16localeC1ERKS0_": 1,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_getSingletonMetadata": 2,
+    "deferred /usr/lib/swift/libswiftCore.dylib!_swift_getWitnessTable": 1,
+    "deferred /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI!_$s7SwiftUI3AppPAAE4mainyyFZ": 1,
+    "deferred /usr/lib/libc++.1.dylib!__ZNSt3__114error_categoryD2Ev": 20,
+    "libc++.1.dylib:__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED1Ev": 139,
+    "libSystem.B.dylib:_pthread_mutex_destroy": 1,
+    "deferred /usr/lib/libc++.1.dylib!__ZNSt3__16localeD1Ev": 1,
+    "libc++.1.dylib:__ZNSt3__15mutexD1Ev": 3
+  },
+  "nib_archive": {},
+  "objective_c": {
+    "images": {
+      "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle": {
+        "classes": 57,
+        "categories": 0,
+        "guest_methods": 508,
+        "ivars": 340,
+        "constant_strings": 649,
+        "protocols": 38,
+        "selector_references": 747
+      },
+      "Contents/Frameworks/libswiftCompatibilitySpan.dylib": {
+        "classes": 0,
+        "categories": 0,
+        "guest_methods": 0,
+        "ivars": 0,
+        "constant_strings": 0,
+        "protocols": 0,
+        "selector_references": 0
+      },
+      "Contents/MacOS/Clipy": {
+        "classes": 547,
+        "categories": 12,
+        "guest_methods": 5538,
+        "ivars": 1615,
+        "constant_strings": 3460,
+        "protocols": 125,
+        "selector_references": 3814
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCV5ClipyP33_4989C1CC47D8A74742DD47ED5624587C20SettingsWindowSizing18WindowObserverView",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeb70",
+          "cls": "0x100e54210",
+          "meta": "0x100e68d18",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "NSView",
+          "super_slot": "0x100e54218",
+          "super_ptr": "0x400005f30",
+          "meta_super_ptr": "0x400005f60"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCV5Clipy16ShortcutRecorder11Coordinator",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeb78",
+          "cls": "0x100e54300",
+          "meta": "0x100e69a00",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "NSObject",
+          "super_slot": "0x100e54308",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy12PasteService",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeb80",
+          "cls": "0x100e69f10",
+          "meta": "0x100e69ed0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 328,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e69f18",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy11DraggedData",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeb88",
+          "cls": "0x100e54470",
+          "meta": "0x100e6a0b0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "NSObject",
+          "super_slot": "0x100e54478",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy11AppDelegate",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeb90",
+          "cls": "0x100e545c0",
+          "meta": "0x100e6a270",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 1408,
+          "superclass": "NSObject",
+          "super_slot": "0x100e545c8",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy28UserDefaultsCodableMigration",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeb98",
+          "cls": "0x100e6a418",
+          "meta": "0x100e6a3d8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 144,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6a420",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy17SnippetRepository",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeba0",
+          "cls": "0x100e6a6d8",
+          "meta": "0x100e6a698",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 224,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6a6e0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy27PasteboardHistoryRepository",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeba8",
+          "cls": "0x100e6aaf8",
+          "meta": "0x100e6aab8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 312,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6ab00",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy11ClipService",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebb0",
+          "cls": "0x100e6ad48",
+          "meta": "0x100e6ad08",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 864,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6ad50",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy14TextRecognizer",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebb8",
+          "cls": "0x100e6afd0",
+          "meta": "0x100e6af90",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 152,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6afd8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy11MenuManager",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebc0",
+          "cls": "0x100e553c0",
+          "meta": "0x100e6b1c8",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 920,
+          "superclass": "NSObject",
+          "super_slot": "0x100e553c8",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy12CPYSplitView",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebc8",
+          "cls": "0x100e55600",
+          "meta": "0x100e6b330",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 16,
+          "superclass": "NSSplitView",
+          "super_slot": "0x100e55608",
+          "super_ptr": "0x40000ad00",
+          "meta_super_ptr": "0x40000ad30"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy17CPYDesignableView",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebd0",
+          "cls": "0x100e55810",
+          "meta": "0x100e6b378",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 40,
+          "superclass": "NSView",
+          "super_slot": "0x100e55818",
+          "super_ptr": "0x400005f30",
+          "meta_super_ptr": "0x400005f60"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy11AppMigrator",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebd8",
+          "cls": "0x100e6b498",
+          "meta": "0x100e6b458",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 152,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6b4a0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy7CPYClip",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebe0",
+          "cls": "0x100e55ae8",
+          "meta": "0x100e6b538",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 193,
+          "superclass": "RealmSwiftObject",
+          "super_slot": "0x100e55af0",
+          "super_ptr": "0x100e5e538",
+          "meta_super_ptr": "0x100e5e510"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy10CPYSnippet",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebe8",
+          "cls": "0x100e55d30",
+          "meta": "0x100e6b590",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 192,
+          "superclass": "RealmSwiftObject",
+          "super_slot": "0x100e55d38",
+          "super_ptr": "0x100e5e538",
+          "meta_super_ptr": "0x100e5e510"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy11CPYClipData",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebf0",
+          "cls": "0x100e55e78",
+          "meta": "0x100e6b660",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 200,
+          "superclass": "NSObject",
+          "super_slot": "0x100e55e80",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy9CPYFolder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deebf8",
+          "cls": "0x100e560b8",
+          "meta": "0x100e6b6c0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 160,
+          "superclass": "RealmSwiftObject",
+          "super_slot": "0x100e560c0",
+          "super_ptr": "0x100e5e538",
+          "meta_super_ptr": "0x100e5e510"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy21CPYSnippetsEditorCell",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec00",
+          "cls": "0x100e56258",
+          "meta": "0x100e6ea80",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 10,
+          "superclass": "NSTextFieldCell",
+          "super_slot": "0x100e56260",
+          "super_ptr": "0x400007270",
+          "meta_super_ptr": "0x4000072a0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy22ApplicationInformation",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec08",
+          "cls": "0x100e56398",
+          "meta": "0x100e6eb30",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 40,
+          "superclass": "NSObject",
+          "super_slot": "0x100e563a0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy13HotKeyService",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec10",
+          "cls": "0x100e564a8",
+          "meta": "0x100e6ebe0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 688,
+          "superclass": "NSObject",
+          "super_slot": "0x100e564b0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy33CPYSnippetsEditorWindowController",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec18",
+          "cls": "0x100e565b0",
+          "meta": "0x100e6ec80",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 320,
+          "superclass": "NSWindowController",
+          "super_slot": "0x100e565b8",
+          "super_ptr": "0x4000068d0",
+          "meta_super_ptr": "0x400006900"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5ClipyP33_491FF428E2E6C90B84259D3B5E4BB65219EditorSnippetFolder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec20",
+          "cls": "0x100e566e8",
+          "meta": "0x100e6ecd0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 0,
+          "instance_size": 56,
+          "superclass": "NSObject",
+          "super_slot": "0x100e566f0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5ClipyP33_491FF428E2E6C90B84259D3B5E4BB65213EditorSnippet",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec28",
+          "cls": "0x100e56810",
+          "meta": "0x100e6ed38",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 0,
+          "instance_size": 57,
+          "superclass": "NSObject",
+          "super_slot": "0x100e56818",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Clipy22CPYPlaceHolderTextView",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec30",
+          "cls": "0x100e57998",
+          "meta": "0x100e6edb8",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 32,
+          "superclass": "NSTextView",
+          "super_slot": "0x100e579a0",
+          "super_ptr": "0x400006b00",
+          "meta_super_ptr": "0x400006b30"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5ClipyP33_821F1C5BF2D84E66100D8423A9F2FAB719ResourceBundleClass",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec38",
+          "cls": "0x100e6ee28",
+          "meta": "0x100e6ede8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6ee30",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5ClipyP33_B718C2E15D8E72378353F0B39D2D5ECD19ResourceBundleClass",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec40",
+          "cls": "0x100e6ef18",
+          "meta": "0x100e6eed8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6ef20",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC8SettingsP33_26CD6E223984D0EFAA24E96CE1D7821212BundleFinder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec48",
+          "cls": "0x100e6efd0",
+          "meta": "0x100e6ef90",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6efd8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC8Settings35SegmentedControlStyleViewController",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec50",
+          "cls": "0x100e57b58",
+          "meta": "0x100e6f358",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 32,
+          "superclass": "NSViewController",
+          "super_slot": "0x100e57b60",
+          "super_ptr": "0x4000076c0",
+          "meta_super_ptr": "0x4000076f0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC8Settings25SettingsTabViewController",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec58",
+          "cls": "0x100e57c20",
+          "meta": "0x100e6f408",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 72,
+          "superclass": "NSViewController",
+          "super_slot": "0x100e57c28",
+          "super_ptr": "0x4000076c0",
+          "meta_super_ptr": "0x4000076f0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC8Settings24SettingsWindowController",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec60",
+          "cls": "0x100e58078",
+          "meta": "0x100e6f458",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 17,
+          "superclass": "NSWindowController",
+          "super_slot": "0x100e58080",
+          "super_ptr": "0x4000068d0",
+          "meta_super_ptr": "0x400006900"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC8Settings29UserInteractionPausableWindow",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec78",
+          "cls": "0x100e583c8",
+          "meta": "0x100e6f530",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 9,
+          "superclass": "NSWindow",
+          "super_slot": "0x100e583d0",
+          "super_ptr": "0x400005370",
+          "meta_super_ptr": "0x4000053a0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC8SettingsP33_8652340607DF149238255432B62018A514SettingsWindow",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec68",
+          "cls": "0x100e58178",
+          "meta": "0x100e6f480",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 9,
+          "instance_size": 9,
+          "superclass": "_TtC8Settings29UserInteractionPausableWindow",
+          "super_slot": "0x100e58180",
+          "super_ptr": "0x100e583c8",
+          "meta_super_ptr": "0x100e6f530"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC8Settings30ToolbarItemStyleViewController",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec70",
+          "cls": "0x100e58298",
+          "meta": "0x100e6f500",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 56,
+          "superclass": "NSObject",
+          "super_slot": "0x100e582a0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC14IssueReporting24ExpectationIssueReporter",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec80",
+          "cls": "0x100e6f6b0",
+          "meta": "0x100e6f670",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6f6b8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC14IssueReporting15FailureObserver",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec88",
+          "cls": "0x100e6f7c0",
+          "meta": "0x100e6f780",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e6f7c8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteData16AnyCloudDatabase",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec90",
+          "cls": "0x100e703f8",
+          "meta": "0x100e703b8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e70400",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteData18MockCloudContainer",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deec98",
+          "cls": "0x100e70930",
+          "meta": "0x100e708f0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e70938",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteData17MockCloudDatabase",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeca0",
+          "cls": "0x100e70a28",
+          "meta": "0x100e709e8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 168,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e70a30",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteData14MockSyncEngine",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeca8",
+          "cls": "0x100e70b98",
+          "meta": "0x100e70b58",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e70ba0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteData19MockSyncEngineState",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deecb0",
+          "cls": "0x100e70c58",
+          "meta": "0x100e70c18",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 104,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e70c60",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteData10SyncEngine",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deecb8",
+          "cls": "0x100e75160",
+          "meta": "0x100e75110",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 304,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e75168",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteDataP33_8F55262CBD398656AE4F50E5C9383DF627DatabaseCollationDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deecc0",
+          "cls": "0x100e76b68",
+          "meta": "0x100e76b28",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e76b70",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteDataP33_0C47716C3292340E75E5C1D2ED7454FA32ScalarDatabaseFunctionDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deecc8",
+          "cls": "0x100e76c08",
+          "meta": "0x100e76bc8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 104,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e76c10",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteDataP33_0C47716C3292340E75E5C1D2ED7454FA35AggregateDatabaseFunctionDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deecd0",
+          "cls": "0x100e76cb0",
+          "meta": "0x100e76c70",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e76cb8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10SQLiteDataP33_0C47716C3292340E75E5C1D2ED7454FA32AggregateDatabaseFunctionContext",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deecd8",
+          "cls": "0x100e76d50",
+          "meta": "0x100e76d10",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 104,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e76d58",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC12Dependencies12TestObserver",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deece0",
+          "cls": "0x100e58a38",
+          "meta": "0x100e77828",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 8,
+          "superclass": "NSObject",
+          "super_slot": "0x100e58a40",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC12Dependencies12CachedValues",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deece8",
+          "cls": "0x100e77890",
+          "meta": "0x100e77850",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e77898",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC12DependenciesP33_27E219396EBB03CBC8DFCBE33EF8698C17DependencyObjects",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deecf8",
+          "cls": "0x100e78280",
+          "meta": "0x100e78240",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e78288",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDBP33_4A5D707C2BC8321ABA4858A16D0C0DE412BundleFinder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed00",
+          "cls": "0x100e78dd8",
+          "meta": "0x100e78d98",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e78de0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB18SQLStatementCursor",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed08",
+          "cls": "0x100e79bf0",
+          "meta": "0x100e79bb0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 80,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e79bf8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB8Database",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed10",
+          "cls": "0x100e79dd8",
+          "meta": "0x100e79d80",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 272,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e79de0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB17DatabaseCollation",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed18",
+          "cls": "0x100e7a0f8",
+          "meta": "0x100e7a0b8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 48,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a100",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB16DatabaseFunction",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed20",
+          "cls": "0x100e7a1f0",
+          "meta": "0x100e7a1b0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 57,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a1f8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCC4GRDB16DatabaseFunctionP33_1F1016B0E130FBD1433DD56AD149CDA818FunctionDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed28",
+          "cls": "0x100e7a2a8",
+          "meta": "0x100e7a268",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a2b0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCC4GRDB16DatabaseFunctionP33_1F1016B0E130FBD1433DD56AD149CDA819AggregateDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed30",
+          "cls": "0x100e7a348",
+          "meta": "0x100e7a308",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a350",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCC4GRDB16DatabaseFunctionP33_1F1016B0E130FBD1433DD56AD149CDA816AggregateContext",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed38",
+          "cls": "0x100e7a3e8",
+          "meta": "0x100e7a3a8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 57,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a3f0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB12DatabasePool",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed40",
+          "cls": "0x100e7a4d8",
+          "meta": "0x100e7a498",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 48,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a4e0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB13DatabaseQueue",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed48",
+          "cls": "0x100e7a5d8",
+          "meta": "0x100e7a598",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a5e0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB17AnyDatabaseReader",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed50",
+          "cls": "0x100e7a708",
+          "meta": "0x100e7a6c8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a710",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDBP33_3F2507AE3526816E5C2D307DAE81297122DatabaseRegionObserver",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed58",
+          "cls": "0x100e7a810",
+          "meta": "0x100e7a7d0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 41,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7a818",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB16DatabaseSnapshot",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed60",
+          "cls": "0x100e7ac08",
+          "meta": "0x100e7abc8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7ac10",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB20DatabaseSnapshotPool",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed68",
+          "cls": "0x100e7acd8",
+          "meta": "0x100e7ac88",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7ace0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB17AnyDatabaseWriter",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed70",
+          "cls": "0x100e7aee8",
+          "meta": "0x100e7aea8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7aef0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB18DispatchQueueActor",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed78",
+          "cls": "0x100e7af88",
+          "meta": "0x100e7af48",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7af90",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDBP33_7EFA3135551CF19B164232C94D2F899A21DispatchQueueExecutor",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed80",
+          "cls": "0x100e7b050",
+          "meta": "0x100e7b000",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7b058",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDBP33_F9D86D6AD80ABBCCE26305B8CBEB2C1B18FetchRequestEraser",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed88",
+          "cls": "0x100e7b268",
+          "meta": "0x100e7b228",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7b270",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB3Row",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed90",
+          "cls": "0x100e7b4e8",
+          "meta": "0x100e7b4a8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 96,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7b4f0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB9RowCursor",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deed98",
+          "cls": "0x100e7b5b8",
+          "meta": "0x100e7b578",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 40,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7b5c0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB18SchedulingWatchdog",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeda0",
+          "cls": "0x100e7b910",
+          "meta": "0x100e7b8d0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7b918",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB18SerializedDatabase",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeda8",
+          "cls": "0x100e7b9d0",
+          "meta": "0x100e7b990",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 57,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7b9d8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB9Statement",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deedb0",
+          "cls": "0x100e7bac8",
+          "meta": "0x100e7ba88",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 152,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7bad0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB15StatementCursor",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deedb8",
+          "cls": "0x100e7bbc8",
+          "meta": "0x100e7bb88",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 25,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7bbd0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB19StatementAuthorizer",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deedc0",
+          "cls": "0x100e7bc90",
+          "meta": "0x100e7bc50",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 67,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7bc98",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDBP33_A11FD193CCCDAF12351E6FF6FC34A47620DatabaseValueEncoder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deedc8",
+          "cls": "0x100e7c048",
+          "meta": "0x100e7c008",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7c050",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB25DatabaseObservationBroker",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deedd0",
+          "cls": "0x100e7c540",
+          "meta": "0x100e7c500",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7c548",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB22TransactionObservation",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deedd8",
+          "cls": "0x100e7c6d8",
+          "meta": "0x100e7c698",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7c6e0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB14SavepointStack",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deede0",
+          "cls": "0x100e7c790",
+          "meta": "0x100e7c750",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7c798",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCFC4GRDB8Database20afterNextTransactionFT8onCommitFyS0_T_10onRollbackFyS0_T__T_L_18TransactionHandler",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deede8",
+          "cls": "0x100e7c890",
+          "meta": "0x100e7c850",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 48,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7c898",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB11WALSnapshot",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deedf0",
+          "cls": "0x100e7c960",
+          "meta": "0x100e7c920",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7c968",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB22WALSnapshotTransaction",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deedf8",
+          "cls": "0x100e7ca00",
+          "meta": "0x100e7c9c0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7ca08",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB19FTS3TableDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee00",
+          "cls": "0x100e7cb40",
+          "meta": "0x100e7cb00",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 48,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7cb48",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB19FTS4TableDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee08",
+          "cls": "0x100e7cc30",
+          "meta": "0x100e7cbf0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 136,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7cc38",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB20FTS4ColumnDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee10",
+          "cls": "0x100e7cd08",
+          "meta": "0x100e7ccc8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 34,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7cd10",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB19FTS5TableDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee18",
+          "cls": "0x100e7ce28",
+          "meta": "0x100e7cde8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 120,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7ce30",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB20FTS5ColumnDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee20",
+          "cls": "0x100e7cef8",
+          "meta": "0x100e7ceb8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 33,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7cf00",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCC4GRDB8DatabaseP33_DCCDE8E24C9C579E969A6987B254907E24FTS5TokenizerConstructor",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee28",
+          "cls": "0x100e7cfd8",
+          "meta": "0x100e7cf98",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 40,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7cfe0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDBP33_911CCF25E612216379C6DA679161806D15TokenizeContext",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee30",
+          "cls": "0x100e7d0a0",
+          "meta": "0x100e7d060",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7d0a8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCC4GRDB8DatabaseP33_911CCF25E612216379C6DA679161806D23FTS5RegisteredTokenizer",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee38",
+          "cls": "0x100e7d158",
+          "meta": "0x100e7d118",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 48,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7d160",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB20SQLGenerationContext",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee40",
+          "cls": "0x100e7ebe8",
+          "meta": "0x100e7eba8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7ebf0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB22StatementArgumentsSink",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee48",
+          "cls": "0x100e7eca8",
+          "meta": "0x100e7ec68",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 33,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7ecb0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB14TableAliasBase",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee50",
+          "cls": "0x100e7f010",
+          "meta": "0x100e7efd0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 49,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7f018",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB16ColumnDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee58",
+          "cls": "0x100e7f1a0",
+          "meta": "0x100e7f160",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 421,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7f1a8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB20ForeignKeyDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee60",
+          "cls": "0x100e7f2a8",
+          "meta": "0x100e7f268",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 53,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7f2b0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB15TableAlteration",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee68",
+          "cls": "0x100e7f3a0",
+          "meta": "0x100e7f360",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 40,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7f3a8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB15TableDefinition",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee70",
+          "cls": "0x100e7f468",
+          "meta": "0x100e7f428",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 96,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7f470",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB22FetchableRecordDecoder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee78",
+          "cls": "0x100e7f7a0",
+          "meta": "0x100e7f760",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7f7a8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB6Record",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee80",
+          "cls": "0x100e7fd00",
+          "meta": "0x100e7fcc0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e7fd08",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB22AnyDatabaseCancellable",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee88",
+          "cls": "0x100e80778",
+          "meta": "0x100e80738",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e80780",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB29TaskValueObservationScheduler",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee90",
+          "cls": "0x100e81600",
+          "meta": "0x100e815a0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e81608",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC4GRDB41DelayedMainActorValueObservationScheduler",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deee98",
+          "cls": "0x100e816a8",
+          "meta": "0x100e81668",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e816b0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCV14PerceptionCore20_PerceptionRegistrar22ValuePerceptionStorage",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeea0",
+          "cls": "0x100e82560",
+          "meta": "0x100e82520",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e82568",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCV14PerceptionCore20_PerceptionRegistrarP33_4B927E6C155E6ABBCFAA5623253C04306Extent",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeea8",
+          "cls": "0x100e82608",
+          "meta": "0x100e825c8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e82610",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC7SharingP33_0E49525806B4164861DAFD56E13796A112BundleFinder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeeb0",
+          "cls": "0x100e826c8",
+          "meta": "0x100e82688",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e826d0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC7Sharing20PersistentReferences",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeeb8",
+          "cls": "0x100e829f8",
+          "meta": "0x100e829b8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e82a00",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCV7Sharing19SharedChangeTrackerP33_8CC9AF78AACAFB065ED79A6B1DCF4D637Changes",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeec0",
+          "cls": "0x100e82ff8",
+          "meta": "0x100e82fb8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 33,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e83000",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCV7Sharing18SharedSubscriptionP33_AB648401DE5B1EE9747E8C0A6C1B90323Box",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeec8",
+          "cls": "0x100e83460",
+          "meta": "0x100e83420",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e83468",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtCV7Sharing15InMemoryStorageP33_0103362C5F0A4A8E05E001765BF948F06Values",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeed0",
+          "cls": "0x100e84058",
+          "meta": "0x100e84018",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e84060",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC7Screeen18ScreenShotObserver",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100deeed8",
+          "cls": "0x100e59118",
+          "meta": "0x100e8aa00",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 40,
+          "superclass": "NSObject",
+          "super_slot": "0x100e59120",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC20FirebaseCoreInternalP33_F216F9F2B7BB01CB0DE5BF38ABBA23AD12BundleFinder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def078",
+          "cls": "0x100e8ce60",
+          "meta": "0x100e8ce20",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8ce68",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC20FirebaseCoreInternal19HeartbeatController",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def080",
+          "cls": "0x100e8d070",
+          "meta": "0x100e8d030",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 72,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8d078",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC20FirebaseCoreInternal16HeartbeatStorage",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def088",
+          "cls": "0x100e8d170",
+          "meta": "0x100e8d130",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 96,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8d178",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC20FirebaseCoreInternal11FileStorage",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def090",
+          "cls": "0x100e8d630",
+          "meta": "0x100e8d5e0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8d638",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC20FirebaseCoreInternal19UserDefaultsStorage",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def098",
+          "cls": "0x100e8d6d0",
+          "meta": "0x100e8d690",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 48,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8d6d8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRHeartbeatController",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def0a0",
+          "cls": "0x100e5a600",
+          "meta": "0x100e8d7d8",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 16,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5a608",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRHeartbeatsPayload",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def0a8",
+          "cls": "0x100e5a748",
+          "meta": "0x100e8d808",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5a750",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC8PromisesP33_59EF45D0CD8789960C2D43074F05B57D12BundleFinder",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def208",
+          "cls": "0x100e8dd78",
+          "meta": "0x100e8dd38",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8dd80",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions15ApplicationInfo",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def2d8",
+          "cls": "0x100e8e5a0",
+          "meta": "0x100e8e560",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 88,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8e5a8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions21DevEventConsoleLogger",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def2e0",
+          "cls": "0x100e8e720",
+          "meta": "0x100e8e6e0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8e728",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions14EventGDTLogger",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def2e8",
+          "cls": "0x100e8e7c0",
+          "meta": "0x100e8e780",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 96,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8e7c8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRSessions",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def2f0",
+          "cls": "0x100e5be18",
+          "meta": "0x100e8e870",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 184,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5be20",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions21GoogleDataTransporter",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def2f8",
+          "cls": "0x100e8e948",
+          "meta": "0x100e8e908",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8e950",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions11NetworkInfo",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def300",
+          "cls": "0x100e8ea18",
+          "meta": "0x100e8e9d8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8ea20",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRSessionsDependencies",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def308",
+          "cls": "0x100e5bfb8",
+          "meta": "0x100e8ea88",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 8,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5bfc0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRSessionDetails",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def310",
+          "cls": "0x100e5c0b8",
+          "meta": "0x100e8ead0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5c0c0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions18SessionCoordinator",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def318",
+          "cls": "0x100e8eb38",
+          "meta": "0x100e8eaf8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 96,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8eb40",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions16SessionGenerator",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def320",
+          "cls": "0x100e8ebe0",
+          "meta": "0x100e8eba0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 77,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8ebe8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions16SessionInitiator",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def328",
+          "cls": "0x100e8ed28",
+          "meta": "0x100e8ecd8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 88,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8ed30",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions17SessionStartEvent",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def330",
+          "cls": "0x100e5c250",
+          "meta": "0x100e8edf0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 184,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5c258",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions21LocalOverrideSettings",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def338",
+          "cls": "0x100e8ee58",
+          "meta": "0x100e8ee18",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8ee60",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions14RemoteSettings",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def340",
+          "cls": "0x100e8ef28",
+          "meta": "0x100e8eee8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 136,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8ef30",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions18SDKDefaultSettings",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def348",
+          "cls": "0x100e8efe8",
+          "meta": "0x100e8efa8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8eff0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions16SessionsSettings",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def350",
+          "cls": "0x100e8f098",
+          "meta": "0x100e8f058",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 120,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8f0a0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions13SettingsCache",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def358",
+          "cls": "0x100e8f198",
+          "meta": "0x100e8f158",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 56,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8f1a0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions18SettingsDownloader",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def360",
+          "cls": "0x100e8f348",
+          "meta": "0x100e8f308",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 96,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8f350",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC16FirebaseSessions4Time",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def368",
+          "cls": "0x100e8f3f8",
+          "meta": "0x100e8f3b8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8f400",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRRemoteConfigConstants",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def370",
+          "cls": "0x100e5c6a8",
+          "meta": "0x100e8f458",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 8,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5c6b0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRRolloutAssignment",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def378",
+          "cls": "0x100e5c8b8",
+          "meta": "0x100e8f4b0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 80,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5c8c0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRRolloutsState",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def380",
+          "cls": "0x100e5ca90",
+          "meta": "0x100e8f4d8",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 16,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5ca98",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRCLSRemoteConfigManager",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def388",
+          "cls": "0x100e5cc20",
+          "meta": "0x100e8f540",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 40,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5cc28",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRCLSEncodedRolloutsState",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def390",
+          "cls": "0x100e5ce30",
+          "meta": "0x100e8f5c8",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 16,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5ce38",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRCLSEncodedRolloutAssignment",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def398",
+          "cls": "0x100e5d040",
+          "meta": "0x100e8f5f8",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 80,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5d048",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "FIRCLSwiftFileUtility",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def3a0",
+          "cls": "0x100e5d1e8",
+          "meta": "0x100e8f690",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 8,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5d1f0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5AEXML12AEXMLElement",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def3b0",
+          "cls": "0x100e8fa80",
+          "meta": "0x100e8fa40",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 73,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e8fa88",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5AEXML13AEXMLDocument",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def3a8",
+          "cls": "0x100e8f748",
+          "meta": "0x100e8f708",
+          "meta_isa": "0x40000b730",
+          "instance_start": 80,
+          "instance_size": 124,
+          "superclass": "_TtC5AEXML12AEXMLElement",
+          "super_slot": "0x100e8f750",
+          "super_ptr": "0x100e8fa80",
+          "meta_super_ptr": "0x100e8fa40"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5AEXML11AEXMLParser",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def3b8",
+          "cls": "0x100e5d330",
+          "meta": "0x100e8fcc0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 76,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5d338",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "RealmSwiftDecimal128",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def5f0",
+          "cls": "0x100e5f2a8",
+          "meta": "0x100e90f00",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "RLMDecimal128",
+          "super_slot": "0x100e5f2b0",
+          "super_ptr": "0x100e5dd40",
+          "meta_super_ptr": "0x100e5dd68"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10RealmSwift8ListBase",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def5f8",
+          "cls": "0x100e5f3c8",
+          "meta": "0x100e91150",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "RLMListBase",
+          "super_slot": "0x100e5f3d0",
+          "super_ptr": "0x100e5ded0",
+          "meta_super_ptr": "0x100e5def8"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10RealmSwiftP33_4EF8BE4FD34BA6BAEC0AB8EB0B4F018C24ChangeEventDelegateProxy",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def600",
+          "cls": "0x100e91288",
+          "meta": "0x100e91248",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e91290",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10RealmSwift13DynamicObject",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def608",
+          "cls": "0x100e5f668",
+          "meta": "0x100e91450",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 104,
+          "superclass": "RealmSwiftObject",
+          "super_slot": "0x100e5f670",
+          "super_ptr": "0x100e5e538",
+          "meta_super_ptr": "0x100e5e510"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10RealmSwift10ObjectUtil",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def610",
+          "cls": "0x100e91538",
+          "meta": "0x100e914f8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e91540",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "RealmSwiftObjectId",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def618",
+          "cls": "0x100e5f7e0",
+          "meta": "0x100e915f0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "RLMObjectId",
+          "super_slot": "0x100e5f7e8",
+          "super_ptr": "0x100e5e5b0",
+          "meta_super_ptr": "0x100e5e5d8"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10RealmSwift10SwiftUIKVO",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def620",
+          "cls": "0x100e5f918",
+          "meta": "0x100e91d90",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 24,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5f920",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC10RealmSwift13UserPublisher",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def628",
+          "cls": "0x100e923a0",
+          "meta": "0x100e92360",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 24,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e923a8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC6Magnet6HotKey",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def630",
+          "cls": "0x100e5f9d8",
+          "meta": "0x100e99df8",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 91,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5f9e0",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC6Magnet12HotKeyCenter",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def638",
+          "cls": "0x100e99e68",
+          "meta": "0x100e99e28",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 48,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e99e70",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC6Magnet8KeyCombo",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def640",
+          "cls": "0x100e5fbb0",
+          "meta": "0x100e99f88",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 25,
+          "superclass": "NSObject",
+          "super_slot": "0x100e5fbb8",
+          "super_ptr": "0x400003780",
+          "meta_super_ptr": "0x4000037b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC6Magnet20ModifierEventHandler",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def648",
+          "cls": "0x100e9ab40",
+          "meta": "0x100e9aaf0",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 72,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e9ab48",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Sauce11InputSource",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def650",
+          "cls": "0x100e9aca0",
+          "meta": "0x100e9ac60",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 80,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e9aca8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Sauce14KeyboardLayout",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def658",
+          "cls": "0x100e9add0",
+          "meta": "0x100e9ad90",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 72,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e9add8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Sauce19ModifierTransformer",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def660",
+          "cls": "0x100e9c0e8",
+          "meta": "0x100e9c0a8",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 16,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e9c0f0",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC5Sauce5Sauce",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def668",
+          "cls": "0x100e9c1a0",
+          "meta": "0x100e9c160",
+          "meta_isa": "0x40000b730",
+          "instance_start": 16,
+          "instance_size": 32,
+          "superclass": "_TtCs12_SwiftObject",
+          "super_slot": "0x100e9c1a8",
+          "super_ptr": "0x40000b700",
+          "meta_super_ptr": "0x40000b730"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC9KeyHolder11ClearButton",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def6e0",
+          "cls": "0x100e60268",
+          "meta": "0x100e9c628",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 8,
+          "superclass": "NSButton",
+          "super_slot": "0x100e60270",
+          "super_ptr": "0x400006480",
+          "meta_super_ptr": "0x4000064b0"
+        },
+        {
+          "image": "Contents/MacOS/Clipy",
+          "name": "_TtC9KeyHolder10RecordView",
+          "segment": "__DATA_CONST",
+          "section": "__objc_classlist",
+          "list_slot": "0x100def6e8",
+          "cls": "0x100e60318",
+          "meta": "0x100e9c7b0",
+          "meta_isa": "0x4000037b0",
+          "instance_start": 8,
+          "instance_size": 152,
+          "superclass": "NSView",
+          "super_slot": "0x100e60320",
+          "super_ptr": "0x400005f30",
+          "meta_super_ptr": "0x400005f60"
+        }
+      ],
+      "initialized_calls": 0,
+      "once_initializers": 1,
+      "array_storage": {},
+      "set_storage": {
+        "counts": {
+          "resize": 1
+        },
+        "live_bytes": 80,
+        "samples": [
+          {
+            "operation": "resize",
+            "return_site": "0x1006a8ca7",
+            "original": "0x40000ba80",
+            "storage": "0x4000147a0",
+            "metatype": "0x400014650",
+            "element_stride": 8,
+            "requested": 1,
+            "capacity": 1,
+            "scale": 1,
+            "seed": "0x4000147a0",
+            "raw_elements": "0x4000147e0",
+            "bytes": 80
+          }
+        ],
+        "live_sample": [
+          {
+            "storage": "0x4000147a0",
+            "count": 1,
+            "occupied": 1
+          }
+        ]
+      },
+      "incomplete_heap": {
+        "counts": {
+          "generic identities": 1,
+          "verified field offsets": 2,
+          "bounded generic argument slots": 1,
+          "allocations": 1,
+          "raw allocations": 1,
+          "set-storage:initTake": 1
+        },
+        "live_bytes": 32,
+        "samples": [
+          {
+            "metadata": "0x400014328",
+            "bytes": 32,
+            "align_mask": 7
+          }
+        ]
+      },
+      "foreign_wrappers": 0,
+      "value_witnesses": {},
+      "rejected_manglings": [
+        "536238696e7365727465645f0219691c0031376d656d6265724166746572496e7365727474"
+      ]
+    },
+    "optional_metadata_skipped": [
+      {
+        "reason": "unavailable parent NSURLProtocol",
+        "name": "_TtC12DependenciesP33_6AE8868E0FB6B2D6F7481636A897CDF824UnimplementedURLProtocol"
+      },
+      {
+        "reason": "unavailable parent NSOperation",
+        "name": "FIRCLSAsyncOperation"
+      },
+      {
+        "reason": "unavailable parent NSOperation",
+        "name": "FIRCLSProcessReportOperation"
+      },
+      {
+        "reason": "unavailable parent NSOperation",
+        "name": "FIRCLSThreadArrayOperation"
+      },
+      {
+        "reason": "unavailable parent FIRCLSThreadArrayOperation",
+        "name": "FIRCLSDemangleOperation"
+      },
+      {
+        "reason": "quarantined superclass",
+        "name": "FIRCLSSerializeSymbolicatedFramesOperation"
+      },
+      {
+        "reason": "quarantined superclass",
+        "name": "FIRCLSSymbolicationOperation"
+      },
+      {
+        "reason": "unavailable parent NSOperation",
+        "name": "FIRCLSFABAsyncOperation"
+      },
+      {
+        "reason": "unavailable parent FIRCLSFABAsyncOperation",
+        "name": "FIRCLSNetworkOperation"
+      },
+      {
+        "reason": "unavailable parent FIRCLSNetworkOperation",
+        "name": "FIRCLSDownloadAndSaveSettingsOperation"
+      },
+      {
+        "reason": "quarantined superclass",
+        "name": "FIRCLSCompoundOperation"
+      },
+      {
+        "reason": "unavailable parent NSOperation",
+        "name": "GDTCCTUploadOperation"
+      },
+      {
+        "reason": "unavailable parent NSProxy",
+        "name": "RLMOptionalBase"
+      },
+      {
+        "reason": "unavailable parent NSProxy",
+        "name": "GULAppDelegateSwizzler"
+      },
+      {
+        "reason": "unavailable parent NSProxy",
+        "name": "GULSceneDelegateSwizzler"
+      }
+    ],
+    "selector_defaults": [
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSException raise:format:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMutableSet addObject:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSMutableCharacterSet alphanumericCharacterSet]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSConstantString rangeOfCharacterFromSet:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSProcessInfo arguments]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOperationQueue setMaxConcurrentOperationCount:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSDate date]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      }
+    ],
+    "kvo": {
+      "active": 0
+    },
+    "dispatch_detail": {},
+    "opaque_external_classes": [
+      "CAMediaTimingFunction",
+      "CAShapeLayer",
+      "CKAsset",
+      "CKContainer",
+      "CKDatabase",
+      "CKFetchShareMetadataOperation",
+      "CKRecord",
+      "CKRecordID",
+      "CKRecordZone",
+      "CKRecordZoneID",
+      "CKReference",
+      "CKShare",
+      "CKShareMetadata",
+      "CLFloor",
+      "CLLocation",
+      "CLLocationSourceInformation",
+      "NSAnimationContext",
+      "NSAssertionHandler",
+      "NSBitmapImageRep",
+      "NSByteCountFormatter",
+      "NSCache",
+      "NSCharacterSet",
+      "NSComparisonPredicate",
+      "NSCompoundPredicate",
+      "NSCondition",
+      "NSConstantIntegerNumber",
+      "NSCountedSet",
+      "NSCustomTouchBarItem",
+      "NSDate",
+      "NSDateFormatter",
+      "NSDecimalNumber",
+      "NSDecimalNumberHandler",
+      "NSExpression",
+      "NSFileHandle",
+      "NSHTTPURLResponse",
+      "NSHashTable",
+      "NSISO8601DateFormatter",
+      "NSIndexPath",
+      "NSIndexSet",
+      "NSInputStream",
+      "NSInvocation",
+      "NSJSONSerialization",
+      "NSKeyedArchiver",
+      "NSKeyedUnarchiver",
+      "NSLayoutConstraint",
+      "NSMapTable",
+      "NSMetadataItem",
+      "NSMetadataQuery",
+      "NSMethodSignature",
+      "NSMutableCharacterSet",
+      "NSMutableIndexSet",
+      "NSMutableOrderedSet",
+      "NSMutableParagraphStyle",
+      "NSMutableURLRequest",
+      "NSOperation",
+      "NSOperationQueue",
+      "NSOrderedSet",
+      "NSPasteboardItem",
+      "NSPointerArray",
+      "NSPredicate",
+      "NSPropertyListSerialization",
+      "NSProxy",
+      "NSRecursiveLock",
+      "NSRegularExpression",
+      "NSScanner",
+      "NSSound",
+      "NSStatusBar",
+      "NSTextContainer",
+      "NSTimeZone",
+      "NSToolbarItemGroup",
+      "NSURLComponents",
+      "NSURLCredential",
+      "NSURLProtocol",
+      "NSURLSession",
+      "NSURLSessionConfiguration",
+      "NSUUID",
+      "NSUnit",
+      "NSUserActivity",
+      "NSXMLDocument",
+      "NSXMLParser",
+      "NSXPCConnection",
+      "NSXPCInterface",
+      "SKPaymentQueue",
+      "SKProductsRequest",
+      "SMAppService",
+      "VNImageRequestHandler",
+      "VNRecognizeTextRequest",
+      "VNRecognizedText",
+      "VNRecognizedTextObservation",
+      "VNRequest",
+      "WKContentRuleListStore",
+      "WKUserContentController",
+      "WKUserScript",
+      "WKWebView",
+      "WKWebViewConfiguration",
+      "WebPreferences",
+      "WebView"
+    ],
+    "load_methods_returned": [
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "FIRCrashlytics",
+        "imp_offset": "0x6389b6"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "FIRInstallations",
+        "imp_offset": "0x675bf4"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "GDTCCTUploader",
+        "imp_offset": "0x69027f"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "GDTCORFlatFileStorage",
+        "imp_offset": "0x694e2a"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "GDTCORLifecycle",
+        "imp_offset": "0x69a6bf"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "GDTCORMetricsController",
+        "imp_offset": "0x69c30f"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "GDTCORApplication",
+        "imp_offset": "0x69db63"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "FIRAnalyticsConnector",
+        "imp_offset": "0xaa9497"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "APMAnalytics",
+        "imp_offset": "0xaaff35"
+      },
+      {
+        "member": "Contents/MacOS/Clipy",
+        "class": "APMMeasurement",
+        "imp_offset": "0xafa58a"
+      }
+    ],
+    "unique_selectors": 4971,
+    "uncaught_handler": "0x0",
+    "messages": {
+      "FIRApp registerInternalLibrary:withName:": 2,
+      "FIRApp registerInternalLibrary:withName:withVersion:": 3,
+      "FIRCrashlytics conformsToProtocol:": 1,
+      "NSException raise:format:": 3,
+      "FIRComponentContainer registerAsComponentRegistrant:": 3,
+      "FIRComponentContainer registerAsComponentRegistrant:inSet:": 3,
+      "NSMutableSet addObject:": 3,
+      "FIRApp registerLibrary:withVersion:": 3,
+      "NSMutableCharacterSet alphanumericCharacterSet": 3,
+      "NSConstantString rangeOfCharacterFromSet:": 3,
+      "NSProcessInfo processInfo": 1,
+      "NSProcessInfo arguments": 1,
+      "NSUserDefaults standardUserDefaults": 1,
+      "NSUserDefaults boolForKey:": 1,
+      "NSMutableDictionary dictionary": 4,
+      "NSString initWithFormat:arguments:": 3,
+      "NSString stringWithFormat:": 3,
+      "FIRSessionsDependencies addDependencyWithName:": 1,
+      "FIRInstallations conformsToProtocol:": 1,
+      "GDTCCTUploader sharedInstance": 1,
+      "GDTCCTUploader init": 1,
+      "NSOperationQueue setMaxConcurrentOperationCount:": 1,
+      "GDTCORRegistrar sharedInstance": 12,
+      "GDTCORRegistrar init": 1,
+      "GDTCORRegistrar registerUploader:target:": 4,
+      "GDTCORFlatFileStorage sharedInstance": 6,
+      "GDTCORFlatFileStorage init": 1,
+      "GDTCORUploadCoordinator sharedInstance": 1,
+      "GDTCORUploadCoordinator init": 1,
+      "GDTCORUploadCoordinator startTimer": 1,
+      "GDTCORRegistrar registerStorage:target:": 5,
+      "GDTCORLifecycle sharedInstance": 1,
+      "GDTCORLifecycle init": 1,
+      "NSNotificationCenter defaultCenter": 3,
+      "NSNotificationCenter addObserver:selector:name:object:": 5,
+      "GDTCORMetricsController sharedInstance": 2,
+      "GDTCORMetricsController initWithStorage:": 1,
+      "GDTCORMetricsController init": 1,
+      "GDTCORRegistrar registerMetricsController:target:": 2,
+      "GDTCORApplication sharedApplication": 1,
+      "GDTCORApplication init": 1,
+      "NSString stringWithUTF8String:": 1,
+      "FIRAnalyticsConnector conformsToProtocol:": 1,
+      "NSDate date": 1,
+      "APMMeasurement subscribeForAppDidFinishLaunchingNotifications": 1,
+      "RLMSchema init": 1,
+      "RLMPrivateSchema init": 1
+    }
+  },
+  "deferred_strong_symbols": 3694,
+  "missing_first_use": [
+    {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "_objc_opt_respondsToSelector",
+      "first_access": "call",
+      "pc": "0x38003cd0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "symbol": "_NSInvalidArgumentException",
+      "first_access": "read",
+      "pc": "0x10066663b",
+      "result": "read-only zero storage"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_dispatch_set_target_queue",
+      "first_access": "call",
+      "pc": "0x38003fb0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_dispatch_async",
+      "first_access": "call",
+      "pc": "0x38000380000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_beginAccess",
+      "first_access": "call",
+      "pc": "0x3800d150000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_$ss6HasherV5_seedABSi_tcfC",
+      "first_access": "call",
+      "pc": "0x3800ca00000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_$ss6HasherV8_combineyySuF",
+      "first_access": "call",
+      "pc": "0x3800ca20000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_$ss6HasherV9_finalizeSiyF",
+      "first_access": "call",
+      "pc": "0x3800ca80000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_isUniquelyReferenced_nonNull_native",
+      "first_access": "call",
+      "pc": "0x3800d520000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_endAccess",
+      "first_access": "call",
+      "pc": "0x3800d290000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libobjc.A.dylib",
+      "symbol": "_objc_opt_new",
+      "first_access": "call",
+      "pc": "0x38003cc0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__ZNSt3__113random_deviceC1ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+      "first_access": "call",
+      "pc": "0x38000ec0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__ZNSt3__113random_deviceclEv",
+      "first_access": "call",
+      "pc": "0x38000ee0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__ZNSt3__113random_deviceD1Ev",
+      "first_access": "call",
+      "pc": "0x38000ed0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__ZNSt3__16locale7classicEv",
+      "first_access": "call",
+      "pc": "0x38001080000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__ZNSt3__16localeC1ERKS0_",
+      "first_access": "call",
+      "pc": "0x38001090000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_getSingletonMetadata",
+      "first_access": "call",
+      "pc": "0x3800d3e0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/swift/libswiftCore.dylib",
+      "symbol": "_swift_getWitnessTable",
+      "first_access": "call",
+      "pc": "0x3800d450000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "symbol": "_$s7SwiftUI3AppPAAE4mainyyFZ",
+      "first_access": "call",
+      "pc": "0x380068b0000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__ZNSt3__114error_categoryD2Ev",
+      "first_access": "call",
+      "pc": "0x38000f00000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libc++.1.dylib",
+      "symbol": "__ZNSt3__16localeD1Ev",
+      "first_access": "call",
+      "pc": "0x380010b0000",
+      "result": "RAX=0"
+    }
+  ],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+    "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+    "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+    "/System/Library/Frameworks/Charts.framework/Versions/A/Charts",
+    "/System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit",
+    "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+    "/System/Library/Frameworks/Combine.framework/Versions/A/Combine",
+    "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+    "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation",
+    "/System/Library/Frameworks/CoreTelephony.framework/Versions/A/CoreTelephony",
+    "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+    "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+    "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+    "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+    "/System/Library/Frameworks/StoreKit.framework/Versions/A/StoreKit",
+    "/System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData",
+    "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+    "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+    "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+    "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit",
+    "/usr/lib/libcompression.dylib",
+    "/usr/lib/libobjc.A.dylib",
+    "/usr/lib/libsqlite3.dylib",
+    "/usr/lib/libz.1.dylib",
+    "/usr/lib/swift/libswiftAVFoundation.dylib",
+    "/usr/lib/swift/libswiftAccelerate.dylib",
+    "/usr/lib/swift/libswiftAppKit.dylib",
+    "/usr/lib/swift/libswiftCompression.dylib",
+    "/usr/lib/swift/libswiftCore.dylib",
+    "/usr/lib/swift/libswiftCoreAudio.dylib",
+    "/usr/lib/swift/libswiftCoreFoundation.dylib",
+    "/usr/lib/swift/libswiftCoreGraphics.dylib",
+    "/usr/lib/swift/libswiftCoreImage.dylib",
+    "/usr/lib/swift/libswiftCoreLocation.dylib",
+    "/usr/lib/swift/libswiftCoreMIDI.dylib",
+    "/usr/lib/swift/libswiftDarwin.dylib",
+    "/usr/lib/swift/libswiftDispatch.dylib",
+    "/usr/lib/swift/libswiftIOKit.dylib",
+    "/usr/lib/swift/libswiftMetal.dylib",
+    "/usr/lib/swift/libswiftOSLog.dylib",
+    "/usr/lib/swift/libswiftObjectiveC.dylib",
+    "/usr/lib/swift/libswiftObservation.dylib",
+    "/usr/lib/swift/libswiftQuartzCore.dylib",
+    "/usr/lib/swift/libswiftSpatial.dylib",
+    "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+    "/usr/lib/swift/libswiftXPC.dylib",
+    "/usr/lib/swift/libswift_Concurrency.dylib",
+    "/usr/lib/swift/libswift_StringProcessing.dylib",
+    "/usr/lib/swift/libswiftos.dylib",
+    "/usr/lib/swift/libswiftsimd.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 0,
+    "resident": 0,
+    "faults": 0
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 0,
+    "files": []
+  },
+  "file_lock_operations": {},
+  "distributed_notifications": {},
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {
+    "com.apple.cfprefsd.xpc.agent:get": 1
+  },
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 0
+  },
+  "task_port_operations": {},
+  "exception_actions": [],
+  "helper_processes": [],
+  "view_service": [],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {
+      "serial": 5,
+      "concurrent": 1
+    },
+    "samples": [
+      {
+        "label": "GULLoggingClientQueue",
+        "kind": "serial",
+        "attribute": "0x0",
+        "queue": "0x400014220",
+        "target": "0x0",
+        "qos": 0,
+        "return_site": {
+          "address": "0x100664516",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x664516",
+          "segment": "__TEXT",
+          "function": "0x1006644f3",
+          "in_function": "0x23"
+        }
+      },
+      {
+        "label": "com.google.GDTCCTUploader",
+        "kind": "serial",
+        "attribute": "0x0",
+        "queue": "0x400014820",
+        "target": "0x0",
+        "qos": 0,
+        "return_site": {
+          "address": "0x100690429",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x690429",
+          "segment": "__TEXT",
+          "function": "0x1006903e7",
+          "in_function": "0x42"
+        }
+      },
+      {
+        "label": "com.google.GDTCORRegistrar",
+        "kind": "serial",
+        "attribute": "0x0",
+        "queue": "0x4000148c0",
+        "target": "0x0",
+        "qos": 0,
+        "return_site": {
+          "address": "0x10069e6ef",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x69e6ef",
+          "segment": "__TEXT",
+          "function": "0x10069e6a5",
+          "in_function": "0x4a"
+        }
+      },
+      {
+        "label": "com.google.GDTCORFlatFileStorage",
+        "kind": "serial",
+        "attribute": "0x0",
+        "queue": "0x400014980",
+        "target": "0x0",
+        "qos": 0,
+        "return_site": {
+          "address": "0x100695086",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x695086",
+          "segment": "__TEXT",
+          "function": "0x100695044",
+          "in_function": "0x42"
+        }
+      },
+      {
+        "label": "com.google.GDTCORUploadCoordinator",
+        "kind": "serial",
+        "attribute": "0x0",
+        "queue": "0x400014a20",
+        "target": "0x0",
+        "qos": 0,
+        "return_site": {
+          "address": "0x1006a0bdf",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x6a0bdf",
+          "segment": "__TEXT",
+          "function": "0x1006a0b9d",
+          "in_function": "0x42"
+        }
+      },
+      {
+        "label": "io.realm.asyncOpenDispatchQueue",
+        "kind": "concurrent",
+        "attribute": "0x400000400",
+        "queue": "0x400014b50",
+        "target": "0x0",
+        "qos": 0,
+        "return_site": {
+          "address": "0x10079db82",
+          "image": "Contents/MacOS/Clipy",
+          "offset": "0x79db82",
+          "segment": "__TEXT",
+          "function": "0x10079db37",
+          "in_function": "0x4b"
+        }
+      }
+    ],
+    "work": {},
+    "pending": 0,
+    "live": 8
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 3,
+    "capacity": 48,
+    "bytes": 18276352,
+    "byte_limit": 419430400,
+    "dlopen_returns": []
+  },
+  "ownership_dispatch": {
+    "queue:retain": 1,
+    "queue:release": 1
+  },
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 0,
+    "lines_drawn": 0,
+    "lines_measured": 0
+  },
+  "enumerated_urls": [],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 0,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    }
+  ],
+  "ipc_bytes": {
+    "read": 0,
+    "write": 0
+  },
+  "kevents": {
+    "created": 0,
+    "changes": 0,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+      "build_platform": 1,
+      "universal_sha256": "c68fff4eb3072b379c2de2e412fe533d472e00a865843025bc6fdf6be411778a",
+      "slice_sha256": "12ce5fac645b042518e10d29bba456390f6bc7436251f468e84776e6344b98ab",
+      "base": "0x200000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x200000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 6711,
+        "bind": 1052,
+        "weak": 0,
+        "lazy": 102
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/Frameworks/libswiftCompatibilitySpan.dylib",
+      "build_platform": 6,
+      "universal_sha256": "1d1bd203ce4575cbbbf0d16057afeb9e8251d577bba07825a5b4d6e9922adb5a",
+      "slice_sha256": "bb05682d63eace31f0016854636ddb8803c11587db481411de668833f1d7a87a",
+      "base": "0x204000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x204000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 59,
+        "bind": 4,
+        "weak": 0,
+        "lazy": 5
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/MacOS/Clipy",
+      "build_platform": 1,
+      "universal_sha256": "605613b80462f470b17f8fb4ff925b7d028d835541d27bff19c188e8d82a41aa",
+      "slice_sha256": "41f8152837b84f5a3cdbb50fe9e9d23a8ad32cdefbbe5a8667c14a88cfaebdd1",
+      "base": "0x100000000",
+      "entry": "0x1000354f0",
+      "entry_convention": "LC_MAIN",
+      "slide": "0x0",
+      "inits_completed": 149,
+      "fixup_slots": {
+        "rebase": 0,
+        "bind": 0,
+        "weak": 0,
+        "lazy": 0,
+        "chained_bind": 17097,
+        "chained_rebase": 75627
+      },
+      "bindings_to_bundled_exports": 2
+    }
+  ],
+  "events": [],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [],
+    "pages_read": 0,
+    "peak_touched_pages": 0
+  },
+  "anonymous_vm": {
+    "lease_counts": {},
+    "samples": [],
+    "reserved_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "peak_touched_pages": 0,
+    "page_faults": 0
+  },
+  "guest_output": "",
+  "guest_returncode": 0,
+  "launcher_exit": 0
+}

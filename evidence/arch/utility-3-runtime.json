@@ -1,0 +1,1003 @@
+{
+  "input": "Sloth.app",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1634721,
+  "backend": "native x86-64 / filtered process",
+  "stopped": null,
+  "bundle": {
+    "CFBundleExecutable": "Sloth",
+    "CFBundleIdentifier": "org.sveinbjorn.Sloth",
+    "CFBundleShortVersionString": "3.6",
+    "LSMinimumSystemVersion": "11.5",
+    "NSHighResolutionCapable": null,
+    "NSMainNibFile": "MainMenu",
+    "NSPrincipalClass": "NSApplication"
+  },
+  "application": "Sloth",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 16384,
+    "slice_bytes": 200320,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 126976
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA_CONST",
+        "vmaddr": 4295094272,
+        "vmsize": 12288
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4295106560,
+        "vmsize": 28672
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4295135232,
+        "vmsize": 32768
+      },
+      {
+        "cmd": 2147483682
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 27
+      },
+      {
+        "cmd": 50
+      },
+      {
+        "cmd": 42
+      },
+      {
+        "cmd": 2147483688,
+        "entryoff": 24181
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa"
+      },
+      {
+        "cmd": 12,
+        "name": "@rpath/Sparkle.framework/Versions/B/Sparkle"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"
+      },
+      {
+        "cmd": 2147483676,
+        "name": "@loader_path/../Frameworks"
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      },
+      {
+        "cmd": 29
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "main returned",
+  "memory_stop": null,
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": null,
+  "compatibility_guards": {},
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {},
+      "unique": 0,
+      "samples": [],
+      "decoded_bytes": 21016,
+      "installed_sites": 592
+    },
+    "weak_services": [],
+    "cxx_allocations": [],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {},
+      "samples": []
+    },
+    "os_log": {
+      "counts": {
+        "named": 2
+      },
+      "samples": []
+    }
+  },
+  "runloop_items": {},
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 1039,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 616,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 3,
+    "hardware_faults": 2,
+    "vector_state_restarts": 0,
+    "vector_restart_samples": []
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "AppKit:_NSApplicationMain": 1,
+    "libobjc.A.dylib:_objc_msgSend": 297,
+    "libobjc.A.dylib:_objc_retainAutoreleasedReturnValue": 215,
+    "libobjc.A.dylib:_objc_release": 305,
+    "libobjc.A.dylib:_objc_msgSendSuper2": 12,
+    "libobjc.A.dylib:_objc_alloc_init": 2,
+    "libobjc.A.dylib:_objc_retain": 70,
+    "libobjc.A.dylib:_objc_alloc": 16,
+    "libobjc.A.dylib:_objc_storeStrong": 8,
+    "libobjc.A.dylib:_objc_autoreleaseReturnValue": 42,
+    "libobjc.A.dylib:_objc_storeWeak": 5,
+    "libSystem.B.dylib:_mach_timebase_info": 1,
+    "libobjc.A.dylib:_objc_loadWeakRetained": 40,
+    "libobjc.A.dylib:_objc_autorelease": 2,
+    "libSystem.B.dylib:_dispatch_once": 1,
+    "libSystem.B.dylib:_os_log_create": 1,
+    "libSystem.B.dylib:_os_log_type_enabled": 2,
+    "deferred /usr/lib/libSystem.B.dylib!__os_log_error_impl": 2,
+    "libobjc.A.dylib:_objc_unsafeClaimAutoreleasedReturnValue": 1,
+    "libSystem.B.dylib:_dlsym": 1,
+    "libobjc.A.dylib:_objc_msgSend_stret": 5,
+    "libSystem.B.dylib:_dispatch_get_global_queue": 1,
+    "deferred /usr/lib/libSystem.B.dylib!_dispatch_async": 1
+  },
+  "nib_archive": {
+    "format": "NIBArchive",
+    "objects": 1371,
+    "phase": "complete",
+    "instantiated": 201,
+    "outlets": 38,
+    "actions": 68,
+    "skipped": 73,
+    "details": [
+      {
+        "kind": "unavailable class",
+        "detail": "NSTableHeaderView"
+      },
+      {
+        "kind": "unavailable class",
+        "detail": "_NSCornerView"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "delegate"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "initialFirstResponder"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "delegate"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "searchMenuTemplate"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "menu"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "delegate"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "menu"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "dataSource"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "delegate"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "menu"
+      },
+      {
+        "kind": "unavailable outlet endpoint",
+        "detail": "imageView"
+      },
+      {
+        "kind": "unavailable outlet endpoint",
+        "detail": "textField"
+      },
+      {
+        "kind": "unavailable outlet endpoint",
+        "detail": "content"
+      },
+      {
+        "kind": "unavailable outlet",
+        "detail": "menu"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      },
+      {
+        "kind": "unmodeled connector",
+        "detail": "NSIBHelpConnector"
+      }
+    ],
+    "awake": 0
+  },
+  "objective_c": {
+    "images": {
+      "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle": {
+        "classes": 56,
+        "categories": 0,
+        "guest_methods": 469,
+        "ivars": 306,
+        "constant_strings": 509,
+        "protocols": 38,
+        "selector_references": 665
+      },
+      "Contents/MacOS/Sloth": {
+        "classes": 13,
+        "categories": 3,
+        "guest_methods": 253,
+        "ivars": 73,
+        "constant_strings": 273,
+        "protocols": 10,
+        "selector_references": 400
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [],
+      "initialized_calls": 0,
+      "once_initializers": 0,
+      "array_storage": {},
+      "set_storage": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": [],
+        "live_sample": []
+      },
+      "incomplete_heap": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": []
+      },
+      "foreign_wrappers": 0,
+      "value_witnesses": {},
+      "rejected_manglings": []
+    },
+    "optional_metadata_skipped": [],
+    "selector_defaults": [
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSString dataUsingEncoding:allowLossyConversion:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSConstantString stringByAppendingPathExtension:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSURL URLByAppendingPathComponent:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSCharacterSet characterSetWithCharactersInString:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSString stringByTrimmingCharactersInSet:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSError errorWithDomain:code:userInfo:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSCharacterSet whitespaceAndNewlineCharacterSet]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSData length]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSAlert window]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "+[NSURL URLWithString:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSWindow setRepresentedURL:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSWindow standardWindowButton:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSApplication applicationIconImage]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSButton setHidden:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[VolumesPopUpButton menu]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSButton setImage:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMenu itemArray]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSMenu itemWithTitle:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView setDoubleAction:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView setDraggingSourceOperationMask:forLocal:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView outlineTableColumn]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSButton setIntValue:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView selectedRow]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView itemAtRow:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSPathControl setURL:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSPathControl URL]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSPathControl isHidden]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSPathControl setHidden:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView superview]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView deselectAll:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSButton setEnabled:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView setEnabled:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSOutlineView setAlphaValue:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSProgressIndicator setFrameOrigin:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSProgressIndicator setAutoresizingMask:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSProgressIndicator setUsesThreadedAnimation:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSProgressIndicator startAnimation:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      },
+      {
+        "library": "/usr/lib/libobjc.A.dylib",
+        "symbol": "-[NSUserDefaults integerForKey:]",
+        "result": "RAX/RDX/XMM0/XMM1=0"
+      }
+    ],
+    "kvo": {
+      "registered": 14,
+      "active": 14
+    },
+    "dispatch_detail": {
+      "receiver_init_fallbacks": 2
+    },
+    "opaque_external_classes": [
+      "NSAnimationContext",
+      "NSAppleScript",
+      "NSAssertionHandler",
+      "NSByteCountFormatter",
+      "NSCharacterSet",
+      "NSCustomTouchBarItem",
+      "NSDate",
+      "NSDateFormatter",
+      "NSFileHandle",
+      "NSHTTPURLResponse",
+      "NSHost",
+      "NSInvocation",
+      "NSKeyedArchiver",
+      "NSKeyedUnarchiver",
+      "NSLayoutConstraint",
+      "NSMutableCharacterSet",
+      "NSMutableURLRequest",
+      "NSOperationQueue",
+      "NSPipe",
+      "NSRegularExpression",
+      "NSScanner",
+      "NSTask",
+      "NSURLSession",
+      "NSURLSessionConfiguration",
+      "NSXMLDocument",
+      "NSXPCConnection",
+      "NSXPCInterface",
+      "WKUserContentController",
+      "WKUserScript",
+      "WKWebView",
+      "WKWebViewConfiguration",
+      "WebPreferences",
+      "WebView"
+    ],
+    "load_methods_returned": [],
+    "unique_selectors": 1103,
+    "uncaught_handler": "0x0",
+    "messages": {
+      "NSBundle mainBundle": 11,
+      "NSBundle pathForResource:ofType:": 1,
+      "NSDictionary dictionaryWithContentsOfFile:": 1,
+      "NSUserDefaults standardUserDefaults": 10,
+      "NSUserDefaults registerDefaults:": 1,
+      "SlothController init": 1,
+      "SUUpdater initForBundle:": 1,
+      "SUUpdater init": 1,
+      "NSValue valueWithNonretainedObject:": 2,
+      "NSMutableDictionary init": 1,
+      "NSMutableDictionary setObject:forKey:": 1,
+      "SPUStandardUserDriver initWithHostBundle:delegate:": 1,
+      "SPUStandardUserDriver init": 1,
+      "SUHost init": 4,
+      "NSBundle bundleIdentifier": 13,
+      "NSBundle isEqualTo:": 5,
+      "NSBundle objectForInfoDictionaryKey:": 26,
+      "NSString isEqualToString:": 10,
+      "NSString length": 7,
+      "NSBundle bundleURL": 5,
+      "SPUUpdater initWithHostBundle:applicationBundle:userDriver:delegate:": 1,
+      "SPUUpdater init": 1,
+      "SPUUpdater class": 1,
+      "NSBundle bundleForClass:": 1,
+      "SPUUpdaterSettings initWithHostBundle:": 1,
+      "SPUUpdaterSettings init": 1,
+      "SPUUpdaterCycle init": 1,
+      "SPUUpdaterTimer init": 1,
+      "NSString stringWithFormat:": 17,
+      "NSString dataUsingEncoding:allowLossyConversion:": 1,
+      "SPUUpdater startUpdater:": 1,
+      "SPUUpdater hostBundle": 1,
+      "NSArray arrayWithObjects:count:": 3,
+      "NSArray count": 1,
+      "NSArray objectAtIndexedSubscript:": 8,
+      "NSConstantString stringByAppendingPathExtension:": 4,
+      "NSURL URLByAppendingPathComponent:": 4,
+      "NSThread isMainThread": 1,
+      "NSUserDefaults objectForKey:": 2,
+      "SUUpdater respondsToSelector:": 1,
+      "SUUpdater feedURLStringForUpdater:": 1,
+      "NSCharacterSet characterSetWithCharactersInString:": 1,
+      "NSString stringByTrimmingCharactersInSet:": 2,
+      "NSDictionary dictionaryWithObjects:forKeys:count:": 2,
+      "NSError errorWithDomain:code:userInfo:": 2,
+      "SUPublicKeys init": 1,
+      "NSCharacterSet whitespaceAndNewlineCharacterSet": 1,
+      "NSData initWithBase64EncodedString:options:": 1,
+      "NSData length": 1,
+      "NSString initWithFormat:arguments:": 3,
+      "NSFileManager defaultManager": 1,
+      "NSFileManager fileExistsAtPath:": 1,
+      "Alerts fatalAlert:subTextFormat:": 1,
+      "Alerts fatalAlert:subText:": 1,
+      "Alerts alert:subText:style:": 1,
+      "NSAlert addButtonWithTitle:": 1,
+      "NSAlert setMessageText:": 1,
+      "NSAlert setInformativeText:": 1,
+      "NSAlert setAlertStyle:": 1,
+      "NSAlert window": 1,
+      "NSAlert runModal": 1,
+      "NSApplication sharedApplication": 1,
+      "NSApplication terminate:": 1,
+      "NSURL URLWithString:": 1,
+      "NSWindow setRepresentedURL:": 1,
+      "NSWindow standardWindowButton:": 1,
+      "NSApplication applicationIconImage": 1,
+      "STPrivilegedTask authorizationFunctionAvailable": 1,
+      "NSButton setHidden:": 1,
+      "NSMenuItem setAction:": 1,
+      "VolumesPopUpButton menu": 1,
+      "NSMenuItem setSubmenu:": 2,
+      "NSImage imageNamed:": 5,
+      "NSButton setImage:": 1,
+      "NSUserDefaults stringForKey:": 2,
+      "SlothController checkItemWithTitle:inMenu:": 2,
+      "NSMenu itemArray": 3,
+      "NSMenu itemWithTitle:": 2,
+      "NSConstantArray countByEnumeratingWithState:objects:count:": 2,
+      "NSUserDefaultsController sharedUserDefaultsController": 14,
+      "NSUserDefaultsController addObserver:forKeyPath:options:context:": 14,
+      "NSOutlineView setDoubleAction:": 1,
+      "NSOutlineView setDraggingSourceOperationMask:forLocal:": 1,
+      "NSOutlineView outlineTableColumn": 1,
+      "NSOutlineView bounds": 1,
+      "SlothController updateDiscloseControl": 1,
+      "NSUserDefaults boolForKey:": 4,
+      "NSTextField setStringValue:": 2,
+      "NSButton setIntValue:": 1,
+      "SlothController updateSorting": 1,
+      "NSSortDescriptor initWithKey:ascending:selector:": 1,
+      "SlothController setSortDescriptors:": 1,
+      "SlothController updatePathControl": 1,
+      "NSOutlineView selectedRow": 1,
+      "NSOutlineView itemAtRow:": 1,
+      "NSPathControl setURL:": 1,
+      "NSPathControl URL": 1,
+      "SlothController hidePathControl": 1,
+      "NSPathControl isHidden": 1,
+      "NSPathControl setHidden:": 1,
+      "NSOutlineView superview": 1,
+      "SlothController refresh:": 1,
+      "NSOutlineView deselectAll:": 1,
+      "NSButton setEnabled:": 2,
+      "NSOutlineView setEnabled:": 1,
+      "NSOutlineView setAlphaValue:": 1,
+      "NSWindow contentView": 2,
+      "NSView bounds": 2,
+      "NSProgressIndicator frame": 2,
+      "NSProgressIndicator setFrameOrigin:": 1,
+      "NSProgressIndicator setAutoresizingMask:": 1,
+      "NSProgressIndicator setUsesThreadedAnimation:": 1,
+      "NSProgressIndicator startAnimation:": 1,
+      "SlothController setUpdateTimerFromDefaults": 1,
+      "NSUserDefaults integerForKey:": 1
+    }
+  },
+  "deferred_strong_symbols": 115,
+  "missing_first_use": [
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "__os_log_error_impl",
+      "first_access": "call",
+      "pc": "0x38000360000",
+      "result": "RAX=0"
+    },
+    {
+      "library": "/usr/lib/libSystem.B.dylib",
+      "symbol": "_dispatch_async",
+      "first_access": "call",
+      "pc": "0x38000390000",
+      "result": "RAX=0"
+    }
+  ],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+    "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+    "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+    "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+    "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+    "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+    "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+    "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+    "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers",
+    "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit",
+    "/usr/lib/libcompression.dylib",
+    "/usr/lib/libobjc.A.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 0,
+    "resident": 0,
+    "faults": 0
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 0,
+    "files": []
+  },
+  "file_lock_operations": {},
+  "distributed_notifications": {},
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {
+    "com.apple.cfprefsd.xpc.agent:get": 8
+  },
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 0
+  },
+  "task_port_operations": {},
+  "exception_actions": [],
+  "helper_processes": [],
+  "view_service": [
+    {
+      "application_class": "NSApplication"
+    },
+    {
+      "nib_init": "SlothController",
+      "receiver": "0x40000ff20",
+      "result": "0x40000ff20",
+      "result_class": "SlothController"
+    },
+    {
+      "nib_init": "SUUpdater",
+      "receiver": "0x400010900",
+      "result": "0x400010900",
+      "result_class": "SUUpdater"
+    },
+    {
+      "origin": "archive template",
+      "window_class": "NSWindow",
+      "content_class": "NSView",
+      "size": [
+        892,
+        611
+      ]
+    },
+    {
+      "main_nib": "MainMenu",
+      "archive_objects": 1371,
+      "window_templates": 1
+    },
+    {
+      "origin": "guest alert",
+      "message": "System corrupt",
+      "detail": "No binary at path /usr/sbin/lsof",
+      "buttons": [
+        "OK"
+      ]
+    },
+    {
+      "event_loop_stop": true
+    }
+  ],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {},
+    "samples": [],
+    "work": {},
+    "pending": 0,
+    "live": 2
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 2,
+    "capacity": 48,
+    "bytes": 614400,
+    "byte_limit": 419430400,
+    "dlopen_returns": []
+  },
+  "ownership_dispatch": {
+    "queue:retain": 1,
+    "queue:release": 1
+  },
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 0,
+    "lines_drawn": 0,
+    "lines_measured": 0
+  },
+  "enumerated_urls": [],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 0,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    }
+  ],
+  "ipc_bytes": {
+    "read": 0,
+    "write": 0
+  },
+  "kevents": {
+    "created": 0,
+    "changes": 0,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+      "build_platform": 1,
+      "universal_sha256": "551b6e623a03b5434c4c310c719cf3ec2b487a7d27b73280e5c255d1c6b8aecb",
+      "slice_sha256": "c842b831601b4d51bdfad08cd2ebf113a0afa6b887ab6993bae24966d619f1d0",
+      "base": "0x200000000",
+      "entry": null,
+      "entry_convention": null,
+      "slide": "0x200000000",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 6186,
+        "bind": 903,
+        "weak": 0,
+        "lazy": 101
+      },
+      "bindings_to_bundled_exports": 0
+    },
+    {
+      "member": "Contents/MacOS/Sloth",
+      "build_platform": 1,
+      "universal_sha256": "361227f3ee8c500136f2c3a4c2fee48f0016ef585303a1ea569c7ca689c8669b",
+      "slice_sha256": "5ea61fb008ace9d76ee31d09ab51fa416c6b563357d01d96ea3abf0f4ecb15de",
+      "base": "0x100000000",
+      "entry": "0x100005e75",
+      "entry_convention": "LC_MAIN",
+      "slide": "0x0",
+      "inits_completed": 0,
+      "fixup_slots": {
+        "rebase": 2780,
+        "bind": 448,
+        "weak": 0,
+        "lazy": 65
+      },
+      "bindings_to_bundled_exports": 0
+    }
+  ],
+  "events": [],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [],
+    "pages_read": 0,
+    "peak_touched_pages": 0
+  },
+  "anonymous_vm": {
+    "lease_counts": {},
+    "samples": [],
+    "reserved_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "peak_touched_pages": 0,
+    "page_faults": 0
+  },
+  "guest_output": "",
+  "guest_returncode": 0,
+  "launcher_exit": 0
+}

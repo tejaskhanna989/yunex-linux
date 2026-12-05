@@ -1,0 +1,39 @@
+{
+  "launcher_sha256": "5c03fa625badd7fde9801aa61bc9a0badff40e406b914b871122301adf339336",
+  "inputs": [
+    "EdenMath.app",
+    "Puzzles.app",
+    "Puzzles-20200610.dmg"
+  ],
+  "flip_cell": [
+    1,
+    3
+  ],
+  "squares_changed": [
+    11,
+    15,
+    16,
+    17,
+    21
+  ],
+  "before_sha256": "da63c07b90bd1303c9c431e84f28a8a3429a7dfb6b5e922f4d3bd3db2fb79438",
+  "one_move_sha256": "2caa8e8aea41530a7dda9f8614d3bd3fedfed4cbf300913dd26872adba0a6299",
+  "undo_identical": true,
+  "fresh_process_load_identical": true,
+  "reloaded_undo_identical": true,
+  "fifteen_positions": [
+    10,
+    11
+  ],
+  "fifteen_undo_restored_all_tile_interiors_gap_and_counter": true,
+  "fifteen_undo_frame_different_pixels": 2,
+  "edenmath_result": "56",
+  "x11_clients": [
+    "0x400065",
+    "0x6001b0",
+    "0x6005c8"
+  ],
+  "saved_bytes": 364,
+  "snapshot_bytes": 33200,
+  "physical_dell": false
+}

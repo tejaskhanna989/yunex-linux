@@ -1,0 +1,407 @@
+{
+  "input": "SlotProbe.app",
+  "runtime_version": "0.10.0",
+  "host_supervisor_pid": 1632230,
+  "backend": "native x86-64 / filtered process",
+  "stopped": null,
+  "bundle": {
+    "CFBundleExecutable": "SlotProbe",
+    "CFBundleIdentifier": "org.yunx.slot-probe",
+    "CFBundleShortVersionString": null,
+    "LSMinimumSystemVersion": null,
+    "NSHighResolutionCapable": null,
+    "NSMainNibFile": null,
+    "NSPrincipalClass": null
+  },
+  "application": "SlotProbe",
+  "header": {
+    "cpu": "x86_64",
+    "slice_offset": 0,
+    "slice_bytes": 29120,
+    "commands": [
+      {
+        "cmd": 25,
+        "segment": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296
+      },
+      {
+        "cmd": 25,
+        "segment": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 16384
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA_CONST",
+        "vmaddr": 4294983680,
+        "vmsize": 4096
+      },
+      {
+        "cmd": 25,
+        "segment": "__DATA",
+        "vmaddr": 4294987776,
+        "vmsize": 4096
+      },
+      {
+        "cmd": 25,
+        "segment": "__LINKEDIT",
+        "vmaddr": 4294991872,
+        "vmsize": 4544
+      },
+      {
+        "cmd": 2147483682
+      },
+      {
+        "cmd": 2
+      },
+      {
+        "cmd": 11
+      },
+      {
+        "cmd": 14
+      },
+      {
+        "cmd": 50
+      },
+      {
+        "cmd": 2147483688,
+        "entryoff": 3040
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/usr/lib/libobjc.A.dylib"
+      },
+      {
+        "cmd": 12,
+        "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      },
+      {
+        "cmd": 38
+      },
+      {
+        "cmd": 41
+      }
+    ]
+  },
+  "profile": "multi-image graphics",
+  "scope": "bounded Intel compatibility development runtime; not an application support verdict",
+  "phase": "main returned",
+  "memory_stop": null,
+  "write_faults": {
+    "events": [],
+    "journal": null
+  },
+  "last_rejected_abi": null,
+  "compatibility_guards": {},
+  "abi_progress": {
+    "null_hooks": {
+      "counts": {
+        "empty image initializer/finalizer": 1,
+        "unpopulated near call": 2,
+        "unpopulated import stub": 1
+      },
+      "unique": 4,
+      "samples": [
+        {
+          "library": "Contents/MacOS/SlotProbe",
+          "symbol": "__mod_init_func slot +0x40c0",
+          "kind": "empty image initializer/finalizer",
+          "instruction": "0x0",
+          "slot": "0x1000040c0",
+          "result": "scalar zero / no-op"
+        },
+        {
+          "library": "Contents/MacOS/SlotProbe",
+          "symbol": "indirect call +0x21ca",
+          "kind": "unpopulated near call",
+          "instruction": "0x1000021ca",
+          "slot": null,
+          "result": "scalar zero / no-op"
+        },
+        {
+          "library": "Contents/MacOS/SlotProbe",
+          "symbol": "hook slot +0x5348",
+          "kind": "unpopulated near call",
+          "instruction": "0x1000021d7",
+          "slot": "0x100005348",
+          "result": "scalar zero / no-op"
+        },
+        {
+          "library": "/usr/lib/libSystem.B.dylib",
+          "symbol": "_yx_optional_hook",
+          "kind": "unpopulated import stub",
+          "instruction": "0x1000023b0",
+          "slot": "0x1000050e0",
+          "result": "scalar zero / no-op"
+        }
+      ],
+      "decoded_bytes": 5326,
+      "installed_sites": 30
+    },
+    "weak_services": [],
+    "cxx_allocations": [],
+    "blocks": {
+      "counts": {},
+      "samples": []
+    },
+    "sysctl": {
+      "results": {},
+      "samples": []
+    },
+    "os_log": {
+      "counts": {},
+      "samples": []
+    }
+  },
+  "runloop_items": {},
+  "commpage": {
+    "address": "0x7fffffe00000",
+    "page_shift": 12,
+    "logical_cpus": 2,
+    "nanotime_tsc": true
+  },
+  "darwin_traps": {},
+  "native_execution": {
+    "dispatch_returns": 5,
+    "budget": {
+      "per_invocation": 250000,
+      "startup_total": 250000,
+      "startup_seconds": 150,
+      "event_dispatch_allowance": 1800000,
+      "event_seconds": 24,
+      "longest_invocation": 4,
+      "limit_stops": 0,
+      "last_limit": null,
+      "windows": []
+    },
+    "worker_generations": 4,
+    "hardware_faults": 2,
+    "vector_state_restarts": 2,
+    "vector_restart_samples": [
+      {
+        "pc": "0x1000022af",
+        "live": "0xe4"
+      },
+      {
+        "pc": "0x100000f47",
+        "live": "0xa0"
+      }
+    ]
+  },
+  "observed_guest_exports": {},
+  "hosted_api_calls": {
+    "libSystem.B.dylib:_mmap": 1,
+    "libSystem.B.dylib:_write": 1,
+    "libSystem.B.dylib:_munmap": 1
+  },
+  "nib_archive": {},
+  "objective_c": {
+    "images": {
+      "Contents/MacOS/SlotProbe": {
+        "classes": 2,
+        "categories": 0,
+        "guest_methods": 2,
+        "ivars": 0,
+        "constant_strings": 2,
+        "protocols": 0,
+        "selector_references": 7
+      }
+    },
+    "class_realization": {
+      "preregistered": {
+        "NSObject": "0x400003780",
+        "NSResponder": "0x400005150",
+        "NSView": "0x400005f30",
+        "NSWindow": "0x400005370",
+        "NSWindowController": "0x4000068d0",
+        "NSDocument": "0x4000066a0",
+        "NSMenu": "0x400007910",
+        "NSMenuItem": "0x400007a20",
+        "NSApplication": "0x400005260"
+      },
+      "swift_root": "0x40000b700",
+      "swift_root_meta": "0x40000b730",
+      "verified_edges": [],
+      "initialized_calls": 0,
+      "once_initializers": 0,
+      "array_storage": {},
+      "set_storage": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": [],
+        "live_sample": []
+      },
+      "incomplete_heap": {
+        "counts": {},
+        "live_bytes": 0,
+        "samples": []
+      },
+      "foreign_wrappers": 0,
+      "value_witnesses": {},
+      "rejected_manglings": []
+    },
+    "optional_metadata_skipped": [],
+    "selector_defaults": [],
+    "kvo": {
+      "active": 0
+    },
+    "dispatch_detail": {},
+    "opaque_external_classes": [],
+    "load_methods_returned": [],
+    "unique_selectors": 7,
+    "uncaught_handler": "0x0",
+    "messages": {}
+  },
+  "deferred_strong_symbols": 1,
+  "missing_first_use": [],
+  "missing_log_full": false,
+  "deferred_system_namespaces": [
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/usr/lib/libobjc.A.dylib"
+  ],
+  "large_image_pages": {
+    "reserved": 0,
+    "resident": 0,
+    "faults": 0
+  },
+  "temporary_guest_files": {
+    "lifetime": "this guest run only",
+    "syncs": 0,
+    "files": []
+  },
+  "file_lock_operations": {},
+  "distributed_notifications": {},
+  "xpc_sync_replies": {},
+  "service_endpoint_calls": {},
+  "preferred_languages": {
+    "language": "en-US",
+    "copies": 0
+  },
+  "task_port_operations": {},
+  "exception_actions": [],
+  "helper_processes": [],
+  "view_service": [],
+  "surface_compositor": {
+    "egl_draws": 0,
+    "cpu_draws": 0,
+    "commits": 0
+  },
+  "metal": {
+    "device_requests": 0,
+    "command_commits": 0,
+    "render_encoders": 0,
+    "compute_encoders": 0,
+    "buffer_copies": 0,
+    "drawable_requests": 0,
+    "drawable_presents": 0,
+    "swapchains": 0,
+    "vk_presents": 0,
+    "composition_frames": 0,
+    "vk_compute": 0,
+    "cpu_compute": 0,
+    "render_clears": 0,
+    "requested_backend": "auto"
+  },
+  "dispatch_queues": {
+    "policy": "cooperative FIFO",
+    "created": {},
+    "samples": [],
+    "work": {},
+    "pending": 0,
+    "live": 1
+  },
+  "utf8_fallback": {
+    "count": 0,
+    "samples": []
+  },
+  "image_table": {
+    "count": 1,
+    "capacity": 48,
+    "bytes": 32768,
+    "byte_limit": 419430400,
+    "dlopen_returns": []
+  },
+  "ownership_dispatch": {},
+  "null_mutex": {},
+  "raster_service": {
+    "fills": 0,
+    "lines_drawn": 0,
+    "lines_measured": 0
+  },
+  "enumerated_urls": [],
+  "active_stage": null,
+  "stack_pool": {
+    "reclaimed": 0,
+    "capacity_failures": 0
+  },
+  "guest_threads": [
+    {
+      "id": 1,
+      "name": "",
+      "entry": "0x0",
+      "state": "running",
+      "dispatches": 0
+    }
+  ],
+  "ipc_bytes": {
+    "read": 0,
+    "write": 0
+  },
+  "kevents": {
+    "created": 0,
+    "changes": 0,
+    "delivered": 0
+  },
+  "ulocks": {
+    "waits": 0,
+    "woken": 0,
+    "timed_out": 0
+  },
+  "modules": [
+    {
+      "member": "Contents/MacOS/SlotProbe",
+      "build_platform": 1,
+      "universal_sha256": "eb64790046fad45d8cb0d77c18eaedc34b6212df401e74f74e956dddc88158af",
+      "slice_sha256": "eb64790046fad45d8cb0d77c18eaedc34b6212df401e74f74e956dddc88158af",
+      "base": "0x100000000",
+      "entry": "0x100000be0",
+      "entry_convention": "LC_MAIN",
+      "slide": "0x0",
+      "inits_completed": 1,
+      "fixup_slots": {
+        "rebase": 64,
+        "bind": 22,
+        "weak": 0,
+        "lazy": 29
+      },
+      "bindings_to_bundled_exports": 0
+    }
+  ],
+  "events": [],
+  "blocked_load": null,
+  "readonly_file_windows": {
+    "members": [],
+    "pages_read": 0,
+    "peak_touched_pages": 0
+  },
+  "anonymous_vm": {
+    "lease_counts": {
+      "host_reservations": 1,
+      "fixed_lease_reuses": 0,
+      "unmaps": 1
+    },
+    "samples": [],
+    "reserved_bytes": 0,
+    "peak_reserved_bytes": 8192,
+    "peak_touched_pages": 2,
+    "page_faults": 2
+  },
+  "guest_output": "ZMM+K\n",
+  "guest_returncode": 0,
+  "launcher_exit": 0
+}

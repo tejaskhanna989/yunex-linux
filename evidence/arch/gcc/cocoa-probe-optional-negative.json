@@ -1,0 +1,84 @@
+{
+  "journal_delta": [
+    [
+      "Contents/MacOS/SlotProbe",
+      "__mod_init_func slot +0x40c0"
+    ],
+    [
+      "Contents/MacOS/SlotProbe",
+      "indirect call +0x21ca"
+    ],
+    [
+      "Contents/MacOS/SlotProbe",
+      "hook slot +0x5348"
+    ],
+    [
+      "/usr/lib/libSystem.B.dylib",
+      "_yx_optional_hook"
+    ],
+    [
+      "/usr/lib/libSystem.B.dylib",
+      "_dispatch_once_f callback"
+    ]
+  ],
+  "same_session_second_run_new_rows": 0,
+  "negative": {
+    "r": {
+      "stop": "Guest stopped at 0x0: Native guest execute fault at 0x0",
+      "memory": {
+        "address": "0x0",
+        "pc": "0x0",
+        "kind": 4,
+        "stack_word": "0x1000021cd"
+      },
+      "counts": {
+        "empty image initializer/finalizer": 1
+      }
+    },
+    "j": {
+      "stop": "Guest stopped at 0x0: Native guest execute fault at 0x0",
+      "memory": {
+        "address": "0x0",
+        "pc": "0x0",
+        "kind": 4,
+        "stack_word": "0x1000021cd"
+      },
+      "counts": {
+        "empty image initializer/finalizer": 1
+      }
+    },
+    "i": {
+      "stop": "Non-NULL indirect target outside guest executable ranges",
+      "memory": null,
+      "counts": {
+        "empty image initializer/finalizer": 1
+      }
+    },
+    "p": {
+      "stop": "Invalid guest memory access",
+      "memory": null,
+      "counts": {
+        "empty image initializer/finalizer": 1
+      }
+    },
+    "l": {
+      "stop": "Unknown log",
+      "memory": null,
+      "counts": {
+        "empty image initializer/finalizer": 1,
+        "unpopulated near call": 2,
+        "unpopulated import stub": 1
+      }
+    },
+    "f": {
+      "stop": "Unmodeled Objective-C receiver 0x40000d710",
+      "memory": null,
+      "counts": {
+        "empty image initializer/finalizer": 1,
+        "unpopulated near call": 2,
+        "unpopulated import stub": 1
+      }
+    },
+    "nonzero_constructor": "Initializer/finalizer outside module code"
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "package": "clang-23.1.5-1-x86_64.pkg.tar.zst",
+    "sha256": "8edbba1b9661bf57e38a8e947c684f4599a7f9e53d6f911d66bd30e2b22a0813",
+    "signature": "2191B89431BAC0A8B96DE93D244740D17C7FD0EC"
+  },
+  {
+    "package": "clang-libs-23.1.5-1-x86_64.pkg.tar.zst",
+    "sha256": "118bd27a8b20343350a0a648cfc02b815ff8866b06a75b2377ae3388a8dd081a",
+    "signature": "2191B89431BAC0A8B96DE93D244740D17C7FD0EC"
+  },
+  {
+    "package": "glslang-1:1.4.363.0-1-x86_64.pkg.tar.zst",
+    "sha256": "df5cf8841b77c60aece3468fef856db8dcb7515ae3f3654343acdca55a0ae5cf",
+    "signature": "262A58EC6C51F7EA395B2E2DFDC3040B92ACA748"
+  },
+  {
+    "package": "libdisplay-info-0.3.0-1-x86_64.pkg.tar.zst",
+    "sha256": "07ab1479ec5e70aea174e2d0e340bd9364b507ed74f2df3bfd51b3c6f40e5787",
+    "signature": "262A58EC6C51F7EA395B2E2DFDC3040B92ACA748"
+  },
+  {
+    "package": "vulkan-headers-1:1.4.363.0-1-any.pkg.tar.zst",
+    "sha256": "574e320444b0eac2479f2c3441c6d030176db572bca8a783bf2a67b808a11ebd",
+    "signature": "262A58EC6C51F7EA395B2E2DFDC3040B92ACA748"
+  },
+  {
+    "package": "vulkan-icd-loader-1.4.363.0-1-x86_64.pkg.tar.zst",
+    "sha256": "c84e1c9752eeebcc7d9aa5e755c8fd5291c12e8d4e3a17ab83435ee51715dcdc",
+    "signature": "262A58EC6C51F7EA395B2E2DFDC3040B92ACA748"
+  },
+  {
+    "package": "vulkan-mesa-implicit-layers-1:26.3.1-3-x86_64.pkg.tar.zst",
+    "sha256": "8b73a23ac97db9694906126cefb613e2e5480775f93a2aec7e67bc13ce4c49cd",
+    "signature": "83BC8889351B5DEBBB68416EB8AC08600F108CDF"
+  },
+  {
+    "package": "vulkan-swrast-1:26.3.1-3-x86_64.pkg.tar.zst",
+    "sha256": "e44a4556033f4eedea1fcf129262610b02c2a8316d5b1db27f21495cedd10404",
+    "signature": "83BC8889351B5DEBBB68416EB8AC08600F108CDF"
+  },
+  {
+    "package": "vulkan-tools-1.4.363.0-1-x86_64.pkg.tar.zst",
+    "sha256": "b8d0cab28210881c237bdee344bfe6c4a43cf77373e6f8e6cfc3e98a575e2045",
+    "signature": "262A58EC6C51F7EA395B2E2DFDC3040B92ACA748"
+  },
+  {
+    "package": "vulkan-validation-layers-1.4.363.1-1-x86_64.pkg.tar.zst",
+    "sha256": "633c58f363f5b2ea13549b67e111a71d064a83f84b1f18082bc788ba8287c0de",
+    "signature": "262A58EC6C51F7EA395B2E2DFDC3040B92ACA748"
+  },
+  {
+    "package": "xcb-util-keysyms-0.4.1-5-x86_64.pkg.tar.zst",
+    "sha256": "312213911881c0742e2a825432feac761e863945b74bb3a6daca97a99778d35e",
+    "signature": "ADC8A1FCC15E01D45310419E94657AB20F2A092B"
+  }
+]

@@ -1,0 +1,31 @@
+yunxd ready uid=1000 socket=/qa/yxstate.eg1iww/baseline/run/yunx/yunxd.sock
+yunxd pid=1673371 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1673371 op=R name=org.mozilla.crashhelper.5518940466044652431 result=0 transferred=0
+yunxd pid=1673371 op=L name=com.apple.cfprefsd.xpc.agent result=0 transferred=1
+yunxd pid=1673371 dictionary=com.apple.cfprefsd.xpc.agent operation=set status=0
+yunxd mach pid=1673371 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1673371 op=L name=Mozilla_firefox_/Users/guest/Library/Application Support/Firefox/Profiles/1dyg849m.default-release_RemoteWindow result=1102 transferred=0
+yunxd pid=1673371 op=L name=Mozilla_firefox_default-release_RemoteWindow result=1102 transferred=0
+yunxd pid=1673761 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1674071 dictionary=com.apple.runningboardd operation=join status=0
+yunxd pid=1674071 op=L name=org.mozilla.crashhelper.5518940466044652431 result=0 transferred=1
+yunxd pid=1673371 op=U name=org.mozilla.crashhelper.5518940466044652431 result=0 transferred=0
+yunxd pid=1673371 op=L name=org.yunx.distributed-notifications result=0 transferred=1
+yunxd pid=1673371 dictionary=org.yunx.distributed-notifications operation=subscribe status=0
+yunxd mach pid=1673371 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=70
+yunxd pid=1673371 dictionary=org.yunx.distributed-notifications operation=subscribe status=0
+yunxd mach pid=1673371 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=70
+yunxd pid=1673371 dictionary=org.yunx.distributed-notifications operation=subscribe status=0
+yunxd mach pid=1673371 endpoint=org.yunx.distributed-notifications id=5855233 status=0 reply_bytes=70
+yunxd pid=1673371 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1673371 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1673371 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1673371 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1673371 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1673371 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1673371 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1673371 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1673371 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1673371 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53
+yunxd pid=1673371 dictionary=com.apple.cfprefsd.xpc.agent operation=get status=2
+yunxd mach pid=1673371 endpoint=com.apple.cfprefsd.xpc.agent id=5855233 status=0 reply_bytes=53

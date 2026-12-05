@@ -1,0 +1,232 @@
+{
+  "baseline": {
+    "actual_version": "0.9.0",
+    "same_slices_as_ordinary": true,
+    "ordinary_stop_matched": true,
+    "compressed_sha256": "dc51313e5be6c0eebe4d1c707a08b6f8a467ab75a1435031ad4e46f93c386bf8",
+    "reference_sha256": "ae4fe97ebde53e80ff7ffcaf178b239eb1619de5a44c4a95c12c678195b05106",
+    "compiled_input_sha256": "660e8ff4ac869b50b8574f0a39f0e8b3ba80057f9b42f18fede5279f55b4abdc",
+    "incorrect_bytes": 3150,
+    "first_difference": [
+      4089
+    ],
+    "first_output_page_fault": {
+      "page_offset": "0x1000",
+      "pc": {
+        "address": "0x2125e4fa2",
+        "image": "Contents/MacOS/XUL",
+        "offset": "0x25e4fa2",
+        "segment": "__TEXT",
+        "function": "0x2125e4c80",
+        "in_function": "0x322"
+      },
+      "instruction": "c4c17c1145004b8d",
+      "xmm0": "696e204f29207b0a2020202020207661",
+      "frame_fp_bytes": 416,
+      "store_start_offset": "0xfe9",
+      "handled": true,
+      "worker_replaced": true
+    },
+    "compile_result": "0x0",
+    "crash_write": 1,
+    "stop": "Guest stopped at 0x2133a48f6: Native guest write fault at 0x0",
+    "rejected_abi": null,
+    "journal_unique": 52,
+    "journal_tail": [
+      [
+        "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+        "_NSDeviceIsScreen"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_source_create"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_source_set_event_handler"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_resume"
+      ],
+      [
+        "/usr/lib/libobjc.A.dylib",
+        "_class_getInstanceMethod"
+      ],
+      [
+        "/usr/lib/libc++.1.dylib",
+        "__ZNSt3__118condition_variable10notify_allEv"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_pthread_cond_timedwait"
+      ],
+      [
+        "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "_CFRunLoopWakeUp"
+      ]
+    ]
+  },
+  "current": {
+    "actual_version": "0.10.0",
+    "same_slices_as_ordinary": true,
+    "ordinary_stop_matched": true,
+    "compressed_sha256": "dc51313e5be6c0eebe4d1c707a08b6f8a467ab75a1435031ad4e46f93c386bf8",
+    "reference_sha256": "ae4fe97ebde53e80ff7ffcaf178b239eb1619de5a44c4a95c12c678195b05106",
+    "compiled_input_sha256": "ae4fe97ebde53e80ff7ffcaf178b239eb1619de5a44c4a95c12c678195b05106",
+    "incorrect_bytes": 0,
+    "first_difference": [],
+    "first_output_page_fault": {
+      "page_offset": "0x1000",
+      "pc": {
+        "address": "0x2125e4fa2",
+        "image": "Contents/MacOS/XUL",
+        "offset": "0x25e4fa2",
+        "segment": "__TEXT",
+        "function": "0x2125e4c80",
+        "in_function": "0x322"
+      },
+      "instruction": "c4c17c1145004b8d",
+      "xmm0": "696e204f29207b0a2020202020207661",
+      "frame_fp_bytes": 2280,
+      "store_start_offset": "0xfe9",
+      "live": "0x4",
+      "ymmh0": "72206d617070656456616c7565203d20",
+      "handled": true,
+      "worker_replaced": true
+    },
+    "compile_result": "0x8107bf660",
+    "crash_write": 0,
+    "stop": "Unlock of unowned mutex",
+    "rejected_abi": {
+      "reason": "Unlock of unowned mutex",
+      "call": {
+        "seq": 52062,
+        "entry": "libSystem.B.dylib:_pthread_mutex_unlock",
+        "arguments": [
+          "0x8082adc60",
+          "0x1",
+          "0x3",
+          "0x5",
+          "0x10",
+          "0x808218658"
+        ],
+        "return_site": {
+          "address": "0x20003cc2b",
+          "image": "Contents/MacOS/libmozglue.dylib",
+          "offset": "0x3cc2b",
+          "segment": "__TEXT",
+          "function": "0x20003cc20",
+          "in_function": "0xb",
+          "symbol": "__ZN7mozilla6detail9MutexImpl6unlockEv"
+        }
+      },
+      "enclosing": []
+    },
+    "journal_unique": 53,
+    "journal_tail": [
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_source_create"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_source_set_event_handler"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_resume"
+      ],
+      [
+        "/usr/lib/libobjc.A.dylib",
+        "_class_getInstanceMethod"
+      ],
+      [
+        "/usr/lib/libc++.1.dylib",
+        "__ZNSt3__118condition_variable10notify_allEv"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_pthread_cond_timedwait"
+      ],
+      [
+        "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "_CFRunLoopWakeUp"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_pthread_mutex_trylock"
+      ]
+    ]
+  },
+  "legacy-handoff": {
+    "actual_version": "0.10.0",
+    "same_slices_as_ordinary": true,
+    "ordinary_stop_matched": true,
+    "compressed_sha256": "dc51313e5be6c0eebe4d1c707a08b6f8a467ab75a1435031ad4e46f93c386bf8",
+    "reference_sha256": "ae4fe97ebde53e80ff7ffcaf178b239eb1619de5a44c4a95c12c678195b05106",
+    "compiled_input_sha256": "660e8ff4ac869b50b8574f0a39f0e8b3ba80057f9b42f18fede5279f55b4abdc",
+    "incorrect_bytes": 3150,
+    "first_difference": [
+      4089
+    ],
+    "first_output_page_fault": {
+      "page_offset": "0x1000",
+      "pc": {
+        "address": "0x2125e4fa2",
+        "image": "Contents/MacOS/XUL",
+        "offset": "0x25e4fa2",
+        "segment": "__TEXT",
+        "function": "0x2125e4c80",
+        "in_function": "0x322"
+      },
+      "instruction": "c4c17c1145004b8d",
+      "xmm0": "696e204f29207b0a2020202020207661",
+      "frame_fp_bytes": 2280,
+      "store_start_offset": "0xfe9",
+      "live": "0x4",
+      "ymmh0": "72206d617070656456616c7565203d20",
+      "handled": true,
+      "worker_replaced": true
+    },
+    "compile_result": "0x0",
+    "crash_write": 1,
+    "stop": "Guest stopped at 0x2133a48f6: Native guest write fault at 0x0",
+    "rejected_abi": null,
+    "journal_unique": 52,
+    "journal_tail": [
+      [
+        "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+        "_NSDeviceIsScreen"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_source_create"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_source_set_event_handler"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_dispatch_resume"
+      ],
+      [
+        "/usr/lib/libobjc.A.dylib",
+        "_class_getInstanceMethod"
+      ],
+      [
+        "/usr/lib/libc++.1.dylib",
+        "__ZNSt3__118condition_variable10notify_allEv"
+      ],
+      [
+        "/usr/lib/libSystem.B.dylib",
+        "_pthread_cond_timedwait"
+      ],
+      [
+        "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "_CFRunLoopWakeUp"
+      ]
+    ]
+  }
+}

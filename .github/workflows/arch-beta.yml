@@ -1,0 +1,379 @@
+name: Arch beta build (partial qualification)
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/18773d09-yunex-linux]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Arch build dependencies
+        run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa fontconfig ttf-dejavu
+      - name: Build and test as an unprivileged user
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/action-logs" /tmp/yunx-source /tmp/yunx-build /tmp/yunx-install
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-source /tmp/yunx-build /tmp/yunx-install "$GITHUB_WORKSPACE/action-logs"
+          export CC=$(if [ '${{ matrix.compiler }}' = gcc ]; then echo gcc; else echo clang; fi)
+          export CXX=$(if [ '${{ matrix.compiler }}' = gcc ]; then echo g++; else echo clang++; fi)
+          export LOGDIR="$GITHUB_WORKSPACE/action-logs"
+          runuser -u yunxtest --preserve-environment -- bash -c '
+            set -uo pipefail
+            { cat /etc/arch-release; uname -a; id; pacman -Q; "$CC" --version; "$CXX" --version; } > "$LOGDIR/environment.txt" 2>&1
+            # Acquire original test media and regenerate the historical LZFSE
+            # repack in runner scratch only, checking both published hashes.
+            # Edenwaith currently serves an incomplete TLS chain; the pinned
+            # SHA-256, not TLS identity, authenticates these public bytes.
+            {
+              curl -fkL --retry 2 --connect-timeout 20 https://www.edenwaith.com/downloads/edenmath.dmg -o /tmp/yunx-source/examples/EdenMath-1.2.2.dmg &&
+              echo "d171214b7b8d8e07cc855cb78b094064bd440d826243170afac3c11b89a6cf7a  /tmp/yunx-source/examples/EdenMath-1.2.2.dmg" | sha256sum -c - &&
+              curl -fL --retry 2 --connect-timeout 20 https://codeload.github.com/lzfse/lzfse/tar.gz/refs/tags/lzfse-1.0 -o /tmp/yunx-lzfse.tar.gz &&
+              echo "cf85f373f09e9177c0b21dbfbb427efaedc02d035d2aade65eb58a3cbf9ad267  /tmp/yunx-lzfse.tar.gz" | sha256sum -c - &&
+              mkdir -p /tmp/yunx-lzfse && tar -xzf /tmp/yunx-lzfse.tar.gz -C /tmp/yunx-lzfse --strip-components=1 &&
+              make -C /tmp/yunx-lzfse &&
+              python /tmp/yunx-source/tests/media/repack.py lzfse /tmp/yunx-source/tests/media/EdenMath-lzfse.dmg /tmp/yunx-lzfse/build/bin/lzfse &&
+              echo "f499d618c57b38086ce576acdfdaf54ee29d757f0d5cb3fd4e44d03143905aa2  /tmp/yunx-source/tests/media/EdenMath-lzfse.dmg" | sha256sum -c -
+            } > "$LOGDIR/media-input.txt" 2>&1 || { echo "Exact media acquisition failed" >> "$LOGDIR/media-input.txt"; rm -f /tmp/yunx-source/tests/media/EdenMath-lzfse.dmg; }
+            cmake -S /tmp/yunx-source -B /tmp/yunx-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON -DCMAKE_C_COMPILER="$CC" -DCMAKE_CXX_COMPILER="$CXX" > "$LOGDIR/build.txt" 2>&1 || exit 1
+            cmake --build /tmp/yunx-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1 || exit 1
+            cmake --install /tmp/yunx-build --prefix /tmp/yunx-install >> "$LOGDIR/build.txt" 2>&1 || exit 1
+            find /tmp/yunx-install -type f -print0 | sort -z | xargs -0 sha256sum > "$LOGDIR/install.sha256"
+            ctest --test-dir /tmp/yunx-build --output-on-failure > "$LOGDIR/ctest.txt" 2>&1
+          '
+      - name: Upload logs even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-${{ matrix.compiler }}-partial
+          path: action-logs/
+          if-no-files-found: warn
+
+  summarize:
+    needs: [build, x11, publisher, firefox_baseline]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      checks: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: arch-*-partial
+          path: logs
+      - name: Publish test transcript as a check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, pathlib, urllib.request
+          root = pathlib.Path('logs')
+          parts = []
+          for directory in sorted(root.glob('arch-*-partial')):
+              parts.append('## ' + directory.name)
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'thread-focus.json', 'publisher-focused.json', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+                  path = directory / name
+                  if path.exists():
+                      text = path.read_text(errors='replace')
+                      parts.append('### ' + name + '\n```\n' + text[:5000] + '\n```')
+          summary = ('\n\n'.join(parts) or 'No logs available.')[:60000]
+          data = json.dumps({'name':'Arch partial transcripts', 'head_sha':os.environ['HEAD_SHA'], 'status':'completed', 'conclusion':'neutral', 'output':{'title':'Partial build and test transcripts; see job conclusions', 'summary':summary}}).encode()
+          request = urllib.request.Request('https://api.github.com/repos/' + os.environ['GH_REPOSITORY'] + '/check-runs', data=data, headers={'Authorization':'Bearer ' + os.environ['GH_TOKEN'], 'Accept':'application/vnd.github+json', 'Content-Type':'application/json'})
+          with urllib.request.urlopen(request) as response:
+              print('Check status:', response.status)
+          PYCODE
+
+  x11:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install fixture dependencies
+        run: pacman -Syu --noconfirm --needed clang lld cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa fontconfig ttf-dejavu vulkan-swrast vulkan-validation-layers xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+      - name: Build and run isolated fixture as unprivileged user
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/x11-logs" /tmp/yunx-x11-source /tmp/yunx-x11-build /tmp/yunx-x11-run
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-x11-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-x11-source /tmp/yunx-x11-build /tmp/yunx-x11-run "$GITHUB_WORKSPACE/x11-logs"
+          export LOGDIR="$GITHUB_WORKSPACE/x11-logs"
+          cat >/tmp/yunx-fixture.sh <<'SCRIPT'
+          set -euo pipefail
+          cmake -S /tmp/yunx-x11-source -B /tmp/yunx-x11-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON > "$LOGDIR/build.txt" 2>&1
+          cmake --build /tmp/yunx-x11-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1
+          export HOME=/tmp/yunx-x11-run XDG_RUNTIME_DIR=/tmp/yunx-x11-run/runtime YUNX_BIN=/tmp/yunx-x11-build YUNX_OUT="$LOGDIR" DISPLAY=:94
+          mkdir -m700 -p "$XDG_RUNTIME_DIR"
+          Xvfb :94 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
+          trap 'kill "$xv" "$wm" "$broker" 2>/dev/null || :' EXIT
+          for i in {1..100}; do xprop -root >/dev/null 2>&1 && break; sleep .05; done
+          openbox > "$LOGDIR/openbox.txt" 2>&1 & wm=$!
+          for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
+          "$YUNX_BIN/yunxd" > "$LOGDIR/broker.txt" 2>&1 & broker=$!
+          cd /tmp/yunx-x11-source
+          python -uIB tests/paper_x11.py
+          cp -a tests/Surface-source /tmp/yunx-resize-source
+          sed -i 's/styleMask:3 backing/styleMask:11 backing/' /tmp/yunx-resize-source/Main.m
+          grep -q 'styleMask:11 backing' /tmp/yunx-resize-source/Main.m
+          python /tmp/yunx-resize-source/build.py /tmp/yunx-resize.app >> "$LOGDIR/build.txt" 2>&1
+          export YUNX_RESIZE_APP=/tmp/yunx-resize.app
+          python -uIB tests/resize_x11.py
+          mkdir -p "$LOGDIR/vulkan" "$LOGDIR/egl" "$LOGDIR/cpu"
+          VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LAYER_VALIDATE_SYNC=1 YUNX_OUT="$LOGDIR/vulkan" YUNX_EXPECT_PRESENT=vulkan python -uIB tests/heavy_x11.py 2>&1 | tee "$LOGDIR/vulkan-validation.log"
+          if grep -Ei 'VUID-|Validation Error|Validation Warning|SYNC-HAZARD' "$LOGDIR/vulkan-validation.log"; then echo "Vulkan validation finding"; exit 1; fi
+          VK_DRIVER_FILES=/nonexistent/yunx-no-driver.json VK_ICD_FILENAMES=/nonexistent/yunx-no-driver.json YUNX_OUT="$LOGDIR/egl" YUNX_EXPECT_PRESENT=egl python -uIB tests/heavy_x11.py
+          YUNX_METAL_BACKEND=cpu YUNX_OUT="$LOGDIR/cpu" YUNX_EXPECT_PRESENT=cpu python -uIB tests/heavy_x11.py
+          SCRIPT
+          runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-fixture.sh > "$LOGDIR/x11.txt" 2>&1
+      - name: Upload fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-x11-partial
+          path: x11-logs/
+          if-no-files-found: warn
+
+  publisher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip unzip cairo pango tk mesa ttf-dejavu fontconfig vulkan-swrast openssl-3 xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+      - name: Build and run original publisher inputs as unprivileged user
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/publisher-logs" /tmp/yunx-publisher-source /tmp/yunx-publisher-build /tmp/yunx-publisher-install /tmp/yunx-publisher-work
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-publisher-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-publisher-source /tmp/yunx-publisher-build /tmp/yunx-publisher-install /tmp/yunx-publisher-work "$GITHUB_WORKSPACE/publisher-logs"
+          export LOGDIR="$GITHUB_WORKSPACE/publisher-logs"
+          cat >/tmp/yunx-publishertest.sh <<'SCRIPT'
+          set -euo pipefail
+          cd /tmp/yunx-publisher-source
+          cmake -S . -B /tmp/yunx-publisher-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON > "$LOGDIR/build.txt" 2>&1
+          cmake --build /tmp/yunx-publisher-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1
+          cmake --install /tmp/yunx-publisher-build --prefix /tmp/yunx-publisher-install >> "$LOGDIR/build.txt" 2>&1
+          cd /tmp/yunx-publisher-work
+          fetch() { curl -fL --retry 2 --connect-timeout 30 --max-time 600 "$1" -o "$2"; echo "$3  $2" | sha256sum -c -; }
+          # Edenwaith currently serves an incomplete TLS chain; enforce the
+          # historical content hash independently before use.
+          curl -fkL --retry 2 --connect-timeout 30 --max-time 600 https://www.edenwaith.com/downloads/edenmath.dmg -o /tmp/yunx-publisher-source/examples/EdenMath-1.2.2.dmg
+          echo "d171214b7b8d8e07cc855cb78b094064bd440d826243170afac3c11b89a6cf7a  /tmp/yunx-publisher-source/examples/EdenMath-1.2.2.dmg" | sha256sum -c -
+          fetch https://archive.org/download/puzzles-20200610/Puzzles.dmg /tmp/yunx-publisher-source/examples/Puzzles-20200610.dmg b2e639f3570797de727b306f6617e3685127d2a14b154aabf44708ec33065125
+          fetch https://www.bean-osx.com/releases/Bean-Install-3-1-1.zip bean.zip a6714c28d523809c871d900951fd8bb92beefdd4bd7905fa47dc8322bbae6240
+          fetch https://github.com/HexFiend/HexFiend/releases/download/v2.17.1/Hex_Fiend_2.17.1.dmg hex.dmg 4291a6a710e9752fac26db0db69d1548077d5895da6622931f8c83b032bc1529
+          fetch https://github.com/sveinbjornt/Sloth/releases/download/3.6/sloth-3.6.zip sloth.zip d3997c364c0b5f58e8676d336b78943cfcbc54e6c78cab348bd1580c29332da6
+          fetch https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg clipy.dmg 1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2
+          fetch https://github.com/HandBrake/HandBrake/releases/download/1.8.2/HandBrake-1.8.2.dmg handbrake.dmg a59dc16b6aa6ce5041672620b3eebe2e51bb3205e4bd0a562359cbf1323b2d84
+          fetch https://github.com/drawpile/Drawpile/releases/download/2.2.2/Drawpile-2.2.2-Qt5-x86_64.dmg drawpile.dmg 84cc8d151849934dfa59d70deb4a64e907cc7c7ece86783af093dd8be41d27b7
+          fetch 'https://archive.mozilla.org/pub/firefox/releases/161.0/mac/en-US/Firefox%20161.0.dmg' firefox.dmg 18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83
+          mkdir bean sloth
+          unzip -q bean.zip -d bean
+          unzip -q sloth.zip -d sloth
+          bean_binary=$(find "$PWD/bean" -path '*/Bean.app/Contents/MacOS/Bean' -type f -print -quit)
+          sloth_binary=$(find "$PWD/sloth" -path '*/Sloth.app/Contents/MacOS/Sloth' -type f -print -quit)
+          test -n "$bean_binary" && test -n "$sloth_binary"
+          echo "44a26645c701b9c82f9e049db9ce3ff79d384b6d6ad2bd8e370d2c81dc328359  $bean_binary" | sha256sum -c -
+          echo "361227f3ee8c500136f2c3a4c2fee48f0016ef585303a1ea569c7ca689c8669b  $sloth_binary" | sha256sum -c -
+          bean=$(dirname "$(dirname "$(dirname "$bean_binary")")")
+          sloth=$(dirname "$(dirname "$(dirname "$sloth_binary")")")
+          fc-match sans
+          export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/yunx-publisher-install/bin YUNX_OUT="$LOGDIR" YUNX_FIREFOX="$PWD/firefox.dmg" DISPLAY=:95
+          mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
+          Xvfb :95 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
+          trap 'kill "$xv" "$wm" "$broker" 2>/dev/null || :' EXIT
+          for i in {1..100}; do xprop -root >/dev/null 2>&1 && break; sleep .05; done
+          openbox > "$LOGDIR/openbox.txt" 2>&1 & wm=$!
+          for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
+          "$YUNX_BIN/yunxd" > "$LOGDIR/broker.log" 2>&1 & broker=$!
+          cd /tmp/yunx-publisher-source
+          python -uIB tests/tier1.py "$YUNX_BIN/yunx" "$LOGDIR" /tmp/yunx-publisher-work/tier1 > "$LOGDIR/tier1.log" 2>&1
+          python -uIB tests/utility_x11.py "$bean" /tmp/yunx-publisher-work/hex.dmg "$sloth" /tmp/yunx-publisher-work/clipy.dmg /tmp/yunx-publisher-work/handbrake.dmg /tmp/yunx-publisher-work/drawpile.dmg > "$LOGDIR/utilities.log" 2>&1
+          status=0
+          python -uIB tests/firefox_gui.py > "$LOGDIR/firefox-test.log" 2>&1 || status=$?
+          export FIREFOX_STATUS="$status"
+          # A diagnostic rerun, in a fresh journal and copy of the install.
+          cp -a /tmp/yunx-publisher-install /tmp/yunx-observed-install
+          cp evidence/arch/vector-control/yunx-100-sample.py /tmp/yunx-observed-install/share/yunx/runtime/frame_sample.py
+          python - <<'PYINSTRUMENT'
+          from pathlib import Path
+          p=Path('/tmp/yunx-observed-install/share/yunx/runtime/startup.py')
+          s=p.read_text()
+          line='            self.setup_tls(m)\n'
+          assert s.count(line)==1
+          p.write_text(s.replace(line,line+'            from frame_sample import attach as observe\n            observe(self,m)\n'))
+          PYINSTRUMENT
+          mkdir -m700 /tmp/yunx-publisher-work/diagrun /tmp/yunx-publisher-work/diaghome
+          (
+            export XDG_RUNTIME_DIR=/tmp/yunx-publisher-work/diagrun HOME=/tmp/yunx-publisher-work/diaghome YUNX_FRAME_TRACE="$LOGDIR/vector-trace.jsonl"
+            /tmp/yunx-observed-install/bin/yunxd > "$LOGDIR/diag-broker.log" 2>&1 & diagbroker=$!
+            trap 'kill "$diagbroker" 2>/dev/null || :' EXIT
+            timeout 180 /tmp/yunx-observed-install/bin/yunx --report "$LOGDIR/vector-runtime.json" "$YUNX_FIREFOX" > "$LOGDIR/vector-launch.log" 2>&1 || :
+          )
+          python - <<'PYSUMMARY'
+          import json, os, pathlib
+          out=pathlib.Path(os.environ['LOGDIR'])
+          names=['Bean 3.1.1','Hex Fiend 2.17.1','Sloth 3.6','Clipy 1.4.2','HandBrake 1.8.2','Drawpile 2.2.2']
+          with (out/'publisher-summary.txt').open('w') as f:
+              for name, r in zip(names,json.loads((out/'utilities.json').read_text())):
+                  print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','new_journal_rows','runtime_stop','observation_error','timed_out','observed_owned_clients')}}),file=f)
+              r=json.loads((out/'tier2.json').read_text())
+              print(json.dumps({'application':'Firefox 161.0','suite_exit':int(os.environ['FIREFOX_STATUS']),**{k:r.get(k) for k in ('passed','launcher_exit','new_journal_rows','runtime_stop','failure','renderer_ipc_verified','html_rendered','link_navigated','observed_owned_clients')}}),file=f)
+              report=out/'firefox.json'
+              if report.exists():
+                  d=json.loads(report.read_text())
+                  n=d.get('native_execution',{})
+                  print(json.dumps({'firefox_diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}}),file=f)
+                  rows=d.get('pthread_locks',[])
+                  site=[x for x in rows if x.get('return_site',{}).get('offset') == '0x3cc2b' and x.get('return_site',{}).get('image','').endswith('/libmozglue.dylib')]
+                  trylock=[x for x in rows if x.get('operation','').endswith('_pthread_mutex_trylock')]
+                  (out/'mutex-summary.json').write_text(json.dumps({'old_site':site,'trylock':trylock},indent=2))
+              # Keep publisher-stop diagnostics bounded and independent of
+              # the qualification verdict. No guest address is made valid.
+              stops={}
+              for label, filename in [('drawpile','utility-6-runtime.json'),('handbrake','utility-5-runtime.json')]:
+                  path=out/filename
+                  if not path.exists(): continue
+                  d=json.loads(path.read_text())
+                  mem=d.get('memory_stop') or {}
+                  if 'recent_abi' in mem:
+                      mem['recent_abi']=mem['recent_abi'][-3:]
+                  objc=d.get('objective_c') or {}
+                  screen_calls={k:v for k,v in (objc.get('messages') or {}).items() if 'NSScreen' in k}
+                  screen_missing=[x for x in (d.get('missing_first_use') or []) if any(t in x.get('symbol','') for t in ('Screen','Display'))][:12]
+                  native=d.get('native_execution') or {}
+                  budget=native.get('budget') or {}
+                  windows=budget.get('windows') or []
+                  top=(windows[-1].get('top') or [])[:4] if windows else []
+                  stops[label]={'stopped':d.get('stopped'),'phase':d.get('phase'),
+                      'memory_stop':mem, 'screen_calls':screen_calls, 'screen_missing':screen_missing, 'last_rejected_abi':d.get('last_rejected_abi'),
+                      'missing_first_use_tail':(d.get('missing_first_use') or [])[-6:],
+                      'budget_limit':budget.get('last_limit'), 'budget_top':top, 'dispatch_returns':native.get('dispatch_returns')}
+              (out/'publisher-stops.json').write_text(json.dumps(stops,indent=2))
+              focused={}
+              for label, filename in [('drawpile','utility-6-runtime.json'),('handbrake','utility-5-runtime.json'),('firefox','firefox.json')]:
+                  path=out/filename
+                  if not path.exists(): continue
+                  d=json.loads(path.read_text()); mem=d.get('memory_stop') or {}; budget=(d.get('native_execution') or {}).get('budget') or {}
+                  windows=budget.get('windows') or []
+                  focused[label]={'stop':d.get('stopped'), 'instruction':mem.get('instruction_prefix'), 'rejected_call':(d.get('last_rejected_abi') or {}).get('call'), 'pc':mem.get('pc_location'), 'registers':mem.get('registers'),
+                      'xmm_low64':mem.get('xmm_low64'), 'recent':mem.get('recent_nontrivial_abi'),
+                      'budget_limit':budget.get('last_limit'), 'top':(windows[-1].get('top') or [])[:3] if windows else [],
+                      'vm_refusals':[v for v in (d.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]}
+              (out/'publisher-focused.json').write_text(json.dumps(focused,indent=2))
+              dpath=out/'utility-6-runtime.json'
+              if dpath.exists():
+                  d=json.loads(dpath.read_text()); mem=d.get('memory_stop') or {}
+                  (out/'thread-focus.json').write_text(json.dumps({'stop':d.get('stopped'), 'pc':mem.get('pc_location'), 'other_threads':mem.get('other_threads')},indent=2))
+              handbrake=out/'utility-5-runtime.json'
+              if handbrake.exists():
+                  h=json.loads(handbrake.read_text())
+                  (out/'arc-summary.json').write_text(json.dumps(h.get('mapped_arc',{}),indent=2))
+              historical=pathlib.Path('/tmp/yunx-publisher-source/evidence/arch/missing_symbols.log')
+              current=pathlib.Path('/tmp/yunx-publisher-work/runtime/yunx/missing_symbols.log')
+              if historical.exists() and current.exists():
+                  old=[json.loads(line) for line in historical.read_text().splitlines()]
+                  new=[json.loads(line) for line in current.read_text().splitlines()]
+                  before={tuple(row) for row in old}; after={tuple(row) for row in new}
+                  (out/'journal-diff.json').write_text(json.dumps({'historical_count':len(old), 'candidate_count':len(new), 'added':[row for row in new if tuple(row) not in before], 'removed':[row for row in old if tuple(row) not in after]},indent=2))
+              trace=out/'vector-trace.jsonl'
+              if trace.exists():
+                  rows=[json.loads(line) for line in trace.read_text().splitlines()]
+                  wanted={'inflate-call','inflate-return','compile-call','compile-return','init-return','crash-zeros-eax'}
+                  (out/'vector-summary.txt').write_text(json.dumps({'instrumented_vector_control':[x for x in rows if x.get('stage') in wanted]},indent=2))
+          PYSUMMARY
+          exit "$status"
+          SCRIPT
+          runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-publishertest.sh > "$LOGDIR/publisher-run.txt" 2>&1
+      - name: Upload publisher reports and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-publisher-partial
+          path: publisher-logs/
+          if-no-files-found: warn
+
+  firefox_baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1e75a08cd47d4c3decce83d95b238d8e331d0d2f
+          persist-credentials: false
+      - name: Install diagnostic dependencies
+        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa ttf-dejavu fontconfig vulkan-swrast openssl-3 xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+      - name: Run 0.10.0 source control on the runner
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/baseline-logs" /tmp/yunx-baseline-source /tmp/yunx-baseline-build /tmp/yunx-baseline-install /tmp/yunx-baseline-work
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-baseline-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-baseline-source /tmp/yunx-baseline-build /tmp/yunx-baseline-install /tmp/yunx-baseline-work "$GITHUB_WORKSPACE/baseline-logs"
+          export LOGDIR="$GITHUB_WORKSPACE/baseline-logs"
+          cat >/tmp/yunx-baseline-test.sh <<'SCRIPT'
+          set -euo pipefail
+          { uname -a; id; grep -m1 '^flags' /proc/cpuinfo; } > "$LOGDIR/environment.txt"
+          cd /tmp/yunx-baseline-source
+          cmake -S . -B /tmp/yunx-baseline-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON > "$LOGDIR/build.txt" 2>&1
+          cmake --build /tmp/yunx-baseline-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1
+          cmake --install /tmp/yunx-baseline-build --prefix /tmp/yunx-baseline-install >> "$LOGDIR/build.txt" 2>&1
+          cd /tmp/yunx-baseline-work
+          curl -fL --retry 2 --connect-timeout 30 --max-time 600 'https://archive.mozilla.org/pub/firefox/releases/161.0/mac/en-US/Firefox%20161.0.dmg' -o firefox.dmg
+          echo '18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83  firefox.dmg' | sha256sum -c -
+          export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/yunx-baseline-install/bin YUNX_OUT="$LOGDIR" YUNX_FIREFOX="$PWD/firefox.dmg" DISPLAY=:96
+          mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
+          Xvfb :96 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
+          trap 'kill "$xv" "$wm" "$broker" 2>/dev/null || :' EXIT
+          for i in {1..100}; do xprop -root >/dev/null 2>&1 && break; sleep .05; done
+          openbox > "$LOGDIR/openbox.txt" 2>&1 & wm=$!
+          for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
+          "$YUNX_BIN/yunxd" > "$LOGDIR/broker.log" 2>&1 & broker=$!
+          cd /tmp/yunx-baseline-source
+          status=0
+          python -uIB tests/firefox_gui.py > "$LOGDIR/firefox-test.log" 2>&1 || status=$?
+          export FIREFOX_STATUS="$status"
+          python - <<'PYSUMMARY'
+          import json, os, pathlib
+          out=pathlib.Path(os.environ['LOGDIR'])
+          t=json.loads((out/'tier2.json').read_text())
+          d=json.loads((out/'firefox.json').read_text()) if (out/'firefox.json').exists() else {}
+          n=d.get('native_execution',{})
+          compact={k:t.get(k) for k in ('passed','launcher_exit','new_journal_rows','runtime_stop','failure','renderer_ipc_verified','html_rendered','link_navigated')}
+          (out/'baseline-summary.txt').write_text(json.dumps({'scope':'0.10.0 source rebuilt on a GitHub runner, not exact-archive replay','suite_exit':int(os.environ['FIREFOX_STATUS']),'browser':compact,'diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}},indent=2))
+          PYSUMMARY
+          exit "$status"
+          SCRIPT
+          runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-baseline-test.sh > "$LOGDIR/baseline-run.txt" 2>&1
+      - name: Upload baseline control evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-baseline-partial
+          path: baseline-logs/
+          if-no-files-found: warn

@@ -1,0 +1,84 @@
+# YunX 0.1.1 BETA — partial engineering results
+
+This is **not a release candidate**. Results below concern commit [0f35cb1](https://github.com/tejaskhanna989/yunex-linux/commit/0f35cb13016cccd9508fba58cd586151d8b3ed90) and [GitHub Actions run 46732221939](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46732221939). Full transcripts, fixture and publisher screenshots, input hashes, reports and journal partitions are run artifacts. The complete workflow failed because the unchanged Firefox browser gate and independent baseline Firefox control failed; this is separate from CTest.
+
+## Build and controls
+
+Clean Release builds in x86-64 Arch containers, Vulkan enabled, UID 1000, GitHub Ubuntu host kernel: **GCC and Clang each 10/10 CTests**. Original EdenMath 1.2.2 and regenerated LZFSE media matched their historical SHA-256 values before tests. The publisher's server supplied an incomplete TLS chain, so this public input was fetched without TLS certificate validation and authenticated by its independently specified SHA-256; no unverified bytes are accepted by the test.
+
+The project’s Intel X11 fixtures, not publisher applications, demonstrated: Paper scroll-driven red-to-green repaint, two-way gesture-gated clipboard and clean close; a separately rebuilt resizable Surface fixture demonstrated PID-owned window mapping, guest mouse/key and helper reply, resize 352×174 to 420×240, backing resize and clean exit. Full nested text editing and document lifecycle remain unproved.
+
+Two 160×96 graphics frames each matched **15,360/15,360** pixels on Vulkan, EGL fallback, and CPU raster; all 15,360 pixels changed between frames. Vulkan had 2 presents, EGL 2 draws, raster 2 draws, and the validation log contained no matched validation findings. Frame RGB hashes on all paths: `b9c66343d38b7cf3ecf6e149e2323643a01b030ee2ba3f496957600c113b6fc7`, `48632708ea93574e4b581665a0b26483bde6fbdcf266b74c227324a0368a1a4a`.
+
+## Original publisher diagnostic run
+
+Original publisher containers were downloaded and checked against the historical hashes, executed using a clean installed GCC build, on a private Xvfb/Openbox display. Journal partitions are in order. The observer checks viewability and process ownership but does **not** establish document editing, scrolling or clipboard interactions on these apps. Counts are session-unique first-use rows, not call counts.
+
+| App/version | Launcher / guest | 0.10.0 → candidate rows | Observed window / next stop |
+|---|---:|---:|---|
+| Bean 3.1.1 | 0 / 0 | 22 → 22 | Projected menu and compatibility recovery window, **not an editor** |
+| Hex Fiend 2.17.1 | 0 / 0 | 39 → 39 | Projected menu only |
+| Sloth 3.6 | 0 / 0 | 38 → 38 | Main window and guest alert |
+| Clipy 1.4.2 | 0 / 0 | 25 → 25 | No mapped client |
+| HandBrake 1.8.2 | 69 / no normal return | 12 → 14 | No window; cumulative dispatch budget stop |
+| Drawpile 2.2.2 Qt5 Intel | 69 / no normal return | 64 → 64 | No window; guest execute fault at `0x38001040000` |
+| Firefox 161.0 | 69 / no normal return | 38 → 39 | No browser; guest NULL write at XUL `+0x33a48f6`. Browser gate exit 1; no renderer IPC or page navigation verified |
+
+HandBrake’s recorded retain at HandBrakeKit `+0x71e2` returned the same readable mapped address `0x6000ffbf8`; this alone does not establish its class or full progress. No opaque release was observed in that run. The independent 0.10.0 **source-rebuild** Firefox control on a separate runner stopped at the original unowned mutex; it is not exact-archive replay. The candidate’s later XUL write needs diagnosis, not a claim that vector transport regressed: a separate instrumented candidate rerun observed 0 incorrect bytes in 149,810 bytes of the self-hosted compiler input and a non-NULL compile result, but later initialization returned NULL and reached the crash path. No XUL patch, page-zero mapping or assertion suppression was used.
+
+The shared journal contained 238 historical versus 241 candidate pairs. Added, in candidate order:
+
+- `libobjc.A.dylib`, `-[NSMutableArray removeLastObject]`
+- `libobjc.A.dylib`, `-[NSMutableArray reverseObjectEnumerator]`
+- `libSystem.B.dylib`, `_vm_page_size`
+- `libSystem.B.dylib`, `_mach_make_memory_entry_64`
+
+Removed: `libSystem.B.dylib`, `_pthread_mutex_trylock` (now implemented rather than deferred). Full paths and partitions are in `journal-diff.json` and the artifacts. These differences describe this run only.
+
+## Remaining release blockers
+
+Implement and prove real nonlocal jump/signal-mask/vector restoration; diagnose Firefox’s later self-hosted initialization failure and Drawpile’s execute fault; establish real mutex owner/error evidence and Intel guest negative/positive tests; implement untitled document creation, nested editing and interaction; repeat EdenMath/Puzzles and full publisher interactions and graphics from the packaged installation; update old site gates with direct evidence; freeze and independently replay the exact packaged candidate; separate publishing permissions and produce the required report. The original release archive and publisher media have not been staged as a replayable release asset. No 0.1.1 prerelease has been published.
+
+## Subsequent control run
+
+[Run 46833292263](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46833292263) tested commit [ca767fe](https://github.com/tejaskhanna989/yunex-linux/commit/ca767fe43d91c82897074bb693ecf73c8817b9c0). GCC and Clang each passed 10/10 CTests, now including an SDK-free Intel guest exercising readable mapped ARC retain/release and unmapped negatives, actual mutex trylock, contention and foreign/double-unlock rejection. The test fixture is generated in runner scratch; `clang` and `ld64.lld` are required for CTest.
+
+The original EdenMath and Puzzles media were downloaded and hash-verified in scratch before the ordered publishers. EdenMath displayed 56; Puzzles Flip moved, undid, saved 364 bytes, reloaded in a fresh process and undid again. Fifteen restored tile interiors, gap and counter. Screenshots and reports are in the Actions artifacts.
+
+At Firefox's historical `libmozglue +0x3cc2b` unlock site, the newly recorded successful trylock of `0x8082adc60` by thread `0x400000490` was followed by an unlock of that same mutex by its tracked owner, result 0. This is direct evidence for that occurrence, not evidence of a working browser. Publisher results otherwise match the earlier partial run. The workflow remains **failed** because the positive Firefox browser gate and independent baseline control fail, not because of CTest.
+
+### Further Crashpad investigation (not a release pass)
+
+Heavy run [46946246948](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46946246948) reached the unsupported Mach port notification and faulted when its error string was null. A bounded Mach error string implementation moved execution onward. Run [46947823154](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46947823154) still ended at an unsupported C++ throw; the newly implemented ephemeral xattr calls showed error 22 for Crashpad attributes. Run [46948726569](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46948726569), after quota-aware ftruncate and random UUID support, still ended at the same unsupported throw. [46949545998](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46949545998) captured no guest helper processes and showed xattr error 22; the empty attribute name remains under investigation. OBS still rejects the reported macOS 10.15.7. These are not functional application passes.
+
+Arch validation [46949554140](https://github.com/tejaskhanna989/yunex-linux/actions/runs/46949554140) passed GCC, Clang and X11 fixtures but failed Firefox; publisher was still running when inspected. Mandatory publisher interaction, Firefox, exact-package replay and independent Release Vulkan qualifications remain open. No release is published.
+
+### Guest formatting and Crashpad database progress
+
+[47052623242](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47052623242) confirmed that implementing bounded `vsnprintf` fixed Crashpad's empty attribute names; it successfully wrote its initialized marker. Audacity then forked a helper but its handler handshake read zero bytes and it stopped at unsupported C++ exception handling. This is progress, not an application pass. [47052624349](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47052624349) passed GCC/Clang and X11, while Firefox failed; publisher remained running at inspection. OBS still refuses the reported OS version.
+
+[47053042611](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47053042611) traced the failed handler handshake: Crashpad double-forks, and its grandchild stops at unresolved `_execvp`. Supporting a safe bundle-scoped replacement for a forked process with inherited IPC, while preserving supervision and lifetime rules, remains necessary; returning fake success would not make this a functional pass. The exact-package replay, Firefox, publisher and Vulkan release gates remain unmet.
+
+[47064646688](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47064646688) tested restricted `execvp`: absolute guest bundle paths follow the existing replacement policy; host PATH searches are never performed. The Crashpad forked grandchild remains outside that policy and fails explicitly, so the handler handshake still fails and Audacity is not functional. [47064648003](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47064648003) passed GCC, Clang and X11 fixtures and failed Firefox; publisher remained running at inspection.
+
+### Drawpile CoreText investigation
+
+[47068658151](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47068658151) identified a missing `kCTFontStyleNameAttribute` global. After adding the style and language attribute keys, [47069610905](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47069610905) progressed to unsupported menu-item font role 12. A bounded Pango Sans fallback for that unlocalized normal role moved [47070626367](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47070626367) to unsupported emphasized-system role 3. Emphasis and font weight must be represented rather than silently flattened. Drawpile still did not reach an interactive pass; GCC/Clang and X11 passed, Firefox and publisher failed.
+
+[47077071032](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47077071032) passed GCC, Clang and X11 fixtures after adding actual Pango bold weight, bounded descriptor recreation and Qt UI role fallbacks, plus BGRX bitmap conversion. Drawpile again mapped a guest-owned Untitled window but stopped on a native write fault at 0xc; this is not interactive or functional qualification. Firefox and publisher jobs failed. The beta gates and release remain open.
+
+### Cooperative thread scheduling experiment
+
+[47500193619](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47500193619) changed guest pthread creation to defer initial execution until a cooperative scheduling point. Its GCC/Clang kernel test failed because it ran the checked-in historical probe, which assumes eager execution. [47500692807](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47500692807) rebuilt the revised probe and passed GCC/Clang and X11. Drawpile got past its previous `QBasicMutex` write fault and mapped an Untitled window but then stopped on native signal 4 at 0x100901422; publisher and Firefox failed. This is not an interactive pass, and no release gate has been waived.
+
+[47501753416](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47501753416) captured Drawpile's signal 4 at `_DP_malloc_simd.cold.1`; its 32 MiB-plus aligned image pool exceeded the old 16 MiB per-object cap. [47502348336](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47502348336) exposed the independent CPU arena limit; after correcting it, [47503043002](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47503043002) passed GCC, Clang and X11 and advanced Drawpile to the nested scheduler limit. Firefox and publisher still failed. The larger aligned allocation is capped at 64 MiB within the existing 96 MiB total arena.
+
+[47503748947](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47503748947) passed GCC, Clang and X11, but Firefox and publisher failed. Deferring work at the nested scheduler bound advanced Drawpile to a one-million-dispatch invocation limit with a guest-owned window; repeated unresolved `CTFontGetGlyphsForCharacters` calls were observed. No rendered interaction, browser, exact-package replay or independent Release Vulkan pass is established.
+
+### CoreText nominal glyph mapping
+
+[47504559518](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47504559518) passed GCC/Clang and X11 with the new bounded Pango/FreeType nominal UTF-16 cmap mapping; it does not perform shaping or promise macOS font parity. Drawpile still hit the invocation budget with a window visible; the diagnostic now shows unresolved CoreText glyph bounding rectangles and advances. Firefox and publisher failed. No universal macOS application compatibility or release readiness is established.
+
+### CoreText horizontal glyph metrics
+
+[47505279469](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47505279469) and [47507001616](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47507001616) passed GCC, Clang and X11 while Firefox and publisher gates still failed. Bounded horizontal advances and ink bounding rectangles now use Pango metrics, including the x86-64 structure-return ABI. These are Linux substitute font metrics, not verified macOS typography; vertical orientations are rejected. In the latter run Drawpile mapped its guest-owned Untitled window but exhausted its invocation budget, with Qt event/TLS activity sampled; this is not an interaction pass. HandBrake still exhausted its startup budget. Exact-package replay and independent Release Vulkan qualification remain open.

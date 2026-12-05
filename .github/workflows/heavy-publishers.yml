@@ -1,0 +1,131 @@
+name: Real heavyweight Mac applications
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/18773d09-yunex-linux]
+    paths: ['.github/workflows/heavy-publishers.yml']
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Arch dependencies
+        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa ttf-dejavu fontconfig vulkan-swrast xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+      - name: Build and observe unmodified publisher apps
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/heavy-logs" /tmp/yunx-heavy-source /tmp/yunx-heavy-build /tmp/yunx-heavy-install /tmp/yunx-heavy-work
+          cp -a "$GITHUB_WORKSPACE/." /tmp/yunx-heavy-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/yunx-heavy-source /tmp/yunx-heavy-build /tmp/yunx-heavy-install /tmp/yunx-heavy-work "$GITHUB_WORKSPACE/heavy-logs"
+          export LOGDIR="$GITHUB_WORKSPACE/heavy-logs"
+          cat > /tmp/yunx-heavy-test.sh <<'SCRIPT'
+          set -euo pipefail
+          cd /tmp/yunx-heavy-source
+          cmake -S . -B /tmp/yunx-heavy-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON > "$LOGDIR/build.txt" 2>&1
+          cmake --build /tmp/yunx-heavy-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1
+          cmake --install /tmp/yunx-heavy-build --prefix /tmp/yunx-heavy-install >> "$LOGDIR/build.txt" 2>&1
+          cd /tmp/yunx-heavy-work
+          curl -fL --retry 2 --connect-timeout 30 --max-time 600 https://github.com/audacity/audacity/releases/download/Audacity-3.7.7/audacity-macOS-3.7.7-x86_64.dmg -o audacity.dmg
+          echo '8c9bf8bdca75ffb1d6cfe5c28b04869ec1150c65f246983e70d901847e94d4b9  audacity.dmg' | sha256sum -c -
+          curl -fL --retry 2 --connect-timeout 30 --max-time 600 https://github.com/obsproject/obs-studio/releases/download/31.1.2/OBS-Studio-31.1.2-macOS-Intel.dmg -o obs.dmg
+          echo '8eff8f85f6b72a476c9074b00840326a2888f208f3c3c70aed1bedacd692935f  obs.dmg' | sha256sum -c -
+          7z l -slt -tDmg obs.dmg > "$LOGDIR/obs-dmg-layout.txt" || :
+          7z l -slt audacity.dmg > "$LOGDIR/audacity-layout.txt" || :
+          grep -i -B 3 -A 12 'libz\.1\.dylib' "$LOGDIR/audacity-layout.txt" > "$LOGDIR/audacity-libz.txt" || :
+          printf '\nLink target bytes: ' >> "$LOGDIR/audacity-libz.txt"
+          7z x -so -sns- audacity.dmg 'Audacity/Audacity.app/Contents/Frameworks/libz.1.dylib' >> "$LOGDIR/audacity-libz.txt" 2>/dev/null || :
+          printf '\nOther libz entries:\n' >> "$LOGDIR/audacity-libz.txt"
+          grep -i -A 7 '^Path = .*libz' "$LOGDIR/audacity-layout.txt" >> "$LOGDIR/audacity-libz.txt" || :
+          export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/yunx-heavy-install/bin YUNX_OUT="$LOGDIR" DISPLAY=:97
+          mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
+          Xvfb :97 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
+          trap 'kill "$xv" "${wm:-}" "${broker:-}" 2>/dev/null || :' EXIT
+          for i in {1..100}; do xprop -root >/dev/null 2>&1 && break; sleep .05; done
+          openbox > "$LOGDIR/openbox.txt" 2>&1 & wm=$!
+          for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
+          "$YUNX_BIN/yunxd" > "$LOGDIR/broker.log" 2>&1 & broker=$!
+          cd /tmp/yunx-heavy-source
+          export YUNX_PROCESS_DIAG=1
+          python -uIB tests/utility_x11.py /tmp/yunx-heavy-work/audacity.dmg /tmp/yunx-heavy-work/obs.dmg > "$LOGDIR/observe.log" 2>&1
+          python - <<'SUMMARY'
+          import json, os, pathlib
+          out=pathlib.Path(os.environ['LOGDIR'])
+          names=['Audacity 3.7.7 Intel','OBS Studio 31.1.2 Intel']
+          results=json.loads((out/'utilities.json').read_text())
+          with (out/'heavy-summary.txt').open('w') as f:
+              print('Launch/window observation only; not a functional or interactive pass.',file=f)
+              for name,r in zip(names,results):
+                  print(json.dumps({'application':name,**{k:r.get(k) for k in ('launcher_exit','guest_exit','elapsed','new_journal_rows','runtime_stop','guest_output','last_rejected_abi','observation_error','timed_out','process_samples','observed_owned_clients')}}),file=f)
+          details={}
+          for index,name in enumerate(names,1):
+              path=out/('utility-'+str(index)+'-runtime.json')
+              if not path.exists(): continue
+              report=json.loads(path.read_text())
+              budget=(report.get('native_execution') or {}).get('budget') or {}
+              windows=budget.get('windows') or []
+              details[name]={'phase':report.get('phase'), 'stopped':report.get('stopped'),
+                  'active_stage':report.get('active_stage'), 'helper_processes':report.get('helper_processes'), 'recent_process_calls':report.get('recent_process_calls'), 'recent_filesystem':(report.get('recent_filesystem') or [])[-20:],
+                  'last_rejected_abi':report.get('last_rejected_abi'), 'memory_stop':report.get('memory_stop'),
+                  'budget_limit':budget.get('last_limit'), 'top':(windows[-1].get('top') or [])[:6] if windows else [],
+                  'image_table':report.get('image_table'), 'guest_execs':report.get('guest_execs'),
+                  'guest_alerts':[x for x in report.get('view_service',[]) if x.get('origin')=='guest alert']}
+          (out/'heavy-diagnostics.json').write_text(json.dumps(details,indent=2))
+          # This is only a launch/window smoke gate, not a functional verdict.
+          # Treat recovery, alerts, shim menus, a later crash or timeout as failure.
+          import sys
+          def passed(r):
+              windows=(r.get('observed_owned_clients') or {}).values()
+              real=any(w.get('mapped') and not (w.get('recovery') or w.get('guest_alert') or w.get('shim_menu')) for w in windows)
+              return real and r.get('launcher_exit') == 0 and not r.get('timed_out') and not r.get('observation_error') and not r.get('runtime_stop')
+          sys.exit(0 if len(results)==len(names) and all(map(passed,results)) else 1)
+          SUMMARY
+          SCRIPT
+          runuser -u yunxtest --preserve-environment -- bash /tmp/yunx-heavy-test.sh > "$LOGDIR/run.txt" 2>&1
+      - name: Save evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-heavy-apps-observation
+          path: heavy-logs/
+          if-no-files-found: warn
+  publish_transcript:
+    if: always()
+    needs: [observe]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: logs
+        continue-on-error: true
+      - name: Publish bounded observation transcript
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, pathlib, urllib.request
+          root=pathlib.Path('logs/real-heavy-apps-observation')
+          parts=[]
+          for name in ('audacity-libz.txt','utility-1-journal.log','heavy-summary.txt','heavy-diagnostics.json','obs-dmg-layout.txt','observe.log','run.txt','build.txt'):
+              p=root/name
+              if p.exists(): parts.append('### '+name+'\n```\n'+p.read_text(errors='replace')[:10000]+'\n```')
+          journal=root/'utility-1-journal.log'
+          if journal.exists():
+              lines=journal.read_text(errors='replace').splitlines()
+              parts.append('### audacity-journal-tail\n```\n'+'\n'.join(lines[-100:])+'\n```')
+          data=json.dumps({'name':'Heavy Mac app observation','head_sha':os.environ['HEAD_SHA'],'status':'completed','conclusion':'neutral','output':{'title':'Launch observations, not functional certification','summary':('\n\n'.join(parts) or 'No observation logs available.')[:60000]}}).encode()
+          req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GH_REPOSITORY']+'/check-runs',data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+          with urllib.request.urlopen(req) as response: print(response.status)
+          PYCODE

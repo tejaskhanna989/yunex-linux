@@ -1,0 +1,24 @@
+clang version 23.1.5
+Target: x86_64-pc-linux-gnu
+g++ (GCC) 16.2.1 20260810
+lvp_icd.json
+Glslang Version: 11:16.6.0
+ESSL Version: OpenGL ES GLSL 3.20 glslang Khronos. 16.6.0
+VK_LAYER_KHRONOS_validation Khronos Validation Layer     1.4.363  version 1
+VK_LAYER_MESA_device_select Linux device selection layer 1.4.303  version 1
+
+Devices:
+========
+GPU0:
+	apiVersion         = 1.4.363
+	driverVersion      = 26.3.1
+	vendorID           = 0x10005
+	deviceID           = 0x0000
+	deviceType         = PHYSICAL_DEVICE_TYPE_CPU
+	deviceName         = llvmpipe (LLVM 23.1.5, 256 bits)
+	driverID           = DRIVER_ID_MESA_LLVMPIPE
+	driverName         = llvmpipe
+	driverInfo         = Mesa 26.3.1-arch1.3 (LLVM 23.1.5)
+	conformanceVersion = 1.3.1.1
+	deviceUUID         = 6d657361-3236-2e33-2e31-2d6172636800
+	driverUUID         = 6c6c766d-7069-7065-5555-494400000000
