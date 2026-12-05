@@ -11,6 +11,9 @@ I = T.c_int
 D = T.c_double
 S = T.c_char_p
 
+class PangoRect(T.Structure):
+    _fields_ = [("x", I), ("y", I), ("width", I), ("height", I)]
+
 
 class Native:
     def __init__(self):
@@ -78,6 +81,7 @@ class Native:
                 ("pango_font_map_create_context", P, [P]),
                 ("pango_context_load_font", P, [P, P]),
                 ("pango_font_describe", P, [P]),
+                ("pango_font_get_glyph_extents", None, [P, T.c_uint, T.POINTER(PangoRect), T.POINTER(PangoRect)]),
                 ("pango_font_description_get_family", S, [P]),
                 ("pango_font_description_get_weight", I, [P]),
                 ("pango_font_description_get_style", I, [P]),
@@ -518,6 +522,48 @@ class Drawing:
             return int(mapped)
         finally:
             if face: n.pango_fc_font_unlock_face(font)
+            if font: n.g_object_unref(font)
+            n.pango_font_description_free(desc)
+            n.g_object_unref(ctx)
+
+    def CTFontGetAdvancesForGlyphs(self, p, orientation, glyphs, advances, count, *_):
+        data = self.o.obj.get(p, {})
+        need("font" in data and orientation in (0, 1) and count <= 65536,
+             "Unsupported CoreText glyph advance request")
+        if count:
+            self.c.check(glyphs, count * 2, 1)
+            if advances:
+                self.c.check(advances, count * 16, 2)
+            ids = struct.unpack("<" + "H" * count, self.c.rd(glyphs, count * 2))
+        else:
+            ids = ()
+        family, size = data["font"]
+        self.backend = self.backend or Native()
+        n = self.backend
+        ctx = n.pango_font_map_create_context(n.pango_cairo_font_map_get_default())
+        need(ctx, "Pango font context unavailable")
+        desc = n.pango_font_description_new()
+        need(desc, "Pango font description unavailable")
+        font = 0
+        try:
+            n.pango_font_description_set_family(desc, family.encode())
+            n.pango_font_description_set_absolute_size(desc, size * 1024)
+            n.pango_font_description_set_weight(desc, data.get("font_weight", 400))
+            font = n.pango_context_load_font(ctx, desc)
+            need(font, "Pango could not resolve font")
+            result = bytearray()
+            total = 0.0
+            for glyph in ids:
+                logical = PangoRect()
+                n.pango_font_get_glyph_extents(font, glyph, None, T.byref(logical))
+                width = logical.width / 1024.0
+                total += width
+                if advances:
+                    result.extend(struct.pack("<2d", width, 0.0))
+            if advances and result:
+                self.c.wr(advances, result)
+            self.c.fpret(total)
+        finally:
             if font: n.g_object_unref(font)
             n.pango_font_description_free(desc)
             n.g_object_unref(ctx)

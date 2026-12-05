@@ -99,6 +99,8 @@ extern void CFRelease(void *);
 extern void *CTFontCreateUIFontForLanguage(unsigned,double,void *);
 extern double CTFontGetSize(void *);
 extern int CTFontGetGlyphsForCharacters(void *,const unsigned short *,unsigned short *,long);
+struct size2 { double width,height; };
+extern double CTFontGetAdvancesForGlyphs(void *,int,const unsigned short *,struct size2 *,long);
 extern void *CTFontCopyFontDescriptor(void *), *CTFontDescriptorCopyAttribute(void *,void *), *CTFontCreateWithFontDescriptor(void *,double,void *);
 extern void *kCTFontSizeAttribute,*kCTFontFamilyNameAttribute,*kCTFontTraitsAttribute,*kCTFontWeightTrait,*kCTFontSymbolicTrait,*kCTFontLanguagesAttribute,*kCTFontStyleNameAttribute;
 extern int CFNumberGetValue(void *,int,void *);
@@ -231,6 +233,9 @@ int main(int argc, char **argv) {
   unsigned short missingchars[]={0xffff,0xd800}, missingglyphs[]={1,1};
   if (CTFontGetGlyphsForCharacters(font,missingchars,missingglyphs,2) || missingglyphs[0] || missingglyphs[1]) return 168;
   if (!CTFontGetGlyphsForCharacters(font,0,0,0)) return 169;
+  struct size2 adv[2]={{0,0},{0,0}};
+  double sum=CTFontGetAdvancesForGlyphs(font,1,glyphout,adv,2);
+  if (adv[0].width<=0 || adv[1].width<=0 || adv[0].height || adv[1].height || sum != adv[0].width+adv[1].width || CTFontGetAdvancesForGlyphs(font,0,glyphout,0,2)!=sum) return 170;
   void *descriptor=CTFontCopyFontDescriptor(font);
   void *sizeattr=CTFontDescriptorCopyAttribute(descriptor,kCTFontSizeAttribute);
   void *familyattr=CTFontDescriptorCopyAttribute(descriptor,kCTFontFamilyNameAttribute);
