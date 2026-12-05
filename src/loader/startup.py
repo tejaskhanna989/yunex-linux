@@ -507,9 +507,18 @@ class Startup:
             saved = peek(self.c, frame, 16) if frame else b""
             if len(saved) == 16:
                 previous, ret = struct.unpack("<QQ", saved)
+                prior = peek(self.c, max(0, ret - 32), 48)
+                candidates = []
+                # Byte-pattern candidates only: E8 may be embedded data or an
+                # immediate, so consumers must verify instruction boundaries.
+                for i in range(min(28, max(0, len(prior) - 4))):
+                    if prior[i] == 0xe8:
+                        target = ret - 32 + i + 5 + int.from_bytes(prior[i+1:i+5], "little", signed=True)
+                        candidates.append({"target": self.trace.locate(target),
+                                           "bytes": peek(self.c, target, 96).hex()})
                 self.badmem["candidate_frame"] = {"frame": hex(frame), "previous": hex(previous),
-                    "return_site": self.trace.locate(ret),
-                    "preceding_code": peek(self.c, max(0, ret - 32), 48).hex()}
+                    "return_site": self.trace.locate(ret), "preceding_code": prior.hex(),
+                    "candidate_direct_calls": candidates[:4]}
             self.badmem["registers"] = [hex(self.c.r(i)) for i in range(16)]
             recent = self.trace.by_thread.get(self.trace.tid(), ())
             self.badmem["recent_abi"] = [self.trace.describe(row) for row in list(recent)[-8:]]
