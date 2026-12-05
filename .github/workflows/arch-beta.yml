@@ -274,7 +274,7 @@ jobs:
                       'budget_limit':budget.get('last_limit'), 'budget_top':top, 'dispatch_returns':native.get('dispatch_returns')}
               (out/'publisher-stops.json').write_text(json.dumps(stops,indent=2))
               focused={}
-              for label, filename in [('drawpile','utility-6-runtime.json'),('handbrake','utility-5-runtime.json'),('clipy','utility-4-runtime.json'),('firefox','firefox.json')]:
+              for label, filename in [('firefox','firefox.json'),('drawpile','utility-6-runtime.json'),('handbrake','utility-5-runtime.json'),('clipy','utility-4-runtime.json')]:
                   path=out/filename
                   if not path.exists(): continue
                   d=json.loads(path.read_text()); mem=d.get('memory_stop') or {}; budget=(d.get('native_execution') or {}).get('budget') or {}
