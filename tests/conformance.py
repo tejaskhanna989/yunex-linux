@@ -88,7 +88,10 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 "Monterey target 12.0, binary plist, re-export/rpath, 3 chained binds, 1 chained rebase. Original arithmetic executed with two inputs."
             )
         elif mode == "kernel":
-            r = launch(fix / "KernelProbe.app")
+            # Exercise the maintained source, not a stale checked-in fixture.
+            probe = d / "KernelProbe.app"
+            sp.run(["bash", src / "tests/kernel/build.sh", probe], check=True)
+            r = launch(probe)
             assert (
                 r["darwin_traps"] == {"2:20": 1, "2:6": 1, "1:89": 1}
                 and r["stack_pool"]["reclaimed"] == 13
