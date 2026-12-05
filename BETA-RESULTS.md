@@ -92,3 +92,7 @@ Arch validation [46949554140](https://github.com/tejaskhanna989/yunex-linux/acti
 ### CFArray range append
 
 [47521332123](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47521332123) passed GCC/Clang and X11 with a bounded CFArrayAppendArray implementation and ABI checks for subranges and self-append. Drawpile still reached a mapped window then hit the invocation budget; Clipy exited 0 without an observed window; Firefox still failed at a null write. Publisher and Firefox gates failed. The new array API does not itself demonstrate an application interaction.
+
+### Font metrics, CFNumber and floating classification
+
+[47523532434](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47523532434), [47524257316](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47524257316), and [47525011758](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47525011758) passed GCC, Clang and X11, but Firefox baseline and publisher gates failed. CoreText ascent/descent/leading/underline now use substitute Pango font metrics (not native macOS metrics); CFNumber construction supports the documented scalar encodings; Darwin float classification handles zero, subnormal, normal, infinity and NaN. New ABI probes cover each. In the final run Drawpile mapped Untitled but hit its startup wall deadline, HandBrake hit its deadline without a window, and Firefox hit a null write before a browser window. No interaction pass or release readiness is established.
