@@ -100,3 +100,7 @@ Arch validation [46949554140](https://github.com/tejaskhanna989/yunex-linux/acti
 ### libc++ signed integer sort
 
 [47542430403](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47542430403) passed GCC, Clang and X11 with the bounded stateless signed-int libc++ sort specialization, including negative values, extrema, duplicates and empty range tests. Publisher and Firefox still failed: Drawpile mapped Untitled but hit the startup wall deadline; HandBrake reached its deadline without a window; Firefox hit the same null write before a browser window. This specialization does not cover guest comparators or establish an application pass.
+
+### Firefox crash diagnostic
+
+[47545157459](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47545157459) and [47545987196](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47545987196) passed GCC/Clang and X11 but failed publisher/Firefox. Bounded resident function bytes identify the Firefox XUL null write as deliberate crash code referencing `MOZ_CRASH(OOM)`, rather than evidence by itself of an accidental null pointer. The unverified current-frame return candidate lies in XUL at offset `0x6317df`; the call path and underlying failure remain to be proven. Prior diagnostics observed a refused RX `mprotect` shortly beforehand, but no causal inference is established. Executable anonymous VM remains deliberately denied; no sandbox policy was weakened. Exact package replay and independent Release Vulkan gates remain open.
