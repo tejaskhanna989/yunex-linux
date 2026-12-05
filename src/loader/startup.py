@@ -501,6 +501,15 @@ class Startup:
                         if 0 < end < 256 and all(32 <= v < 127 for v in raw[:end]):
                             literals.append({"address": hex(address), "text": raw[:end].decode("ascii")})
                     self.badmem["candidate_literals"] = literals[:8]
+            # Untrusted frame contents are candidate return addresses, not a
+            # validated unwind; capture only the current frame's two words.
+            frame = self.c.r(6)  # x86-64 RBP in the native register protocol
+            saved = peek(self.c, frame, 16) if frame else b""
+            if len(saved) == 16:
+                previous, ret = struct.unpack("<QQ", saved)
+                self.badmem["candidate_frame"] = {"frame": hex(frame), "previous": hex(previous),
+                    "return_site": self.trace.locate(ret),
+                    "preceding_code": peek(self.c, max(0, ret - 32), 48).hex()}
             self.badmem["registers"] = [hex(self.c.r(i)) for i in range(16)]
             recent = self.trace.by_thread.get(self.trace.tid(), ())
             self.badmem["recent_abi"] = [self.trace.describe(row) for row in list(recent)[-8:]]
