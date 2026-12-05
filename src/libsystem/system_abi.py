@@ -2043,7 +2043,7 @@ class ABI:
             if start + cls > HEAP + HS:
                 return 12
             self.c.hp = start
-            p = self.c.alloc(cls)
+            p = self.c.alloc(cls, limit=64 << 20)
         self.memory[p] = max(1, n)
         self.c.alloc_sizes[p] = self.memory[p]
         self.c.pq(out, p)

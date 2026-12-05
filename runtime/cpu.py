@@ -94,12 +94,12 @@ class CPU:
                 return b[:i].decode("utf8", "strict")
         raise Unsupported("Invalid string address")
 
-    def alloc(self, n):
+    def alloc(self, n, limit=16 << 20):
         size = n
         n = max(16, (n + 15) & ~15)
         p = self.hp
         demand(
-            n <= 16 << 20 and p + n <= HEAP + HS,
+            n <= limit and p + n <= HEAP + HS,
             "Guest object arena exhausted; reopen the app",
         )
         self.hp += n
