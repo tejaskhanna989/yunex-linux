@@ -481,6 +481,13 @@ class Startup:
                 self.badmem["stack_word"] = hex(int.from_bytes(raw, "little"))
             self.badmem["pc_location"] = self.trace.locate(self.c.r(IP))
             self.badmem["instruction_prefix"] = peek(self.c, self.c.r(IP), 16).hex()
+            # Capture only resident code at the recorded function boundary;
+            # this is a diagnostic byte sample, not an inferred call stack.
+            loc = self.badmem["pc_location"]
+            if loc.get("function"):
+                start = int(loc["function"], 16)
+                if 0 <= self.c.r(IP) - start <= 512:
+                    self.badmem["function_prefix"] = peek(self.c, start, min(512, self.c.r(IP) - start + 32)).hex()
             self.badmem["registers"] = [hex(self.c.r(i)) for i in range(16)]
             recent = self.trace.by_thread.get(self.trace.tid(), ())
             self.badmem["recent_abi"] = [self.trace.describe(row) for row in list(recent)[-8:]]
