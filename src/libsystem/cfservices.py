@@ -358,6 +358,20 @@ class CFServices:
         need(len(d["items"]) < 8192, "Array capacity")
         d["items"].append(self.o.o__objc_retain(v) if d["cfretain"] else v)
 
+    def api_CFArrayAppendArray(self, p, source, start, length, *_):
+        from value_access import array_storage
+
+        dest = self.o.obj.get(p, {})
+        need("items" in dest and "cfretain" in dest, "Expected mutable CF array")
+        src = array_storage(self.o, source)
+        need(start <= len(src) and length <= len(src) - start,
+             "CFArray append range misses")
+        need(len(dest["items"]) + length <= 8192, "Array capacity")
+        # Snapshot before mutation, including when source and destination alias.
+        values = list(src[start:start + length])
+        for value in values:
+            self.api_CFArrayAppendValue(p, value)
+
     def api_CFLocaleCopyPreferredLanguages(self, *_):
         self.locale_reads += 1
         return self.obj("NSArray", items=[self.o.string(self.language)])

@@ -23,6 +23,11 @@ extern long stream_put(void *,const char *,long) __asm__("__ZNSt3__115basic_stre
 extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi");
 extern void *stream_uint64(void *,U) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy");
 extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
+struct cfrange { long location,length; };
+extern void *CFArrayCreateMutable(void *,long,const void *);
+extern void CFArrayAppendValue(void *,const void *), CFArrayAppendArray(void *,const void *,struct cfrange);
+extern long CFArrayGetCount(const void *);
+extern const void *CFArrayGetValueAtIndex(const void *,long);
 static char stream_capture[32]; static int stream_n;
 static int overflow_char(void *p,int ch) { (void)p; if (stream_n>=32) return -1; stream_capture[stream_n++]=ch; return ch; }
 static long capture_write(void *p,const char *s,long n) { (void)p; if (n>32) return 0; for(long i=0;i<n;i++) stream_capture[i]=s[i]; stream_n=(int)n; return n; }
@@ -346,6 +351,12 @@ int main(int argc, char **argv) {
   if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
   if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
   if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
+  void *ar=CFArrayCreateMutable(0,0,0), *br=CFArrayCreateMutable(0,0,0);
+  CFArrayAppendValue(ar,(void *)11); CFArrayAppendValue(ar,(void *)22); CFArrayAppendValue(ar,(void *)33);
+  CFArrayAppendArray(br,ar,(struct cfrange){1,2});
+  CFArrayAppendArray(ar,ar,(struct cfrange){0,2});
+  if (CFArrayGetCount(br)!=2 || CFArrayGetValueAtIndex(br,0)!=(void *)22 || CFArrayGetValueAtIndex(br,1)!=(void *)33 || CFArrayGetCount(ar)!=5 || CFArrayGetValueAtIndex(ar,3)!=(void *)11 || CFArrayGetValueAtIndex(ar,4)!=(void *)22) return 174;
+  CFRelease(ar); CFRelease(br);
   U ios[20]={0}, vt[4]={0}, sentry[2]={0}, loc=0;
   vt[0]=0; ios[0]=(U)&vt[3]; ios_init(ios,(void *)1);
   if ((unsigned)ios[1]!=0x1002 || ios[2]!=6 || ios[4] || ios[5]!=1) return 126;
