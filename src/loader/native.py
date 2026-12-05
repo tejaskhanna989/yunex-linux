@@ -256,5 +256,7 @@ class Space:
                 raise NativeError(
                     f"Untranslated system call {err:#x} blocked in native worker"
                 )
+            if callback := getattr(self, "onsignal", None):
+                callback(sig, at)
             raise NativeError(f"Native guest signal {sig} at {at:#x}")
         raise NativeError("Native demand-fault budget")

@@ -82,6 +82,7 @@ class Startup:
         self.c.u.onsyscall = self.traps.service
         self.objc = Cocoa(self)
         self.c.u.onfault = self.memfail
+        self.c.u.onsignal = lambda sig, addr: self.record_stop(addr, "signal " + str(sig))
         try:
             self.link(self.order)
         except Exception as e:
@@ -464,6 +465,10 @@ class Startup:
             return True
         if self.missing.fault(self.c, access, a, self.abi):
             return True
+        self.record_stop(a, access)
+        return False
+
+    def record_stop(self, a, access):
         lib, s = self.missing.by_addr.get(a & ~0xFFFF, (None, None))
         self.badmem = {"address": hex(a), "pc": hex(self.c.r(IP)), "kind": access}
         if lib:
