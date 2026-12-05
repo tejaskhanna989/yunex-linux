@@ -526,6 +526,54 @@ class Drawing:
             n.pango_font_description_free(desc)
             n.g_object_unref(ctx)
 
+    def CTFontGetBoundingRectsForGlyphs(self, result, p, orientation, glyphs, rects, count, *_):
+        # CGRect is returned through the hidden x86-64 structure-result pointer.
+        data = self.o.obj.get(p, {})
+        need("font" in data and orientation in (0, 1) and count <= 65536,
+             "Unsupported CoreText glyph bounding request")
+        self.c.check(result, 32, 2)
+        if count:
+            self.c.check(glyphs, count * 2, 1)
+            if rects: self.c.check(rects, count * 32, 2)
+            ids = struct.unpack("<" + "H" * count, self.c.rd(glyphs, count * 2))
+        else:
+            ids = ()
+        family, size = data["font"]
+        self.backend = self.backend or Native()
+        n = self.backend
+        ctx = n.pango_font_map_create_context(n.pango_cairo_font_map_get_default())
+        need(ctx, "Pango font context unavailable")
+        desc = n.pango_font_description_new()
+        need(desc, "Pango font description unavailable")
+        font = 0
+        try:
+            n.pango_font_description_set_family(desc, family.encode())
+            n.pango_font_description_set_absolute_size(desc, size * 1024)
+            n.pango_font_description_set_weight(desc, data.get("font_weight", 400))
+            font = n.pango_context_load_font(ctx, desc)
+            need(font, "Pango could not resolve font")
+            out = bytearray()
+            union = None
+            pen = 0.0
+            for glyph in ids:
+                ink, logical = PangoRect(), PangoRect()
+                n.pango_font_get_glyph_extents(font, glyph, T.byref(ink), T.byref(logical))
+                x, y = ink.x / 1024.0, -(ink.y + ink.height) / 1024.0
+                w, h = ink.width / 1024.0, ink.height / 1024.0
+                if rects: out.extend(struct.pack("<4d", x, y, w, h))
+                if w and h:
+                    r = (pen + x, y, pen + x + w, y + h)
+                    union = r if union is None else (min(union[0],r[0]), min(union[1],r[1]), max(union[2],r[2]), max(union[3],r[3]))
+                pen += logical.width / 1024.0
+            if rects and out: self.c.wr(rects, out)
+            box = (0.0, 0.0, 0.0, 0.0) if union is None else (union[0], union[1], union[2]-union[0], union[3]-union[1])
+            self.c.wr(result, struct.pack("<4d", *box))
+            return result
+        finally:
+            if font: n.g_object_unref(font)
+            n.pango_font_description_free(desc)
+            n.g_object_unref(ctx)
+
     def CTFontGetAdvancesForGlyphs(self, p, orientation, glyphs, advances, count, *_):
         data = self.o.obj.get(p, {})
         need("font" in data and orientation in (0, 1) and count <= 65536,
