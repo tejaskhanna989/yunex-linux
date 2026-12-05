@@ -254,7 +254,7 @@ jobs:
               # Keep publisher-stop diagnostics bounded and independent of
               # the qualification verdict. No guest address is made valid.
               stops={}
-              for label, filename in [('drawpile','utility-6-runtime.json'),('handbrake','utility-5-runtime.json')]:
+              for label, filename in [('drawpile','utility-6-runtime.json'),('handbrake','utility-5-runtime.json'),('clipy','utility-4-runtime.json')]:
                   path=out/filename
                   if not path.exists(): continue
                   d=json.loads(path.read_text())
@@ -274,14 +274,14 @@ jobs:
                       'budget_limit':budget.get('last_limit'), 'budget_top':top, 'dispatch_returns':native.get('dispatch_returns')}
               (out/'publisher-stops.json').write_text(json.dumps(stops,indent=2))
               focused={}
-              for label, filename in [('drawpile','utility-6-runtime.json'),('handbrake','utility-5-runtime.json'),('firefox','firefox.json')]:
+              for label, filename in [('drawpile','utility-6-runtime.json'),('handbrake','utility-5-runtime.json'),('clipy','utility-4-runtime.json'),('firefox','firefox.json')]:
                   path=out/filename
                   if not path.exists(): continue
                   d=json.loads(path.read_text()); mem=d.get('memory_stop') or {}; budget=(d.get('native_execution') or {}).get('budget') or {}
                   windows=budget.get('windows') or []
                   focused[label]={'stop':d.get('stopped'), 'instruction':mem.get('instruction_prefix'), 'rejected_call':(d.get('last_rejected_abi') or {}).get('call'), 'pc':mem.get('pc_location'), 'registers':mem.get('registers'),
                       'xmm_low64':mem.get('xmm_low64'), 'recent':mem.get('recent_nontrivial_abi'),
-                      'budget_limit':budget.get('last_limit'), 'top':(windows[-1].get('top') or [])[:3] if windows else [],
+                      'budget_limit':budget.get('last_limit'), 'missing_tail': (d.get('missing_first_use') or [])[-12:], 'top':(windows[-1].get('top') or [])[:3] if windows else [],
                       'vm_refusals':[v for v in (d.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]}
               (out/'publisher-focused.json').write_text(json.dumps(focused,indent=2))
               dpath=out/'utility-6-runtime.json'

@@ -23,6 +23,11 @@ extern long stream_put(void *,const char *,long) __asm__("__ZNSt3__115basic_stre
 extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi");
 extern void *stream_uint64(void *,U) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy");
 extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
+struct cfrange { long location,length; };
+extern void *CFArrayCreateMutable(void *,long,const void *);
+extern void CFArrayAppendValue(void *,const void *), CFArrayAppendArray(void *,const void *,struct cfrange);
+extern long CFArrayGetCount(const void *);
+extern const void *CFArrayGetValueAtIndex(const void *,long);
 static char stream_capture[32]; static int stream_n;
 static int overflow_char(void *p,int ch) { (void)p; if (stream_n>=32) return -1; stream_capture[stream_n++]=ch; return ch; }
 static long capture_write(void *p,const char *s,long n) { (void)p; if (n>32) return 0; for(long i=0;i<n;i++) stream_capture[i]=s[i]; stream_n=(int)n; return n; }
@@ -32,6 +37,10 @@ extern void ios_init(void *,void *) __asm__("__ZNSt3__18ios_base4initEPv");
 extern void ios_getloc(void *,void *) __asm__("__ZNKSt3__18ios_base6getlocEv");
 extern void *locale_facet(void *,void *) __asm__("__ZNKSt3__16locale9use_facetERNS0_2idE");
 extern void locale_destroy(void *) __asm__("__ZNSt3__16localeD1Ev");
+extern const void *locale_classic(void) __asm__("__ZNSt3__16locale7classicEv");
+extern void locale_default(void *) __asm__("__ZNSt3__16localeC1Ev");
+extern void locale_copy(void *,const void *) __asm__("__ZNSt3__16localeC1ERKS0_");
+extern void *locale_assign(void *,const void *) __asm__("__ZNSt3__16localeaSERKS0_");
 extern void sentry_init(void *,void *) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3_");
 extern void sentry_destroy(void *) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev");
 extern void cresize(void *,U,int) __asm__("__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6resizeEmc");
@@ -99,6 +108,7 @@ extern long CFStringGetBytes(void *,struct range,unsigned,unsigned char,unsigned
 extern void CFRelease(void *);
 extern void *CTFontCreateUIFontForLanguage(unsigned,double,void *);
 extern double CTFontGetSize(void *);
+extern double CTFontGetAscent(void *), CTFontGetDescent(void *), CTFontGetLeading(void *), CTFontGetUnderlinePosition(void *), CTFontGetUnderlineThickness(void *);
 extern int CTFontGetGlyphsForCharacters(void *,const unsigned short *,unsigned short *,long);
 struct size2 { double width,height; };
 extern double CTFontGetAdvancesForGlyphs(void *,int,const unsigned short *,struct size2 *,long);
@@ -229,6 +239,7 @@ int main(int argc, char **argv) {
   CFRelease(dict);
   void *font=CTFontCreateUIFontForLanguage(2,13.5,0);
   if (!font || CTFontGetSize(font)!=13.5) return 75;
+  if (CTFontGetAscent(font)<=0 || CTFontGetDescent(font)<=0 || CTFontGetLeading(font)<0 || CTFontGetUnderlineThickness(font)<=0 || CTFontGetUnderlinePosition(font)>0) return 175;
   unsigned short glyphchars[]={65,66}, glyphout[]={0,0};
   if (!CTFontGetGlyphsForCharacters(font,glyphchars,glyphout,2) || !glyphout[0] || !glyphout[1] || glyphout[0]==glyphout[1]) return 167;
   unsigned short missingchars[]={0xffff,0xd800}, missingglyphs[]={1,1};
@@ -342,6 +353,12 @@ int main(int argc, char **argv) {
   if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
   if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
   if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
+  void *ar=CFArrayCreateMutable(0,0,0), *br=CFArrayCreateMutable(0,0,0);
+  CFArrayAppendValue(ar,(void *)11); CFArrayAppendValue(ar,(void *)22); CFArrayAppendValue(ar,(void *)33);
+  CFArrayAppendArray(br,ar,(struct cfrange){1,2});
+  CFArrayAppendArray(ar,ar,(struct cfrange){0,2});
+  if (CFArrayGetCount(br)!=2 || CFArrayGetValueAtIndex(br,0)!=(void *)22 || CFArrayGetValueAtIndex(br,1)!=(void *)33 || CFArrayGetCount(ar)!=5 || CFArrayGetValueAtIndex(ar,3)!=(void *)11 || CFArrayGetValueAtIndex(ar,4)!=(void *)22) return 174;
+  CFRelease(ar); CFRelease(br);
   U ios[20]={0}, vt[4]={0}, sentry[2]={0}, loc=0;
   vt[0]=0; ios[0]=(U)&vt[3]; ios_init(ios,(void *)1);
   if ((unsigned)ios[1]!=0x1002 || ios[2]!=6 || ios[4] || ios[5]!=1) return 126;
@@ -350,7 +367,10 @@ int main(int argc, char **argv) {
   U *vtable=*(U **)facet; typedef int (*widenfn)(void *,int);
   if (((widenfn)vtable[7])(facet,' ')!=' ') return 128;
   sentry_init(sentry,ios); if (((unsigned char *)sentry)[0]!=1 || sentry[1]!=(U)ios) return 129;
-  sentry_destroy(sentry); locale_destroy(&loc);
+  sentry_destroy(sentry);
+  U loc2=0,loc3=0; locale_default(&loc2); locale_copy(&loc3,locale_classic());
+  if (!loc2 || loc2!=loc || loc3!=loc || locale_assign(&loc2,&loc3)!=&loc2 || locale_facet(&loc3,ctype_id)!=facet) return 173;
+  locale_destroy(&loc3); locale_destroy(&loc2); locale_destroy(&loc);
   ios_init(ios,0); sentry_init(sentry,ios); if (((unsigned char *)sentry)[0]) return 130;
   sentry_destroy(sentry);
   U sb[8]={0}, sv[14]={0}; stream_init(sb);
