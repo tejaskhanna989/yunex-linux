@@ -74,7 +74,7 @@ extern const char *zlibVersion(void);
 extern U crc32(U,const unsigned char *,unsigned int);
 extern float logf(float);
 extern double exp(double), fmod(double,double);
-extern int __fpclassifyd(double);
+extern int __fpclassifyd(double), __fpclassifyf(float);
 struct zs { const unsigned char *next_in; unsigned avail_in; U total_in;
   unsigned char *next_out; unsigned avail_out; U total_out;
   void *msg,*state,*zalloc,*zfree,*opaque; int data_type; U adler,reserved; };
@@ -470,6 +470,8 @@ int main(int argc, char **argv) {
   union { U bits; double d; } nan = { .bits=0x7ff8000000000001UL }, tiny = { .bits=1 };
   if (logf(1.0f)!=0.0f || exp(0.0)!=1.0 || fmod(5.5,2.0)!=1.5) return 32;
   if (__fpclassifyd(nan.d)!=1 || __fpclassifyd(0.0)!=3 || __fpclassifyd(1.0)!=4 || __fpclassifyd(tiny.d)!=5) return 33;
+  union { unsigned bits; float f; } fnan={.bits=0x7fc00001U}, ftiny={.bits=1U}, finf={.bits=0x7f800000U}, fnegzero={.bits=0x80000000U};
+  if (__fpclassifyf(fnan.f)!=1 || __fpclassifyf(finf.f)!=2 || __fpclassifyf(fnegzero.f)!=3 || __fpclassifyf(1.0f)!=4 || __fpclassifyf(ftiny.f)!=5) return 177;
   unsigned char *large=malloc(3UL<<20);
   if (!large || malloc_size(large)!=(3UL<<20)) return 34;
   large[0]=17; large[(3UL<<20)-1]=43;

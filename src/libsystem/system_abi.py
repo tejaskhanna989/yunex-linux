@@ -333,6 +333,12 @@ class ABI:
             return 0
         return invoke
 
+    def sys____fpclassifyf(self, *_):
+        from cpu import X0
+        bits = self.c.r(X0) & 0xffffffff
+        exp, fraction = (bits >> 23) & 0xff, bits & 0x7fffff
+        return (1 if fraction else 2) if exp == 0xff else (5 if fraction else 3) if exp == 0 else 4
+
     def sys____fpclassifyd(self, *_):
         from cpu import X0
         bits = self.c.r(X0) & ((1 << 64) - 1)
