@@ -96,3 +96,7 @@ Arch validation [46949554140](https://github.com/tejaskhanna989/yunex-linux/acti
 ### Font metrics, CFNumber and floating classification
 
 [47523532434](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47523532434), [47524257316](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47524257316), and [47525011758](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47525011758) passed GCC, Clang and X11, but Firefox baseline and publisher gates failed. CoreText ascent/descent/leading/underline now use substitute Pango font metrics (not native macOS metrics); CFNumber construction supports the documented scalar encodings; Darwin float classification handles zero, subnormal, normal, infinity and NaN. New ABI probes cover each. In the final run Drawpile mapped Untitled but hit its startup wall deadline, HandBrake hit its deadline without a window, and Firefox hit a null write before a browser window. No interaction pass or release readiness is established.
+
+### libc++ signed integer sort
+
+[47542430403](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47542430403) passed GCC, Clang and X11 with the bounded stateless signed-int libc++ sort specialization, including negative values, extrema, duplicates and empty range tests. Publisher and Firefox still failed: Drawpile mapped Untitled but hit the startup wall deadline; HandBrake reached its deadline without a window; Firefox hit the same null write before a browser window. This specialization does not cover guest comparators or establish an application pass.
