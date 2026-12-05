@@ -82,3 +82,7 @@ Arch validation [46949554140](https://github.com/tejaskhanna989/yunex-linux/acti
 ### CoreText horizontal glyph metrics
 
 [47505279469](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47505279469) and [47507001616](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47507001616) passed GCC, Clang and X11 while Firefox and publisher gates still failed. Bounded horizontal advances and ink bounding rectangles now use Pango metrics, including the x86-64 structure-return ABI. These are Linux substitute font metrics, not verified macOS typography; vertical orientations are rejected. In the latter run Drawpile mapped its guest-owned Untitled window but exhausted its invocation budget, with Qt event/TLS activity sampled; this is not an interaction pass. HandBrake still exhausted its startup budget. Exact-package replay and independent Release Vulkan qualification remain open.
+
+### C locale object construction
+
+[47517676490](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47517676490) passed GCC, Clang and X11 with bounded C-locale default/copy constructors and assignment. Clipy now stops with invalid guest memory access instead of unsupported locale destruction; the cause remains unproven. Firefox and publisher still fail; Drawpile maps a window then hits its invocation budget. The C-locale implementation does not claim support for named or dynamically installed facets.
