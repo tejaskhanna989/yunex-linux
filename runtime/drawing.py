@@ -81,6 +81,13 @@ class Native:
                 ("pango_font_map_create_context", P, [P]),
                 ("pango_context_load_font", P, [P, P]),
                 ("pango_font_describe", P, [P]),
+                ("pango_font_get_metrics", P, [P, P]),
+                ("pango_font_metrics_unref", None, [P]),
+                ("pango_font_metrics_get_ascent", I, [P]),
+                ("pango_font_metrics_get_descent", I, [P]),
+                ("pango_font_metrics_get_height", I, [P]),
+                ("pango_font_metrics_get_underline_position", I, [P]),
+                ("pango_font_metrics_get_underline_thickness", I, [P]),
                 ("pango_font_get_glyph_extents", None, [P, T.c_uint, T.POINTER(PangoRect), T.POINTER(PangoRect)]),
                 ("pango_font_description_get_family", S, [P]),
                 ("pango_font_description_get_weight", I, [P]),
@@ -615,6 +622,44 @@ class Drawing:
             if font: n.g_object_unref(font)
             n.pango_font_description_free(desc)
             n.g_object_unref(ctx)
+
+    def font_metric(self, p, which):
+        data = self.o.obj.get(p, {})
+        need("font" in data, "Expected CoreText font")
+        family, size = data["font"]
+        self.backend = self.backend or Native()
+        n = self.backend
+        ctx = n.pango_font_map_create_context(n.pango_cairo_font_map_get_default())
+        need(ctx, "Pango font context unavailable")
+        desc = n.pango_font_description_new()
+        need(desc, "Pango font description unavailable")
+        font = metrics = 0
+        try:
+            n.pango_font_description_set_family(desc, family.encode())
+            n.pango_font_description_set_absolute_size(desc, size * 1024)
+            n.pango_font_description_set_weight(desc, data.get("font_weight", 400))
+            font = n.pango_context_load_font(ctx, desc)
+            need(font, "Pango could not resolve font")
+            metrics = n.pango_font_get_metrics(font, None)
+            need(metrics, "Pango font metrics unavailable")
+            if which == "leading":
+                value = max(0, n.pango_font_metrics_get_height(metrics)
+                            - n.pango_font_metrics_get_ascent(metrics)
+                            - n.pango_font_metrics_get_descent(metrics))
+            else:
+                value = getattr(n, "pango_font_metrics_get_" + which)(metrics)
+            self.c.fpret(value / 1024.0)
+        finally:
+            if metrics: n.pango_font_metrics_unref(metrics)
+            if font: n.g_object_unref(font)
+            n.pango_font_description_free(desc)
+            n.g_object_unref(ctx)
+
+    def CTFontGetAscent(self, p, *_): self.font_metric(p, "ascent")
+    def CTFontGetDescent(self, p, *_): self.font_metric(p, "descent")
+    def CTFontGetLeading(self, p, *_): self.font_metric(p, "leading")
+    def CTFontGetUnderlinePosition(self, p, *_): self.font_metric(p, "underline_position")
+    def CTFontGetUnderlineThickness(self, p, *_): self.font_metric(p, "underline_thickness")
 
     def CTFontGetSize(self, p, *_):
         d = self.o.obj.get(p, {})

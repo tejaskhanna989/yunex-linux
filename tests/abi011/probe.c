@@ -108,6 +108,7 @@ extern long CFStringGetBytes(void *,struct range,unsigned,unsigned char,unsigned
 extern void CFRelease(void *);
 extern void *CTFontCreateUIFontForLanguage(unsigned,double,void *);
 extern double CTFontGetSize(void *);
+extern double CTFontGetAscent(void *), CTFontGetDescent(void *), CTFontGetLeading(void *), CTFontGetUnderlinePosition(void *), CTFontGetUnderlineThickness(void *);
 extern int CTFontGetGlyphsForCharacters(void *,const unsigned short *,unsigned short *,long);
 struct size2 { double width,height; };
 extern double CTFontGetAdvancesForGlyphs(void *,int,const unsigned short *,struct size2 *,long);
@@ -238,6 +239,7 @@ int main(int argc, char **argv) {
   CFRelease(dict);
   void *font=CTFontCreateUIFontForLanguage(2,13.5,0);
   if (!font || CTFontGetSize(font)!=13.5) return 75;
+  if (CTFontGetAscent(font)<=0 || CTFontGetDescent(font)<=0 || CTFontGetLeading(font)<0 || CTFontGetUnderlineThickness(font)<=0 || CTFontGetUnderlinePosition(font)>0) return 175;
   unsigned short glyphchars[]={65,66}, glyphout[]={0,0};
   if (!CTFontGetGlyphsForCharacters(font,glyphchars,glyphout,2) || !glyphout[0] || !glyphout[1] || glyphout[0]==glyphout[1]) return 167;
   unsigned short missingchars[]={0xffff,0xd800}, missingglyphs[]={1,1};
