@@ -23,6 +23,7 @@ extern long stream_put(void *,const char *,long) __asm__("__ZNSt3__115basic_stre
 extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi");
 extern void *stream_uint64(void *,U) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy");
 extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
+extern void sort_int(int *,int *,void *) __asm__("__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_");
 struct cfrange { long location,length; };
 extern void *CFArrayCreateMutable(void *,long,const void *);
 extern void CFArrayAppendValue(void *,const void *), CFArrayAppendArray(void *,const void *,struct cfrange);
@@ -354,6 +355,9 @@ int main(int argc, char **argv) {
   if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
   if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
   if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
+  int nums[]={4,-1,0,-2147483647-1,4,2147483647,3}; char cmp=0;
+  sort_int(nums,nums+7,&cmp); sort_int(nums,nums,&cmp);
+  if (nums[0]!=(-2147483647-1) || nums[1]!=-1 || nums[2]!=0 || nums[3]!=3 || nums[4]!=4 || nums[5]!=4 || nums[6]!=2147483647) return 178;
   long input_number=-123456789, number_out=0; double input_double=3.25, double_out=0;
   void *number=CFNumberCreate(0,4,&input_number), *number2=CFNumberCreate(0,6,&input_double);
   if (!number || !number2 || !CFNumberGetValue(number,4,&number_out) || number_out!=input_number || !CFNumberGetValue(number2,6,&double_out) || double_out!=input_double) return 176;

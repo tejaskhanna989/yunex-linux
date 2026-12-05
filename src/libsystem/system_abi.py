@@ -1285,6 +1285,17 @@ class ABI:
     cxx___ZNSt3__115recursive_mutex4lockEv = sys__pthread_mutex_lock
     cxx___ZNSt3__115recursive_mutex6unlockEv = sys__pthread_mutex_unlock
 
+    def cxx___ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_(self, first, last, comparator, *_):
+        # Exact libc++ instantiation for the stateless signed-int less functor;
+        # this does not implement an arbitrary guest comparator.
+        need(first <= last and (last - first) % 4 == 0 and last - first <= 1 << 20,
+             "Invalid libc++ integer sort range")
+        count = (last - first) // 4
+        if count:
+            self.c.check(first, count * 4, 3)
+            values = struct.unpack("<" + str(count) + "i", self.c.rd(first, count * 4))
+            self.c.wr(first, struct.pack("<" + str(count) + "i", *sorted(values)))
+
     def cxx___ZNSt3__112__next_primeEm(self, n, *_):
         import math
 
