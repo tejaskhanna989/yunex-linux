@@ -94,6 +94,9 @@ class Native:
             ],
         )
         lib("libgobject-2.0.so.0", [("g_object_unref", None, [P])])
+        lib("libpangoft2-1.0.so.0", [("pango_fc_font_lock_face", P, [P]),
+                                     ("pango_fc_font_unlock_face", None, [P])])
+        lib("libfreetype.so.6", [("FT_Get_Char_Index", T.c_uint, [P, T.c_ulong])])
 
 
 class Pixels:
@@ -468,6 +471,56 @@ class Drawing:
         pango_weight = round(400 + weight * (600 if weight >= 0 else 300))
         need(100 <= pango_weight <= 1000, "Invalid CoreText font weight")
         return self.o.create(self.o.names["NSFont"], font=(family, size), font_weight=pango_weight)
+
+    def CTFontGetGlyphsForCharacters(self, p, chars, glyphs, count, *_):
+        data = self.o.obj.get(p, {})
+        need("font" in data and count <= 65536, "Invalid CoreText glyph mapping request")
+        if not count:
+            return 1
+        self.c.check(chars, count * 2, 1)
+        self.c.check(glyphs, count * 2, 2)
+        raw = self.c.rd(chars, count * 2)
+        units = struct.unpack("<" + "H" * count, raw)
+        family, size = data["font"]
+        self.backend = self.backend or Native()
+        n = self.backend
+        ctx = n.pango_font_map_create_context(n.pango_cairo_font_map_get_default())
+        need(ctx, "Pango font context unavailable")
+        desc = n.pango_font_description_new()
+        need(desc, "Pango font description unavailable")
+        font = face = 0
+        try:
+            n.pango_font_description_set_family(desc, family.encode())
+            n.pango_font_description_set_absolute_size(desc, size * 1024)
+            n.pango_font_description_set_weight(desc, data.get("font_weight", 400))
+            font = n.pango_context_load_font(ctx, desc)
+            need(font, "Pango could not resolve font")
+            face = n.pango_fc_font_lock_face(font)
+            need(face, "Pango font face unavailable")
+            out = [0] * count
+            mapped = True
+            i = 0
+            while i < count:
+                cp = units[i]
+                step = 1
+                if 0xd800 <= cp <= 0xdbff and i + 1 < count and 0xdc00 <= units[i+1] <= 0xdfff:
+                    cp = 0x10000 + ((cp - 0xd800) << 10) + units[i+1] - 0xdc00
+                    step = 2
+                if 0xd800 <= cp <= 0xdfff:
+                    glyph = 0
+                else:
+                    glyph = n.FT_Get_Char_Index(face, cp)
+                need(glyph <= 65535, "Font glyph index exceeds CoreText range")
+                out[i] = glyph
+                mapped = mapped and bool(glyph)
+                i += step
+            self.c.wr(glyphs, struct.pack("<" + "H" * count, *out))
+            return int(mapped)
+        finally:
+            if face: n.pango_fc_font_unlock_face(font)
+            if font: n.g_object_unref(font)
+            n.pango_font_description_free(desc)
+            n.g_object_unref(ctx)
 
     def CTFontGetSize(self, p, *_):
         d = self.o.obj.get(p, {})

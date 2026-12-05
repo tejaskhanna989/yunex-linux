@@ -98,6 +98,7 @@ extern long CFStringGetBytes(void *,struct range,unsigned,unsigned char,unsigned
 extern void CFRelease(void *);
 extern void *CTFontCreateUIFontForLanguage(unsigned,double,void *);
 extern double CTFontGetSize(void *);
+extern int CTFontGetGlyphsForCharacters(void *,const unsigned short *,unsigned short *,long);
 extern void *CTFontCopyFontDescriptor(void *), *CTFontDescriptorCopyAttribute(void *,void *), *CTFontCreateWithFontDescriptor(void *,double,void *);
 extern void *kCTFontSizeAttribute,*kCTFontFamilyNameAttribute,*kCTFontTraitsAttribute,*kCTFontWeightTrait,*kCTFontSymbolicTrait,*kCTFontLanguagesAttribute,*kCTFontStyleNameAttribute;
 extern int CFNumberGetValue(void *,int,void *);
@@ -225,6 +226,11 @@ int main(int argc, char **argv) {
   CFRelease(dict);
   void *font=CTFontCreateUIFontForLanguage(2,13.5,0);
   if (!font || CTFontGetSize(font)!=13.5) return 75;
+  unsigned short glyphchars[]={65,66}, glyphout[]={0,0};
+  if (!CTFontGetGlyphsForCharacters(font,glyphchars,glyphout,2) || !glyphout[0] || !glyphout[1] || glyphout[0]==glyphout[1]) return 167;
+  unsigned short missingchars[]={0xffff,0xd800}, missingglyphs[]={1,1};
+  if (CTFontGetGlyphsForCharacters(font,missingchars,missingglyphs,2) || missingglyphs[0] || missingglyphs[1]) return 168;
+  if (!CTFontGetGlyphsForCharacters(font,0,0,0)) return 169;
   void *descriptor=CTFontCopyFontDescriptor(font);
   void *sizeattr=CTFontDescriptorCopyAttribute(descriptor,kCTFontSizeAttribute);
   void *familyattr=CTFontDescriptorCopyAttribute(descriptor,kCTFontFamilyNameAttribute);
