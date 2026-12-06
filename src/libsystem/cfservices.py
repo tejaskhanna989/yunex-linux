@@ -322,12 +322,16 @@ class CFServices:
     def preference_scope(self, application, user, host):
         # Cross-app suite names are isolated under this app's broker identity;
         # they do not access another guest's or the host's preference domain.
-        need(user == self.pref["CurrentUser"] and host in (self.pref["AnyHost"], self.pref["CurrentHost"]),
+        need(user in (self.pref["CurrentUser"], self.pref["AnyUser"]) and host in (self.pref["AnyHost"], self.pref["CurrentHost"]),
              "Unsupported CFPreferences user/host scope: " + repr((self.o.text(user), self.o.text(host))))
         domain = ".GlobalPreferences" if application == self.pref["AnyApplication"] else self.domain(application)
         need(bool(domain) and len(domain) <= 255 and all(ch.isascii() and (ch.isalnum() or ch in ".-_") for ch in domain),
              "Unsupported CFPreferences application scope: " + repr(domain))
-        return domain, "current" if host == self.pref["CurrentHost"] else "any", domain != self.k.services.domain
+        host_scope = "current" if host == self.pref["CurrentHost"] else "any"
+        any_user = user == self.pref["AnyUser"]
+        if any_user:
+            host_scope = "any_user_" + host_scope
+        return domain, host_scope, any_user or domain != self.k.services.domain
 
     def api_CFPreferencesCopyValue(self, key, application, user, host, *_):
         domain, host_scope, suite = self.preference_scope(application, user, host)

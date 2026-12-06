@@ -288,7 +288,8 @@ static std::string run(int fd, pid_t peer, const char *data, size_t n,
           })))
         return finish(22);
       const auto host = d.contains("host") ? str(d, "host") : "any";
-      if (host != "any" && host != "current")
+      if (host != "any" && host != "current" &&
+          !(suite && (host == "any_user_any" || host == "any_user_current")))
         return finish(22);
       if (host == "current" && domain != ss.domain && !suite)
         return finish(1);
