@@ -495,6 +495,13 @@ class Views:
             )
             self.menus.append(m, item)
             self.menus.setmain(p, m)
+        # Give scheduled run-loop work a nonblocking turn before requiring a
+        # UI: applications may create their first window from an observer or
+        # source rather than directly in the launch notification.
+        if not self.windows and not self.menus.main:
+            self.o.platform.tick("kCFRunLoopDefaultMode")
+        if self.stop:
+            return
         self.display()
         need(
             self.windows or self.menus.main,
