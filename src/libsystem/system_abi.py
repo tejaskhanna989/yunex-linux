@@ -720,9 +720,16 @@ class ABI:
         active = trace.active.get(trace.tid(), [])
         self.g.guest_exit_trace = {
             "status": status & 255,
-            "filesystem": list(trace.fs_history)[-20:],
+            "filesystem": list(trace.fs_history)[-8:],
+            "config_observations": [
+                {"bytes": len(node.data), "has_temp_key": b"TempDir" in node.data,
+                 "has_session_data": b"SessionData" in node.data}
+                for path, node in self.vol.nodes.items()
+                if path.endswith("/audacity.cfg")
+            ],
             "active": [trace.describe(row) for row in active[-5:]],
-            "recent": [trace.describe(row) for row in list(trace.by_thread.get(trace.tid(), ()))[-16:]],
+            "recent": [trace.describe(row) for row in list(trace.by_thread.get(trace.tid(), ()))
+                       if row[1].split(":")[-1] not in ("_free", "__ZdlPv", "__ZdaPv")][-16:],
         }
         raise GuestExit(status & 255)
 
