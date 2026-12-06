@@ -258,6 +258,8 @@ def duplicate(procs):
             return
         r.update(
             memory_stop=g.badmem,
+            stop_location=g.trace.locate(c.r(IP)) if r.get("stop") else None,
+            recent_abi=[g.trace.describe(row) for row in list(g.trace.rows)[-16:]] if r.get("stop") else [],
             getopt_events=k.classic.options.events if r.get("guest_exec") else [],
             missing_first_use=list(g.missing.used.values())[-12:] if r.get("guest_exec") else [],
             last_rejected_abi=g.trace.rejection,
