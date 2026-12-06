@@ -56,6 +56,14 @@ def send(t, at, n):
     slots = layout(b)
     if slots is None:
         t.stats["reject_layout"] += 1
+        bits0, size0, _, local0, voucher0, _ = struct.unpack_from("<6I", b)
+        count = struct.unpack_from("<I", b, 24)[0] if len(b) >= 28 and bits0 & COMPLEX else 0
+        typ = b[39] if len(b) >= 40 and count else 255
+        # Only protocol metadata, never message bytes, token, or service name.
+        key = "reject_shape_bits_%08x_size_%d_local_%d_voucher_%d_count_%d_type_%d" % (
+            bits0, size0, int(bool(local0)), int(bool(voucher0)), min(count, 999), typ)
+        if len(t.stats) < 64:
+            t.stats[key] += 1
         return INVALID
     bits, _, remote = struct.unpack_from("<III", b)
     rd = bits & 255
