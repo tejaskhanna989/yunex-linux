@@ -429,9 +429,9 @@ int main(int argc, char **argv) {
   unsigned dest=0, carried=0, ds=0, dr=0, cs2=0, cr=0;
   struct { unsigned h[6], count, name, pad; unsigned short pad2; unsigned char disposition, type; unsigned trailer[2]; } move={0};
   if (mach_port_allocate(1,1,&dest) || mach_port_allocate(1,1,&carried) || mach_port_extract_right(1,dest,20,&ds,&dr) || mach_port_extract_right(1,carried,20,&cs2,&cr)) return 219;
-  move.h[0]=0x80000013; move.h[1]=40; move.h[2]=dest; move.count=1; move.name=carried; move.disposition=16;
+  move.h[0]=0x80000013; move.h[1]=6; move.h[2]=dest; move.count=1; move.name=carried; move.disposition=16;
   if (mach_msg(&move,1,40,0,0,0,0) || mach_msg(&move,0x102,0,sizeof(move),dest,0,0)) return 220;
-  unsigned received=move.name; if (!received || received==carried || move.disposition!=16) return 221;
+  unsigned received=move.name; if (!received || received==carried || move.disposition!=16 || move.h[1]!=40) return 221;
   unsigned ping[8]={19,24,carried,0,0,456};
   if (mach_msg(ping,1,24,0,0,0,0) || mach_msg(ping,0x102,0,sizeof(ping),received,0,0) || ping[5]!=456) return 222;
   if (mach_port_deallocate(1,carried) || mach_port_mod_refs(1,received,1,-1) || mach_port_deallocate(1,dest) || mach_port_mod_refs(1,dest,1,-1)) return 223;

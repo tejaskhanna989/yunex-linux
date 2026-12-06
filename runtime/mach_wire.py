@@ -53,6 +53,9 @@ def send(t, at, n):
     if not 24 <= n <= 65536:
         return 0x10000002
     b = bytearray(t.k.c.rd(at, n))
+    # mach_msg ignores msgh_size on send and uses the explicit send_size;
+    # the delivered header contains the actual message size.
+    struct.pack_into("<I", b, 4, n)
     slots = layout(b)
     if slots is None:
         t.stats["reject_layout"] += 1
