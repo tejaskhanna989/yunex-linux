@@ -142,6 +142,9 @@ def duplicate(procs):
         g.fork_child = True
         procs.log = []
         procs.spawned = 0
+        # Supervisor handles are host children of the forking process only;
+        # the new task must never wait on or kill its parent's supervisors.
+        procs.orphan_supervisors = []
         k.ipc.external = True
         k.output = ""
         ports.stats.clear()
