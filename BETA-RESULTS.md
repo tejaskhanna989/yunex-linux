@@ -153,3 +153,8 @@ The generic zero fallback could make unimplemented SysV IPC calls appear to crea
 ### Exact baseline replay workflow
 
 The manually dispatchable `exact-baseline.yml` downloads only the named original archive from the staging draft, checks the pinned SHA-256 and package manifest, and attempts the original packaged Firefox test in an unprivileged disposable X11 session. [47667672046](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47667672046) failed at input acquisition: the staging release currently has no assets. No package replay or Firefox pass resulted, and the later workflow steps remain unvalidated until the exact archive is available. The beta candidate itself also still requires exact published-package replay after all gates pass.
+
+
+### Original archive staged and Firefox replayed
+
+The user-supplied original bytes were transferred via a temporary Git object and uploaded by the runner to the existing **draft staging release**; GitHub reports SHA-256 `267f9bbdf2449198c77a31bb05d0c8e7ba37161204a21f009e3cc279843057ba` and 6,762,943 bytes. No beta release was published. [47673477330](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47673477330) downloaded the staged asset, verified its SHA-256 and package manifest, and ran its original 0.10.0 executable against the pinned Firefox. The actual archived binary stopped at `Unlock of unowned mutex`, exit 69, without an owned browser window, renderer IPC, HTML rendering or navigation. This is a failed exact **baseline** browser replay, not an exact candidate-package replay or a successful browser qualification. The transfer permission was subsequently removed from the replay workflow. Publisher and current Firefox validation still fail.
