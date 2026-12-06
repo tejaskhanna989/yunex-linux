@@ -139,6 +139,7 @@ def duplicate(procs):
         g.trace.log_status = None
         g.depth = getattr(g, "depth", 0) + 1
         g.allow_gui = False
+        g.fork_child = True
         procs.log = []
         procs.spawned = 0
         k.ipc.external = True
@@ -181,9 +182,66 @@ def duplicate(procs):
                 r["guest_status"] = c.loop(c.r(IP), k.call) & 255
             except GuestExit as e:
                 r["guest_status"] = e.code
+            except __import__("processes").GuestExec as e:
+                from startup import Startup
+                from machports import Port
+                from processes import GuestExec
+
+                # Duplicate only validated capabilities before tearing down the
+                # old task. Preserve aliasing and close-on-exec per descriptor.
+                fds, copies, sends = {}, {}, {}
+                try:
+                    for num, value in k.fds.items():
+                        if k.ipc.clo.get(num):
+                            continue
+                        if isinstance(value, End):
+                            if value not in copies:
+                                copies[value] = os.dup(value.fd)
+                            fds[num] = (copies[value], value.rd, value.wr, value.nonblock)
+                        else:
+                            fds[num] = value
+                    for name, port in k.ports.names.items():
+                        if port.send:
+                            sends[name] = (port.send, k.ports.tx[name].dup())
+                    bundle, ppid, depth = g.b, g.ppid, g.depth
+                    g.close()
+                    g = None
+                    g = Startup(bundle, executable=e.executable, pid=pid)
+                    g.ppid, g.depth, g.fork_child, g.allow_gui = ppid, depth, True, False
+                    k = g.abi
+                    k.fds = {}
+                    by_fd = {}
+                    for num, value in fds.items():
+                        if isinstance(value, tuple):
+                            fd, rd, wr, nb = value
+                            if fd not in by_fd:
+                                by_fd[fd] = k.ipc.make(fd, rd, wr)
+                                by_fd[fd].nonblock = nb
+                            k.fds[num] = by_fd[fd]
+                        else:
+                            k.fds[num] = value
+                    copies.clear()  # owned by new task
+                    for name, (count, sock) in sends.items():
+                        k.ports.names[name] = Port(recv=False, send=count)
+                        k.ports.tx[name] = sock
+                        k.ports.serial = max(k.ports.serial, name)
+                    sends.clear()  # owned by new task
+                    k.ipc.external = True
+                    k.threads.running.sigmask = e.sigmask
+                    r["guest_status"] = g.start(e.argv[1:], e.env, arg0=e.argv[0]) & 255
+                    r["guest_exec"] = e.executable
+                    c, ports, procs = g.c, k.ports, k.procs
+                finally:
+                    for fd in copies.values():
+                        os.close(fd)
+                    for _, sock in sends.values():
+                        sock.close()
             r["stop"] = None
         except Exception as e:
             r["stop"] = str(e)
+        if g is None:
+            os.write(result.fileno(), json.dumps(r).encode())
+            return
         r.update(
             memory_stop=g.badmem,
             write_faults=g.trace.report(),

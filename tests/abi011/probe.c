@@ -23,6 +23,8 @@ extern long stream_put(void *,const char *,long) __asm__("__ZNSt3__115basic_stre
 extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi");
 extern void *stream_uint64(void *,U) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy");
 extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
+extern int fork(void), pipe(int *), waitpid(int,int *,int), close(int), fcntl(int,int,...);
+extern long read(int,void *,U);
 extern void sort_int(int *,int *,void *) __asm__("__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_");
 struct cfrange { long location,length; };
 extern void *CFArrayCreateMutable(void *,long,const void *);
@@ -185,6 +187,19 @@ int main(int argc, char **argv) {
     char *av[]={"custom-argv0","argument",0};
     execve(path,av,env);
     return 56;
+  }
+  if (argc>1 && argv[1][0]=='i') {
+    int fds[2],status=0; if (pipe(fds)) return 185;
+    int child=fork(); if (child<0) return 186;
+    if (!child) {
+      char path[1024]; U n=0,last=0; while(argv[0][n] && n<1020) { path[n]=argv[0][n]; if(path[n]=='/') last=n; n++; }
+      path[last+1]='N'; path[last+2]='e'; path[last+3]='x'; path[last+4]='t'; path[last+5]=0;
+      close(fds[0]); char fdname[4]={(char)('0'+fds[1]),0}; char *av[]={"pipe-write",fdname,0}; char *env[]={"YX_TEST=abc",0};
+      execve(path,av,env); return 187;
+    }
+    close(fds[1]); char ch=0; if (read(fds[0],&ch,1)!=1 || ch!='K') return 188;
+    close(fds[0]); if (waitpid(child,&status,0)!=child || status!=(56<<8)) return 189;
+    return 0;
   }
   if (argc>1 && argv[1][0]=='p') { void *cs=CGColorSpaceCreateWithName(kCGColorSpaceSRGB); for (int i=0;i<513;i++) CGBitmapContextCreate(0,1,1,8,4,cs,6); return 118; }
   if (argc>1 && argv[1][0]=='g') { U s[3]={0}; wgrow(s,4,1,0,1,0,0); return 114; }

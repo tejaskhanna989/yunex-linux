@@ -187,9 +187,17 @@ class Processes:
         # standard descriptors. Never execute arbitrary host paths, silently
         # discard live guest state, or pretend that spawn is process replacement.
         live = [t for t in k.threads.ts.values() if t.id != 1 and t.state not in ("returned", "joined")]
-        if (not getattr(g, "allow_gui", False) or k.threads.running.id != 1 or live
-                or k.fds != {0: "in", 1: "out", 2: "err"} or self.children
-                or k.exceptions.actions or k.code_hooks):
+        child = getattr(g, "fork_child", False)
+        # Fork-child replacement carries only pipe/socket endpoints and
+        # send-only Mach capabilities; arbitrary open files and receive
+        # rights remain explicitly unsupported, never silently discarded.
+        if (k.threads.running.id != 1 or live or self.children
+                or k.exceptions.actions or k.code_hooks
+                or (not child and (not getattr(g, "allow_gui", False) or k.fds != {0: "in", 1: "out", 2: "err"}))
+                or (child and (any(not isinstance(v, (str, End)) for v in k.fds.values())
+                    or any(p.recv or p.once or p.kernel_send or p.watch or p.dead or p.queue
+                           or (p.send and n not in k.ports.tx)
+                           for n, p in k.ports.names.items())))):
             return k.fail(45)
         try:
             rel = g.files.local(name)
