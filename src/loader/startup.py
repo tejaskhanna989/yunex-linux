@@ -635,6 +635,7 @@ class Startup:
             "memory_stop": self.badmem,
             "recent_filesystem": list(self.trace.fs_history)[-64:],
             "recent_process_calls": list(self.trace.process_history),
+            "sysv_calls": list(self.trace.sysv_history),
             "write_faults": self.trace.report(),
             "last_rejected_abi": self.trace.rejection,
             "guest_exit_trace": getattr(self, "guest_exit_trace", None),

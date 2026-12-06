@@ -133,6 +133,7 @@ class Trace:
         self.by_thread = {}
         self.fs_history = collections.deque(maxlen=128)
         self.process_history = collections.deque(maxlen=48)
+        self.sysv_history = collections.deque(maxlen=32)
         self.active = {}
         self.log_status = None
         self.rejection = None
@@ -205,6 +206,8 @@ class Trace:
                 except Exception:
                     pass
             self.process_history.append(row)
+            if r[1].split(":")[-1] in ("_ftok", "_shmget", "_shmat", "_shmdt", "_shmctl", "_semget", "_semop", "_semctl"):
+                self.sysv_history.append(row)
         # Bounded guest path/return diagnostics, never file contents. Preserve
         # them across UI setup so an app-authored error can be investigated.
         if r[1].split(":")[-1] in ("_open", "_stat$INODE64", "_lstat$INODE64",
