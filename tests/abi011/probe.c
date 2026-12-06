@@ -194,6 +194,7 @@ int main(int argc, char **argv) {
     return 56;
   }
   if (argc>1 && argv[1][0]=='i') {
+    if (mkdir("/Users/guest/fork-exec-volume",0700)) return 190;
     int fds[2],status=0; if (pipe(fds)) return 185;
     int child=fork(); if (child<0) return 186;
     if (!child) {

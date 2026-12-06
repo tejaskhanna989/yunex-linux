@@ -204,11 +204,19 @@ def duplicate(procs):
                         if port.send:
                             sends[name] = (port.send, k.ports.tx[name].dup())
                     bundle, ppid, depth = g.b, g.ppid, g.depth
+                    # Preserve the child's existing private volume across exec.
+                    # Fork currently snapshots this in-memory namespace: later
+                    # parent/child mutations are not shared or synchronized.
+                    oldvol = k.vol
+                    volume = {name: getattr(oldvol, name) for name in
+                              ("nodes", "refs", "next", "size", "syncs", "mask", "cwd")}
                     g.close()
                     g = None
                     g = Startup(bundle, executable=e.executable, pid=pid)
                     g.ppid, g.depth, g.fork_child, g.allow_gui = ppid, depth, True, False
                     k = g.abi
+                    for name, value in volume.items():
+                        setattr(k.vol, name, value)
                     k.fds = {}
                     by_fd = {}
                     for num, value in fds.items():
