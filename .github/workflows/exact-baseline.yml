@@ -6,6 +6,7 @@ on:
     paths: [.github/workflows/exact-baseline.yml]
 permissions:
   contents: write
+  checks: write
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -74,3 +75,21 @@ jobs:
           name: exact-baseline-replay
           path: replay-logs/
           if-no-files-found: warn
+      - name: Publish bounded replay transcript
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PYCODE'
+          import json, os, pathlib, urllib.request
+          root=pathlib.Path('replay-logs')
+          parts=[]
+          for name in ('archive-hash.txt','package-hashes.txt','version.txt','replay.txt','firefox-test.txt','tier2.json'):
+              p=root/name
+              if p.exists(): parts.append('### '+name+'\n```\n'+p.read_text(errors='replace')[:6000]+'\n```')
+          data=json.dumps({'name':'Exact baseline replay transcript','head_sha':os.environ['HEAD_SHA'],'status':'completed','conclusion':'neutral','output':{'title':'Exact baseline replay evidence; see job result','summary':('\n\n'.join(parts) or 'No replay evidence produced.')[:60000]}}).encode()
+          req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GH_REPOSITORY']+'/check-runs',data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+          with urllib.request.urlopen(req) as response: print(response.status)
+          PYCODE
