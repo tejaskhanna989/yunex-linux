@@ -258,6 +258,8 @@ def duplicate(procs):
             return
         r.update(
             memory_stop=g.badmem,
+            stop_output=k.output[:1024] if r.get("stop") else "",
+            recent_filesystem=list(g.trace.fs_history)[-12:] if r.get("stop") else [],
             stop_location=g.trace.locate(c.r(IP)) if r.get("stop") else None,
             recent_abi=[g.trace.describe(row) for row in list(g.trace.rows)[-16:]] if r.get("stop") else [],
             getopt_events=k.classic.options.events if r.get("guest_exec") else [],
