@@ -101,6 +101,10 @@ jobs:
   x11:
     runs-on: ubuntu-latest
     container: archlinux:base-devel
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -116,9 +120,12 @@ jobs:
           useradd -m yunxtest
           chown -R yunxtest:yunxtest /tmp/yunx-x11-source /tmp/yunx-x11-build /tmp/yunx-x11-run "$GITHUB_WORKSPACE/x11-logs"
           export LOGDIR="$GITHUB_WORKSPACE/x11-logs"
+          export CC=$(if [ '${{ matrix.compiler }}' = gcc ]; then echo gcc; else echo clang; fi)
+          export CXX=$(if [ '${{ matrix.compiler }}' = gcc ]; then echo g++; else echo clang++; fi)
           cat >/tmp/yunx-fixture.sh <<'SCRIPT'
           set -euo pipefail
-          cmake -S /tmp/yunx-x11-source -B /tmp/yunx-x11-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON > "$LOGDIR/build.txt" 2>&1
+          { "$CC" --version; "$CXX" --version; } > "$LOGDIR/environment.txt" 2>&1
+          cmake -S /tmp/yunx-x11-source -B /tmp/yunx-x11-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON -DCMAKE_C_COMPILER="$CC" -DCMAKE_CXX_COMPILER="$CXX" > "$LOGDIR/build.txt" 2>&1
           cmake --build /tmp/yunx-x11-build --parallel 2 >> "$LOGDIR/build.txt" 2>&1
           export HOME=/tmp/yunx-x11-run XDG_RUNTIME_DIR=/tmp/yunx-x11-run/runtime YUNX_BIN=/tmp/yunx-x11-build YUNX_OUT="$LOGDIR" DISPLAY=:94
           mkdir -m700 -p "$XDG_RUNTIME_DIR"
@@ -147,7 +154,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: arch-x11-partial
+          name: arch-x11-${{ matrix.compiler }}-partial
           path: x11-logs/
           if-no-files-found: warn
 
