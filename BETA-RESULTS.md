@@ -143,3 +143,8 @@ The guest created its SessionData directory and wrote a configuration containing
 ### Independent Release graphics fixture builds
 
 [47657008973](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47657008973) built the X11 fixture from separate clean Release trees with GCC and Clang. Both passed the Vulkan software-driver exercise under validation layers, as well as EGL and CPU fallback exercises; this is fixture qualification on the GitHub Arch runner, not hardware-GPU qualification or a real-application functional pass. Both compiler/ctest jobs passed. The publisher and Firefox jobs failed. Exact-package replay remains open, and the release is not ready.
+
+
+### SysV IPC failure semantics
+
+The generic zero fallback could make unimplemented SysV IPC calls appear to create valid keys, semaphore IDs or shared memory IDs. These entry points now explicitly return Darwin ENOSYS, with guest probes for the documented failure shape; this is a safety correction, **not** a SysV IPC implementation. In [47658610026](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47658610026), Audacity still exited 255 without an owned window. In [47658610426](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47658610426), both Release GCC/Clang build and X11 fixture jobs passed at inspection, Firefox failed, publisher remained pending. A properly isolated, cross-process implementation and functional application tests are still required.
