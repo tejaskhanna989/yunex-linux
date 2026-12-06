@@ -212,6 +212,17 @@ int main(int argc, char **argv) {
     }
     close(fds[1]); char ch=0; if (read(fds[0],&ch,1)!=1 || ch!='K') return 188;
     close(fds[0]); if (waitpid(child,&status,0)!=child || status!=(56<<8)) return 189;
+    int signalpipe[2], resultpipe[2]; if (pipe(signalpipe) || pipe(resultpipe)) return 212;
+    child=fork(); if (child<0) return 213;
+    if (!child) {
+      int grand=fork(); if (grand<0) return 214;
+      if (!grand) { char b=0; close(signalpipe[1]); close(resultpipe[0]); if (read(signalpipe[0],&b,1)!=1 || b!='S') return 215; return write(resultpipe[1],"G",1)==1 ? 0 : 216; }
+      return 0;
+    }
+    close(signalpipe[0]); close(resultpipe[1]);
+    if (waitpid(child,&status,0)!=child || status) return 217;
+    if (write(signalpipe[1],"S",1)!=1 || read(resultpipe[0],&ch,1)!=1 || ch!='G') return 218;
+    close(signalpipe[1]); close(resultpipe[0]);
     return 0;
   }
   if (argc>1 && argv[1][0]=='p') { void *cs=CGColorSpaceCreateWithName(kCGColorSpaceSRGB); for (int i=0;i<513;i++) CGBitmapContextCreate(0,1,1,8,4,cs,6); return 118; }

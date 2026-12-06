@@ -272,10 +272,24 @@ def duplicate(procs):
             distributed_notifications=dict(g.objc.distributed.stats),
             ipc_bytes=k.ipc.traffic,
             recent_process_calls=list(g.trace.process_history)[-24:],
-            child_processes=procs.evidence(),
+            # Do not wait for descendants before reporting this guest's exit.
+            child_processes=list(procs.log) + [dict(pid=n, state="supervised descendant") for n in procs.children],
             output=k.output[:2048],
         )
         os.write(result.fileno(), json.dumps(r).encode())
+        descendants = list(procs.children.values())
+        procs.children.clear()
         g.close()
+        # Keep the supervisor alive for orphaned descendants, still tied to
+        # its own supervisor by PDEATHSIG. On outer teardown it is killed,
+        # cascading the bound to the whole process family.
+        deadline = time.monotonic() + 90
+        for child, child_result in descendants:
+            try:
+                child.wait(timeout=max(0, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+            child_result.close()
     finally:
         os._exit(0)
