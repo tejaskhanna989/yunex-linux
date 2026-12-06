@@ -247,6 +247,7 @@ def duplicate(procs):
             return
         r.update(
             memory_stop=g.badmem,
+            getopt_events=k.classic.options.events if r.get("guest_exec") else [],
             missing_first_use=list(g.missing.used.values())[-12:] if r.get("guest_exec") else [],
             last_rejected_abi=g.trace.rejection,
             write_faults=g.trace.report(),

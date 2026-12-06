@@ -17,8 +17,24 @@ class Options:
         k.p32(self.globals["optind"], 1)
         k.p32(self.globals["opterr"], 1)
         self.short = None
+        self.events = []
 
     def long(self, argc, argv, optstring, table, index, *_):
+        before = self.c.i32(self.globals["optind"])
+        result = self.parse(argc, argv, optstring, table, index)
+        if len(self.events) < 32:
+            # Argument values can contain private paths or tokens; retain only
+            # option names and whether an argument pointer was provided.
+            current = "end"
+            if before < argc:
+                raw = self.k.cbytes(self.c.q(argv + before * 8), 4096)
+                current = raw.split(b"=", 1)[0][:96].decode("ascii", "replace") if raw.startswith(b"-") else "operand"
+            self.events.append({"before": before, "after": self.c.i32(self.globals["optind"]),
+                                "argument_kind": current, "result": result,
+                                "has_optarg": bool(self.c.q(self.globals["optarg"]))})
+        return result
+
+    def parse(self, argc, argv, optstring, table, index):
         c, k, g = self.c, self.k, self.globals
         need(argc <= 4096 and argv and optstring and table, "Invalid getopt_long arguments")
         c.check(argv, argc * 8, 1)
