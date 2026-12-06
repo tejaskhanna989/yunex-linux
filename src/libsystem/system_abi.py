@@ -471,6 +471,14 @@ class ABI:
         need(fn, "Malloc zone has no malloc callback")
         return self._invoke(fn, zone, n)
 
+    def sys__malloc_zone_free(self, zone, ptr, *_):
+        need(zone in self.zones, "Unknown malloc zone")
+        if zone in self.system_zones:
+            return self.sys__free(ptr)
+        fn = self.c.q(zone + 48)  # malloc_zone_t.free
+        need(fn, "Malloc zone has no free callback")
+        return self._invoke(fn, zone, ptr)
+
     def sys__malloc_get_all_zones(self, task, reader, pp, pn, *_):
         need(task in (0, 1) and not reader, "Remote memory reader not supported")
         self.c.wr(self.zonebuf, struct.pack("<" + "Q" * len(self.zones), *self.zones))
@@ -713,6 +721,7 @@ class ABI:
         self.g.guest_exit_trace = {
             "status": status & 255,
             "active": [trace.describe(row) for row in active[-5:]],
+            "recent": [trace.describe(row) for row in list(trace.by_thread.get(trace.tid(), ()))[-16:]],
         }
         raise GuestExit(status & 255)
 

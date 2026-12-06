@@ -89,6 +89,7 @@ extern int __cxa_atexit(void (*)(void *),void *,void *);
 static void finalizer(void *p) { (void)p; }
 extern U malloc_size(const void *);
 extern void *malloc_default_zone(void), *malloc_zone_malloc(void *,U);
+extern void malloc_zone_free(void *,void *);
 extern int posix_memalign(void **,U,U);
 extern const char *zlibVersion(void);
 extern U crc32(U,const unsigned char *,unsigned int);
@@ -612,7 +613,8 @@ int main(int argc, char **argv) {
   if (__fpclassifyf(fnan.f)!=1 || __fpclassifyf(finf.f)!=2 || __fpclassifyf(fnegzero.f)!=3 || __fpclassifyf(1.0f)!=4 || __fpclassifyf(ftiny.f)!=5) return 177;
   void *zone_allocation=malloc_zone_malloc(malloc_default_zone(), 37);
   if (!zone_allocation || malloc_size(zone_allocation)!=37) return 227;
-  ((unsigned char *)zone_allocation)[36]=42; free(zone_allocation);
+  ((unsigned char *)zone_allocation)[36]=42; malloc_zone_free(malloc_default_zone(),zone_allocation);
+  if (malloc_size(zone_allocation)) return 228;
   unsigned char *large=malloc(3UL<<20);
   if (!large || malloc_size(large)!=(3UL<<20)) return 34;
   large[0]=17; large[(3UL<<20)-1]=43;
