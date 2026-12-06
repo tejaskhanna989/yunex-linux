@@ -18,6 +18,8 @@ extern long lseek(int,long,int);
 extern const char *mach_error_string(int);
 extern int mach_port_allocate(unsigned,int,unsigned *), mach_port_extract_right(unsigned,unsigned,unsigned,unsigned *,unsigned *);
 extern int mach_port_deallocate(unsigned,unsigned), mach_port_mod_refs(unsigned,unsigned,int,int);
+extern unsigned bootstrap_port;
+extern int bootstrap_check_in(unsigned,const char *,unsigned *), bootstrap_look_up(unsigned,const char *,unsigned *);
 extern int mach_port_request_notification(unsigned,unsigned,int,unsigned,unsigned,int,unsigned *);
 
 extern void stream_init(void *) __asm__("__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEEC2Ev");
@@ -386,6 +388,13 @@ int main(int argc, char **argv) {
   if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
   if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
   if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
+  unsigned service=0, found=0, unchanged=99;
+  const char *service_name="org.yunx.abi011.checkin";
+  if (bootstrap_check_in(bootstrap_port,service_name,&service) || !service) return 197;
+  if (bootstrap_check_in(bootstrap_port,service_name,&unchanged)!=1103 || unchanged!=99) return 198;
+  if (bootstrap_look_up(bootstrap_port,service_name,&found) || found!=service) return 199;
+  if (mach_port_deallocate(1,found) || mach_port_mod_refs(1,service,1,-1)) return 200;
+  if (bootstrap_look_up(bootstrap_port,service_name,&unchanged)!=1102 || unchanged!=99) return 201;
   int optflag=0, optindex=-1;
   struct getopt_option options[]={{"database",1,0,300},{"handshake-fd",1,0,301},{"enable",0,&optflag,7},{0,0,0,0}};
   char *optargv[]={"app","--database=abc","--handshake-fd","4","--enable","-abvalue","--", "tail",0};

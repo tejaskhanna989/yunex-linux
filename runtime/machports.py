@@ -252,6 +252,42 @@ class Ports:
         self.stats["received"] += 1
         return 0
 
+    def api_bootstrap_check_in(self, bs, p, out, *_):
+        # Bounded anonymous-job check-in: create a new service and own its
+        # receive right. The broker provides exclusive names and removes them
+        # when this client disconnects; no system launchd jobs are emulated.
+        if bs != self.bootstrap:
+            return 1100
+        name = self.k.c.string(p, 255)
+        raw = name.encode("utf-8")
+        if not raw or len(raw) > 255 or any(x < 32 or x == 127 for x in raw):
+            return 1102
+        self.k.c.check(out, 4, 2)
+        if name in self.registry:
+            return 1103
+        if len(self.names) >= 512 or len(self.registry) >= 32:
+            return 1105
+        self.serial += 0x101
+        port = self.serial
+        self.names[port] = Port()
+        try:
+            mach_wire.endpoint(self, port)
+            status, _ = self.client.call("R", name, self.tx[port].fileno())
+            if status:
+                # Existing foreign services cannot be claimed by this task.
+                return 1100 if status == 1101 else status
+            self.registry[name] = port
+            self.k.p32(out, port)
+            self.stats["services_checked_in"] += 1
+            return 0
+        finally:
+            if name not in self.registry:
+                if port in self.rx:
+                    self.rx.pop(port).close()
+                if port in self.tx:
+                    self.tx.pop(port).close()
+                self.names.pop(port, None)
+
     def api_bootstrap_register(self, bs, p, port, *_):
         if bs != self.bootstrap:
             return 1100
