@@ -138,3 +138,8 @@ In [47653220843](https://github.com/tejaskhanna989/yunex-linux/actions/runs/4765
 ### Further Audacity configuration observation
 
 The guest created its SessionData directory and wrote a configuration containing the temporary-directory key. A deferred `wcscasecmp` returned zero for every comparison during wx configuration lookup; C-locale bounded `wcscasecmp` and `wcscpy` now have ABI probes. [47655408999](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47655408999) subsequently progressed further, but Audacity still exited 255 without an owned window. The journal includes deferred SysV IPC entry points (`ftok`, `shmget`, `shmat`, `semget`, `semctl`, `semop`); these do not constitute a working cross-process IPC implementation, and their precise role in this exit remains to be established. [47655409416](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47655409416) passed GCC, Clang and X11, with Firefox failing and publisher pending at inspection. These observations are not a functional pass.
+
+
+### Independent Release graphics fixture builds
+
+[47657008973](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47657008973) built the X11 fixture from separate clean Release trees with GCC and Clang. Both passed the Vulkan software-driver exercise under validation layers, as well as EGL and CPU fallback exercises; this is fixture qualification on the GitHub Arch runner, not hardware-GPU qualification or a real-application functional pass. Both compiler/ctest jobs passed. The publisher and Firefox jobs failed. Exact-package replay remains open, and the release is not ready.
