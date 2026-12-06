@@ -124,3 +124,12 @@ Audacity 3.7.7's [AudacityApp.cpp](https://github.com/audacity/audacity/blob/Aud
 [Heavy run 47632162070](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47632162070) reached Crashpad's child-port handshake but stopped at its fatal `server_port.is_valid()` check: `_bootstrap_check_in` is not implemented. Handshake and functional Audacity remain unproven. A correct solution needs appropriately scoped service ownership and lookup, port-right transfer, and event/port-set behavior; returning success or bypassing the check would not be a valid fix. OBS still requires macOS 12.
 
 [Arch run 47632162728](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47632162728) passed GCC, Clang and X11 at last inspection; Firefox failed and publisher was still running. Exact-package replay and independent Release Vulkan qualification are still open.
+
+
+### Subsequent Audacity and application-loop investigation
+
+The wx launch delegate intentionally sends `stop:` during its initial `run`. The runtime had made that stop permanent, causing the later main-loop invocation to spin. A fresh `run` now resets the stopped state, while termination remains distinct; the X11 Paper fixture exercises the restart. A nonblocking initial CF run-loop turn allows already scheduled work to run before requiring a window.
+
+In [47653220843](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47653220843), this exposed the guest alert “SQLite library failed to initialize”. `malloc_zone_malloc` had been deferred to zero; default and registered zone allocation, plus zone free, are now bounded implementations with guest ABI probes. In [47654136311](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47654136311) Audacity no longer reported that alert, but exited with status 255 from guest code at Audacity offset `0x5eaad`, with no owned window. The cause of that exit is not established. This is not an application pass. OBS continues to reject the reported macOS version.
+
+[47654136820](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47654136820) passed GCC, Clang, and X11 at inspection; Firefox failed and publisher was pending. Exact-package replay and independent Release Vulkan qualification remain open. Do not publish or claim beta readiness.
