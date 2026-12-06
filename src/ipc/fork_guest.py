@@ -228,12 +228,12 @@ def duplicate(procs):
                     sends.clear()  # owned by new task
                     k.ipc.external = True
                     k.threads.running.sigmask = e.sigmask
-                    r["guest_status"] = g.start(e.argv[1:], e.env, arg0=e.argv[0]) & 255
                     r["guest_exec"] = e.executable
                     # Capture option names, not values or arbitrary argv data.
                     r["exec_options"] = [v.split("=", 1)[0][:96] for v in e.argv[1:]
                                          if v.startswith("--")][:32]
                     c, ports, procs = g.c, k.ports, k.procs
+                    r["guest_status"] = g.start(e.argv[1:], e.env, arg0=e.argv[0]) & 255
                 finally:
                     for fd in copies.values():
                         os.close(fd)
@@ -247,7 +247,7 @@ def duplicate(procs):
             return
         r.update(
             memory_stop=g.badmem,
-            missing_first_use=list(g.missing.used.values())[-32:],
+            missing_first_use=list(g.missing.used.values())[-12:] if r.get("guest_exec") else [],
             last_rejected_abi=g.trace.rejection,
             write_faults=g.trace.report(),
             task_ports=dict(ports.stats),
