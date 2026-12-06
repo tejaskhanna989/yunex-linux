@@ -24,6 +24,7 @@ class Views:
         )
         self.drawing = 0
         self.stop = False
+        self.terminated = False
         self.run_calls = 0
         self.run_stopped_calls = 0
         self.trace = []
@@ -459,9 +460,13 @@ class Views:
 
     def run(self, p, *_):
         self.run_calls += 1
-        if self.stop:
+        if self.terminated:
             self.run_stopped_calls += 1
             return
+        # stop: ends the current invocation, not every future run. wxWidgets
+        # deliberately stops its initial launch loop before entering the main
+        # loop. A new invocation must begin in the running state.
+        self.stop = False
         self.finish(p)
         if self.stop:
             return
@@ -506,7 +511,7 @@ class Views:
                     win, sel, x, y, ch, *flags = self.queue.popleft()
                     self.c.interact()
                     if sel == "quit":
-                        self.end()
+                        self.terminate()
                         continue
                     if sel == "menu":
                         self.menus.dispatch(x)
@@ -611,6 +616,10 @@ class Views:
                            "guest_calls": [trace.describe(row) for row in active[-4:]]})
         self.stop = True
 
+    def terminate(self, *_):
+        self.terminated = True
+        self.end()
+
     def closewin(self, p, *_):
         if p in self.windows:
             win, _, ctx, _ = self.windows.pop(p)
@@ -624,7 +633,7 @@ class Views:
             self.o.draw.CGContextRelease(self.o.obj[ctx]["cg"])
             self.trace.append({"window_closed": True})
             if self.o.obj[p].get("recovery"):
-                self.end()
+                self.terminate()
 
     def shutdown(self):
         self.docs.shutdown()

@@ -19,7 +19,7 @@ class Menus:
             False,
             setMainMenu_=self.setmain,
             mainMenu=lambda *_: self.main,
-            terminate_=v.end,
+            terminate_=v.terminate,
             setAppleMenu_=self.role("apple"),
             setServicesMenu_=self.role("services"),
             setWindowsMenu_=self.role("windows"),
