@@ -322,20 +322,20 @@ class CFServices:
     def preference_scope(self, application, user, host):
         # The broker stores only the current guest application's current-user,
         # any-host domain. Never alias other users, hosts or app domains.
-        need(user == self.pref["CurrentUser"] and host == self.pref["AnyHost"],
+        need(user == self.pref["CurrentUser"] and host in (self.pref["AnyHost"], self.pref["CurrentHost"]),
              "Unsupported CFPreferences user/host scope: " + repr((self.o.text(user), self.o.text(host))))
         domain = self.domain(application)
         need(domain == self.k.services.domain, "Unsupported CFPreferences application scope")
-        return domain
+        return domain, "current" if host == self.pref["CurrentHost"] else "any"
 
     def api_CFPreferencesCopyValue(self, key, application, user, host, *_):
-        domain = self.preference_scope(application, user, host)
-        b = self.k.services.get(domain, self.o.text(key))
+        domain, host_scope = self.preference_scope(application, user, host)
+        b = self.k.services.get(domain, self.o.text(key), host_scope)
         return self.o.foundation.plist(b) if b is not None else 0
 
     def api_CFPreferencesSetValue(self, key, value, application, user, host, *_):
-        domain = self.preference_scope(application, user, host)
-        self.k.services.put(domain, self.o.text(key), self.o.foundation.encode_plist(value))
+        domain, host_scope = self.preference_scope(application, user, host)
+        self.k.services.put(domain, self.o.text(key), self.o.foundation.encode_plist(value), host_scope)
 
     def api_CFPreferencesSynchronize(self, application, user, host, *_):
         self.preference_scope(application, user, host)

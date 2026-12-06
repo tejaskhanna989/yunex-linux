@@ -152,6 +152,8 @@ void init(const std::filesystem::path &p) {
     throw std::runtime_error("cannot open private settings");
   exec("PRAGMA trusted_schema=OFF; PRAGMA max_page_count=2048; CREATE TABLE IF "
        "NOT EXISTS prefs(domain TEXT NOT NULL,k TEXT NOT NULL,v BLOB NOT NULL, "
+       "PRIMARY KEY(domain,k)) WITHOUT ROWID; CREATE TABLE IF NOT EXISTS "
+       "host_prefs(domain TEXT NOT NULL,k TEXT NOT NULL,v BLOB NOT NULL, "
        "PRIMARY KEY(domain,k)) WITHOUT ROWID;");
 }
 void leave(int fd) {
@@ -274,8 +276,14 @@ static std::string run(int fd, pid_t peer, const char *data, size_t n,
       if (domain != ss.domain &&
           !(domain == "com.apple.universalaccess" && op == "get"))
         return finish(1);
+      const auto host = d.contains("host") ? str(d, "host") : "any";
+      if (host != "any" && host != "current")
+        return finish(22);
+      if (host == "current" && domain != ss.domain)
+        return finish(1);
       if (op == "get") {
-        Sql s("SELECT v FROM prefs WHERE domain=? AND k=?");
+        Sql s(host == "current" ? "SELECT v FROM host_prefs WHERE domain=? AND k=?"
+                                : "SELECT v FROM prefs WHERE domain=? AND k=?");
         s.txt(1, domain);
         s.txt(2, key);
         int rc = sqlite3_step(s.s);
@@ -293,8 +301,11 @@ static std::string run(int fd, pid_t peer, const char *data, size_t n,
       }
       if (op == "set" || op == "delete") {
         auto set = op == "set";
-        Sql s(set ? "INSERT OR REPLACE INTO prefs(domain,k,v) VALUES(?,?,?)"
-                  : "DELETE FROM prefs WHERE domain=? AND k=?");
+        Sql s(host == "current"
+                  ? (set ? "INSERT OR REPLACE INTO host_prefs(domain,k,v) VALUES(?,?,?)"
+                         : "DELETE FROM host_prefs WHERE domain=? AND k=?")
+                  : (set ? "INSERT OR REPLACE INTO prefs(domain,k,v) VALUES(?,?,?)"
+                         : "DELETE FROM prefs WHERE domain=? AND k=?"));
         s.txt(1, domain);
         s.txt(2, key);
         if (set) {
