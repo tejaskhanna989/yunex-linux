@@ -200,17 +200,22 @@ class Events:
                 self.pending[tid] = ((num, inp, n, out, m, size, flags, t), deadline)
                 k.threads.park(ready)
             k.threads.ready()
-        ms = (
-            3000
-            if deadline is None
-            else min(3000, max(0, math.ceil((deadline - time.monotonic()) * 1000)))
-        )
+        # An external fork child and its parent execute concurrently. Give
+        # their real IPC wait a bounded wall-clock window instead of killing a
+        # checked-in service after one three-second backend polling slice.
+        budget_end = time.monotonic() + (30 if k.ipc.external else 3)
         mem = C.create_string_buffer(m * 32)
-        got = s.yx_qwait(q.p, mem, m, ms)
-        if got < 0:
-            return k.fail(-got)
-        if not got and (deadline is None or time.monotonic() + 0.001 < deadline):
-            raise Unsupported("Main kevent wait exceeded the session scheduling budget")
+        while True:
+            now = time.monotonic()
+            until = min(budget_end, deadline) if deadline is not None else budget_end
+            ms = min(3000, max(0, math.ceil((until - now) * 1000)))
+            got = s.yx_qwait(q.p, mem, m, ms)
+            if got < 0:
+                return k.fail(-got)
+            if got or (deadline is not None and time.monotonic() + 0.001 >= deadline):
+                break
+            if time.monotonic() + 0.001 >= budget_end:
+                raise Unsupported("Main kevent wait exceeded the session scheduling budget")
         for i in range(got):
             emit(i, EVENT.unpack_from(mem, i * 32))
         self.stats["delivered"] += got

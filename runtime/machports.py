@@ -310,6 +310,15 @@ class Ports:
         self.stats["received"] += 1
         return 0
 
+    def api_bootstrap_strerror(self, code, *_):
+        text = {0: "Success", 1100: "Permission denied", 1101: "Service name already exists",
+                1102: "Unknown service name", 1103: "Service name already exists",
+                1104: "Too many lookups were requested in one request", 1105: "Out of memory"}.get(code, "Unknown bootstrap error")
+        key = "bootstrap-error:" + text
+        if key not in self.k.opaque:
+            self.k.opaque[key] = self.k.c.txt(text)
+        return self.k.opaque[key]
+
     def api_bootstrap_check_in(self, bs, p, out, *_):
         # Bounded anonymous-job check-in: create a new service and own its
         # receive right. The broker provides exclusive names and removes them

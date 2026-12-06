@@ -22,6 +22,7 @@ extern int mach_port_insert_member(unsigned,unsigned,unsigned), mach_port_extrac
 extern int mach_msg(void *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
 struct kev { U ident; short filter; unsigned short flags; unsigned fflags; long data; U udata; };
 extern int kqueue(void), kevent(int,const struct kev *,int,struct kev *,int,const void *);
+extern const char *bootstrap_strerror(int);
 extern unsigned bootstrap_port;
 extern int bootstrap_check_in(unsigned,const char *,unsigned *), bootstrap_look_up(unsigned,const char *,unsigned *);
 extern int mach_port_request_notification(unsigned,unsigned,int,unsigned,unsigned,int,unsigned *);
@@ -392,6 +393,7 @@ int main(int argc, char **argv) {
   if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
   if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
   if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
+  if (!bootstrap_strerror(1102) || !strstr(bootstrap_strerror(1102),"Unknown service") || !bootstrap_strerror(-1)) return 211;
   unsigned service=0, found=0, unchanged=99;
   const char *service_name="org.yunx.abi011.checkin";
   if (bootstrap_check_in(bootstrap_port,service_name,&service) || !service) return 197;
