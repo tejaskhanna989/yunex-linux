@@ -324,7 +324,7 @@ class CFServices:
         # they do not access another guest's or the host's preference domain.
         need(user == self.pref["CurrentUser"] and host in (self.pref["AnyHost"], self.pref["CurrentHost"]),
              "Unsupported CFPreferences user/host scope: " + repr((self.o.text(user), self.o.text(host))))
-        domain = self.domain(application)
+        domain = ".GlobalPreferences" if application == self.pref["AnyApplication"] else self.domain(application)
         need(bool(domain) and len(domain) <= 255 and all(ch.isascii() and (ch.isalnum() or ch in ".-_") for ch in domain),
              "Unsupported CFPreferences application scope: " + repr(domain))
         return domain, "current" if host == self.pref["CurrentHost"] else "any", domain != self.k.services.domain
