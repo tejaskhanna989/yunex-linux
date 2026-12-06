@@ -24,6 +24,9 @@ extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11cha
 extern void *stream_uint64(void *,U) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy");
 extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
 extern int fork(void), pipe(int *), waitpid(int,int *,int), close(int), fcntl(int,int,...);
+struct getopt_option { const char *name; int has_arg; int *flag; int val; };
+extern int getopt_long(int,char *const *,const char *,const struct getopt_option *,int *);
+extern int optind, optreset, optopt; extern char *optarg;
 extern long read(int,void *,U);
 extern void sort_int(int *,int *,void *) __asm__("__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_");
 struct cfrange { long location,length; };
@@ -374,6 +377,17 @@ int main(int argc, char **argv) {
   if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
   if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
   if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
+  int optflag=0, optindex=-1;
+  struct getopt_option options[]={{"database",1,0,300},{"handshake-fd",1,0,301},{"enable",0,&optflag,7},{0,0,0,0}};
+  char *optargv[]={"app","--database=abc","--handshake-fd","4","--enable","-abvalue","--", "tail",0};
+  optind=1; optreset=1;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!=300 || optindex!=0 || !optarg || optarg[0]!='a' || optarg[2]!='c') return 190;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!=301 || optindex!=1 || !optarg || optarg[0]!='4') return 191;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!=0 || optflag!=7 || optarg) return 192;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!='a' || getopt_long(8,optargv,"ab:",options,&optindex)!='b' || !optarg || optarg[0]!='v') return 193;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!=-1 || optind!=7) return 194;
+  char *badargv[]={"app","--database",0}; optind=1; optreset=1;
+  if (getopt_long(2,badargv,":",options,&optindex)!=':' || optopt!=300) return 195;
   int nums[]={4,-1,0,-2147483647-1,4,2147483647,3}; char cmp=0;
   sort_int(nums,nums+7,&cmp); sort_int(nums,nums,&cmp);
   if (nums[0]!=(-2147483647-1) || nums[1]!=-1 || nums[2]!=0 || nums[3]!=3 || nums[4]!=4 || nums[5]!=4 || nums[6]!=2147483647) return 178;
