@@ -24,6 +24,8 @@ class Views:
         )
         self.drawing = 0
         self.stop = False
+        self.run_calls = 0
+        self.run_stopped_calls = 0
         self.trace = []
         self.dirty = set()
         self.appp = o.c.alloc(8)
@@ -456,7 +458,9 @@ class Views:
         self.c.w(X0 + 1, int.from_bytes(struct.pack("<d", y), "little"))
 
     def run(self, p, *_):
+        self.run_calls += 1
         if self.stop:
+            self.run_stopped_calls += 1
             return
         self.finish(p)
         if self.stop:
