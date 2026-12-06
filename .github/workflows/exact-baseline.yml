@@ -4,8 +4,10 @@ on:
   push:
     branches: [arena/18773d09-yunex-linux]
     paths: [.github/workflows/exact-baseline.yml]
+# Draft release assets require write access; token is scoped to the download
+# step and is not passed into the unprivileged guest test.
 permissions:
-  contents: read
+  contents: write
   checks: write
 jobs:
   replay:
