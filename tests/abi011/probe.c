@@ -253,7 +253,10 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
-  if (ftok("/Users/guest",1)!=-1 || *__error()!=78 || shmget(1,4,0)!=-1 || *__error()!=78 ||
+  int ft1=ftok("/Users/guest",1), ft2=ftok("/Users/guest",2);
+  if (ft1==-1 || ft1!=ftok("/Users/guest",257) || ft1==ft2 ||
+      ftok("/Users/guest/no-such-ftok-file",1)!=-1 || *__error()!=2) return 231;
+  if (shmget(1,4,0)!=-1 || *__error()!=78 ||
       shmat(1,0,0)!=(void *)-1 || *__error()!=78 || shmdt(0)!=-1 || *__error()!=78 ||
       shmctl(1,0,0)!=-1 || *__error()!=78 || semget(1,1,0)!=-1 || *__error()!=78 ||
       semop(1,0,0)!=-1 || *__error()!=78 || semctl(1,0,0)!=-1 || *__error()!=78) return 230;

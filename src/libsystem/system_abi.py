@@ -457,19 +457,32 @@ class ABI:
         del self.fds[fd]
         return 0
 
-    def sys__ftok(self, *_):
-        # SysV IPC is not implemented. Zero is a potentially valid key/id,
-        # so an untyped zero fallback would invent a shared capability.
-        # Fail explicitly until isolated, cross-process semantics exist.
+    def sys__ftok(self, path, project, *_):
+        # Darwin/FreeBSD ftok combines the low project, virtual device and
+        # inode bits. The volume is private, not a cross-task IPC namespace.
+        raw = self.cbytes(path, 4096)
+        if not raw:
+            return self.fail(2)
+        try:
+            name = self.vol.norm_string(raw.decode("utf-8"))
+        except UnicodeDecodeError:
+            return self.fail(92)
+        node = self.vol.lookup(name)
+        if not node:
+            return self.fail(2)
+        return ((project & 255) << 24) | (1 << 16) | (node.ino & 0xffff)
+
+    def sys__shmget(self, *_):
+        # A zero fallback could invent shared IDs. Cross-process SysV IPC is
+        # not implemented, so fail rather than fabricate a capability.
         return self.fail(78)  # Darwin ENOSYS
 
-    sys__shmget = sys__ftok
-    sys__shmat = sys__ftok
-    sys__shmdt = sys__ftok
-    sys__shmctl = sys__ftok
-    sys__semget = sys__ftok
-    sys__semop = sys__ftok
-    sys__semctl = sys__ftok
+    sys__shmat = sys__shmget
+    sys__shmdt = sys__shmget
+    sys__shmctl = sys__shmget
+    sys__semget = sys__shmget
+    sys__semop = sys__shmget
+    sys__semctl = sys__shmget
 
     def sys__malloc_default_purgeable_zone(self, *_):
         return self.purge
