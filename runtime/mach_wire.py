@@ -1,7 +1,7 @@
 """A native UNIX datagram per guest message. Port names NEVER cross task
-boundaries. Transfer only connected AF_UNIX datagram send capabilities. A
-receiver allocates fresh guest-local names. No generic host FD import, OOL
-memory, voucher, guarded or receive-right descriptors in this protocol.
+boundaries. Transfer connected AF_UNIX datagram send capabilities and bounded
+unregistered receive rights. A receiver allocates fresh guest-local names.
+No generic host FD import, OOL memory, voucher or guarded descriptors.
 """
 
 import array, os, socket, struct
@@ -60,13 +60,22 @@ def send(t, at, n):
     rd = bits & 255
     needs = {}
     moves = []
+    receive_moves = []
     fds = []
     for off, disp in [(8, rd), *slots]:
         name = struct.unpack_from("<I", b, off)[0]
         p = t.names.get(name)
-        if not p or disp not in (17, 18, 19, 20, 21):
+        if not p or disp not in (16, 17, 18, 19, 20, 21):
             return INVALID
-        if disp in (20, 21):
+        if disp == 16:
+            # Only descriptor MOVE_RECEIVE is supported; never move a
+            # registered, watched, queued or port-set member receive right.
+            if (off in (8, 12) or not p.recv or p.queue or p.watch
+                    or name in receive_moves or any(name in s for s in t.sets.values())
+                    or name in t.registry.values()):
+                return INVALID
+            receive_moves.append(name)
+        elif disp in (20, 21):
             if not p.recv:
                 return INVALID
         else:
@@ -84,6 +93,8 @@ def send(t, at, n):
         if off == 8:
             dest = target
         else:
+            if disp == 16:
+                fds.append(t.rx[name].fileno())
             fds.append(target.fileno())
         struct.pack_into("<I", b, off, 0)
     anc = [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array("i", fds))] if fds else []
@@ -93,6 +104,13 @@ def send(t, at, n):
         return 0x10000004
     except OSError:
         return 0x10000003
+    for name in receive_moves:
+        port = t.names[name]
+        port.recv = False
+        t.rx.pop(name).close()
+        if not (port.send or port.once or port.dead or port.kernel_send):
+            t.names.pop(name)
+            t.tx.pop(name).close()
     for name, kind in moves:
         t.api_mach_port_mod_refs(1, name, kind, -1)
     t.stats["sent"] += 1
@@ -111,7 +129,7 @@ def receive(t, rcv, capacity, large):
         if ((len(probe) + 3) & ~3) + 8 > capacity:
             return None, len(probe)
     raw, anc, flags, _ = sock.recvmsg(
-        65536, socket.CMSG_SPACE(MAX * 4), socket.MSG_CMSG_CLOEXEC | socket.MSG_DONTWAIT
+        65536, socket.CMSG_SPACE(MAX * 8), socket.MSG_CMSG_CLOEXEC | socket.MSG_DONTWAIT
     )
     b = bytearray(raw)
     fds = []
@@ -126,14 +144,14 @@ def receive(t, rcv, capacity, large):
         if (
             flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC)
             or slots is None
-            or len(fds) != len(slots)
-            or len(t.names) + len(fds) > 512
+            or len(fds) != sum(2 if d == 16 else 1 for _, d in slots)
+            or len(t.names) + len(t.sets) + len(slots) > 512
         ):
             return None, 0
         if ((len(b) + 3) & ~3) + 8 > capacity:
             return None, len(b)
         for off, d in slots:
-            if d not in (17, 18, 19, 20, 21):
+            if d not in (16, 17, 18, 19, 20, 21) or (d == 16 and off == 12):
                 return None, 0
         while fds:
             s = socket.socket(fileno=fds[0])
@@ -152,9 +170,11 @@ def receive(t, rcv, capacity, large):
         for off, disp in slots:
             t.serial += 0x101
             name = t.serial
-            kind = 18 if disp in (18, 21) else 17
+            kind = 16 if disp == 16 else 18 if disp in (18, 21) else 17
+            if kind == 16:
+                t.rx[name] = socks.pop(0)
             t.tx[name] = socks.pop(0)
-            t.names[name] = Port(recv=False, send=int(kind == 17), once=int(kind == 18))
+            t.names[name] = Port(recv=kind == 16, send=int(kind == 17), once=int(kind == 18))
             if off == 12:
                 reply = name
                 outbits |= kind
