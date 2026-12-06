@@ -637,6 +637,7 @@ class Startup:
             "recent_process_calls": list(self.trace.process_history),
             "write_faults": self.trace.report(),
             "last_rejected_abi": self.trace.rejection,
+            "guest_exit_trace": getattr(self, "guest_exit_trace", None),
             "compatibility_guards": dict(self.objc.core.guards),
             "abi_progress": dict(
                 null_hooks=self.hooks.report(),

@@ -708,6 +708,12 @@ class ABI:
         return s + i if i >= 0 else 0
 
     def sys__exit(self, status, *_):
+        trace = self.g.trace
+        active = trace.active.get(trace.tid(), [])
+        self.g.guest_exit_trace = {
+            "status": status & 255,
+            "active": [trace.describe(row) for row in active[-5:]],
+        }
         raise GuestExit(status & 255)
 
     sys___exit = sys__exit
