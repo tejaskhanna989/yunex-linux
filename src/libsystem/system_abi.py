@@ -463,6 +463,14 @@ class ABI:
     def sys__malloc_default_zone(self, *_):
         return self.zones[0]
 
+    def sys__malloc_zone_malloc(self, zone, n, *_):
+        need(zone in self.zones, "Unknown malloc zone")
+        if zone in self.system_zones:
+            return self.sys__malloc(n)
+        fn = self.c.q(zone + 24)  # malloc_zone_t.malloc
+        need(fn, "Malloc zone has no malloc callback")
+        return self._invoke(fn, zone, n)
+
     def sys__malloc_get_all_zones(self, task, reader, pp, pn, *_):
         need(task in (0, 1) and not reader, "Remote memory reader not supported")
         self.c.wr(self.zonebuf, struct.pack("<" + "Q" * len(self.zones), *self.zones))

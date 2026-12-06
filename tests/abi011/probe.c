@@ -88,6 +88,7 @@ extern int wcompare(void *,const unsigned *) __asm__("__ZNKSt3__112basic_stringI
 extern int __cxa_atexit(void (*)(void *),void *,void *);
 static void finalizer(void *p) { (void)p; }
 extern U malloc_size(const void *);
+extern void *malloc_default_zone(void), *malloc_zone_malloc(void *,U);
 extern int posix_memalign(void **,U,U);
 extern const char *zlibVersion(void);
 extern U crc32(U,const unsigned char *,unsigned int);
@@ -609,6 +610,9 @@ int main(int argc, char **argv) {
   if (__fpclassifyd(nan.d)!=1 || __fpclassifyd(0.0)!=3 || __fpclassifyd(1.0)!=4 || __fpclassifyd(tiny.d)!=5) return 33;
   union { unsigned bits; float f; } fnan={.bits=0x7fc00001U}, ftiny={.bits=1U}, finf={.bits=0x7f800000U}, fnegzero={.bits=0x80000000U};
   if (__fpclassifyf(fnan.f)!=1 || __fpclassifyf(finf.f)!=2 || __fpclassifyf(fnegzero.f)!=3 || __fpclassifyf(1.0f)!=4 || __fpclassifyf(ftiny.f)!=5) return 177;
+  void *zone_allocation=malloc_zone_malloc(malloc_default_zone(), 37);
+  if (!zone_allocation || malloc_size(zone_allocation)!=37) return 227;
+  ((unsigned char *)zone_allocation)[36]=42; free(zone_allocation);
   unsigned char *large=malloc(3UL<<20);
   if (!large || malloc_size(large)!=(3UL<<20)) return 34;
   large[0]=17; large[(3UL<<20)-1]=43;
