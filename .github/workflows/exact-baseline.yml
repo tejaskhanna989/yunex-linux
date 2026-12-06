@@ -1,6 +1,9 @@
 name: Exact baseline package replay
 on:
   workflow_dispatch:
+  push:
+    branches: [arena/18773d09-yunex-linux]
+    paths: [.github/workflows/exact-baseline.yml]
 permissions:
   contents: read
 jobs:
