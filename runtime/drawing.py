@@ -259,6 +259,12 @@ class Drawing:
                 for x in range(0, rowbytes, 4):
                     out[x+1:x+4] = bytes((row[x+2], row[x+1], row[x]))
                 row = out
+            elif s.guest_format == 2:
+                # Default-order premultiplied-first is A,R,G,B; Cairo is B,G,R,A.
+                out = bytearray(rowbytes)
+                for x in range(0, rowbytes, 4):
+                    out[x:x+4] = bytes((row[x+3], row[x+2], row[x+1], row[x]))
+                row = out
             elif s.guest_format == 0x2006:
                 # Little-endian skip-first is B,G,R,X; keep guest X intact.
                 out = bytearray(self.c.rd(s.guest + y * s.guest_stride, rowbytes))
@@ -279,6 +285,11 @@ class Drawing:
                 converted = bytearray(rowbytes)
                 for x in range(0, rowbytes, 4):
                     converted[x:x+4] = bytes((row[x+3], row[x+2], row[x+1], 255))
+                row = converted
+            elif s.guest_format == 2:
+                converted = bytearray(rowbytes)
+                for x in range(0, rowbytes, 4):
+                    converted[x:x+4] = bytes((row[x+3], row[x+2], row[x+1], row[x]))
                 row = converted
             elif s.guest_format == 0x2006:
                 converted = bytearray(row)
@@ -363,7 +374,7 @@ class Drawing:
         flags = self.c.arg(6) & 0xffffffff  # CGBitmapInfo is uint32_t
         stride = stride or w * 4
         need(
-            bpc == 8 and flags in (0x2002, 0x2006, 6)
+            bpc == 8 and flags in (2, 0x2002, 0x2006, 6)
             and 1 <= w <= 2048 and 1 <= h <= 2048
             and w * 4 <= stride <= w * 4 + 4096 and stride * h <= 16 << 20
             and self.o.obj.get(cs, {}).get("colorspace") == "RGB",
@@ -384,6 +395,29 @@ class Drawing:
     def CGBitmapContextGetData(self, p, *_):
         s = self.surface(p)
         return s.guest
+
+    def CGBitmapContextGetWidth(self, p, *_):
+        return self.surface(p).w
+
+    def CGBitmapContextGetHeight(self, p, *_):
+        return self.surface(p).h
+
+    def CGBitmapContextGetBytesPerRow(self, p, *_):
+        return self.surface(p).guest_stride
+
+    def CGBitmapContextGetBitsPerComponent(self, p, *_):
+        self.surface(p)
+        return 8
+
+    def CGBitmapContextGetBitsPerPixel(self, p, *_):
+        self.surface(p)
+        return 32
+
+    def CGBitmapContextGetBitmapInfo(self, p, *_):
+        return self.surface(p).guest_format
+
+    def CGBitmapContextGetAlphaInfo(self, p, *_):
+        return self.surface(p).guest_format & 31
 
     def CGContextFlush(self, p, *_):
         self.sync_in(self.surface(p))
