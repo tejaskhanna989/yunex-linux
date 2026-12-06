@@ -55,6 +55,7 @@ def send(t, at, n):
     b = bytearray(t.k.c.rd(at, n))
     slots = layout(b)
     if slots is None:
+        t.stats["reject_layout"] += 1
         return INVALID
     bits, _, remote = struct.unpack_from("<III", b)
     rd = bits & 255
@@ -66,6 +67,7 @@ def send(t, at, n):
         name = struct.unpack_from("<I", b, off)[0]
         p = t.names.get(name)
         if not p or disp not in (16, 17, 18, 19, 20, 21):
+            t.stats["reject_missing_right_or_disposition"] += 1
             return INVALID
         if disp == 16:
             # Only descriptor MOVE_RECEIVE is supported; never move a
@@ -73,22 +75,26 @@ def send(t, at, n):
             if (off in (8, 12) or not p.recv or p.queue or p.watch
                     or name in receive_moves or any(name in s for s in t.sets.values())
                     or name in t.registry.values()):
+                t.stats["reject_receive_move"] += 1
                 return INVALID
             receive_moves.append(name)
         elif disp in (20, 21):
             if not p.recv:
+                t.stats["reject_make_right"] += 1
                 return INVALID
         else:
             kind = 2 if disp == 18 else 0
             count = p.once if kind else p.send
             key = name, kind
             if count <= needs.get(key, 0):
+                t.stats["reject_missing_urefs"] += 1
                 return INVALID
             if disp in (17, 18):
                 needs[key] = needs.get(key, 0) + 1
                 moves.append(key)
         target = endpoint(t, name)
         if target is None:
+            t.stats["reject_endpoint"] += 1
             return INVALID
         if off == 8:
             dest = target

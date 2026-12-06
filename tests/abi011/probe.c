@@ -221,7 +221,9 @@ int main(int argc, char **argv) {
     }
     close(signalpipe[0]); close(resultpipe[1]);
     if (waitpid(child,&status,0)!=child || status) return 217;
-    if (write(signalpipe[1],"S",1)!=1 || read(resultpipe[0],&ch,1)!=1 || ch!='G') return 218;
+    if (write(signalpipe[1],"S",1)!=1) return 224;
+    if (read(resultpipe[0],&ch,1)!=1) return 225;
+    if (ch!='G') return 226;
     close(signalpipe[1]); close(resultpipe[0]);
     return 0;
   }
