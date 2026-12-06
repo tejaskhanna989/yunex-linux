@@ -374,6 +374,16 @@ int main(int argc, char **argv) {
   void *hostval=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost); double hostnumber=0; saved=0;
   void *anyval=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesAnyHost);
   if (!hostval || !CFNumberGetValue(hostval,6,&hostnumber) || hostnumber!=input_double || !anyval || !CFNumberGetValue(anyval,4,&saved) || saved!=input_number) return 181;
+  unsigned short suitechars[]={'s','u','i','t','e','.','p','r','o','b','e'};
+  void *suite=CFStringCreateWithCharacters(0,suitechars,11);
+  CFPreferencesSetValue(prefkey,number,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  CFPreferencesSetValue(prefkey,number2,suite,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  void *suiteval=CFPreferencesCopyValue(prefkey,suite,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  void *ownval=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  saved=0; hostnumber=0;
+  if (!suiteval || !ownval || !CFNumberGetValue(suiteval,6,&hostnumber) || hostnumber!=input_double || !CFNumberGetValue(ownval,4,&saved) || saved!=input_number || !CFPreferencesSynchronize(suite,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost)) return 182;
+  CFPreferencesSetValue(prefkey,0,suite,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  CFRelease(suiteval); CFRelease(ownval); CFRelease(suite);
   CFRelease(hostval); CFRelease(anyval);
   CFPreferencesSetValue(prefkey,0,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
   CFPreferencesSetValue(prefkey,0,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesAnyHost);

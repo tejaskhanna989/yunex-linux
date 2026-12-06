@@ -320,26 +320,28 @@ class CFServices:
         )
 
     def preference_scope(self, application, user, host):
-        # The broker stores only the current guest application's current-user,
-        # any-host domain. Never alias other users, hosts or app domains.
+        # Cross-app suite names are isolated under this app's broker identity;
+        # they do not access another guest's or the host's preference domain.
         need(user == self.pref["CurrentUser"] and host in (self.pref["AnyHost"], self.pref["CurrentHost"]),
              "Unsupported CFPreferences user/host scope: " + repr((self.o.text(user), self.o.text(host))))
         domain = self.domain(application)
-        need(domain == self.k.services.domain, "Unsupported CFPreferences application scope: " + repr(domain))
-        return domain, "current" if host == self.pref["CurrentHost"] else "any"
+        need(bool(domain) and len(domain) <= 255 and all(ch.isascii() and (ch.isalnum() or ch in ".-_") for ch in domain),
+             "Unsupported CFPreferences application scope: " + repr(domain))
+        return domain, "current" if host == self.pref["CurrentHost"] else "any", domain != self.k.services.domain
 
     def api_CFPreferencesCopyValue(self, key, application, user, host, *_):
-        domain, host_scope = self.preference_scope(application, user, host)
-        b = self.k.services.get(domain, self.o.text(key), host_scope)
+        domain, host_scope, suite = self.preference_scope(application, user, host)
+        b = self.k.services.get(domain, self.o.text(key), host_scope, suite)
         return self.o.foundation.plist(b) if b is not None else 0
 
     def api_CFPreferencesSetValue(self, key, value, application, user, host, *_):
-        domain, host_scope = self.preference_scope(application, user, host)
-        self.k.services.put(domain, self.o.text(key), self.o.foundation.encode_plist(value), host_scope)
+        domain, host_scope, suite = self.preference_scope(application, user, host)
+        self.k.services.put(domain, self.o.text(key), self.o.foundation.encode_plist(value), host_scope, suite)
 
     def api_CFPreferencesSynchronize(self, application, user, host, *_):
         self.preference_scope(application, user, host)
-        return self.api_CFPreferencesAppSynchronize(application)
+        # Broker writes are synchronous; verify the owning session is alive.
+        return self.api_CFPreferencesAppSynchronize(self.pref["CurrentApplication"])
 
     def api_CFPreferencesAppSynchronize(self, domain, *_):
         # Commits are synchronous. Check that the service remains reachable.
