@@ -720,6 +720,7 @@ class ABI:
         active = trace.active.get(trace.tid(), [])
         self.g.guest_exit_trace = {
             "status": status & 255,
+            "filesystem": list(trace.fs_history)[-20:],
             "active": [trace.describe(row) for row in active[-5:]],
             "recent": [trace.describe(row) for row in list(trace.by_thread.get(trace.tid(), ()))[-16:]],
         }
