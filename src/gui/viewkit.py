@@ -605,7 +605,10 @@ class Views:
         self.c.interact()
 
     def end(self, *_):
-        self.trace.append({"event_loop_stop": True})
+        trace = self.g.trace
+        active = trace.active.get(trace.tid(), [])
+        self.trace.append({"event_loop_stop": True,
+                           "guest_calls": [trace.describe(row) for row in active[-4:]]})
         self.stop = True
 
     def closewin(self, p, *_):
