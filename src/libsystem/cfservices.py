@@ -319,6 +319,28 @@ class CFServices:
             self.domain(domain), self.o.text(key), self.o.foundation.encode_plist(value)
         )
 
+    def preference_scope(self, application, user, host):
+        # The broker stores only the current guest application's current-user,
+        # any-host domain. Never alias other users, hosts or app domains.
+        need(user == self.pref["CurrentUser"] and host == self.pref["AnyHost"],
+             "Unsupported CFPreferences user/host scope")
+        domain = self.domain(application)
+        need(domain == self.k.services.domain, "Unsupported CFPreferences application scope")
+        return domain
+
+    def api_CFPreferencesCopyValue(self, key, application, user, host, *_):
+        domain = self.preference_scope(application, user, host)
+        b = self.k.services.get(domain, self.o.text(key))
+        return self.o.foundation.plist(b) if b is not None else 0
+
+    def api_CFPreferencesSetValue(self, key, value, application, user, host, *_):
+        domain = self.preference_scope(application, user, host)
+        self.k.services.put(domain, self.o.text(key), self.o.foundation.encode_plist(value))
+
+    def api_CFPreferencesSynchronize(self, application, user, host, *_):
+        self.preference_scope(application, user, host)
+        return self.api_CFPreferencesAppSynchronize(application)
+
     def api_CFPreferencesAppSynchronize(self, domain, *_):
         # Commits are synchronous. Check that the service remains reachable.
         r = self.k.services.rpc("com.apple.runningboardd", "instances")
