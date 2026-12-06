@@ -25,6 +25,7 @@ class Ports:
         self.client = Client()
         self.k = k
         self.names = {}
+        self.sets = {}  # task-local port-set names and receive-right members
         self.serial = 0x2000
         self.stats = collections.Counter()
         self.limit = 64
@@ -41,13 +42,43 @@ class Ports:
                 k.functions[SYS, "_" + n[4:]] = getattr(self, n)
 
     def api_mach_port_allocate(self, task, right, out, *_):
-        if task != 1 or right != 1:
+        if task != 1 or right not in (1, 3):
             return 4
-        need(len(self.names) < 512, "Port count limit")
+        need(len(self.names) + len(self.sets) < 512, "Port count limit")
+        self.k.c.check(out, 4, 2)
         self.serial += 0x101
-        self.names[self.serial] = Port()
+        if right == 3:
+            self.sets[self.serial] = set()
+        else:
+            self.names[self.serial] = Port()
         self.k.p32(out, self.serial)
         self.stats["allocated"] += 1
+        return 0
+
+    def api_mach_port_insert_member(self, task, member, group, *_):
+        if task != 1:
+            return 16
+        p = self.names.get(member)
+        if not p or group not in self.sets:
+            return 15
+        if not p.recv:
+            return 17
+        members = self.sets[group]
+        if member in members:
+            return 11
+        if len(members) >= 64:
+            return 6  # KERN_RESOURCE_SHORTAGE
+        members.add(member)
+        return 0
+
+    def api_mach_port_extract_member(self, task, member, group, *_):
+        if task != 1:
+            return 16
+        if member not in self.names or group not in self.sets:
+            return 15
+        if member not in self.sets[group]:
+            return 12
+        self.sets[group].remove(member)
         return 0
 
     def api_mach_port_insert_right(self, task, name, right, disp, *_):
@@ -133,9 +164,18 @@ class Ports:
         p = self.names.get(n)
         d = delta & 0xFFFFFFFF
         d = d - (1 << 32) if d >> 31 else d
-        if task != 1 or not p:
+        if task != 1:
+            return 15
+        if n in self.sets:
+            if r != 3 or d != -1:
+                return 17
+            del self.sets[n]
+            return 0
+        if not p:
             return 15
         if r == 1 and d == -1 and p.recv:
+            for members in self.sets.values():
+                members.discard(n)
             for name in [s for s, port in self.registry.items() if port == n]:
                 self.client.call("U", name)
                 del self.registry[name]
@@ -201,28 +241,39 @@ class Ports:
             status = self.send(msg, ns)
             if status or not opts & 2:
                 return status
-        p = self.names.get(rcv)
-        if not p or not p.recv:
-            return 0x10004002
+        group = rcv if rcv in self.sets else None
+        if group is None:
+            p = self.names.get(rcv)
+            if not p or not p.recv:
+                return 0x10004002
+            if any(rcv in members for members in self.sets.values()):
+                return 0x1000400a  # MACH_RCV_IN_SET
+
+        def candidates():
+            return sorted(self.sets.get(group, ())) if group is not None else [rcv]
 
         def available():
-            return bool(
-                p.queue
-                or (rcv in self.rx and select.select([self.rx[rcv]], [], [], 0)[0])
-            )
+            for name in candidates():
+                p = self.names.get(name)
+                if p and p.recv and (p.queue or (name in self.rx and select.select([self.rx[name]], [], [], 0)[0])):
+                    return name
+            return None
 
-        if not available():
+        selected = available()
+        if selected is None:
             if opts & 0x100 and not ms:
                 return 0x10004003
             if not opts & 1:
                 self.k.threads.park(available)
-            if not available() and not (
-                rcv in self.rx
-                and select.select(
-                    [self.rx[rcv]], [], [], min(ms / 1000, 4) if opts & 0x100 else 4
-                )[0]
-            ):
+            selected = available()
+            sockets = [self.rx[name] for name in candidates() if name in self.rx]
+            if selected is None and sockets:
+                select.select(sockets, [], [], min(ms / 1000, 4) if opts & 0x100 else 4)
+                selected = available()
+            if selected is None:
                 return 0x10004003 if opts & 0x100 else 0x10004005
+        rcv = selected
+        p = self.names[rcv]
         if not p.queue:
             self.k.c.check(msg, min(nr, 65544), 2)
             try:
