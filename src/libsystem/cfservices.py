@@ -325,7 +325,7 @@ class CFServices:
         need(user == self.pref["CurrentUser"] and host in (self.pref["AnyHost"], self.pref["CurrentHost"]),
              "Unsupported CFPreferences user/host scope: " + repr((self.o.text(user), self.o.text(host))))
         domain = self.domain(application)
-        need(domain == self.k.services.domain, "Unsupported CFPreferences application scope")
+        need(domain == self.k.services.domain, "Unsupported CFPreferences application scope: " + repr(domain))
         return domain, "current" if host == self.pref["CurrentHost"] else "any"
 
     def api_CFPreferencesCopyValue(self, key, application, user, host, *_):
