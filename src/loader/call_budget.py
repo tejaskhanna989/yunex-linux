@@ -105,6 +105,7 @@ class Sample:
                         distinct_arg01=len(
                             {(x, y) for s, b, x, y in rows if (s, b) == (n, a)}
                         ),
+                        nil_receiver=all(not x for s, b, x, y in rows if (s, b) == (n, a)) if n.endswith("_objc_msgSend") else None,
                     )
                     for (n, a), v in counts.most_common(8)
                 ],
