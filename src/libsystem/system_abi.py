@@ -721,12 +721,6 @@ class ABI:
         self.g.guest_exit_trace = {
             "status": status & 255,
             "filesystem": list(trace.fs_history)[-8:],
-            "config_observations": [
-                {"bytes": len(node.data), "has_temp_key": b"TempDir" in node.data,
-                 "has_session_data": b"SessionData" in node.data}
-                for path, node in self.vol.nodes.items()
-                if path.endswith("/audacity.cfg")
-            ],
             "active": [trace.describe(row) for row in active[-5:]],
             "recent": [trace.describe(row) for row in list(trace.by_thread.get(trace.tid(), ()))
                        if row[1].split(":")[-1] not in ("_free", "__ZdlPv", "__ZdaPv")][-16:],
@@ -2360,6 +2354,23 @@ class ABI:
 
     def sys__wcslen(self, p, *_):
         return len(self.wide_cbytes(p)) // 4
+
+    def sys__wcscpy(self, dst, src, *_):
+        raw = self.wide_cbytes(src)
+        self.c.wr(dst, raw + bytes(4))
+        return dst
+
+    def sys__wcscasecmp(self, left, right, *_):
+        # C locale case mapping; do not claim locale-specific Unicode folding.
+        a, b = self.wide_cbytes(left), self.wide_cbytes(right)
+        for i in range(0, max(len(a), len(b)), 4):
+            x = int.from_bytes(a[i:i+4], "little") if i < len(a) else 0
+            y = int.from_bytes(b[i:i+4], "little") if i < len(b) else 0
+            x = x + 32 if 65 <= x <= 90 else x
+            y = y + 32 if 65 <= y <= 90 else y
+            if x != y:
+                return -1 if x < y else 1
+        return 0
 
     def sys__wmemchr(self, p, ch, count, *_):
         need(count <= 1 << 19, "Wide memory search budget")
