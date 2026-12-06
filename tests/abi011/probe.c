@@ -173,6 +173,9 @@ extern int guest_statfs(const char *,struct guest_statfs *) __asm__("_statfs$INO
 extern char *getcwd(char *,U);
 extern int execve(const char *,char *const *,char *const *);
 extern int *__error(void);
+extern int ftok(const char *,int), shmget(int,U,int), semget(int,int,int), semop(int,const void *,U), semctl(int,int,int,...);
+extern void *shmat(int,const void *,int);
+extern int shmdt(const void *), shmctl(int,int,void *);
 extern int setjmp(void *) __attribute__((returns_twice));
 extern void longjmp(void *,int) __attribute__((noreturn));
 extern int sigprocmask(int,const void *,void *), pthread_sigmask(int,const void *,void *);
@@ -250,6 +253,10 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  if (ftok("/Users/guest",1)!=-1 || *__error()!=78 || shmget(1,4,0)!=-1 || *__error()!=78 ||
+      shmat(1,0,0)!=(void *)-1 || *__error()!=78 || shmdt(0)!=-1 || *__error()!=78 ||
+      shmctl(1,0,0)!=-1 || *__error()!=78 || semget(1,1,0)!=-1 || *__error()!=78 ||
+      semop(1,0,0)!=-1 || *__error()!=78 || semctl(1,0,0)!=-1 || *__error()!=78) return 230;
   if (open("",0)!=-1 || *__error()!=2 || open("",0x200,0600)!=-1 || *__error()!=2) return 71;
   int noctl=open("/Users/guest/open-noctty-test",0x1020a02,0600);
   if (noctl<0 || ftruncate(noctl,20) || lseek(noctl,0,2)!=20 || ftruncate(noctl,5) || lseek(noctl,0,2)!=5) return 139;

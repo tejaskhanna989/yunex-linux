@@ -457,6 +457,20 @@ class ABI:
         del self.fds[fd]
         return 0
 
+    def sys__ftok(self, *_):
+        # SysV IPC is not implemented. Zero is a potentially valid key/id,
+        # so an untyped zero fallback would invent a shared capability.
+        # Fail explicitly until isolated, cross-process semantics exist.
+        return self.fail(78)  # Darwin ENOSYS
+
+    sys__shmget = sys__ftok
+    sys__shmat = sys__ftok
+    sys__shmdt = sys__ftok
+    sys__shmctl = sys__ftok
+    sys__semget = sys__ftok
+    sys__semop = sys__ftok
+    sys__semctl = sys__ftok
+
     def sys__malloc_default_purgeable_zone(self, *_):
         return self.purge
 
