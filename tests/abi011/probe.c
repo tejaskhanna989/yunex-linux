@@ -36,7 +36,7 @@ extern int fork(void), pipe(int *), waitpid(int,int *,int), close(int), fcntl(in
 struct getopt_option { const char *name; int has_arg; int *flag; int val; };
 extern int getopt_long(int,char *const *,const char *,const struct getopt_option *,int *);
 extern int optind, optreset, optopt; extern char *optarg;
-extern long read(int,void *,U);
+extern long read(int,void *,U), write(int,const void *,U);
 extern void sort_int(int *,int *,void *) __asm__("__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_");
 struct cfrange { long location,length; };
 extern void *CFArrayCreateMutable(void *,long,const void *);
