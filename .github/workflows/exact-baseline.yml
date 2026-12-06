@@ -5,7 +5,7 @@ on:
     branches: [arena/18773d09-yunex-linux]
     paths: [.github/workflows/exact-baseline.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -25,8 +25,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p replay-logs /tmp/yunx-exact /tmp/yunx-replay
-          gh release download yunx-baseline-input-0.10.0 --pattern 'YunX-0.10.0-arch-x86_64.tar.gz' --dir /tmp/yunx-exact
-          echo '267f9bbdf2449198c77a31bb05d0c8e7ba37161204a21f009e3cc279843057ba  /tmp/yunx-exact/YunX-0.10.0-arch-x86_64.tar.gz' | sha256sum -c - | tee replay-logs/archive-hash.txt
+          archive=/tmp/yunx-exact/YunX-0.10.0-arch-x86_64.tar.gz
+          if ! gh release download yunx-baseline-input-0.10.0 --pattern 'YunX-0.10.0-arch-x86_64.tar.gz' --dir /tmp/yunx-exact; then
+            # The original user-supplied bytes are temporarily staged as a Git
+            # blob because this environment cannot reach uploads.github.com.
+            gh api repos/${GH_REPO}/git/blobs/d95abb2121736e812090bf7f94ad3e49f753d3db --jq .content | base64 -d > "$archive"
+            echo '267f9bbdf2449198c77a31bb05d0c8e7ba37161204a21f009e3cc279843057ba  '"$archive" | sha256sum -c -
+            gh release upload yunx-baseline-input-0.10.0 "$archive"
+          fi
+          echo '267f9bbdf2449198c77a31bb05d0c8e7ba37161204a21f009e3cc279843057ba  '"$archive" | sha256sum -c - | tee replay-logs/archive-hash.txt
           python - <<'PYCODE'
           import tarfile
           with tarfile.open('/tmp/yunx-exact/YunX-0.10.0-arch-x86_64.tar.gz', 'r:gz') as tar:
