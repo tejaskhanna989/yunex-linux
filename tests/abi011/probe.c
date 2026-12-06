@@ -217,13 +217,14 @@ int main(int argc, char **argv) {
     child=fork(); if (child<0) return 213;
     if (!child) {
       int grand=fork(); if (grand<0) return 214;
-      if (!grand) { char b=0; close(signalpipe[1]); close(resultpipe[0]); if (read(signalpipe[0],&b,1)!=1 || b!='S') return 215; return write(resultpipe[1],"G",1)==1 ? 0 : 216; }
+      if (!grand) { char b=0; close(signalpipe[1]); close(resultpipe[0]); if (write(resultpipe[1],"R",1)!=1) return 229; if (read(signalpipe[0],&b,1)!=1 || b!='S') return 215; return write(resultpipe[1],"G",1)==1 ? 0 : 216; }
       return 0;
     }
     close(signalpipe[0]); close(resultpipe[1]);
+    if (read(resultpipe[0],&ch,1)!=1 || ch!='R') return 230;
     if (waitpid(child,&status,0)!=child || status) return 217;
     if (write(signalpipe[1],"S",1)!=1) return 224;
-    if (read(resultpipe[0],&ch,1)!=1) return 225;
+    long got=read(resultpipe[0],&ch,1); if (got!=1) return got==0 ? 225 : 231;
     if (ch!='G') return 226;
     close(signalpipe[1]); close(resultpipe[0]);
     return 0;
