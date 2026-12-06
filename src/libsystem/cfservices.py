@@ -323,7 +323,7 @@ class CFServices:
         # The broker stores only the current guest application's current-user,
         # any-host domain. Never alias other users, hosts or app domains.
         need(user == self.pref["CurrentUser"] and host == self.pref["AnyHost"],
-             "Unsupported CFPreferences user/host scope")
+             "Unsupported CFPreferences user/host scope: " + repr((self.o.text(user), self.o.text(host))))
         domain = self.domain(application)
         need(domain == self.k.services.domain, "Unsupported CFPreferences application scope")
         return domain
