@@ -236,6 +236,10 @@ int main(int argc, char **argv) {
   int wf[32]={0};
   if (wformat(wf,32,L"%ls:%s:%d",L"wide","abc",42)!=11 || wf[0]!='w' || wf[4]!=':' || wf[8]!=':' || wf[9]!='4' || wf[10]!='2' || wf[11]) return 157;
   if (wformat(wf,3,L"%ls",L"wide")!=-1 || wformat(0,0,L"test")!=-1) return 158;
+  int randomfd=open("/dev/urandom",0x1000000); unsigned char randomdata[32]={0};
+  if (randomfd<0 || fcntl(randomfd,1)!=1 || read(randomfd,randomdata,32)!=32 || close(randomfd)) return 191;
+  unsigned anyrandom=0; for(int ri=0;ri<32;ri++) anyrandom |= randomdata[ri];
+  if (!anyrandom || open("/dev/urandom",1)!=-1 || *__error()!=13) return 192;
   char *const exargs[]={(char *)"outside",0};
   if (execvp("",exargs)!=-1 || *__error()!=2 || execvp("outside",exargs)!=-1 || *__error()!=45 || execvp("/bin/sh",exargs)!=-1 || *__error()!=13) return 156;
   unsigned char uuid[16]={0}; uuid_generate(uuid);

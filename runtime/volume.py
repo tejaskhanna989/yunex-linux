@@ -437,6 +437,16 @@ class Volume:
         s = self.norm_string(path)
         k = self.k
         c = k.c
+        if s == "/dev/urandom":
+            # Virtual read-only entropy stream: no host device or fd is exposed.
+            if fl & ~0x1000000:
+                return k.fail(13)
+            fd = k.ipc.vacant()
+            if fd is None:
+                return k.fail(24)
+            k.fds[fd] = "urandom"
+            k.ipc.clo[fd] = int(bool(fl & 0x1000000))
+            return fd
         if s == "/dev/null" or s.startswith(self.root + "/Contents/"):
             if fl & ~0x1000000 == 0 or s == "/dev/null":
                 return k.sys__open(p, fl & ~0x1000000)
