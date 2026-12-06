@@ -386,6 +386,8 @@ int main(int argc, char **argv) {
   if (getopt_long(8,optargv,"ab:",options,&optindex)!=0 || optflag!=7 || optarg) return 192;
   if (getopt_long(8,optargv,"ab:",options,&optindex)!='a' || getopt_long(8,optargv,"ab:",options,&optindex)!='b' || !optarg || optarg[0]!='v') return 193;
   if (getopt_long(8,optargv,"ab:",options,&optindex)!=-1 || optind!=7) return 194;
+  char *perm[]={"app","first","--handshake-fd","4","second","--database=abc",0}; optind=1; optreset=1;
+  if (getopt_long(6,perm,"ab:",options,&optindex)!=301 || !optarg || optarg[0]!='4' || getopt_long(6,perm,"ab:",options,&optindex)!=300 || getopt_long(6,perm,"ab:",options,&optindex)!=-1 || optind!=4 || perm[4][0]!='f' || perm[5][0]!='s') return 196;
   char *badargv[]={"app","--database",0}; optind=1; optreset=1;
   if (getopt_long(2,badargv,":",options,&optindex)!=':' || optopt!=300) return 195;
   int nums[]={4,-1,0,-2147483647-1,4,2147483647,3}; char cmp=0;

@@ -1,7 +1,7 @@
 """Bounded Darwin getopt_long for ordered option vectors.
 
-Non-option permutation is deliberately rejected rather than silently changing
-argument semantics. All strings and option descriptors remain in guest memory.
+Option descriptors and strings remain in guest memory; argv permutation is
+bounded and preserves option arguments as a single unit.
 """
 from macho import SYS, need
 
@@ -40,14 +40,49 @@ class Options:
                 k.p32(g["optind"], ind + 1)
                 return -1
             if not arg.startswith(b"-") or arg == b"-":
-                # GNU-style permutation is not implemented. If no later option
-                # exists, returning -1 is valid in either ordering mode.
-                if not opts.startswith(b"+"):
-                    for i in range(ind + 1, argc):
-                        later = k.cbytes(c.q(argv + i * 8), 4096)
-                        need(not (later.startswith(b"-") and later != b"-"),
-                             "getopt_long argument permutation unsupported")
-                return -1
+                if opts.startswith(b"+"):
+                    return -1
+                j = ind + 1
+                while j < argc:
+                    later = k.cbytes(c.q(argv + j * 8), 4096)
+                    if later.startswith(b"-") and later != b"-":
+                        break
+                    j += 1
+                if j == argc:
+                    return -1
+                # Rotate the option and its separate required argument in
+                # front of skipped operands, keeping both orders stable.
+                take = 1
+                if later.startswith(b"--") and later != b"--" and b"=" not in later:
+                    name = later[2:]
+                    candidates = []
+                    for ix in range(256):
+                        q = table + ix * 32
+                        label = c.q(q)
+                        if not label: break
+                        text = k.cbytes(label, 4096)
+                        if text.startswith(name): candidates.append((text, c.i32(q + 8)))
+                    else:
+                        need(False, "getopt_long option table limit")
+                    exact = [x for x in candidates if x[0] == name]
+                    matches = exact or candidates
+                    if len(matches) == 1 and matches[0][1] == 1 and j + 1 < argc:
+                        take = 2
+                elif not later.startswith(b"--"):
+                    for n, ch in enumerate(later[1:], 1):
+                        pos = opts.find(bytes([ch]))
+                        if pos < 0: break
+                        if pos + 1 < len(opts) and opts[pos + 1] == ord(":"):
+                            optional = pos + 2 < len(opts) and opts[pos + 2] == ord(":")
+                            if not optional and n + 1 == len(later) and j + 1 < argc:
+                                take = 2
+                            break
+                c.check(argv + ind * 8, (j + take - ind) * 8, 3)
+                ptrs = [c.q(argv + n * 8) for n in range(ind, j + take)]
+                reordered = ptrs[j-ind:] + ptrs[:j-ind]
+                for n, value in enumerate(reordered, ind):
+                    c.pq(argv + n * 8, value)
+                p, arg = c.q(argv + ind * 8), later
             if not arg.startswith(b"--"):
                 self.short = (p, 1)
             else:
@@ -106,8 +141,11 @@ class Options:
         needarg = pos + 1 < len(opts) and opts[pos + 1] == ord(":")
         if needarg:
             self.short = None
+            optional = pos + 2 < len(opts) and opts[pos + 2] == ord(":")
             if at < len(arg):
                 c.pq(g["optarg"], p + at)
+                k.p32(g["optind"], ind + 1)
+            elif optional:
                 k.p32(g["optind"], ind + 1)
             elif ind + 1 < argc:
                 c.pq(g["optarg"], c.q(argv + (ind + 1) * 8))
