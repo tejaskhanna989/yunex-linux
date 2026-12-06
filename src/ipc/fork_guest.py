@@ -232,6 +232,9 @@ def duplicate(procs):
                     # Capture option names, not values or arbitrary argv data.
                     r["exec_options"] = [v.split("=", 1)[0][:96] for v in e.argv[1:]
                                          if v.startswith("--")][:32]
+                    r["exec_argv_shape"] = ["option=" if v.startswith("--") and "=" in v else
+                        "option" if v.startswith("--") else "empty" if not v else
+                        "decimal" if v.isdecimal() else "operand" for v in e.argv[:32]]
                     c, ports, procs = g.c, k.ports, k.procs
                     r["guest_status"] = g.start(e.argv[1:], e.env, arg0=e.argv[0]) & 255
                 finally:
