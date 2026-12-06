@@ -148,3 +148,8 @@ The guest created its SessionData directory and wrote a configuration containing
 ### SysV IPC failure semantics
 
 The generic zero fallback could make unimplemented SysV IPC calls appear to create valid keys, semaphore IDs or shared memory IDs. These entry points now explicitly return Darwin ENOSYS, with guest probes for the documented failure shape; this is a safety correction, **not** a SysV IPC implementation. In [47658610026](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47658610026), Audacity still exited 255 without an owned window. In [47658610426](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47658610426), both Release GCC/Clang build and X11 fixture jobs passed at inspection, Firefox failed, publisher remained pending. A properly isolated, cross-process implementation and functional application tests are still required.
+
+
+### Exact baseline replay workflow
+
+The manually dispatchable `exact-baseline.yml` downloads only the named original archive from the staging draft, checks the pinned SHA-256 and package manifest, and attempts the original packaged Firefox test in an unprivileged disposable X11 session. [47667672046](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47667672046) failed at input acquisition: the staging release currently has no assets. No package replay or Firefox pass resulted, and the later workflow steps remain unvalidated until the exact archive is available. The beta candidate itself also still requires exact published-package replay after all gates pass.
