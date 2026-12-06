@@ -64,6 +64,8 @@ class Ports:
         if not p.recv:
             return 17
         members = self.sets[group]
+        if self.k.events.mach_watched(group):
+            return 46
         if member in members:
             return 11
         if len(members) >= 64:
@@ -76,6 +78,8 @@ class Ports:
             return 16
         if member not in self.names or group not in self.sets:
             return 15
+        if self.k.events.mach_watched(group):
+            return 46
         if member not in self.sets[group]:
             return 12
         self.sets[group].remove(member)
@@ -169,13 +173,16 @@ class Ports:
         if n in self.sets:
             if r != 3 or d != -1:
                 return 17
+            self.k.events.forget_mach(n)
             del self.sets[n]
             return 0
         if not p:
             return 15
         if r == 1 and d == -1 and p.recv:
-            for members in self.sets.values():
-                members.discard(n)
+            for group, members in self.sets.items():
+                if n in members:
+                    self.k.events.forget_mach(group)
+                    members.discard(n)
             for name in [s for s, port in self.registry.items() if port == n]:
                 self.client.call("U", name)
                 del self.registry[name]

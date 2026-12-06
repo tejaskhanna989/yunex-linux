@@ -20,6 +20,8 @@ extern int mach_port_allocate(unsigned,int,unsigned *), mach_port_extract_right(
 extern int mach_port_deallocate(unsigned,unsigned), mach_port_mod_refs(unsigned,unsigned,int,int);
 extern int mach_port_insert_member(unsigned,unsigned,unsigned), mach_port_extract_member(unsigned,unsigned,unsigned);
 extern int mach_msg(void *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+struct kev { U ident; short filter; unsigned short flags; unsigned fflags; long data; U udata; };
+extern int kqueue(void), kevent(int,const struct kev *,int,struct kev *,int,const void *);
 extern unsigned bootstrap_port;
 extern int bootstrap_check_in(unsigned,const char *,unsigned *), bootstrap_look_up(unsigned,const char *,unsigned *);
 extern int mach_port_request_notification(unsigned,unsigned,int,unsigned,unsigned,int,unsigned *);
@@ -400,8 +402,12 @@ int main(int argc, char **argv) {
   unsigned ps=0, pp=0, sx=0, st=0; unsigned msg[8]={0};
   if (mach_port_allocate(1,3,&ps) || mach_port_allocate(1,1,&pp) || mach_port_extract_right(1,pp,20,&sx,&st)) return 202;
   if (mach_port_insert_member(1,pp,ps) || mach_port_insert_member(1,pp,ps)!=11) return 203;
+  int q=kqueue(); struct kev changes={ps,-8,33,0,0,0}, event={0}; long timeout[2]={0,0};
+  if (q<0 || kevent(q,&changes,1,0,0,0) || mach_port_extract_member(1,pp,ps)!=46) return 208;
   msg[0]=19; msg[1]=24; msg[2]=pp; msg[5]=1234;
   if (mach_msg(msg,1,24,0,0,0,0)) return 204;
+  if (kevent(q,0,0,&event,1,timeout)!=1 || event.ident!=ps || event.filter!=-8 || event.data!=pp) return 209;
+  changes.flags=2; if (kevent(q,&changes,1,0,0,0) || close(q)) return 210;
   if (mach_msg(msg,0x102,0,32,pp,0,0)!=0x1000400a) return 205;
   if (mach_msg(msg,0x102,0,32,ps,0,0) || msg[3]!=pp || msg[5]!=1234) return 206;
   if (mach_port_extract_member(1,pp,ps) || mach_port_extract_member(1,pp,ps)!=12 || mach_port_deallocate(1,pp) || mach_port_mod_refs(1,pp,1,-1) || mach_port_mod_refs(1,ps,3,-1)) return 207;

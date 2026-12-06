@@ -26,6 +26,7 @@ EVENT = struct.Struct("<QhHIqQ")
 class Queue:
     def __init__(self, p):
         self.p = p
+        self.mach = {}  # watched set -> its single receive member
 
 
 class Events:
@@ -51,6 +52,15 @@ class Events:
         k.ipc.clo[n] = 1
         self.stats["created"] += 1
         return n
+
+    def mach_watched(self, group):
+        return any(group in q.mach for q in self.owned)
+
+    def forget_mach(self, group):
+        for q in self.owned:
+            if group in q.mach:
+                s.yx_qforget(q.p, group)
+                del q.mach[group]
 
     def close_fd(self, n, v):
         for q in self.owned:
@@ -134,8 +144,39 @@ class Events:
                 id_, fil, fl, ff, dat, ud = e
                 end = k.fds.get(id_)
                 fd = end.fd if isinstance(end, End) else -1
+                member = None
+                if fil == -8:
+                    # Non-consuming readiness only, one stable set member.
+                    # Direct receive and membership updates while watched are
+                    # explicitly unsupported; never synthesize an event.
+                    if ff or fl & (16 | 128) or dat:
+                        valid = False
+                    if fl & 2:
+                        if id_ not in q.mach:
+                            valid = False
+                    elif fl & 1:
+                        members = k.ports.sets.get(id_)
+                        if members is None or len(members) != 1:
+                            valid = False
+                        else:
+                            member = next(iter(members))
+                            port = k.ports.names.get(member)
+                            if not port or not port.recv or port.queue or port.watch:
+                                valid = False
+                            else:
+                                import mach_wire
+                                mach_wire.endpoint(k.ports, member)
+                                fd = k.ports.rx[member].fileno()
+                                e = (id_, fil, fl, ff, member, ud)
+                    elif id_ not in q.mach:
+                        valid = False
                 rc = s.yx_qchange(q.p, EVENT.pack(*e), fd) if valid else 45
                 if not rc:
+                    if fil == -8:
+                        if fl & 2:
+                            q.mach.pop(id_, None)
+                        elif member is not None:
+                            q.mach[id_] = member
                     self.stats["changes"] += 1
                 if rc or fl & 64:
                     if delivered == m:
