@@ -8,6 +8,8 @@ extern int test_rtti(int);
 extern int execvp(const char *,char *const *);
 typedef __builtin_va_list guest_va;
 extern int vsnprintf(char *,U,const char *,guest_va), snprintf(char *,U,const char *,...);
+extern int vswprintf(int *,U,const int *,guest_va);
+static int wformat(int *p,U n,const int *f,...) { guest_va ap; __builtin_va_start(ap,f); int r=vswprintf(p,n,f,ap); __builtin_va_end(ap); return r; }
 static int vformat(char *p,U n,const char *f,...) { guest_va ap; __builtin_va_start(ap,f); int r=vsnprintf(p,n,f,ap); __builtin_va_end(ap); return r; }
 
 extern void uuid_generate(unsigned char *);
@@ -230,6 +232,9 @@ int main(int argc, char **argv) {
   if (vformat(pf,sizeof(pf),"%s.%s","org","name")!=8 || pf[0]!='o' || pf[3]!='.' || pf[7]!='e' || pf[8]) return 153;
   if (vformat(pf,4,"%s", "hello")!=5 || pf[2]!='l' || pf[3] || vformat(0,0,"%s", "hello")!=5) return 154;
   if (snprintf(pf,sizeof(pf),"%s %d", "x",42)!=4 || pf[0]!='x' || pf[2]!='4' || pf[3]!='2' || pf[4]) return 155;
+  int wf[32]={0};
+  if (wformat(wf,32,L"%ls:%s:%d",L"wide","abc",42)!=11 || wf[0]!='w' || wf[4]!=':' || wf[8]!=':' || wf[9]!='4' || wf[10]!='2' || wf[11]) return 157;
+  if (wformat(wf,3,L"%ls",L"wide")!=-1 || wformat(0,0,L"test")!=-1) return 158;
   char *const exargs[]={(char *)"outside",0};
   if (execvp("",exargs)!=-1 || *__error()!=2 || execvp("outside",exargs)!=-1 || *__error()!=45 || execvp("/bin/sh",exargs)!=-1 || *__error()!=13) return 156;
   unsigned char uuid[16]={0}; uuid_generate(uuid);
