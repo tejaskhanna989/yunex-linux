@@ -250,7 +250,7 @@ jobs:
           s=p.read_text()
           marker='    def start(self, argv=(), env=None, *, arg0=None):\n'
           assert s.count(marker)==1
-          insert='        env = dict(env or {})\n        env.update({"JIT_OPTION_baselineInterpreter":"false", "JIT_OPTION_baselineJit":"false", "JIT_OPTION_ion":"false", "JIT_OPTION_nativeRegExp":"false"})\n'
+          insert='        env = dict(env or {})\n        env.update({"JIT_OPTION_baselineInterpreter":"false", "JIT_OPTION_baselineJit":"false", "JIT_OPTION_ion":"false", "JIT_OPTION_nativeRegExp":"false", "JIT_OPTION_disableJitBackend":"true"})\n'
           p.write_text(s.replace(marker,marker+insert))
           p=Path('/tmp/yunx-nojit-install/share/yunx/runtime/system_abi.py')
           s=p.read_text()
@@ -336,7 +336,7 @@ jobs:
               if nojit.exists():
                   j=json.loads(nojit.read_text()); mem=j.get('memory_stop') or {}
                   opts=pathlib.Path('/tmp/yunx-nojit-getenv.txt')
-                  (out/'nojit-summary.json').write_text(json.dumps({'diagnostic_only':True,'options_requested':['baselineInterpreter','baselineJit','ion','nativeRegExp'], 'options_read':opts.read_text().splitlines() if opts.exists() else [], 'stop':j.get('stopped'), 'guest_returncode':j.get('guest_returncode'), 'pc':mem.get('pc_location'), 'literals':mem.get('candidate_literals'), 'vm_refusals':[v for v in (j.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]},indent=2))
+                  (out/'nojit-summary.json').write_text(json.dumps({'diagnostic_only':True,'options_requested':['baselineInterpreter','baselineJit','ion','nativeRegExp','disableJitBackend'], 'options_read':[x for x in opts.read_text().splitlines() if x.endswith('=present')] if opts.exists() else [], 'stop':j.get('stopped'), 'guest_returncode':j.get('guest_returncode'), 'pc':mem.get('pc_location'), 'literals':mem.get('candidate_literals'), 'vm_refusals':[v for v in (j.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]},indent=2))
               fpath=out/'firefox.json'
               if fpath.exists():
                   f=json.loads(fpath.read_text())
