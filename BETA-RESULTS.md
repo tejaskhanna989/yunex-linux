@@ -187,3 +187,10 @@ The default and purgeable system zones now expose typed direct malloc, calloc, f
 [Arch run 47788414000](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47788414000) passed GCC/Clang build and X11 fixtures, but failed publisher and Firefox gates. A bounded resident-code sample confirms the apparent fault caller contains a direct call to the `MOZ_CRASH(OOM)` routine. A recent denied RX `_mprotect` request is followed by a conditional failure branch in its caller; the sampled frame is not a validated unwind and does not establish that the denial caused the crash. Executable anonymous memory remains denied pending a safe design. The candidate beta package has not passed exact-package replay and must not be published as qualified.
 
 [Run 47786062684](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47786062684) initially hit intermittent native worker initialization exit 66 on Firefox; the rerun reached the prior fault. The worker mapping failure is unresolved.
+
+
+### Autorelease and worker follow-up
+
+[Run 47793453194](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47793453194) exposed an unbalanced autorelease-pool stop after Drawpile's window was closed. Pool pop now drains through nested boundaries in reverse order, including autoreleases triggered during release; regression coverage checks nested and stale tokens. This matches the boundary behavior documented by Apple's objc4 `releaseUntil`; whether it caused the observed stop remains unproven because the timing varied. Worker initialization failures now report bounded map-validation or `mmap` details, and a rejection/recovery test passed.
+
+[Run 47794488091](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47794488091) passed GCC and Clang build/guard and X11 fixture jobs. Drawpile hit the wall deadline after mapping an Untitled window; no functional interaction was demonstrated. Firefox and publisher still failed, and exact beta-package replay remains outstanding. The intermittent worker mapping failure was not reproduced in this run; its cause is still unknown.
