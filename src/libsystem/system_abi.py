@@ -24,6 +24,17 @@ class ABI:
         self.c = c = g.c
         self.functions = {}
         self.globals = {}
+        # Intel Darwin vm_size_t is 64-bit; shift globals are int. Keep
+        # separate guest storage so neither page-rounding macro observes zero.
+        for name, value, width in (("vm_page_size", 4096, 8),
+                                   ("vm_page_mask", 4095, 8),
+                                   ("vm_page_shift", 12, 4),
+                                   ("vm_kernel_page_size", 4096, 8),
+                                   ("vm_kernel_page_mask", 4095, 8),
+                                   ("vm_kernel_page_shift", 12, 4)):
+            ptr = c.alloc(8)
+            c.wr(ptr, value.to_bytes(width, "little"))
+            self.globals[SYS, "_" + name] = ptr
         self.binds = {}
         self.env = {}
         self.memory = {}

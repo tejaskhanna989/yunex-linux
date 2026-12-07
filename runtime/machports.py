@@ -41,6 +41,14 @@ class Ports:
             if n.startswith("api_"):
                 k.functions[SYS, "_" + n[4:]] = getattr(self, n)
 
+    def api_mach_make_memory_entry_64(self, task, size, offset, permission, out, parent):
+        # A memory entry is a transferable shared-memory capability. Until
+        # that capability and shared mappings are implemented, report the
+        # kernel error instead of the deferred fallback's false KERN_SUCCESS.
+        if task != 1:
+            return 16  # KERN_INVALID_TASK
+        return 46  # KERN_NOT_SUPPORTED
+
     def api_mach_port_allocate(self, task, right, out, *_):
         if task != 1 or right not in (1, 3):
             return 4

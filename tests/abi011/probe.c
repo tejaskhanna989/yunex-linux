@@ -24,6 +24,9 @@ struct kev { U ident; short filter; unsigned short flags; unsigned fflags; long 
 extern int kqueue(void), kevent(int,const struct kev *,int,struct kev *,int,const void *);
 extern const char *bootstrap_strerror(int);
 extern unsigned bootstrap_port;
+extern U vm_page_size, vm_page_mask, vm_kernel_page_size, vm_kernel_page_mask;
+extern int vm_page_shift, vm_kernel_page_shift;
+extern int mach_make_memory_entry_64(unsigned,U *,U,int,unsigned *,unsigned);
 extern int bootstrap_check_in(unsigned,const char *,unsigned *), bootstrap_look_up(unsigned,const char *,unsigned *);
 extern int mach_port_request_notification(unsigned,unsigned,int,unsigned,unsigned,int,unsigned *);
 
@@ -266,6 +269,12 @@ int main(int argc, char **argv) {
   void *again=objc_autoreleasePoolPush();
   if (!again) return 233;
   objc_autoreleasePoolPop(again);
+  if (vm_page_size!=4096 || vm_page_mask!=4095 || vm_page_shift!=12 ||
+      vm_kernel_page_size!=4096 || vm_kernel_page_mask!=4095 || vm_kernel_page_shift!=12) return 234;
+  U entry_size=4096; unsigned entry_port=0x12345678;
+  if (mach_make_memory_entry_64(1,&entry_size,0,3,&entry_port,0)!=46 ||
+      entry_size!=4096 || entry_port!=0x12345678) return 235;
+  if (mach_make_memory_entry_64(2,&entry_size,0,3,&entry_port,0)!=16) return 236;
   int ft1=ftok("/Users/guest",1), ft2=ftok("/Users/guest",2);
   if (ft1==-1 || ft1!=ftok("/Users/guest",257) || ft1==ft2 ||
       ftok("/Users/guest/no-such-ftok-file",1)!=-1 || *__error()!=2) return 231;
