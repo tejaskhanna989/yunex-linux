@@ -78,7 +78,7 @@ class Space:
             and (a | n) % 4096 == 0
             and pm in (0, 1, 3, 4, 5)
             and self.end + n <= 768 << 20
-            and sum(v[0] for v in self.maps.values()) + n <= 768 << 20
+            and (not self.shared or sum(v[0] for v in self.maps.values()) + n <= 768 << 20)
         ):
             raise NativeError("Invalid native map")
         i = bisect.bisect_left(self.starts, a)
