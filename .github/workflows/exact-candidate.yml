@@ -66,6 +66,7 @@ jobs:
           set -euo pipefail
           mkdir -p candidate-replay /tmp/candidate-exact /tmp/candidate-work /tmp/replay-source
           echo "$EXPECTED  candidate-input/YunX-0.1.1-unqualified-arch-x86_64.tar.gz" | sha256sum -c - | tee candidate-replay/archive-hash.txt
+          printf 'Archive SHA-256: %s\n' "$EXPECTED" | tee -a candidate-replay/archive-hash.txt
           python - <<'PYCODE'
           import tarfile
           with tarfile.open('candidate-input/YunX-0.1.1-unqualified-arch-x86_64.tar.gz','r:gz') as tar:
