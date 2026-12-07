@@ -624,6 +624,13 @@ class Views:
         self.stop = True
 
     def terminate(self, *_):
+        delegate = self.o.obj.get(self.app, {}).get("delegate", 0)
+        if delegate and self.o.lookup(self.o.classof(delegate), "applicationShouldTerminate:", False):
+            reply = self.send(delegate, "applicationShouldTerminate:", self.app)
+            self.trace.append({"termination_reply": reply})
+            if reply == 0:  # NSTerminateCancel
+                return
+            need(reply == 1, "Deferred or invalid application termination reply")
         self.terminated = True
         self.end()
 
