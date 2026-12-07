@@ -169,6 +169,7 @@ class Space:
                 pass_fds=(t.fileno(), fd, self.fd),
                 stdin=sp.DEVNULL,
                 stdout=sp.DEVNULL,
+                stderr=sp.PIPE,
                 env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
             )
             self.sock = s
@@ -188,11 +189,18 @@ class Space:
                 code = self.p.wait(timeout=0.25)
             except sp.TimeoutExpired:
                 code = None
+            process = self.p
             self.drop()
+            detail = process.stderr.read(1024).decode("ascii", errors="replace").strip()
+            process.stderr.close()
             raise NativeError(
                 "Native worker did not initialize (check seccomp and guest map; "
                 + ("still running" if code is None else f"exit {code}") + ")"
+                + (": " + detail if detail else "")
             )
+        # The worker closes stderr before its initial frame and cannot write to
+        # it once sandboxed. Do not retain a pipe for the lifetime of the guest.
+        self.p.stderr.close()
 
     def step(self):
         ordinary = guarded = 0

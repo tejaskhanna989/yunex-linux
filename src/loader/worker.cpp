@@ -132,16 +132,26 @@ int worker(int argc, char **argv) {
         r.address < 0x10000 || r.address >= 0x800000000000ULL ||
         r.bytes > 0x800000000000ULL - r.address || r.address < prev ||
         r.offset > U(data.st_size) || r.bytes > U(data.st_size) - r.offset ||
-        r.prot > 5 || r.prot == 2 || (r.prot & 6) == 6)
+        r.prot > 5 || r.prot == 2 || (r.prot & 6) == 6) {
+      fprintf(stderr, "invalid guest region address=%#llx size=%#llx offset=%#llx prot=%llu previous_end=%#llx data_size=%#llx\n",
+              (unsigned long long)r.address, (unsigned long long)r.bytes,
+              (unsigned long long)r.offset, (unsigned long long)r.prot,
+              (unsigned long long)prev, (unsigned long long)data.st_size);
       return 66;
+    }
     prev = r.address + r.bytes;
     total += r.bytes;
-    if (total > (768U << 20))
+    if (total > (768U << 20)) {
+      fprintf(stderr, "guest map exceeds worker limit: %#llx bytes\n", (unsigned long long)total);
       return 66;
+    }
     auto *a = reinterpret_cast<void *>(r.address);
     if (mmap(a, r.bytes, int(r.prot), MAP_SHARED | MAP_FIXED_NOREPLACE, mem,
              off_t(r.offset)) != a) {
-      perror("yunx-loader: native address unavailable");
+      int error = errno;
+      fprintf(stderr, "guest mmap address=%#llx size=%#llx prot=%llu errno=%d (%s)\n",
+              (unsigned long long)r.address, (unsigned long long)r.bytes,
+              (unsigned long long)r.prot, error, strerror(error));
       return 66;
     }
   }
