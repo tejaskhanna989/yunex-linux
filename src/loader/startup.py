@@ -715,6 +715,7 @@ class Startup:
             "application_loop": {"run_calls": self.objc.views.run_calls,
                                  "stopped_run_calls": self.objc.views.run_stopped_calls,
                                  "stopped": self.objc.views.stop,
+                                 "terminated": self.objc.views.terminated,
                                  "guest_windows": len(self.objc.views.windows),
                                  "has_menu": bool(self.objc.views.menus.main)},
             "view_service": list(self.objc.views.trace),
