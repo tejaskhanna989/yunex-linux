@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'thread-focus.json', 'publisher-focused.json', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'drawpile-budget.json', 'thread-focus.json', 'publisher-focused.json', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -295,6 +295,9 @@ jobs:
               if dpath.exists():
                   d=json.loads(dpath.read_text()); mem=d.get('memory_stop') or {}
                   (out/'thread-focus.json').write_text(json.dumps({'stop':d.get('stopped'), 'pc':mem.get('pc_location'), 'other_threads':mem.get('other_threads')},indent=2))
+                  budget=(d.get('native_execution') or {}).get('budget') or {}
+                  windows=budget.get('windows') or []
+                  (out/'drawpile-budget.json').write_text(json.dumps({'stop':d.get('stopped'), 'limit':budget.get('last_limit'), 'last_windows':windows[-2:]},indent=2))
               handbrake=out/'utility-5-runtime.json'
               if handbrake.exists():
                   h=json.loads(handbrake.read_text())
