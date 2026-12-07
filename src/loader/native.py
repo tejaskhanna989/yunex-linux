@@ -78,6 +78,7 @@ class Space:
             and (a | n) % 4096 == 0
             and pm in (0, 1, 3, 4, 5)
             and self.end + n <= 768 << 20
+            and sum(v[0] for v in self.maps.values()) + n <= 768 << 20
         ):
             raise NativeError("Invalid native map")
         i = bisect.bisect_left(self.starts, a)
@@ -97,14 +98,17 @@ class Space:
         # mappings are non-executable and never import arbitrary host files.
         if not (0x10000 <= a < a + n <= 1 << 47 and
                 n <= 64 << 20 and (a | n | off) % 4096 == 0 and
-                pm in (0, 1, 3) and len(self.shared) < 64):
+                pm in (0, 1, 3) and len(self.shared) < 64 and
+                sum(v[0] for v in self.maps.values()) + n <= 768 << 20):
             raise NativeError("Invalid shared native map")
         try:
             st = os.fstat(fd)
             seals = fcntl.fcntl(fd, fcntl.F_GET_SEALS)
+            mode = fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE
         except OSError as e:
             raise NativeError("Invalid shared backing") from e
         if (not stat.S_ISREG(st.st_mode) or st.st_size > 64 << 20 or
+            mode != os.O_RDWR or seals & fcntl.F_SEAL_WRITE or
             off + n > st.st_size or seals & (fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK) != (fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK)):
             raise NativeError("Unsealed or oversized shared backing")
         i = bisect.bisect_left(self.starts, a)
