@@ -173,3 +173,10 @@ Drawpile's SQLite plugin called the default `malloc_zone_t` size function pointe
 ### System-zone direct allocation callbacks
 
 The default and purgeable system zones now expose typed direct malloc, calloc, free and realloc callbacks as well as size, with guest indirect-call probes. In [47764525477](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47764525477), the GCC build and both X11 jobs passed; Clang's first attempt failed guest-guards when a native worker did not initialize, while its rerun passed. The intermittent initialization failure is not explained by that rerun. Drawpile again mapped Untitled but hit the startup wall deadline, and publisher and Firefox gates failed. No interactive Drawpile or release pass is claimed.
+
+
+### Termination delegate follow-up (2026-12-01)
+
+[Arch run 47779091601](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47779091601) showed the Drawpile spin followed a termination with its window closed; it was not evidence of normal application functionality. The runtime now honors a guest application delegate's `applicationShouldTerminate:` cancellation, with a guest fixture exercising the callback. Deferred termination replies remain explicitly unsupported.
+
+[Arch run 47779984376](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47779984376) passed GCC and Clang builds and X11 fixture jobs, but failed publisher and Firefox gates. Drawpile had one guest-created window and no termination at the wall deadline; this is not a verified interaction. Firefox functionality and candidate exact-package replay remain unverified. No beta release is qualified by these results.
