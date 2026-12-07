@@ -284,6 +284,25 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 "Guest observes deferred blit, BGRA attachment clear and UInt32 compute with offsets, modulo overflow and destination canaries; unfinished encoder rejected."
             )
         elif mode == "guards":
+            # Exercise the worker rejection path using a deliberately invalid
+            # private descriptor. No malformed descriptor is sent by a guest.
+            from native import Space, NativeError
+            space = Space()
+            try:
+                space.mem_map(0x100000, 4096, 1)
+                size, off, _ = space.maps[0x100000]
+                space.maps[0x100000] = (size, off, 6)  # W+X rejected by worker
+                try:
+                    space.spawn()
+                    raise AssertionError("worker accepted W+X")
+                except NativeError as e:
+                    assert "exit 66" in str(e) and "invalid guest region" in str(e), str(e)
+                    assert space.p is None and space.sock is None
+                space.maps[0x100000] = (size, off, 1)
+                space.spawn()
+                assert space.p is not None and space.p.poll() is None
+            finally:
+                space.close()
             app = fix / "HeavyProbe.app"
             v = launch(app, "abi")
             proof("abi-guards", v)
