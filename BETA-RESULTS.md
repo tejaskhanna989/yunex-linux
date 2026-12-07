@@ -180,3 +180,10 @@ The default and purgeable system zones now expose typed direct malloc, calloc, f
 [Arch run 47779091601](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47779091601) showed the Drawpile spin followed a termination with its window closed; it was not evidence of normal application functionality. The runtime now honors a guest application delegate's `applicationShouldTerminate:` cancellation, with a guest fixture exercising the callback. Deferred termination replies remain explicitly unsupported.
 
 [Arch run 47779984376](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47779984376) passed GCC and Clang builds and X11 fixture jobs, but failed publisher and Firefox gates. Drawpile had one guest-created window and no termination at the wall deadline; this is not a verified interaction. Firefox functionality and candidate exact-package replay remain unverified. No beta release is qualified by these results.
+
+
+### Firefox fault call-site diagnostics
+
+[Arch run 47788414000](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47788414000) passed GCC/Clang build and X11 fixtures, but failed publisher and Firefox gates. A bounded resident-code sample confirms the apparent fault caller contains a direct call to the `MOZ_CRASH(OOM)` routine. A recent denied RX `_mprotect` request is followed by a conditional failure branch in its caller; the sampled frame is not a validated unwind and does not establish that the denial caused the crash. Executable anonymous memory remains denied pending a safe design. The candidate beta package has not passed exact-package replay and must not be published as qualified.
+
+[Run 47786062684](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47786062684) initially hit intermittent native worker initialization exit 66 on Firefox; the rerun reached the prior fault. The worker mapping failure is unresolved.
