@@ -407,6 +407,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
+      checks: write
       contents: read
     steps:
       - name: Inspect prior publisher diagnostic
@@ -417,12 +418,12 @@ jobs:
           set -euo pipefail
           gh run download 47797841445 -n arch-publisher-partial -D /tmp/publisher-evidence
           python - <<'PYCODE' >> "$GITHUB_STEP_SUMMARY"
-          import json
+          import json, os, subprocess
           from pathlib import Path
           report=json.loads(Path('/tmp/publisher-evidence/utility-6-runtime.json').read_text())
           reject=report.get('last_rejected_abi') or {}
-          print('## Drawpile rejection from run 47797841445')
-          print('```json')
-          print(json.dumps({k:reject.get(k) for k in ('reason','call','enclosing')},indent=2))
-          print('```')
+          text=json.dumps({k:reject.get(k) for k in ('reason','call','enclosing')},indent=2)
+          print('## Drawpile rejection from run 47797841445\n```json\n'+text+'\n```')
+          payload={'name':'Recorded Drawpile rejection', 'head_sha':os.environ['GITHUB_SHA'], 'status':'completed', 'conclusion':'neutral', 'output':{'title':'Recorded rejection, not application qualification','summary':'```json\n'+text+'\n```'}}
+          subprocess.run(['gh','api','--method','POST','repos/'+os.environ['GH_REPO']+'/check-runs','--input','-'],input=json.dumps(payload),text=True,check=True,stdout=subprocess.DEVNULL)
           PYCODE
