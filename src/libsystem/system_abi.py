@@ -32,7 +32,7 @@ class ABI:
         self.system_zones = tuple(self.zones)
         # malloc_zone_t exposes a size function pointer at offset 16. Some
         # clients (including SQLite) call it directly rather than malloc_size.
-        zone_size_gate = "<system malloc zone size>"
+        zone_size_gate = "libSystem.B.dylib:system_malloc_zone_size_callback"
         self.binds[zone_size_gate] = self.sys__system_zone_size
         zone_size_ptr = c.gate(zone_size_gate)
         for zone in self.system_zones:
