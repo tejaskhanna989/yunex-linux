@@ -79,7 +79,8 @@ def duplicate(procs):
     if not procs.admit():
         return k.fail(35)
     if (
-        threading.active_count() != 1
+        u.shared  # shared mappings cannot be copied into a private fork snapshot
+        or threading.active_count() != 1
         or len(
             [t for t in k.threads.ts.values() if t.state not in ("returned", "joined")]
         )

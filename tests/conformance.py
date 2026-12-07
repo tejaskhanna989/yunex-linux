@@ -304,6 +304,32 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 raise AssertionError("stale autorelease boundary accepted")
             except ValueError:
                 pass
+            # Two native spaces map one bounded, resize-sealed shared backing.
+            # Writes must be visible in both directions, including after a
+            # worker restart, and executable shared mappings remain forbidden.
+            import fcntl
+            from native import Space, NativeError
+            fd = os.memfd_create("yunx-test-shared", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
+            os.ftruncate(fd, 4096)
+            fcntl.fcntl(fd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK)
+            a, b = Space(), Space()
+            try:
+                a.mem_map_shared(0x200000, 4096, 3, fd)
+                b.mem_map_shared(0x300000, 4096, 3, fd)
+                a.mem_write(0x20000c, b"shared")
+                assert b.mem_read(0x30000c, 6) == b"shared"
+                b.mem_write(0x30000c, b"return")
+                assert a.mem_read(0x20000c, 6) == b"return"
+                a.spawn(); b.spawn()
+                a.drop(); a.spawn()
+                assert a.mem_read(0x20000c, 6) == b"return"
+                try:
+                    a.mem_protect(0x200000, 4096, 5)
+                    raise AssertionError("shared executable mapping accepted")
+                except NativeError:
+                    pass
+            finally:
+                a.close(); b.close(); os.close(fd)
             # Exercise the worker rejection path using a deliberately invalid
             # private descriptor. No malformed descriptor is sent by a guest.
             from native import Space, NativeError
