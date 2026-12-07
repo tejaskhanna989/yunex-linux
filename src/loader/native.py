@@ -176,10 +176,22 @@ class Space:
         finally:
             os.close(fd)
             t.close()
-        h = s.recv(WIRE.size + 1)
+        try:
+            h = s.recv(WIRE.size + 1)
+        except (OSError, TimeoutError):
+            h = b""
         if len(h) != WIRE.size or WIRE.unpack(h)[0]:
+            # Preserve the worker's exit status before drop() closes the
+            # control socket and reaps it. A bad or absent startup frame is
+            # still a hard failure, not a reason to trust a replacement.
+            try:
+                code = self.p.wait(timeout=0.25)
+            except sp.TimeoutExpired:
+                code = None
+            self.drop()
             raise NativeError(
-                "Native worker did not initialize (check seccomp and guest map)"
+                "Native worker did not initialize (check seccomp and guest map; "
+                + ("still running" if code is None else f"exit {code}") + ")"
             )
 
     def step(self):
