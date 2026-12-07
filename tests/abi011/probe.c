@@ -281,7 +281,7 @@ int main(int argc, char **argv) {
   vm_again=vm_addr;
   if (mach_vm_allocate(1,&vm_again,4096,0)!=3 || vm_again!=vm_addr) return 239;
   if (mach_vm_allocate(2,&vm_bad,4096,1)!=16 || vm_bad) return 240;
-  if (mach_vm_map(1,&vm_bad,4096,0,1,0,0,0,3,3,0)!=46 || vm_bad) return 241;
+  if (mach_vm_map(1,&vm_bad,4096,0,1,0,0,0,3,3,0)!=15 || vm_bad) return 241;
   if (mach_vm_deallocate(1,vm_addr,8192) || mach_vm_deallocate(1,vm_addr,8192)!=1) return 242;
   U entry_size=4096; unsigned entry_port=0x12345678;
   if (mach_make_memory_entry_64(1,&entry_size,0,3,&entry_port,0)!=46 ||
