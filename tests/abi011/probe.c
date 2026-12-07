@@ -287,6 +287,17 @@ int main(int argc, char **argv) {
   if (mach_make_memory_entry_64(1,&entry_size,0,3,&entry_port,0)!=46 ||
       entry_size!=4096 || entry_port!=0x12345678) return 235;
   if (mach_make_memory_entry_64(2,&entry_size,0,3,&entry_port,0)!=16) return 236;
+  entry_size=4095; entry_port=0;
+  if (mach_make_memory_entry_64(1,&entry_size,0,0x20003,&entry_port,0) || entry_size!=4096 || !entry_port) return 243;
+  U map1=0,map2=0;
+  if (mach_vm_map(1,&map1,4096,0,1,entry_port,0,0,3,3,2) || !map1) return 244;
+  if (mach_vm_map(1,&map2,4096,0,1,entry_port,0,0,3,3,2) || !map2 || map1==map2) return 245;
+  ((volatile unsigned char *)map1)[7]=0x5a;
+  if (((volatile unsigned char *)map2)[7]!=0x5a) return 246;
+  ((volatile unsigned char *)map2)[8]=0xa5;
+  if (((volatile unsigned char *)map1)[8]!=0xa5) return 247;
+  if (mach_port_deallocate(1,entry_port)) return 248;
+  if (mach_vm_deallocate(1,map1,4096) || ((volatile unsigned char *)map2)[8]!=0xa5 || mach_vm_deallocate(1,map2,4096)) return 249;
   int ft1=ftok("/Users/guest",1), ft2=ftok("/Users/guest",2);
   if (ft1==-1 || ft1!=ftok("/Users/guest",257) || ft1==ft2 ||
       ftok("/Users/guest/no-such-ftok-file",1)!=-1 || *__error()!=2) return 231;

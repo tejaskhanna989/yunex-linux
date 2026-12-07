@@ -2,7 +2,7 @@
 
 import mach_wire
 from dataclasses import dataclass, field
-import collections, struct, socket, os, select
+import collections, struct, socket, os, select, fcntl
 from macho import need, SYS, Unsupported
 
 
@@ -16,6 +16,8 @@ class Port:
     dead: int = 0
     watch: int = 0
     queue: object = field(default_factory=collections.deque)
+    memory_fd: object = None  # owned sealed memfd; never an endpoint socket
+    memory_size: int = 0
 
 
 class Ports:
@@ -26,6 +28,7 @@ class Ports:
         self.k = k
         self.names = {}
         self.sets = {}  # task-local port-set names and receive-right members
+        self.memory_maps = {}  # address -> (size, protection), mapping owns fd
         self.serial = 0x2000
         self.stats = collections.Counter()
         self.limit = 64
@@ -75,28 +78,94 @@ class Ports:
             return 16
         if not size or address % PAGE or size > 256 << 20:
             return 4
+        rounded = (size + PAGE - 1) & -PAGE
+        if address in self.memory_maps:
+            length, protection = self.memory_maps[address]
+            if rounded != length:
+                return 46  # partial shared unmaps are not implemented
+            self.k.c.u.mem_unmap(address, length)
+            self.k.c.regions.remove((address, address + length, protection))
+            del self.memory_maps[address]
+            return 0
         try:
-            self.k.avm.change(address, address + ((size + PAGE - 1) & -PAGE), None)
+            self.k.avm.change(address, address + rounded, None)
         except VMError:
             return 1  # KERN_INVALID_ADDRESS or unowned range
         return 0
 
     api_vm_deallocate = api_mach_vm_deallocate
 
-    def api_mach_vm_map(self, task, *_):
-        # Memory-entry mapping requires genuine transferable backing. Never
-        # fall through to an unimplemented symbol that returns fake success.
-        return 16 if task != 1 else 46
+    def api_mach_vm_map(self, task, address, size, mask, flags, name):
+        from anonvm import PAGE, corridor
+        from native import NativeError
+        c = self.k.c
+        if task != 1:
+            return 16
+        entry = self.names.get(name)
+        if not entry or not entry.send or entry.memory_fd is None:
+            return 15  # KERN_INVALID_NAME
+        offset, copy, current, maximum, inheritance = (c.arg(i) for i in range(6, 11))
+        if (not size or size > 64 << 20 or mask or flags not in (0, 1) or
+            offset % PAGE or copy or current not in (1, 3) or
+            maximum != current or inheritance != 2):
+            return 46  # unsupported mapping mode, never an invented mapping
+        length = (size + PAGE - 1) & -PAGE
+        if offset + length > entry.memory_size or len(self.memory_maps) >= 64:
+            return 4
+        c.check(address, 8, 2)
+        hint = c.q(address)
+        if flags == 1:
+            try:
+                hint = self.k.avm.place(0, length)
+            except Exception as e:
+                from anonvm import VMError
+                if isinstance(e, VMError):
+                    return 3
+                raise
+        elif hint % PAGE or not corridor(hint, hint + length):
+            return 1
+        if any(hint < end and start < hint + length for start, end, _ in c.regions):
+            return 3
+        try:
+            c.u.mem_map_shared(hint, length, current, entry.memory_fd, offset)
+        except (OSError, NativeError):
+            return 3
+        c.regions.append((hint, hint + length, current))
+        self.memory_maps[hint] = (length, current)
+        c.pq(address, hint)
+        return 0
 
     api_vm_map = api_mach_vm_map
 
     def api_mach_make_memory_entry_64(self, task, size, offset, permission, out, parent):
-        # A memory entry is a transferable shared-memory capability. Until
-        # that capability and shared mappings are implemented, report the
-        # kernel error instead of the deferred fallback's false KERN_SUCCESS.
+        # Bounded named-create entries have real shared backing. Port transfer
+        # is still explicitly unsupported, not simulated as an endpoint.
         if task != 1:
-            return 16  # KERN_INVALID_TASK
-        return 46  # KERN_NOT_SUPPORTED
+            return 16
+        if offset or parent or permission != 0x20003:
+            return 46
+        c = self.k.c
+        c.check(size, 8, 3)
+        c.check(out, 4, 2)
+        n = c.q(size)
+        if not n or n > 64 << 20 or len(self.names) + len(self.sets) >= 512:
+            return 4
+        n = (n + 4095) & -4096
+        fd = -1
+        try:
+            fd = os.memfd_create("yunx-mach-memory", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
+            os.ftruncate(fd, n)
+            fcntl.fcntl(fd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL)
+            self.serial += 0x101
+            self.names[self.serial] = Port(recv=False, send=1, memory_fd=fd, memory_size=n)
+            c.pq(size, n)
+            self.k.p32(out, self.serial)
+            self.stats["memory_entries"] += 1
+            return 0
+        except OSError:
+            if fd >= 0:
+                os.close(fd)
+            return 6  # KERN_RESOURCE_SHORTAGE
 
     def api_mach_port_allocate(self, task, right, out, *_):
         if task != 1 or right not in (1, 3):
@@ -265,6 +334,9 @@ class Ports:
             return 17
         if not (p.recv or p.dead or p.once or p.send or p.kernel_send):
             del self.names[n]
+            if p.memory_fd is not None:
+                os.close(p.memory_fd)
+                p.memory_fd = None
             if n in self.tx:
                 self.tx.pop(n).close()
             if n in self.rx:
@@ -462,3 +534,7 @@ class Ports:
         self.client.close()
         for t in [*self.rx.values(), *self.tx.values()]:
             t.close()
+        for port in self.names.values():
+            if port.memory_fd is not None:
+                os.close(port.memory_fd)
+                port.memory_fd = None

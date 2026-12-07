@@ -92,7 +92,7 @@ def duplicate(procs):
         or g.objc.views.tk is not None
         or any(not isinstance(x, (str, End)) for x in k.fds.values())
         or k.exceptions.actions
-        or any(v.once or v.kernel_send for v in ports.names.values())
+        or any(v.once or v.kernel_send or v.memory_fd is not None for v in ports.names.values())
     ):
         return k.fail(45)
     result = tempfile.TemporaryFile()
