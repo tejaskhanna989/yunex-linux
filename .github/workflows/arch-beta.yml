@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'drawpile-budget.json', 'thread-focus.json', 'publisher-focused.json', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'drawpile-budget.json', 'thread-focus.json', 'publisher-focused.json', 'firefox-code.txt', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -253,6 +253,21 @@ jobs:
               if report.exists():
                   d=json.loads(report.read_text())
                   n=d.get('native_execution',{})
+                  # Offline decoding of resident code samples; candidate frame
+                  # contents are untrusted and are not a proven call stack.
+                  import subprocess, tempfile
+                  mem=d.get('memory_stop') or {}
+                  samples=[('candidate fault caller',mem.get('candidate_frame') or {}),('last mprotect caller',mem.get('last_mprotect_code') or {})]
+                  with (out/'firefox-code.txt').open('w') as codeout:
+                      for label, sample in samples:
+                          raw=bytes.fromhex(sample.get('caller_code') or '')
+                          loc=sample.get('return_site') or {}
+                          print(label, json.dumps(loc), 'bytes',len(raw),file=codeout)
+                          if raw and loc.get('function'):
+                              with tempfile.NamedTemporaryFile() as tmp:
+                                  tmp.write(raw); tmp.flush()
+                                  result=subprocess.run(['objdump','-D','-b','binary','-m','i386:x86-64','--adjust-vma='+loc['function'],tmp.name],text=True,capture_output=True)
+                                  print(result.stdout[-18000:],file=codeout)
                   print(json.dumps({'firefox_diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}}),file=f)
                   rows=d.get('pthread_locks',[])
                   site=[x for x in rows if x.get('return_site',{}).get('offset') == '0x3cc2b' and x.get('return_site',{}).get('image','').endswith('/libmozglue.dylib')]

@@ -516,9 +516,17 @@ class Startup:
                         target = ret - 32 + i + 5 + int.from_bytes(prior[i+1:i+5], "little", signed=True)
                         candidates.append({"target": self.trace.locate(target),
                                            "bytes": peek(self.c, target, 96).hex()})
+                caller = self.trace.locate(ret)
                 self.badmem["candidate_frame"] = {"frame": hex(frame), "previous": hex(previous),
-                    "return_site": self.trace.locate(ret), "preceding_code": prior.hex(),
+                    "return_site": caller, "preceding_code": prior.hex(),
                     "candidate_direct_calls": candidates[:4]}
+                # A candidate frame is not a validated unwind. Preserve bounded
+                # resident code from its apparent function boundary for offline
+                # instruction-boundary verification; do not read guest data.
+                if caller.get("function") and caller.get("segment") == "__TEXT":
+                    start = int(caller["function"], 16)
+                    if 0 <= ret - start < 4096:
+                        self.badmem["candidate_frame"]["caller_code"] = peek(self.c, start, min(4096, ret - start + 48)).hex()
             self.badmem["registers"] = [hex(self.c.r(i)) for i in range(16)]
             recent = self.trace.by_thread.get(self.trace.tid(), ())
             self.badmem["recent_abi"] = [self.trace.describe(row) for row in list(recent)[-8:]]
@@ -527,6 +535,20 @@ class Startup:
             ignore = ("_malloc", "_free", "__ZdlPv", "__Znam", "__Znwm", "__tlv_bootstrap")
             useful = [row for row in recent if not row[1].endswith(ignore)]
             self.badmem["recent_nontrivial_abi"] = [self.trace.describe(row) for row in useful[-8:]]
+            # Capture code around the most recent memory protection request,
+            # separately from the speculative frame above. This is evidence,
+            # not an assertion that the request caused the fault.
+            for row in reversed(recent):
+                if row[1].endswith("_mprotect"):
+                    call = self.trace.describe(row)
+                    loc = call.get("return_site") or {}
+                    if loc.get("function") and loc.get("segment") == "__TEXT":
+                        start = int(loc["function"], 16)
+                        ret = int(loc["address"], 16)
+                        if 0 <= ret - start < 2048:
+                            call["caller_code"] = peek(self.c, start, min(2048, ret - start + 96)).hex()
+                    self.badmem["last_mprotect_code"] = call
+                    break
             # A pthread can run nested inside another thread's ABI call. Keep
             # a bounded record of the other threads' last transitions, without
             # interpreting these observations as a causal backtrace.
