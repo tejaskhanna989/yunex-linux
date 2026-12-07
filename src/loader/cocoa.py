@@ -1223,11 +1223,25 @@ class Cocoa:
         return p
 
     def o__objc_autoreleasePoolPop(self, p, *_):
-        need(self.pool and self.pool[-1][0] == p, "Unbalanced autorelease pool")
-        _, items = self.pool.pop()
-        for obj in reversed(items):
-            self.o__objc_release(obj)
-        self.pool_tokens.append(p)
+        # The token is a boundary, not necessarily the innermost pool: objc4
+        # releases all newer entries and nested boundaries down to that token.
+        need(any(token == p for token, _ in self.pool), "Unbalanced autorelease pool")
+        released = 0
+        while True:
+            need(self.pool, "Unbalanced autorelease pool")
+            token, items = self.pool[-1]
+            if items:
+                # A release may itself autorelease or push another pool. Keep
+                # the boundary live and re-read the top after each release.
+                obj = items.pop()
+                released += 1
+                need(released <= 1000000, "Autorelease pool release budget")
+                self.o__objc_release(obj)
+                continue
+            self.pool.pop()
+            self.pool_tokens.append(token)
+            if token == p:
+                return
 
     def o__objc_storeStrong(self, p, v, *_):
         self.o__objc_retain(v)

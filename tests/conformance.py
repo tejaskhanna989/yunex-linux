@@ -284,6 +284,26 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 "Guest observes deferred blit, BGRA attachment clear and UInt32 compute with offsets, modulo overflow and destination canaries; unfinished encoder rejected."
             )
         elif mode == "guards":
+            # Pop an outer Objective-C pool with a nested boundary and a
+            # reentrant autorelease. Verify reverse order and live boundary.
+            from cocoa import Cocoa
+            class PoolProbe:
+                pool = [(10, [1]), (20, [2, 3])]
+                pool_tokens = []
+                released = []
+                def o__objc_release(self, obj):
+                    self.released.append(obj)
+                    if obj == 3:
+                        self.pool[-1][1].append(4)
+            probe = PoolProbe()
+            Cocoa.o__objc_autoreleasePoolPop(probe, 10)
+            assert probe.released == [3, 4, 2, 1]
+            assert probe.pool == [] and probe.pool_tokens == [20, 10]
+            try:
+                Cocoa.o__objc_autoreleasePoolPop(probe, 10)
+                raise AssertionError("stale autorelease boundary accepted")
+            except ValueError:
+                pass
             # Exercise the worker rejection path using a deliberately invalid
             # private descriptor. No malformed descriptor is sent by a guest.
             from native import Space, NativeError
