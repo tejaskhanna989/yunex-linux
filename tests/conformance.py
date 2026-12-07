@@ -320,9 +320,20 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 assert b.mem_read(0x30000c, 6) == b"shared"
                 b.mem_write(0x30000c, b"return")
                 assert a.mem_read(0x20000c, 6) == b"return"
-                a.spawn(); b.spawn()
+                # Execute a real x86-64 store in each sandboxed worker, not
+                # merely a supervisor pwrite; the other task must observe it.
+                from native import IP
+                for task, code_addr, shared_addr, byte in ((a, 0x400000, 0x20000c, 0x41), (b, 0x500000, 0x30000c, 0x42)):
+                    task.mem_map(code_addr, 4096, 5)
+                    code = b"\x48\xb8" + struct.pack("<Q", shared_addr) + b"\xc6\x00" + bytes([byte]) + b"\xcc"
+                    task.mem_write(code_addr, code)
+                    task.reg_write(IP, code_addr)
+                a.step()
+                assert b.mem_read(0x30000c, 1) == b"A"
+                b.step()
+                assert a.mem_read(0x20000c, 1) == b"B"
                 a.drop(); a.spawn()
-                assert a.mem_read(0x20000c, 6) == b"return"
+                assert a.mem_read(0x20000c, 6) == b"Beturn"
                 try:
                     a.mem_protect(0x200000, 4096, 5)
                     raise AssertionError("shared executable mapping accepted")
