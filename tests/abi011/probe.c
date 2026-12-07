@@ -116,6 +116,8 @@ extern void *objc_getClass(const char *), *sel_registerName(const char *);
 extern void *objc_msgSend(void *,void *,...);
 extern void *objc_retain(void *);
 extern void objc_release(void *);
+extern void *objc_autoreleasePoolPush(void), *objc_autorelease(void *);
+extern void objc_autoreleasePoolPop(void *);
 extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_mutex_trylock(void *), pthread_mutex_unlock(void *),
            pthread_mutex_destroy(void *), pthread_create(U *,void *,void *(*)(void *),void *),
@@ -254,6 +256,16 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  /* Real guest ABI: popping an outer boundary also drains its nested pool. */
+  void *outer=objc_autoreleasePoolPush();
+  void *inner=objc_autoreleasePoolPush();
+  void *pooled=objc_msgSend(objc_getClass("NSObject"),sel_registerName("alloc"));
+  pooled=objc_msgSend(pooled,sel_registerName("init"));
+  if (!outer || !inner || !pooled || objc_autorelease(pooled)!=pooled) return 232;
+  objc_autoreleasePoolPop(outer);
+  void *again=objc_autoreleasePoolPush();
+  if (!again) return 233;
+  objc_autoreleasePoolPop(again);
   int ft1=ftok("/Users/guest",1), ft2=ftok("/Users/guest",2);
   if (ft1==-1 || ft1!=ftok("/Users/guest",257) || ft1==ft2 ||
       ftok("/Users/guest/no-such-ftok-file",1)!=-1 || *__error()!=2) return 231;
