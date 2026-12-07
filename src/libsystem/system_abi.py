@@ -30,13 +30,21 @@ class ABI:
         self.available_allocs = {}
         self.zones = [c.alloc(256) for i in range(2)]
         self.system_zones = tuple(self.zones)
-        # malloc_zone_t exposes a size function pointer at offset 16. Some
-        # clients (including SQLite) call it directly rather than malloc_size.
-        zone_size_gate = "libSystem.B.dylib:system_malloc_zone_size_callback"
-        self.binds[zone_size_gate] = self.sys__system_zone_size
-        zone_size_ptr = c.gate(zone_size_gate)
-        for zone in self.system_zones:
-            c.pq(zone + 16, zone_size_ptr)
+        # Public malloc_zone_t function pointers can be invoked directly by
+        # guests, not just via malloc_zone_* wrappers. Supply typed gates for
+        # the operations we implement; leave unimplemented slots explicitly nil.
+        for offset, name, callback in (
+            (16, "size", self.sys__system_zone_size),
+            (24, "malloc", self.sys__malloc_zone_malloc),
+            (32, "calloc", self.sys__malloc_zone_calloc),
+            (48, "free", self.sys__malloc_zone_free),
+            (56, "realloc", self.sys__malloc_zone_realloc),
+        ):
+            gate = "libSystem.B.dylib:system_malloc_zone_" + name + "_callback"
+            self.binds[gate] = callback
+            ptr = c.gate(gate)
+            for zone in self.system_zones:
+                c.pq(zone + offset, ptr)
         self.purge = self.zones[1]
         self.zonebuf = c.alloc(512)
         self.mutex = {}
@@ -508,6 +516,14 @@ class ABI:
         fn = self.c.q(zone + 24)  # malloc_zone_t.malloc
         need(fn, "Malloc zone has no malloc callback")
         return self._invoke(fn, zone, n)
+
+    def sys__malloc_zone_calloc(self, zone, count, size, *_):
+        need(zone in self.zones, "Unknown malloc zone")
+        if zone in self.system_zones:
+            return self.sys__calloc(count, size)
+        fn = self.c.q(zone + 32)  # malloc_zone_t.calloc
+        need(fn, "Malloc zone has no calloc callback")
+        return self._invoke(fn, zone, count, size)
 
     def sys__malloc_zone_free(self, zone, ptr, *_):
         need(zone in self.zones, "Unknown malloc zone")
