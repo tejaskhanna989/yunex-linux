@@ -1,0 +1,26 @@
+name: Inspect recorded Drawpile rejection
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect prior publisher diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh run download 47797841445 -n arch-publisher-partial -D /tmp/publisher-evidence
+          python - <<'PYCODE' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report=json.loads(Path('/tmp/publisher-evidence/utility-6-runtime.json').read_text())
+          reject=report.get('last_rejected_abi') or {}
+          print('## Drawpile rejection from run 47797841445')
+          print('```json')
+          print(json.dumps({k:reject.get(k) for k in ('reason','call','enclosing')},indent=2))
+          print('```')
+          PYCODE
