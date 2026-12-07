@@ -267,7 +267,7 @@ jobs:
                               with tempfile.NamedTemporaryFile() as tmp:
                                   tmp.write(raw); tmp.flush()
                                   result=subprocess.run(['objdump','-D','-b','binary','-m','i386:x86-64','--adjust-vma='+loc['function'],tmp.name],text=True,capture_output=True)
-                                  print(result.stdout[-18000:],file=codeout)
+                                  print(result.stdout[-2100:],file=codeout)
                   print(json.dumps({'firefox_diagnostics':{'memory_stop':d.get('memory_stop'), 'vector_state_restarts':n.get('vector_state_restarts'), 'vector_restart_samples':n.get('vector_restart_samples'), 'last_rejected_abi':d.get('last_rejected_abi')}}),file=f)
                   rows=d.get('pthread_locks',[])
                   site=[x for x in rows if x.get('return_site',{}).get('offset') == '0x3cc2b' and x.get('return_site',{}).get('image','').endswith('/libmozglue.dylib')]
