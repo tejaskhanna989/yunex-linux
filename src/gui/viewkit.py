@@ -239,10 +239,18 @@ class Views:
         return p
 
     def setview(self, p, v, *_):
-        self.o.classof(v)
+        if v:
+            self.o.classof(v)
         d = self.o.obj[p]
+        old = d.get("view", 0)
+        if old == v:
+            return
+        if old:
+            self.tree.attach(old, 0)
+        self.tree.capture = {k: val for k, val in self.tree.capture.items() if k[0] != p}
         d["view"] = d["responder"] = v
-        self.tree.attach(v, p)
+        if v:
+            self.tree.attach(v, p)
         self.dirty.add(p)
 
     def responder(self, p, v, *_):
@@ -341,7 +349,7 @@ class Views:
                     else "archive template" if d.get("nib_window") else "guest order"
                 ),
                 "window_class": self.o.classof(p).name,
-                "content_class": self.o.classof(d["view"]).name,
+                "content_class": self.o.classof(d["view"]).name if d.get("view") else None,
                 "size": [w, h],
             }
         )
@@ -435,7 +443,17 @@ class Views:
         surface = self.o.draw.surface(self.o.obj[ctx]["cg"])
         self.drawing = ctx
         try:
-            self.tree.draw(d["view"], surface)
+            if d.get("view"):
+                self.tree.draw(d["view"], surface)
+            else:
+                # An empty window must not keep showing its old content.
+                n, cr = surface.n, surface.cr
+                n.cairo_save(cr)
+                n.cairo_set_operator(cr, 1)  # CAIRO_OPERATOR_SOURCE
+                n.cairo_set_source_rgba(cr, 0, 0, 0, 1)
+                n.cairo_rectangle(cr, 0, 0, surface.w, surface.h)
+                n.cairo_fill(cr)
+                n.cairo_restore(cr)
         finally:
             self.drawing = 0
         ppm = f"P6\n{surface.w} {surface.h}\n255\n".encode() + surface.rgb()

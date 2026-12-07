@@ -157,7 +157,8 @@ class Tree:
                 win.geometry(f"{w}x{h}")
             self.v.dirty.add(p)
         d["frame"] = (*d["frame"][:2], w, h)
-        self.o.obj[d["view"]]["frame"] = (0, 0, w, h)
+        if d.get("view"):
+            self.o.obj[d["view"]]["frame"] = (0, 0, w, h)
         return True
 
     def cell(self, p, *_):
@@ -282,6 +283,8 @@ class Tree:
         self.v.images.blit(s, a, (0, 0, w, h), (0, 0, a.w, a.h))
 
     def hit(self, p, x, y):
+        if not p:
+            return 0
         for sub in reversed(self.o.obj[p].get("items", [])):
             a, b, w, h = self.frame(sub)
             if a <= x < a + w and b <= y < b + h:
