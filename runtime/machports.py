@@ -41,6 +41,55 @@ class Ports:
             if n.startswith("api_"):
                 k.functions[SYS, "_" + n[4:]] = getattr(self, n)
 
+    def api_mach_vm_allocate(self, task, address, size, flags, *_):
+        # Only self-task, non-overwriting anonymous allocations. No foreign
+        # tasks or privileged host pointers are ever exposed to the guest.
+        from anonvm import PAGE, corridor, VMError
+        if task != 1:
+            return 16  # KERN_INVALID_TASK
+        if flags not in (0, 1) or not 0 < size <= 256 << 20:
+            return 4  # KERN_INVALID_ARGUMENT
+        self.k.c.check(address, 8, 2)
+        hint = self.k.c.q(address)
+        size = (size + PAGE - 1) & -PAGE
+        if flags == 0:
+            if hint % PAGE or not corridor(hint, hint + size):
+                return 1  # KERN_INVALID_ADDRESS
+            if any(hint < end and start < hint + size
+                   for start, end, _ in self.k.c.regions):
+                return 3  # KERN_NO_SPACE; never replace an existing mapping
+        try:
+            result = self.k.avm.map(hint if flags == 0 else 0, size, 3,
+                                    0x1012 if flags == 0 else 0x1002,
+                                    0xffffffff, 0)
+        except VMError:
+            return 3
+        self.k.c.pq(address, result)
+        return 0
+
+    api_vm_allocate = api_mach_vm_allocate
+
+    def api_mach_vm_deallocate(self, task, address, size, *_):
+        from anonvm import PAGE, VMError
+        if task != 1:
+            return 16
+        if not size or address % PAGE or size > 256 << 20:
+            return 4
+        try:
+            self.k.avm.change(address, address + ((size + PAGE - 1) & -PAGE), None)
+        except VMError:
+            return 1  # KERN_INVALID_ADDRESS or unowned range
+        return 0
+
+    api_vm_deallocate = api_mach_vm_deallocate
+
+    def api_mach_vm_map(self, task, *_):
+        # Memory-entry mapping requires genuine transferable backing. Never
+        # fall through to an unimplemented symbol that returns fake success.
+        return 16 if task != 1 else 46
+
+    api_vm_map = api_mach_vm_map
+
     def api_mach_make_memory_entry_64(self, task, size, offset, permission, out, parent):
         # A memory entry is a transferable shared-memory capability. Until
         # that capability and shared mappings are implemented, report the
