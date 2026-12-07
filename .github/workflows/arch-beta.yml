@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'drawpile-budget.json', 'thread-focus.json', 'firefox-protection.json', 'publisher-focused.json', 'firefox-code.txt', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'drawpile-budget.json', 'thread-focus.json', 'nojit-summary.json', 'firefox-protection.json', 'publisher-focused.json', 'firefox-code.txt', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -240,6 +240,40 @@ jobs:
             trap 'kill "$diagbroker" 2>/dev/null || :' EXIT
             timeout 180 /tmp/yunx-observed-install/bin/yunx --report "$LOGDIR/vector-runtime.json" "$YUNX_FIREFOX" > "$LOGDIR/vector-launch.log" 2>&1 || :
           )
+          # Diagnostic-only copy: explicitly request SpiderMonkey's documented
+          # JIT options off. The untouched default browser gate above remains
+          # mandatory; this experiment cannot turn its failure into a pass.
+          cp -a /tmp/yunx-publisher-install /tmp/yunx-nojit-install
+          python - <<'PYNOJIT'
+          from pathlib import Path
+          p=Path('/tmp/yunx-nojit-install/share/yunx/runtime/startup.py')
+          s=p.read_text()
+          marker='    def start(self, argv=(), env=None, *, arg0=None):\n'
+          assert s.count(marker)==1
+          insert='        env = dict(env or {})\n        env.update({"JIT_OPTION_baselineInterpreter":"false", "JIT_OPTION_baselineJit":"false", "JIT_OPTION_ion":"false", "JIT_OPTION_nativeRegExp":"false"})\n'
+          p.write_text(s.replace(marker,marker+insert))
+          p=Path('/tmp/yunx-nojit-install/share/yunx/runtime/system_abi.py')
+          s=p.read_text()
+          marker='''    def sys__getenv(self, p, *_):
+        return self.env.get(self.c.string(p), 0)
+'''
+          replacement='''    def sys__getenv(self, p, *_):
+        name = self.c.string(p)
+        if name.startswith("JIT_OPTION_"):
+            with open("/tmp/yunx-nojit-getenv.txt", "a") as log:
+                log.write(name + "=" + ("present" if name in self.env else "absent") + "\\n")
+        return self.env.get(name, 0)
+'''
+          assert s.count(marker)==1
+          p.write_text(s.replace(marker,replacement))
+          PYNOJIT
+          mkdir -m700 /tmp/yunx-publisher-work/nojitrun /tmp/yunx-publisher-work/nojithome
+          (
+            export XDG_RUNTIME_DIR=/tmp/yunx-publisher-work/nojitrun HOME=/tmp/yunx-publisher-work/nojithome
+            /tmp/yunx-nojit-install/bin/yunxd > "$LOGDIR/nojit-broker.log" 2>&1 & nojitbroker=$!
+            trap 'kill "$nojitbroker" 2>/dev/null || :' EXIT
+            timeout 180 /tmp/yunx-nojit-install/bin/yunx --report "$LOGDIR/nojit-runtime.json" "$YUNX_FIREFOX" > "$LOGDIR/nojit-launch.log" 2>&1 || :
+          )
           python - <<'PYSUMMARY'
           import json, os, pathlib
           out=pathlib.Path(os.environ['LOGDIR'])
@@ -306,6 +340,11 @@ jobs:
                       'budget_limit':budget.get('last_limit'), 'missing_tail': (d.get('missing_first_use') or [])[-12:], 'top':(windows[-1].get('top') or [])[:3] if windows else [],
                       'vm_refusals':[v for v in (d.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]}
               (out/'publisher-focused.json').write_text(json.dumps(focused,indent=2))
+              nojit=out/'nojit-runtime.json'
+              if nojit.exists():
+                  j=json.loads(nojit.read_text()); mem=j.get('memory_stop') or {}
+                  opts=pathlib.Path('/tmp/yunx-nojit-getenv.txt')
+                  (out/'nojit-summary.json').write_text(json.dumps({'diagnostic_only':True,'options_requested':['baselineInterpreter','baselineJit','ion','nativeRegExp'], 'options_read':opts.read_text().splitlines() if opts.exists() else [], 'stop':j.get('stopped'), 'guest_returncode':j.get('guest_returncode'), 'pc':mem.get('pc_location'), 'literals':mem.get('candidate_literals'), 'vm_refusals':[v for v in (j.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]},indent=2))
               fpath=out/'firefox.json'
               if fpath.exists():
                   f=json.loads(fpath.read_text())
