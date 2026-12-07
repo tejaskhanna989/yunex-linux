@@ -86,7 +86,7 @@ jobs:
           parts = []
           for directory in sorted(root.glob('arch-*-partial')):
               parts.append('## ' + directory.name)
-              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'drawpile-budget.json', 'thread-focus.json', 'publisher-focused.json', 'firefox-code.txt', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
+              for name in ('ctest.txt', 'x11.txt', 'publisher-summary.txt', 'drawpile-budget.json', 'thread-focus.json', 'firefox-protection.json', 'publisher-focused.json', 'firefox-code.txt', 'publisher-stops.json', 'tier1.log', 'arc-summary.json', 'mutex-summary.json', 'journal-diff.json', 'vector-summary.txt', 'baseline-summary.txt', 'baseline-run.txt', 'publisher-run.txt', 'media-input.txt', 'build.txt', 'environment.txt'):
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
@@ -306,6 +306,11 @@ jobs:
                       'budget_limit':budget.get('last_limit'), 'missing_tail': (d.get('missing_first_use') or [])[-12:], 'top':(windows[-1].get('top') or [])[:3] if windows else [],
                       'vm_refusals':[v for v in (d.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]}
               (out/'publisher-focused.json').write_text(json.dumps(focused,indent=2))
+              fpath=out/'firefox.json'
+              if fpath.exists():
+                  f=json.loads(fpath.read_text())
+                  refused=[x for x in (f.get('anonymous_vm') or {}).get('samples',[]) if x.get('operation')=='mprotect' and x.get('result')=='refused']
+                  (out/'firefox-protection.json').write_text(json.dumps(refused[-3:],indent=2))
               dpath=out/'utility-6-runtime.json'
               if dpath.exists():
                   d=json.loads(dpath.read_text()); mem=d.get('memory_stop') or {}

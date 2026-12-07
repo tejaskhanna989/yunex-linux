@@ -867,7 +867,28 @@ class ABI:
         try:
             self.avm.change(a, a + ((n + 4095) & ~4095), p)
         except VMError as exc:
+            before = len(self.avm.samples)
             self.avm.refused("mprotect", exc, bytes=n, protection=p)
+            if p & 4 and len(self.avm.samples) > before:
+                # Resident-only candidate frames, not a validated unwind. The
+                # worker is parked at this ABI call; do not fault in guest data.
+                from fault_trace import peek
+                frames = []
+                frame = self.c.r(6)  # RBP, native x86-64 register protocol
+                seen = set()
+                for _ in range(12):
+                    if not frame or frame in seen or frame & 7:
+                        break
+                    seen.add(frame)
+                    raw = peek(self.c, frame, 16)
+                    if len(raw) != 16:
+                        break
+                    previous, ret = struct.unpack("<QQ", raw)
+                    frames.append(self.g.trace.locate(ret))
+                    if previous <= frame or previous - frame > (1 << 20):
+                        break
+                    frame = previous
+                self.avm.samples[-1]["candidate_frames"] = frames
             return self.fail(exc.errno)
         return 0
 
