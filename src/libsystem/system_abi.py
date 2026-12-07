@@ -30,6 +30,13 @@ class ABI:
         self.available_allocs = {}
         self.zones = [c.alloc(256) for i in range(2)]
         self.system_zones = tuple(self.zones)
+        # malloc_zone_t exposes a size function pointer at offset 16. Some
+        # clients (including SQLite) call it directly rather than malloc_size.
+        zone_size_gate = "<system malloc zone size>"
+        self.binds[zone_size_gate] = self.sys__system_zone_size
+        zone_size_ptr = c.gate(zone_size_gate)
+        for zone in self.system_zones:
+            c.pq(zone + 16, zone_size_ptr)
         self.purge = self.zones[1]
         self.zonebuf = c.alloc(512)
         self.mutex = {}
@@ -490,6 +497,10 @@ class ABI:
     def sys__malloc_default_zone(self, *_):
         return self.zones[0]
 
+    def sys__system_zone_size(self, zone, ptr, *_):
+        need(zone in self.system_zones, "Unknown system malloc zone")
+        return self.memory.get(ptr, 0)
+
     def sys__malloc_zone_malloc(self, zone, n, *_):
         need(zone in self.zones, "Unknown malloc zone")
         if zone in self.system_zones:
@@ -505,6 +516,14 @@ class ABI:
         fn = self.c.q(zone + 48)  # malloc_zone_t.free
         need(fn, "Malloc zone has no free callback")
         return self._invoke(fn, zone, ptr)
+
+    def sys__malloc_zone_realloc(self, zone, ptr, n, *_):
+        need(zone in self.zones, "Unknown malloc zone")
+        if zone in self.system_zones:
+            return self.classic.realloc(ptr, n)
+        fn = self.c.q(zone + 56)  # malloc_zone_t.realloc
+        need(fn, "Malloc zone has no realloc callback")
+        return self._invoke(fn, zone, ptr, n)
 
     def sys__malloc_get_all_zones(self, task, reader, pp, pn, *_):
         need(task in (0, 1) and not reader, "Remote memory reader not supported")
