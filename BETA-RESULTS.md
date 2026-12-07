@@ -168,3 +168,8 @@ The user-supplied original bytes were transferred via a temporary Git object and
 ### System malloc-zone callback and Drawpile
 
 Drawpile's SQLite plugin called the default `malloc_zone_t` size function pointer, which was previously zero. The runtime now exposes a typed size callback for its two system zones and a bounded zone-realloc path, with indirect-call and allocation/reallocation ABI probes. The first run [47756979926](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47756979926) failed guest-general because the callback gate used a reserved name; this was corrected. [47757349520](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47757349520) passed GCC/Clang and both X11 jobs. Drawpile advanced past the null execute and mapped an Untitled window, but reached its startup wall deadline; it was not proven interactive. Publisher and Firefox gates still failed, so no release readiness is claimed.
+
+
+### System-zone direct allocation callbacks
+
+The default and purgeable system zones now expose typed direct malloc, calloc, free and realloc callbacks as well as size, with guest indirect-call probes. In [47764525477](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47764525477), the GCC build and both X11 jobs passed; Clang's first attempt failed guest-guards when a native worker did not initialize, while its rerun passed. The intermittent initialization failure is not explained by that rerun. Drawpile again mapped Untitled but hit the startup wall deadline, and publisher and Firefox gates failed. No interactive Drawpile or release pass is claimed.
