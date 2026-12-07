@@ -336,7 +336,7 @@ jobs:
               if nojit.exists():
                   j=json.loads(nojit.read_text()); mem=j.get('memory_stop') or {}
                   opts=pathlib.Path('/tmp/yunx-nojit-getenv.txt')
-                  (out/'nojit-summary.json').write_text(json.dumps({'diagnostic_only':True,'options_requested':['baselineInterpreter','baselineJit','ion','nativeRegExp','disableJitBackend'], 'options_read':[x for x in opts.read_text().splitlines() if x.endswith('=present')] if opts.exists() else [], 'stop':j.get('stopped'), 'guest_returncode':j.get('guest_returncode'), 'pc':mem.get('pc_location'), 'literals':mem.get('candidate_literals'), 'vm_refusals':[v for v in (j.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]},indent=2))
+                  (out/'nojit-summary.json').write_text(json.dumps({'diagnostic_only':True,'options_requested':['baselineInterpreter','baselineJit','ion','nativeRegExp','disableJitBackend'], 'options_read':[x for x in opts.read_text().splitlines() if x.endswith('=present')] if opts.exists() else [], 'stop':j.get('stopped'), 'guest_returncode':j.get('guest_returncode'), 'pc':mem.get('pc_location'), 'literals':mem.get('candidate_literals'), 'recent':mem.get('recent_nontrivial_abi'), 'missing_tail':(j.get('missing_first_use') or [])[-12:], 'rejected':(j.get('last_rejected_abi') or {}).get('call'), 'vm_refusals':[v for v in (j.get('anonymous_vm') or {}).get('samples',[]) if v.get('result')=='refused'][-3:]},indent=2))
               fpath=out/'firefox.json'
               if fpath.exists():
                   f=json.loads(fpath.read_text())
