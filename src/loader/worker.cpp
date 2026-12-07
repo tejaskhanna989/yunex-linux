@@ -121,7 +121,7 @@ int worker(int argc, char **argv) {
   struct stat st{}, data{};
   if (control < 0 || mem < 0 || desc < 0 || fstat(desc, &st) ||
       fstat(mem, &data) || !S_ISREG(data.st_mode) || st.st_size <= 0 ||
-      st.st_size > 32768 * sizeof(Region) || st.st_size % sizeof(Region) ||
+      static_cast<size_t>(st.st_size) > 32768 * sizeof(Region) || static_cast<size_t>(st.st_size) % sizeof(Region) ||
       data.st_size > (768LL << 20))
     return 65;
   std::vector<int> backings{mem};
