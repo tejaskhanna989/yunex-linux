@@ -222,3 +222,10 @@ The no-JIT run showed deferred zero values for Darwin `vm_page_size` and a false
 The runtime now supports bounded self-task anonymous `mach_vm_allocate`/`vm_allocate` and `mach_vm_deallocate`/`vm_deallocate`, with fixed allocations refusing overlaps. Foreign tasks and unsupported memory-entry mappings return errors rather than fabricated success. The Intel guest checks writable allocated pages, fixed-overlap rejection, foreign-task denial, unsupported mapping and deallocation. This does **not** implement transferable Mach memory entries or cross-process shared memory.
 
 [Run 47818092004](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47818092004) passed GCC and Clang build/guest tests and both X11 fixture jobs; publisher and Firefox gates still failed. The earlier frozen unqualified candidate archive predates these changes and is not a validated release package.
+
+
+### Shared-backing foundation (not Mach IPC)
+
+[Run 47821895846](https://github.com/tejaskhanna989/yunex-linux/actions/runs/47821895846) passed GCC and Clang 10/10 guest tests and both X11 fixture jobs; publisher and Firefox remained failed. The native worker can now map bounded, resize-sealed, non-executable shared memfds. Two independent sandboxed workers wrote bytes through their guest mappings and observed each other's writes, including after a worker restart. Forking a guest with these mappings is explicitly refused rather than silently copying shared data.
+
+This is an internal mapping primitive only: Mach memory-entry creation, Mach rights transfer and guest shared-memory mapping are **not yet wired up**, and no Firefox or Audacity functional pass follows from this fixture. The earlier candidate archive predates this work and is not qualified for release.
