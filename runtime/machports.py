@@ -138,8 +138,8 @@ class Ports:
     api_vm_map = api_mach_vm_map
 
     def api_mach_make_memory_entry_64(self, task, size, offset, permission, out, parent):
-        # Bounded named-create entries have real shared backing. Port transfer
-        # is still explicitly unsupported, not simulated as an endpoint.
+        # Bounded named-create entries have real shared backing; descriptor
+        # transfer passes the sealed backing, never a fabricated endpoint.
         if task != 1:
             return 16
         if offset or parent or permission != 0x20003:

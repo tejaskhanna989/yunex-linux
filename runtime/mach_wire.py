@@ -1,10 +1,10 @@
 """A native UNIX datagram per guest message. Port names NEVER cross task
-boundaries. Transfer connected AF_UNIX datagram send capabilities and bounded
-unregistered receive rights. A receiver allocates fresh guest-local names.
+boundaries. Transfer connected AF_UNIX datagram send capabilities, bounded
+unregistered receive rights, and sealed bounded memory-entry capabilities. A receiver allocates fresh guest-local names.
 No generic host FD import, OOL memory, voucher or guarded descriptors.
 """
 
-import array, os, socket, struct
+import array, fcntl, os, socket, stat, struct
 
 MAX = 8
 COMPLEX = 1 << 31
@@ -103,16 +103,24 @@ def send(t, at, n):
             if disp in (17, 18):
                 needs[key] = needs.get(key, 0) + 1
                 moves.append(key)
-        target = endpoint(t, name)
-        if target is None:
-            t.stats["reject_endpoint"] += 1
-            return INVALID
-        if off == 8:
-            dest = target
+        if p.memory_fd is not None:
+            # Memory entries are send rights, not datagram endpoints. They may
+            # only be transferred as a port descriptor, never used as a reply
+            # or destination, and have no receive or send-once right.
+            if off in (8, 12) or disp not in (17, 19):
+                return INVALID
+            fds.append(p.memory_fd)
         else:
-            if disp == 16:
-                fds.append(t.rx[name].fileno())
-            fds.append(target.fileno())
+            target = endpoint(t, name)
+            if target is None:
+                t.stats["reject_endpoint"] += 1
+                return INVALID
+            if off == 8:
+                dest = target
+            else:
+                if disp == 16:
+                    fds.append(t.rx[name].fileno())
+                fds.append(target.fileno())
         struct.pack_into("<I", b, off, 0)
     anc = [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array("i", fds))] if fds else []
     try:
@@ -150,7 +158,7 @@ def receive(t, rcv, capacity, large):
     )
     b = bytearray(raw)
     fds = []
-    socks = []
+    resources = []  # sockets or validated memory-entry file descriptors
     try:
         for lvl, typ, data in anc:
             if (lvl, typ) == (socket.SOL_SOCKET, socket.SCM_RIGHTS):
@@ -170,16 +178,32 @@ def receive(t, rcv, capacity, large):
         for off, d in slots:
             if d not in (16, 17, 18, 19, 20, 21) or (d == 16 and off == 12):
                 return None, 0
-        while fds:
-            s = socket.socket(fileno=fds[0])
-            fds.pop(0)
-            socks.append(s)
-            if (
-                s.family != socket.AF_UNIX
-                or s.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) != socket.SOCK_DGRAM
-            ):
-                return None, 0
-            s.getpeername()
+        # Validate every capability before installing any guest-visible name.
+        # SCM_RIGHTS can carry arbitrary FDs; only connected UNIX datagrams
+        # and writable, size-sealed bounded memory entries are accepted.
+        for off, disp in slots:
+            for part in range(2 if disp == 16 else 1):
+                fd = fds[0]
+                st = os.fstat(fd)
+                if stat.S_ISREG(st.st_mode):
+                    seals = fcntl.fcntl(fd, fcntl.F_GET_SEALS)
+                    required = fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL
+                    mode = fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE
+                    if (off == 12 or disp not in (17, 19) or part
+                            or not 0 < st.st_size <= 64 << 20 or st.st_size % 4096
+                            or seals & required != required or seals & fcntl.F_SEAL_WRITE
+                            or mode != os.O_RDWR):
+                        return None, 0
+                    resources.append(("memory", fd, st.st_size))
+                    fds.pop(0)
+                else:
+                    s = socket.socket(fileno=fd)
+                    fds.pop(0)
+                    resources.append(("socket", s, 0))
+                    if (s.family != socket.AF_UNIX or
+                            s.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) != socket.SOCK_DGRAM):
+                        return None, 0
+                    s.getpeername()
         bits = struct.unpack_from("<I", b)[0]
         rd = 18 if bits & 255 in (18, 21) else 17
         outbits = bits & COMPLEX | rd << 8
@@ -189,9 +213,14 @@ def receive(t, rcv, capacity, large):
             name = t.serial
             kind = 16 if disp == 16 else 18 if disp in (18, 21) else 17
             if kind == 16:
-                t.rx[name] = socks.pop(0)
-            t.tx[name] = socks.pop(0)
-            t.names[name] = Port(recv=kind == 16, send=int(kind == 17), once=int(kind == 18))
+                _, rx, _ = resources.pop(0)
+                t.rx[name] = rx
+            typ, value, size = resources.pop(0)
+            if typ == "memory":
+                t.names[name] = Port(recv=False, send=1, memory_fd=value, memory_size=size)
+            else:
+                t.tx[name] = value
+                t.names[name] = Port(recv=kind == 16, send=int(kind == 17), once=int(kind == 18))
             if off == 12:
                 reply = name
                 outbits |= kind
@@ -206,5 +235,8 @@ def receive(t, rcv, capacity, large):
     finally:
         for fd in fds:
             os.close(fd)
-        for s in socks:
-            s.close()
+        for typ, value, _ in resources:
+            if typ == "socket":
+                value.close()
+            else:
+                os.close(value)
