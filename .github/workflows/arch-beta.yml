@@ -90,7 +90,7 @@ jobs:
                   path = directory / name
                   if path.exists():
                       text = path.read_text(errors='replace')
-                      parts.append('### ' + name + '\n```\n' + text[:5000] + '\n```')
+                      parts.append('### ' + name + '\n```\n' + (text[-5000:] if name == 'build.txt' else text[:5000]) + '\n```')
           summary = ('\n\n'.join(parts) or 'No logs available.')[:60000]
           data = json.dumps({'name':'Arch partial transcripts', 'head_sha':os.environ['HEAD_SHA'], 'status':'completed', 'conclusion':'neutral', 'output':{'title':'Partial build and test transcripts; see job conclusions', 'summary':summary}}).encode()
           request = urllib.request.Request('https://api.github.com/repos/' + os.environ['GH_REPOSITORY'] + '/check-runs', data=data, headers={'Authorization':'Bearer ' + os.environ['GH_TOKEN'], 'Accept':'application/vnd.github+json', 'Content-Type':'application/json'})
