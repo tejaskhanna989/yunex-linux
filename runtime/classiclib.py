@@ -8,6 +8,8 @@ class ClassicLib:
     def __init__(self, k):
         self.k = k
         self.c = c = k.c
+        from getopt_guest import Options
+        self.options = Options(k)
         fn = {
             "_strcspn": self.span(False),
             "_strspn": self.span(True),
@@ -27,6 +29,7 @@ class ClassicLib:
             "___sprintf_chk": self.sprintf,
             "___vsprintf_chk": self.vsprintf,
             "___vsnprintf_chk": self.vsnprintf,
+            "_getopt_long": self.options.long,
             "_qsort": self.sort,
             "_sscanf": self.scan,
         }

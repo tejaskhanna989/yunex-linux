@@ -24,6 +24,9 @@ class Views:
         )
         self.drawing = 0
         self.stop = False
+        self.terminated = False
+        self.run_calls = 0
+        self.run_stopped_calls = 0
         self.trace = []
         self.dirty = set()
         self.appp = o.c.alloc(8)
@@ -236,10 +239,18 @@ class Views:
         return p
 
     def setview(self, p, v, *_):
-        self.o.classof(v)
+        if v:
+            self.o.classof(v)
         d = self.o.obj[p]
+        old = d.get("view", 0)
+        if old == v:
+            return
+        if old:
+            self.tree.attach(old, 0)
+        self.tree.capture = {k: val for k, val in self.tree.capture.items() if k[0] != p}
         d["view"] = d["responder"] = v
-        self.tree.attach(v, p)
+        if v:
+            self.tree.attach(v, p)
         self.dirty.add(p)
 
     def responder(self, p, v, *_):
@@ -338,7 +349,7 @@ class Views:
                     else "archive template" if d.get("nib_window") else "guest order"
                 ),
                 "window_class": self.o.classof(p).name,
-                "content_class": self.o.classof(d["view"]).name,
+                "content_class": self.o.classof(d["view"]).name if d.get("view") else None,
                 "size": [w, h],
             }
         )
@@ -432,7 +443,17 @@ class Views:
         surface = self.o.draw.surface(self.o.obj[ctx]["cg"])
         self.drawing = ctx
         try:
-            self.tree.draw(d["view"], surface)
+            if d.get("view"):
+                self.tree.draw(d["view"], surface)
+            else:
+                # An empty window must not keep showing its old content.
+                n, cr = surface.n, surface.cr
+                n.cairo_save(cr)
+                n.cairo_set_operator(cr, 1)  # CAIRO_OPERATOR_SOURCE
+                n.cairo_set_source_rgba(cr, 0, 0, 0, 1)
+                n.cairo_rectangle(cr, 0, 0, surface.w, surface.h)
+                n.cairo_fill(cr)
+                n.cairo_restore(cr)
         finally:
             self.drawing = 0
         ppm = f"P6\n{surface.w} {surface.h}\n255\n".encode() + surface.rgb()
@@ -456,8 +477,14 @@ class Views:
         self.c.w(X0 + 1, int.from_bytes(struct.pack("<d", y), "little"))
 
     def run(self, p, *_):
-        if self.stop:
+        self.run_calls += 1
+        if self.terminated:
+            self.run_stopped_calls += 1
             return
+        # stop: ends the current invocation, not every future run. wxWidgets
+        # deliberately stops its initial launch loop before entering the main
+        # loop. A new invocation must begin in the running state.
+        self.stop = False
         self.finish(p)
         if self.stop:
             return
@@ -486,6 +513,13 @@ class Views:
             )
             self.menus.append(m, item)
             self.menus.setmain(p, m)
+        # Give scheduled run-loop work a nonblocking turn before requiring a
+        # UI: applications may create their first window from an observer or
+        # source rather than directly in the launch notification.
+        if not self.windows and not self.menus.main:
+            self.o.platform.tick("kCFRunLoopDefaultMode")
+        if self.stop:
+            return
         self.display()
         need(
             self.windows or self.menus.main,
@@ -502,7 +536,7 @@ class Views:
                     win, sel, x, y, ch, *flags = self.queue.popleft()
                     self.c.interact()
                     if sel == "quit":
-                        self.end()
+                        self.terminate()
                         continue
                     if sel == "menu":
                         self.menus.dispatch(x)
@@ -601,8 +635,22 @@ class Views:
         self.c.interact()
 
     def end(self, *_):
-        self.trace.append({"event_loop_stop": True})
+        trace = self.g.trace
+        active = trace.active.get(trace.tid(), [])
+        self.trace.append({"event_loop_stop": True,
+                           "guest_calls": [trace.describe(row) for row in active[-4:]]})
         self.stop = True
+
+    def terminate(self, *_):
+        delegate = self.o.obj.get(self.app, {}).get("delegate", 0)
+        if delegate and self.o.lookup(self.o.classof(delegate), "applicationShouldTerminate:", False):
+            reply = self.send(delegate, "applicationShouldTerminate:", self.app)
+            self.trace.append({"termination_reply": reply})
+            if reply == 0:  # NSTerminateCancel
+                return
+            need(reply == 1, "Deferred or invalid application termination reply")
+        self.terminated = True
+        self.end()
 
     def closewin(self, p, *_):
         if p in self.windows:
@@ -617,7 +665,7 @@ class Views:
             self.o.draw.CGContextRelease(self.o.obj[ctx]["cg"])
             self.trace.append({"window_closed": True})
             if self.o.obj[p].get("recovery"):
-                self.end()
+                self.terminate()
 
     def shutdown(self):
         self.docs.shutdown()

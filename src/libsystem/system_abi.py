@@ -24,12 +24,38 @@ class ABI:
         self.c = c = g.c
         self.functions = {}
         self.globals = {}
+        # Intel Darwin vm_size_t is 64-bit; shift globals are int. Keep
+        # separate guest storage so neither page-rounding macro observes zero.
+        for name, value, width in (("vm_page_size", 4096, 8),
+                                   ("vm_page_mask", 4095, 8),
+                                   ("vm_page_shift", 12, 4),
+                                   ("vm_kernel_page_size", 4096, 8),
+                                   ("vm_kernel_page_mask", 4095, 8),
+                                   ("vm_kernel_page_shift", 12, 4)):
+            ptr = c.alloc(8)
+            c.wr(ptr, value.to_bytes(width, "little"))
+            self.globals[SYS, "_" + name] = ptr
         self.binds = {}
         self.env = {}
         self.memory = {}
         self.available_allocs = {}
         self.zones = [c.alloc(256) for i in range(2)]
         self.system_zones = tuple(self.zones)
+        # Public malloc_zone_t function pointers can be invoked directly by
+        # guests, not just via malloc_zone_* wrappers. Supply typed gates for
+        # the operations we implement; leave unimplemented slots explicitly nil.
+        for offset, name, callback in (
+            (16, "size", self.sys__system_zone_size),
+            (24, "malloc", self.sys__malloc_zone_malloc),
+            (32, "calloc", self.sys__malloc_zone_calloc),
+            (48, "free", self.sys__malloc_zone_free),
+            (56, "realloc", self.sys__malloc_zone_realloc),
+        ):
+            gate = "libSystem.B.dylib:system_malloc_zone_" + name + "_callback"
+            self.binds[gate] = callback
+            ptr = c.gate(gate)
+            for zone in self.system_zones:
+                c.pq(zone + offset, ptr)
         self.purge = self.zones[1]
         self.zonebuf = c.alloc(512)
         self.mutex = {}
@@ -333,6 +359,12 @@ class ABI:
             return 0
         return invoke
 
+    def sys____fpclassifyf(self, *_):
+        from cpu import X0
+        bits = self.c.r(X0) & 0xffffffff
+        exp, fraction = (bits >> 23) & 0xff, bits & 0x7fffff
+        return (1 if fraction else 2) if exp == 0xff else (5 if fraction else 3) if exp == 0 else 4
+
     def sys____fpclassifyd(self, *_):
         from cpu import X0
         bits = self.c.r(X0) & ((1 << 64) - 1)
@@ -451,11 +483,74 @@ class ABI:
         del self.fds[fd]
         return 0
 
+    def sys__ftok(self, path, project, *_):
+        # Darwin/FreeBSD ftok combines the low project, virtual device and
+        # inode bits. The volume is private, not a cross-task IPC namespace.
+        raw = self.cbytes(path, 4096)
+        if not raw:
+            return self.fail(2)
+        try:
+            name = self.vol.norm_string(raw.decode("utf-8"))
+        except UnicodeDecodeError:
+            return self.fail(92)
+        node = self.vol.lookup(name)
+        if not node:
+            return self.fail(2)
+        return ((project & 255) << 24) | (1 << 16) | (node.ino & 0xffff)
+
+    def sys__shmget(self, *_):
+        # A zero fallback could invent shared IDs. Cross-process SysV IPC is
+        # not implemented, so fail rather than fabricate a capability.
+        return self.fail(78)  # Darwin ENOSYS
+
+    sys__shmat = sys__shmget
+    sys__shmdt = sys__shmget
+    sys__shmctl = sys__shmget
+    sys__semget = sys__shmget
+    sys__semop = sys__shmget
+    sys__semctl = sys__shmget
+
     def sys__malloc_default_purgeable_zone(self, *_):
         return self.purge
 
     def sys__malloc_default_zone(self, *_):
         return self.zones[0]
+
+    def sys__system_zone_size(self, zone, ptr, *_):
+        need(zone in self.system_zones, "Unknown system malloc zone")
+        return self.memory.get(ptr, 0)
+
+    def sys__malloc_zone_malloc(self, zone, n, *_):
+        need(zone in self.zones, "Unknown malloc zone")
+        if zone in self.system_zones:
+            return self.sys__malloc(n)
+        fn = self.c.q(zone + 24)  # malloc_zone_t.malloc
+        need(fn, "Malloc zone has no malloc callback")
+        return self._invoke(fn, zone, n)
+
+    def sys__malloc_zone_calloc(self, zone, count, size, *_):
+        need(zone in self.zones, "Unknown malloc zone")
+        if zone in self.system_zones:
+            return self.sys__calloc(count, size)
+        fn = self.c.q(zone + 32)  # malloc_zone_t.calloc
+        need(fn, "Malloc zone has no calloc callback")
+        return self._invoke(fn, zone, count, size)
+
+    def sys__malloc_zone_free(self, zone, ptr, *_):
+        need(zone in self.zones, "Unknown malloc zone")
+        if zone in self.system_zones:
+            return self.sys__free(ptr)
+        fn = self.c.q(zone + 48)  # malloc_zone_t.free
+        need(fn, "Malloc zone has no free callback")
+        return self._invoke(fn, zone, ptr)
+
+    def sys__malloc_zone_realloc(self, zone, ptr, n, *_):
+        need(zone in self.zones, "Unknown malloc zone")
+        if zone in self.system_zones:
+            return self.classic.realloc(ptr, n)
+        fn = self.c.q(zone + 56)  # malloc_zone_t.realloc
+        need(fn, "Malloc zone has no realloc callback")
+        return self._invoke(fn, zone, ptr, n)
 
     def sys__malloc_get_all_zones(self, task, reader, pp, pn, *_):
         need(task in (0, 1) and not reader, "Remote memory reader not supported")
@@ -694,6 +789,15 @@ class ABI:
         return s + i if i >= 0 else 0
 
     def sys__exit(self, status, *_):
+        trace = self.g.trace
+        active = trace.active.get(trace.tid(), [])
+        self.g.guest_exit_trace = {
+            "status": status & 255,
+            "filesystem": list(trace.fs_history)[-8:],
+            "active": [trace.describe(row) for row in active[-5:]],
+            "recent": [trace.describe(row) for row in list(trace.by_thread.get(trace.tid(), ()))
+                       if row[1].split(":")[-1] not in ("_free", "__ZdlPv", "__ZdaPv")][-16:],
+        }
         raise GuestExit(status & 255)
 
     sys___exit = sys__exit
@@ -774,7 +878,28 @@ class ABI:
         try:
             self.avm.change(a, a + ((n + 4095) & ~4095), p)
         except VMError as exc:
+            before = len(self.avm.samples)
             self.avm.refused("mprotect", exc, bytes=n, protection=p)
+            if p & 4 and len(self.avm.samples) > before:
+                # Resident-only candidate frames, not a validated unwind. The
+                # worker is parked at this ABI call; do not fault in guest data.
+                from fault_trace import peek
+                frames = []
+                frame = self.c.r(6)  # RBP, native x86-64 register protocol
+                seen = set()
+                for _ in range(12):
+                    if not frame or frame in seen or frame & 7:
+                        break
+                    seen.add(frame)
+                    raw = peek(self.c, frame, 16)
+                    if len(raw) != 16:
+                        break
+                    previous, ret = struct.unpack("<QQ", raw)
+                    frames.append(self.g.trace.locate(ret))
+                    if previous <= frame or previous - frame > (1 << 20):
+                        break
+                    frame = previous
+                self.avm.samples[-1]["candidate_frames"] = frames
             return self.fail(exc.errno)
         return 0
 
@@ -1278,6 +1403,17 @@ class ABI:
     cxx___ZNSt3__115recursive_mutexD1Ev = sys__pthread_mutex_destroy
     cxx___ZNSt3__115recursive_mutex4lockEv = sys__pthread_mutex_lock
     cxx___ZNSt3__115recursive_mutex6unlockEv = sys__pthread_mutex_unlock
+
+    def cxx___ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_(self, first, last, comparator, *_):
+        # Exact libc++ instantiation for the stateless signed-int less functor;
+        # this does not implement an arbitrary guest comparator.
+        need(first <= last and (last - first) % 4 == 0 and last - first <= 1 << 20,
+             "Invalid libc++ integer sort range")
+        count = (last - first) // 4
+        if count:
+            self.c.check(first, count * 4, 3)
+            values = struct.unpack("<" + str(count) + "i", self.c.rd(first, count * 4))
+            self.c.wr(first, struct.pack("<" + str(count) + "i", *sorted(values)))
 
     def cxx___ZNSt3__112__next_primeEm(self, n, *_):
         import math
@@ -2312,6 +2448,23 @@ class ABI:
 
     def sys__wcslen(self, p, *_):
         return len(self.wide_cbytes(p)) // 4
+
+    def sys__wcscpy(self, dst, src, *_):
+        raw = self.wide_cbytes(src)
+        self.c.wr(dst, raw + bytes(4))
+        return dst
+
+    def sys__wcscasecmp(self, left, right, *_):
+        # C locale case mapping; do not claim locale-specific Unicode folding.
+        a, b = self.wide_cbytes(left), self.wide_cbytes(right)
+        for i in range(0, max(len(a), len(b)), 4):
+            x = int.from_bytes(a[i:i+4], "little") if i < len(a) else 0
+            y = int.from_bytes(b[i:i+4], "little") if i < len(b) else 0
+            x = x + 32 if 65 <= x <= 90 else x
+            y = y + 32 if 65 <= y <= 90 else y
+            if x != y:
+                return -1 if x < y else 1
+        return 0
 
     def sys__wmemchr(self, p, ch, count, *_):
         need(count <= 1 << 19, "Wide memory search budget")

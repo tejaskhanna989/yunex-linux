@@ -79,7 +79,8 @@ def duplicate(procs):
     if not procs.admit():
         return k.fail(35)
     if (
-        threading.active_count() != 1
+        u.shared  # shared mappings cannot be copied into a private fork snapshot
+        or threading.active_count() != 1
         or len(
             [t for t in k.threads.ts.values() if t.state not in ("returned", "joined")]
         )
@@ -91,7 +92,7 @@ def duplicate(procs):
         or g.objc.views.tk is not None
         or any(not isinstance(x, (str, End)) for x in k.fds.values())
         or k.exceptions.actions
-        or any(v.once or v.kernel_send for v in ports.names.values())
+        or any(v.once or v.kernel_send or v.memory_fd is not None for v in ports.names.values())
     ):
         return k.fail(45)
     result = tempfile.TemporaryFile()
@@ -139,8 +140,12 @@ def duplicate(procs):
         g.trace.log_status = None
         g.depth = getattr(g, "depth", 0) + 1
         g.allow_gui = False
+        g.fork_child = True
         procs.log = []
         procs.spawned = 0
+        # Supervisor handles are host children of the forking process only;
+        # the new task must never wait on or kill its parent's supervisors.
+        procs.orphan_supervisors = []
         k.ipc.external = True
         k.output = ""
         ports.stats.clear()
@@ -181,11 +186,89 @@ def duplicate(procs):
                 r["guest_status"] = c.loop(c.r(IP), k.call) & 255
             except GuestExit as e:
                 r["guest_status"] = e.code
+            except __import__("processes").GuestExec as e:
+                from startup import Startup
+                from machports import Port
+                from processes import GuestExec
+
+                # Duplicate only validated capabilities before tearing down the
+                # old task. Preserve aliasing and close-on-exec per descriptor.
+                fds, copies, sends = {}, {}, {}
+                try:
+                    for num, value in k.fds.items():
+                        if k.ipc.clo.get(num):
+                            continue
+                        if isinstance(value, End):
+                            if value not in copies:
+                                copies[value] = os.dup(value.fd)
+                            fds[num] = (copies[value], value.rd, value.wr, value.nonblock)
+                        else:
+                            fds[num] = value
+                    for name, port in k.ports.names.items():
+                        if port.send:
+                            sends[name] = (port.send, k.ports.tx[name].dup())
+                    bundle, ppid, depth = g.b, g.ppid, g.depth
+                    # Preserve the child's existing private volume across exec.
+                    # Fork currently snapshots this in-memory namespace: later
+                    # parent/child mutations are not shared or synchronized.
+                    oldvol = k.vol
+                    volume = {name: getattr(oldvol, name) for name in
+                              ("nodes", "refs", "next", "size", "syncs", "mask", "cwd")}
+                    g.close()
+                    g = None
+                    g = Startup(bundle, executable=e.executable, pid=pid)
+                    g.ppid, g.depth, g.fork_child, g.allow_gui = ppid, depth, True, False
+                    k = g.abi
+                    for name, value in volume.items():
+                        setattr(k.vol, name, value)
+                    k.fds = {}
+                    by_fd = {}
+                    for num, value in fds.items():
+                        if isinstance(value, tuple):
+                            fd, rd, wr, nb = value
+                            if fd not in by_fd:
+                                by_fd[fd] = k.ipc.make(fd, rd, wr)
+                                by_fd[fd].nonblock = nb
+                            k.fds[num] = by_fd[fd]
+                        else:
+                            k.fds[num] = value
+                    copies.clear()  # owned by new task
+                    for name, (count, sock) in sends.items():
+                        k.ports.names[name] = Port(recv=False, send=count)
+                        k.ports.tx[name] = sock
+                        k.ports.serial = max(k.ports.serial, name)
+                    sends.clear()  # owned by new task
+                    k.ipc.external = True
+                    k.threads.running.sigmask = e.sigmask
+                    r["guest_exec"] = e.executable
+                    # Capture option names, not values or arbitrary argv data.
+                    r["exec_options"] = [v.split("=", 1)[0][:96] for v in e.argv[1:]
+                                         if v.startswith("--")][:32]
+                    r["exec_argv_shape"] = ["option=" if v.startswith("--") and "=" in v else
+                        "option" if v.startswith("--") else "empty" if not v else
+                        "decimal" if v.isdecimal() else "operand" for v in e.argv[:32]]
+                    c, ports, procs = g.c, k.ports, k.procs
+                    r["guest_status"] = g.start(e.argv[1:], e.env, arg0=e.argv[0]) & 255
+                finally:
+                    for fd in copies.values():
+                        os.close(fd)
+                    for _, sock in sends.values():
+                        sock.close()
             r["stop"] = None
         except Exception as e:
             r["stop"] = str(e)
+        if g is None:
+            os.write(result.fileno(), json.dumps(r).encode())
+            return
         r.update(
             memory_stop=g.badmem,
+            stop_output=k.output[:1024] if r.get("stop") else "",
+            recent_filesystem=list(g.trace.fs_history)[-12:] if r.get("stop") else [],
+            stop_location=g.trace.locate(c.r(IP)) if r.get("stop") else None,
+            recent_abi=[g.trace.describe(row) for row in list(g.trace.rows)[-16:]] if r.get("stop") else [],
+            getopt_events=k.classic.options.events if r.get("guest_exec") else [],
+            missing_first_use=list(g.missing.used.values())[-12:] if r.get("guest_exec") else [],
+            last_rejected_abi=g.trace.rejection,
             write_faults=g.trace.report(),
             task_ports=dict(ports.stats),
             xpc_sync_replies=dict(g.objc.xpc.stats),
@@ -193,10 +276,24 @@ def duplicate(procs):
             distributed_notifications=dict(g.objc.distributed.stats),
             ipc_bytes=k.ipc.traffic,
             recent_process_calls=list(g.trace.process_history)[-24:],
-            child_processes=procs.evidence(),
+            # Do not wait for descendants before reporting this guest's exit.
+            child_processes=list(procs.log) + [dict(pid=n, state="supervised descendant") for n in procs.children],
             output=k.output[:2048],
         )
         os.write(result.fileno(), json.dumps(r).encode())
+        descendants = list(procs.children.values())
+        procs.children.clear()
         g.close()
+        # Keep the supervisor alive for orphaned descendants, still tied to
+        # its own supervisor by PDEATHSIG. On outer teardown it is killed,
+        # cascading the bound to the whole process family.
+        deadline = time.monotonic() + 90
+        for child, child_result in descendants:
+            try:
+                child.wait(timeout=max(0, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+            child_result.close()
     finally:
         os._exit(0)

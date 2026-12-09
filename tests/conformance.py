@@ -284,6 +284,82 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
                 "Guest observes deferred blit, BGRA attachment clear and UInt32 compute with offsets, modulo overflow and destination canaries; unfinished encoder rejected."
             )
         elif mode == "guards":
+            # Pop an outer Objective-C pool with a nested boundary and a
+            # reentrant autorelease. Verify reverse order and live boundary.
+            from cocoa import Cocoa
+            class PoolProbe:
+                pool = [(10, [1]), (20, [2, 3])]
+                pool_tokens = []
+                released = []
+                def o__objc_release(self, obj):
+                    self.released.append(obj)
+                    if obj == 3:
+                        self.pool[-1][1].append(4)
+            probe = PoolProbe()
+            Cocoa.o__objc_autoreleasePoolPop(probe, 10)
+            assert probe.released == [3, 4, 2, 1]
+            assert probe.pool == [] and probe.pool_tokens == [20, 10]
+            try:
+                Cocoa.o__objc_autoreleasePoolPop(probe, 10)
+                raise AssertionError("stale autorelease boundary accepted")
+            except ValueError:
+                pass
+            # Two native spaces map one bounded, resize-sealed shared backing.
+            # Writes must be visible in both directions, including after a
+            # worker restart, and executable shared mappings remain forbidden.
+            import fcntl
+            from native import Space, NativeError
+            fd = os.memfd_create("yunx-test-shared", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
+            os.ftruncate(fd, 4096)
+            fcntl.fcntl(fd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK)
+            a, b = Space(), Space()
+            try:
+                a.mem_map_shared(0x200000, 4096, 3, fd)
+                b.mem_map_shared(0x300000, 4096, 3, fd)
+                a.mem_write(0x20000c, b"shared")
+                assert b.mem_read(0x30000c, 6) == b"shared"
+                b.mem_write(0x30000c, b"return")
+                assert a.mem_read(0x20000c, 6) == b"return"
+                # Execute a real x86-64 store in each sandboxed worker, not
+                # merely a supervisor pwrite; the other task must observe it.
+                from native import IP
+                for task, code_addr, shared_addr, byte in ((a, 0x400000, 0x20000c, 0x41), (b, 0x500000, 0x30000c, 0x42)):
+                    task.mem_map(code_addr, 4096, 5)
+                    code = b"\x48\xb8" + struct.pack("<Q", shared_addr) + b"\xc6\x00" + bytes([byte]) + b"\xcc"
+                    task.mem_write(code_addr, code)
+                    task.reg_write(IP, code_addr)
+                a.step()
+                assert b.mem_read(0x30000c, 1) == b"A"
+                b.step()
+                assert a.mem_read(0x20000c, 1) == b"B"
+                a.drop(); a.spawn()
+                assert a.mem_read(0x20000c, 6) == b"Beturn"
+                try:
+                    a.mem_protect(0x200000, 4096, 5)
+                    raise AssertionError("shared executable mapping accepted")
+                except NativeError:
+                    pass
+            finally:
+                a.close(); b.close(); os.close(fd)
+            # Exercise the worker rejection path using a deliberately invalid
+            # private descriptor. No malformed descriptor is sent by a guest.
+            from native import Space, NativeError
+            space = Space()
+            try:
+                space.mem_map(0x100000, 4096, 1)
+                size, off, _ = space.maps[0x100000]
+                space.maps[0x100000] = (size, off, 6)  # W+X rejected by worker
+                try:
+                    space.spawn()
+                    raise AssertionError("worker accepted W+X")
+                except NativeError as e:
+                    assert "exit 66" in str(e) and "invalid guest region" in str(e), str(e)
+                    assert space.p is None and space.sock is None
+                space.maps[0x100000] = (size, off, 1)
+                space.spawn()
+                assert space.p is not None and space.p.poll() is None
+            finally:
+                space.close()
             app = fix / "HeavyProbe.app"
             v = launch(app, "abi")
             proof("abi-guards", v)
@@ -630,6 +706,7 @@ with tempfile.TemporaryDirectory(prefix="yx-test-") as tmp:
             sp.run([sys.executable, "-IB", src / "tests/abi011/build.py", abi_probe], check=True)
             exec_report = launch(abi_probe, "e", expect=55)
             assert exec_report["guest_execs"] == [{"from": "Contents/MacOS/Probe", "to": "Contents/MacOS/Next"}]
+            launch(abi_probe, "i", expect=0)
             abi_report = launch(abi_probe)
             assert abi_report["mapped_arc"]["retain"] == 1
             assert abi_report["mapped_arc"]["release"] == 1

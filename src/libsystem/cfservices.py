@@ -319,6 +319,34 @@ class CFServices:
             self.domain(domain), self.o.text(key), self.o.foundation.encode_plist(value)
         )
 
+    def preference_scope(self, application, user, host):
+        # Cross-app suite names are isolated under this app's broker identity;
+        # they do not access another guest's or the host's preference domain.
+        need(user in (self.pref["CurrentUser"], self.pref["AnyUser"]) and host in (self.pref["AnyHost"], self.pref["CurrentHost"]),
+             "Unsupported CFPreferences user/host scope: " + repr((self.o.text(user), self.o.text(host))))
+        domain = ".GlobalPreferences" if application == self.pref["AnyApplication"] else self.domain(application)
+        need(bool(domain) and len(domain) <= 255 and all(ch.isascii() and (ch.isalnum() or ch in ".-_") for ch in domain),
+             "Unsupported CFPreferences application scope: " + repr(domain))
+        host_scope = "current" if host == self.pref["CurrentHost"] else "any"
+        any_user = user == self.pref["AnyUser"]
+        if any_user:
+            host_scope = "any_user_" + host_scope
+        return domain, host_scope, any_user or domain != self.k.services.domain
+
+    def api_CFPreferencesCopyValue(self, key, application, user, host, *_):
+        domain, host_scope, suite = self.preference_scope(application, user, host)
+        b = self.k.services.get(domain, self.o.text(key), host_scope, suite)
+        return self.o.foundation.plist(b) if b is not None else 0
+
+    def api_CFPreferencesSetValue(self, key, value, application, user, host, *_):
+        domain, host_scope, suite = self.preference_scope(application, user, host)
+        self.k.services.put(domain, self.o.text(key), self.o.foundation.encode_plist(value), host_scope, suite)
+
+    def api_CFPreferencesSynchronize(self, application, user, host, *_):
+        self.preference_scope(application, user, host)
+        # Broker writes are synchronous; verify the owning session is alive.
+        return self.api_CFPreferencesAppSynchronize(self.pref["CurrentApplication"])
+
     def api_CFPreferencesAppSynchronize(self, domain, *_):
         # Commits are synchronous. Check that the service remains reachable.
         r = self.k.services.rpc("com.apple.runningboardd", "instances")
@@ -449,16 +477,24 @@ class CFServices:
                 return self.types[r.name]
         return self.o.obj.get(p, {}).get("type_id", 0)
 
+    number_formats = {1:"b", 2:"h", 3:"i", 4:"q", 5:"f", 6:"d", 7:"b", 8:"h", 9:"i",
+                      10:"q", 11:"q", 12:"f", 13:"d", 14:"q", 15:"q", 16:"d"}
+
+    def api_CFNumberCreate(self, allocator, typ, ptr, *_):
+        self.alloc(allocator)
+        need(typ in self.number_formats and ptr, "Invalid CFNumber creation")
+        fmt = "<" + self.number_formats[typ]
+        value = struct.unpack(fmt, self.c.rd(ptr, struct.calcsize(fmt)))[0]
+        return self.obj("NSNumber", value=value)
+
     def api_CFNumberGetValue(self, p, typ, out, *_):
         d = self.o.obj.get(p, {})
         need(p and out and self.api_CFGetTypeID(p) == self.types["NSNumber"],
              "Invalid CFNumber or output")
         value = d.get("value")
         need(isinstance(value, (int, float)), "Invalid CFNumber value")
-        formats = {1:"b", 2:"h", 3:"i", 4:"q", 5:"f", 6:"d", 7:"b", 8:"h", 9:"i",
-                   10:"q", 11:"q", 12:"f", 13:"d", 14:"q", 15:"q", 16:"d"}
-        need(typ in formats, "Unsupported CFNumber conversion")
-        fmt = formats[typ]
+        need(typ in self.number_formats, "Unsupported CFNumber conversion")
+        fmt = self.number_formats[typ]
         if fmt in ("f", "d"):
             try:
                 data = struct.pack("<" + fmt, float(value))

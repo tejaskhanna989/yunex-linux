@@ -481,6 +481,52 @@ class Startup:
                 self.badmem["stack_word"] = hex(int.from_bytes(raw, "little"))
             self.badmem["pc_location"] = self.trace.locate(self.c.r(IP))
             self.badmem["instruction_prefix"] = peek(self.c, self.c.r(IP), 16).hex()
+            # Capture only resident code at the recorded function boundary;
+            # this is a diagnostic byte sample, not an inferred call stack.
+            loc = self.badmem["pc_location"]
+            if loc.get("function"):
+                start = int(loc["function"], 16)
+                if 0 <= self.c.r(IP) - start <= 512:
+                    code = peek(self.c, start, min(512, self.c.r(IP) - start + 32))
+                    self.badmem["function_prefix"] = code.hex()
+                    # Candidate RIP-relative string literals only, not a
+                    # disassembly or a claim about fault causation.
+                    literals = []
+                    for i in range(max(0, len(code) - 6)):
+                        if code[i:i+3] != b"\x48\x8d\x05":
+                            continue
+                        address = start + i + 7 + int.from_bytes(code[i+3:i+7], "little", signed=True)
+                        raw = peek(self.c, address, 256)
+                        end = raw.find(b"\0")
+                        if 0 < end < 256 and all(32 <= v < 127 for v in raw[:end]):
+                            literals.append({"address": hex(address), "text": raw[:end].decode("ascii")})
+                    self.badmem["candidate_literals"] = literals[:8]
+            # Untrusted frame contents are candidate return addresses, not a
+            # validated unwind; capture only the current frame's two words.
+            frame = self.c.r(6)  # x86-64 RBP in the native register protocol
+            saved = peek(self.c, frame, 16) if frame else b""
+            if len(saved) == 16:
+                previous, ret = struct.unpack("<QQ", saved)
+                prior = peek(self.c, max(0, ret - 32), 48)
+                candidates = []
+                # Byte-pattern candidates only: E8 may be embedded data or an
+                # immediate, so consumers must verify instruction boundaries.
+                for i in range(min(28, max(0, len(prior) - 4))):
+                    if prior[i] == 0xe8:
+                        target = ret - 32 + i + 5 + int.from_bytes(prior[i+1:i+5], "little", signed=True)
+                        candidates.append({"target": self.trace.locate(target),
+                                           "bytes": peek(self.c, target, 96).hex()})
+                caller = self.trace.locate(ret)
+                self.badmem["candidate_frame"] = {"frame": hex(frame), "previous": hex(previous),
+                    "return_site": caller, "preceding_code": prior.hex(),
+                    "candidate_direct_calls": candidates[:4]}
+                # A candidate frame is not a validated unwind. Preserve bounded
+                # resident code from its apparent function boundary for offline
+                # instruction-boundary verification; do not read guest data.
+                if caller.get("function") and caller.get("segment") == "__TEXT":
+                    start = int(caller["function"], 16)
+                    if 0 <= ret - start < 4096:
+                        self.badmem["candidate_frame"]["caller_code"] = peek(self.c, start, min(4096, ret - start + 48)).hex()
             self.badmem["registers"] = [hex(self.c.r(i)) for i in range(16)]
             recent = self.trace.by_thread.get(self.trace.tid(), ())
             self.badmem["recent_abi"] = [self.trace.describe(row) for row in list(recent)[-8:]]
@@ -489,6 +535,20 @@ class Startup:
             ignore = ("_malloc", "_free", "__ZdlPv", "__Znam", "__Znwm", "__tlv_bootstrap")
             useful = [row for row in recent if not row[1].endswith(ignore)]
             self.badmem["recent_nontrivial_abi"] = [self.trace.describe(row) for row in useful[-8:]]
+            # Capture code around the most recent memory protection request,
+            # separately from the speculative frame above. This is evidence,
+            # not an assertion that the request caused the fault.
+            for row in reversed(recent):
+                if row[1].endswith("_mprotect"):
+                    call = self.trace.describe(row)
+                    loc = call.get("return_site") or {}
+                    if loc.get("function") and loc.get("segment") == "__TEXT":
+                        start = int(loc["function"], 16)
+                        ret = int(loc["address"], 16)
+                        if 0 <= ret - start < 2048:
+                            call["caller_code"] = peek(self.c, start, min(2048, ret - start + 96)).hex()
+                    self.badmem["last_mprotect_code"] = call
+                    break
             # A pthread can run nested inside another thread's ABI call. Keep
             # a bounded record of the other threads' last transitions, without
             # interpreting these observations as a causal backtrace.
@@ -597,8 +657,10 @@ class Startup:
             "memory_stop": self.badmem,
             "recent_filesystem": list(self.trace.fs_history)[-64:],
             "recent_process_calls": list(self.trace.process_history),
+            "sysv_calls": list(self.trace.sysv_history),
             "write_faults": self.trace.report(),
             "last_rejected_abi": self.trace.rejection,
+            "guest_exit_trace": getattr(self, "guest_exit_trace", None),
             "compatibility_guards": dict(self.objc.core.guards),
             "abi_progress": dict(
                 null_hooks=self.hooks.report(),
@@ -672,6 +734,12 @@ class Startup:
             "task_port_operations": dict(self.abi.ports.stats),
             "exception_actions": self.abi.exceptions.events,
             "helper_processes": self.abi.procs.evidence(),
+            "application_loop": {"run_calls": self.objc.views.run_calls,
+                                 "stopped_run_calls": self.objc.views.run_stopped_calls,
+                                 "stopped": self.objc.views.stop,
+                                 "terminated": self.objc.views.terminated,
+                                 "guest_windows": len(self.objc.views.windows),
+                                 "has_menu": bool(self.objc.views.menus.main)},
             "view_service": list(self.objc.views.trace),
             "surface_compositor": self.objc.views.desktop.surfaces.stats,
             "metal": self.objc.views.desktop.metal.stats,

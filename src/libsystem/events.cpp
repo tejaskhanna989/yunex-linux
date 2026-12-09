@@ -17,7 +17,7 @@
 #include <sys/timerfd.h>
 #include <unistd.h>
 namespace {
-constexpr int Read = -1, Write = -2, Timer = -7, User = -10;
+constexpr int Read = -1, Write = -2, Timer = -7, Mach = -8, User = -10;
 constexpr int Add = 1, Del = 2, Enable = 4, Disable = 8, One = 16, Clear = 32,
               Dispatch = 128;
 struct Fd {
@@ -82,7 +82,7 @@ int enable(Queue &q, Watch &w, bool on) {
   epoll_event e{};
   e.events = w.note.filter == Write ? EPOLLOUT : EPOLLIN;
   e.events |= EPOLLRDHUP;
-  if (w.note.filter >= Write && (w.note.flags & Clear))
+  if ((w.note.filter >= Write || w.note.filter == Mach) && (w.note.flags & Clear))
     e.events |= EPOLLET;
   e.data.ptr = &w;
   if (epoll_ctl(q.ep.v, on ? EPOLL_CTL_ADD : EPOLL_CTL_DEL, w.fd.v, &e))
@@ -98,7 +98,7 @@ int change(Queue &q, const YxEvent &e, int fd) {
       ((e.flags & (Add | Del)) == (Add | Del)))
     return 22;
   if (e.filter != Read && e.filter != Write && e.filter != Timer &&
-      e.filter != User)
+      e.filter != User && e.filter != Mach)
     return 45;
   if (e.flags & Del) {
     if (it == q.watches.end())
@@ -108,7 +108,7 @@ int change(Queue &q, const YxEvent &e, int fd) {
   }
   if (it == q.watches.end() && !(e.flags & Add))
     return 2;
-  if ((e.filter == Read || e.filter == Write) && e.fflags)
+  if ((e.filter == Read || e.filter == Write || e.filter == Mach) && e.fflags)
     return 45;
   if (e.filter == User && (e.fflags & 0x3e000000U))
     return 22;
@@ -117,7 +117,7 @@ int change(Queue &q, const YxEvent &e, int fd) {
   if ((e.flags & Add) || it == q.watches.end()) {
     if (q.watches.size() >= 1024 && it == q.watches.end())
       return 28;
-    if (e.filter == Read || e.filter == Write) {
+    if (e.filter == Read || e.filter == Write || e.filter == Mach) {
       if (fd < 0)
         return 9;
     }
@@ -191,6 +191,7 @@ extern "C" void yx_qforget(void *p, uint64_t id) {
   auto &q = *static_cast<Queue *>(p);
   q.watches.erase(Key{id, Read});
   q.watches.erase(Key{id, Write});
+  q.watches.erase(Key{id, Mach});
 }
 extern "C" int yx_qready(void *p) {
   pollfd f{static_cast<Queue *>(p)->ep.v, POLLIN, 0};

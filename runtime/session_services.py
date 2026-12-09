@@ -109,12 +109,14 @@ class Services:
             else 0
         )
 
-    def get(self, domain, key):
-        r = self.rpc(PREF, "get", domain=domain, key=key)
+    def get(self, domain, key, host="any", suite=False):
+        r = self.rpc(PREF, "get", domain=domain, key=key, host=host,
+                     **({"private_suite": 1} if suite else {}))
         if r["code"] == 2:
             # User-owned seeded system plist is read-only to guest applications.
             if (
                 domain == "com.apple.universalaccess"
+                and host == "any" and not suite
                 and key == "reduceTransparency"
                 and "YUNX_PREFIX" in os.environ
             ):
@@ -149,12 +151,14 @@ class Services:
         need(not r["code"], "Cannot read preference domain")
         return r["value"]
 
-    def put(self, domain, key, b):
+    def put(self, domain, key, b, host="any", suite=False):
         r = self.rpc(
             PREF,
             "delete" if b is None else "set",
             domain=domain,
             key=key,
+            host=host,
+            **({"private_suite": 1} if suite else {}),
             **({"value": b} if b is not None else {}),
         )
         need(not r["code"], "Cannot write preference domain")

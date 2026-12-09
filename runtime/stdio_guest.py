@@ -28,6 +28,7 @@ class Stdio:
             "fprintf",
             "vfprintf",
             "vsnprintf",
+            "vswprintf",
             "snprintf",
             "printf",
             "setbuf",
@@ -154,6 +155,81 @@ class Stdio:
 
     def vsnprintf(self, dst, size, fmt, va, *_):
         return self.bounded_buffer(dst, size, self.format(fmt, 0, self.k.classic.va(va)))
+
+    def vswprintf(self, dst, size, fmt, va, *_):
+        # Darwin x86-64 wchar_t is a 32-bit Unicode scalar. Do not pass guest
+        # format strings or pointers to libc. Unsupported conversions trap.
+        import re
+        c = self.k.c
+        need(size <= 1 << 20, "Guest vswprintf size limit")
+        def wide(p, limit=65536):
+            need(p, "Null wide string")
+            result = []
+            for j in range(limit):
+                ch = int.from_bytes(c.rd(p + j * 4, 4), "little")
+                if not ch:
+                    return "".join(result)
+                need(ch <= 0x10ffff and not 0xd800 <= ch <= 0xdfff, "Invalid wide scalar")
+                result.append(chr(ch))
+            need(False, "Unterminated wide string")
+        s = wide(fmt, 16384)
+        read = self.k.classic.va(va)
+        out = []
+        count = 0
+        i = j = 0
+        while j < len(s):
+            if s[j] != "%":
+                value = s[j]
+                j += 1
+            else:
+                m = re.match(r"%([-0]?)([0-9]{0,3})(?:\.([0-9]{1,3}))?(ll|l|z)?([%scdiuXxp])", s[j:])
+                need(m, "Unsupported guest vswprintf conversion")
+                j += m.end()
+                flag, width, precision, mod, kind = m.groups()
+                if kind == "%":
+                    need(not (flag or width or precision or mod), "Invalid wide percent conversion")
+                    value = "%"
+                else:
+                    v = read(i)
+                    i += 1
+                    if kind == "s":
+                        need(mod in (None, "l"), "Unsupported wide string modifier")
+                        if not v:
+                            value = "(null)"
+                        elif mod == "l":
+                            value = wide(v)
+                        else:
+                            # The exposed guest locale is UTF-8.
+                            value = self.k.cbytes(v, 65536).decode("utf-8", "strict")
+                        if precision is not None:
+                            value = value[:int(precision)]
+                    elif kind == "c":
+                        need(mod in (None, "l") and v <= 0x10ffff and not 0xd800 <= v <= 0xdfff, "Invalid wide character")
+                        value = chr(v)
+                    else:
+                        need(precision is None, "Wide integer precision unsupported")
+                        bits = 64 if mod or kind == "p" else 32
+                        v &= (1 << bits) - 1
+                        if kind in "di" and v >> (bits - 1):
+                            v -= 1 << bits
+                        value = hex(v) if kind == "p" else format(v, kind if kind in "xX" else "d")
+                    n = int(width or 0)
+                    if flag == "-":
+                        value = value.ljust(n)
+                    elif flag == "0" and value.startswith("-"):
+                        value = "-" + value[1:].rjust(max(0, n - 1), "0")
+                    else:
+                        value = value.rjust(n, "0" if flag == "0" else " ")
+            count += len(value)
+            need(count <= 1 << 16, "Formatted wide output limit")
+            out.append(value)
+        text = "".join(out)
+        # Unlike snprintf, a too-small wide buffer returns a negative value.
+        if not size or len(text) >= size:
+            return -1
+        need(dst, "Null vswprintf destination")
+        c.wr(dst, text.encode("utf-32-le") + b"\0\0\0\0")
+        return len(text)
 
     def snprintf(self, dst, size, fmt, *_):
         return self.bounded_buffer(dst, size, self.format(fmt, 3))

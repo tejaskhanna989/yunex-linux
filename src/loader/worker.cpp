@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
+#include <fcntl.h>
 #include <cstring>
 #include <linux/audit.h>
 #include <linux/filter.h>
@@ -25,7 +26,7 @@
 namespace {
 using U = uint64_t;
 struct Region {
-  U address, bytes, offset, prot;
+  U address, bytes, offset, prot, backing;
 };
 // 16 GPRs, RIP, RFLAGS. Preserve the legacy FP and all 16 XMM registers.
 struct State {
@@ -37,7 +38,7 @@ struct Reply {
   U signal, address, detail;
   State state;
 };
-static_assert(sizeof(Region) == 32 && sizeof(State) == 2424 &&
+static_assert(sizeof(Region) == 40 && sizeof(State) == 2424 &&
               sizeof(Reply) == 2448);
 constexpr int ids[] = {REG_RAX, REG_RBX, REG_RCX, REG_RDX, REG_RSI, REG_RDI,
                        REG_RBP, REG_RSP, REG_R8,  REG_R9,  REG_R10, REG_R11,
@@ -114,16 +115,29 @@ int fdarg(const char *s) {
 }
 } // namespace
 int worker(int argc, char **argv) {
-  if (argc != 5 || getuid() == 0)
+  if (argc < 5 || argc > 69 || getuid() == 0)
     return 64;
   int control = fdarg(argv[2]), mem = fdarg(argv[3]), desc = fdarg(argv[4]);
   struct stat st{}, data{};
   if (control < 0 || mem < 0 || desc < 0 || fstat(desc, &st) ||
       fstat(mem, &data) || !S_ISREG(data.st_mode) || st.st_size <= 0 ||
-      st.st_size > 32768 * 32 || st.st_size % 32 ||
+      static_cast<size_t>(st.st_size) > 32768 * sizeof(Region) || static_cast<size_t>(st.st_size) % sizeof(Region) ||
       data.st_size > (768LL << 20))
     return 65;
-  std::vector<Region> regs(static_cast<size_t>(st.st_size) / 32);
+  std::vector<int> backings{mem};
+  std::vector<U> sizes{U(data.st_size)};
+  for (int i = 5; i < argc; ++i) {
+    int f = fdarg(argv[i]);
+    struct stat shared{};
+    int seals = f < 0 ? -1 : fcntl(f, F_GET_SEALS);
+    if (f < 0 || fstat(f, &shared) || !S_ISREG(shared.st_mode) ||
+        shared.st_size < 0 || shared.st_size > (64LL << 20) || seals < 0 ||
+        (seals & (F_SEAL_GROW | F_SEAL_SHRINK)) != (F_SEAL_GROW | F_SEAL_SHRINK))
+      return 65;
+    backings.push_back(f);
+    sizes.push_back(U(shared.st_size));
+  }
+  std::vector<Region> regs(static_cast<size_t>(st.st_size) / sizeof(Region));
   if (pread(desc, regs.data(), st.st_size, 0) != st.st_size)
     return 65;
   U prev = 0, total = 0;
@@ -131,17 +145,28 @@ int worker(int argc, char **argv) {
     if (!r.bytes || (r.address | r.bytes | r.offset) % 4096 ||
         r.address < 0x10000 || r.address >= 0x800000000000ULL ||
         r.bytes > 0x800000000000ULL - r.address || r.address < prev ||
-        r.offset > U(data.st_size) || r.bytes > U(data.st_size) - r.offset ||
-        r.prot > 5 || r.prot == 2 || (r.prot & 6) == 6)
+        r.backing >= sizes.size() ||
+        (r.backing < sizes.size() && (r.offset > sizes[r.backing] || r.bytes > sizes[r.backing] - r.offset)) ||
+        r.prot > 5 || r.prot == 2 || (r.prot & 6) == 6 || (r.backing && (r.prot & 4))) {
+      fprintf(stderr, "invalid guest region address=%#llx size=%#llx offset=%#llx prot=%llu previous_end=%#llx data_size=%#llx\n",
+              (unsigned long long)r.address, (unsigned long long)r.bytes,
+              (unsigned long long)r.offset, (unsigned long long)r.prot,
+              (unsigned long long)prev, (unsigned long long)data.st_size);
       return 66;
+    }
     prev = r.address + r.bytes;
     total += r.bytes;
-    if (total > (768U << 20))
+    if (total > (768U << 20)) {
+      fprintf(stderr, "guest map exceeds worker limit: %#llx bytes\n", (unsigned long long)total);
       return 66;
+    }
     auto *a = reinterpret_cast<void *>(r.address);
-    if (mmap(a, r.bytes, int(r.prot), MAP_SHARED | MAP_FIXED_NOREPLACE, mem,
+    if (mmap(a, r.bytes, int(r.prot), MAP_SHARED | MAP_FIXED_NOREPLACE, backings[r.backing],
              off_t(r.offset)) != a) {
-      perror("yunx-loader: native address unavailable");
+      int error = errno;
+      fprintf(stderr, "guest mmap address=%#llx size=%#llx prot=%llu errno=%d (%s)\n",
+              (unsigned long long)r.address, (unsigned long long)r.bytes,
+              (unsigned long long)r.prot, error, strerror(error));
       return 66;
     }
   }

@@ -26,6 +26,7 @@ EVENT = struct.Struct("<QhHIqQ")
 class Queue:
     def __init__(self, p):
         self.p = p
+        self.mach = {}  # watched set -> its single receive member
 
 
 class Events:
@@ -51,6 +52,15 @@ class Events:
         k.ipc.clo[n] = 1
         self.stats["created"] += 1
         return n
+
+    def mach_watched(self, group):
+        return any(group in q.mach for q in self.owned)
+
+    def forget_mach(self, group):
+        for q in self.owned:
+            if group in q.mach:
+                s.yx_qforget(q.p, group)
+                del q.mach[group]
 
     def close_fd(self, n, v):
         for q in self.owned:
@@ -134,8 +144,39 @@ class Events:
                 id_, fil, fl, ff, dat, ud = e
                 end = k.fds.get(id_)
                 fd = end.fd if isinstance(end, End) else -1
+                member = None
+                if fil == -8:
+                    # Non-consuming readiness only, one stable set member.
+                    # Direct receive and membership updates while watched are
+                    # explicitly unsupported; never synthesize an event.
+                    if ff or fl & (16 | 128) or dat:
+                        valid = False
+                    if fl & 2:
+                        if id_ not in q.mach:
+                            valid = False
+                    elif fl & 1:
+                        members = k.ports.sets.get(id_)
+                        if members is None or len(members) != 1:
+                            valid = False
+                        else:
+                            member = next(iter(members))
+                            port = k.ports.names.get(member)
+                            if not port or not port.recv or port.queue or port.watch:
+                                valid = False
+                            else:
+                                import mach_wire
+                                mach_wire.endpoint(k.ports, member)
+                                fd = k.ports.rx[member].fileno()
+                                e = (id_, fil, fl, ff, member, ud)
+                    elif id_ not in q.mach:
+                        valid = False
                 rc = s.yx_qchange(q.p, EVENT.pack(*e), fd) if valid else 45
                 if not rc:
+                    if fil == -8:
+                        if fl & 2:
+                            q.mach.pop(id_, None)
+                        elif member is not None:
+                            q.mach[id_] = member
                     self.stats["changes"] += 1
                 if rc or fl & 64:
                     if delivered == m:
@@ -159,17 +200,22 @@ class Events:
                 self.pending[tid] = ((num, inp, n, out, m, size, flags, t), deadline)
                 k.threads.park(ready)
             k.threads.ready()
-        ms = (
-            3000
-            if deadline is None
-            else min(3000, max(0, math.ceil((deadline - time.monotonic()) * 1000)))
-        )
+        # An external fork child and its parent execute concurrently. Give
+        # their real IPC wait a bounded wall-clock window instead of killing a
+        # checked-in service after one three-second backend polling slice.
+        budget_end = time.monotonic() + (30 if k.ipc.external else 3)
         mem = C.create_string_buffer(m * 32)
-        got = s.yx_qwait(q.p, mem, m, ms)
-        if got < 0:
-            return k.fail(-got)
-        if not got and (deadline is None or time.monotonic() + 0.001 < deadline):
-            raise Unsupported("Main kevent wait exceeded the session scheduling budget")
+        while True:
+            now = time.monotonic()
+            until = min(budget_end, deadline) if deadline is not None else budget_end
+            ms = min(3000, max(0, math.ceil((until - now) * 1000)))
+            got = s.yx_qwait(q.p, mem, m, ms)
+            if got < 0:
+                return k.fail(-got)
+            if got or (deadline is not None and time.monotonic() + 0.001 >= deadline):
+                break
+            if time.monotonic() + 0.001 >= budget_end:
+                raise Unsupported("Main kevent wait exceeded the session scheduling budget")
         for i in range(got):
             emit(i, EVENT.unpack_from(mem, i * 32))
         self.stats["delivered"] += got

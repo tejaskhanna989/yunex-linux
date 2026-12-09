@@ -8,6 +8,8 @@ extern int test_rtti(int);
 extern int execvp(const char *,char *const *);
 typedef __builtin_va_list guest_va;
 extern int vsnprintf(char *,U,const char *,guest_va), snprintf(char *,U,const char *,...);
+extern int vswprintf(int *,U,const int *,guest_va);
+static int wformat(int *p,U n,const int *f,...) { guest_va ap; __builtin_va_start(ap,f); int r=vswprintf(p,n,f,ap); __builtin_va_end(ap); return r; }
 static int vformat(char *p,U n,const char *f,...) { guest_va ap; __builtin_va_start(ap,f); int r=vsnprintf(p,n,f,ap); __builtin_va_end(ap); return r; }
 
 extern void uuid_generate(unsigned char *);
@@ -16,6 +18,18 @@ extern long lseek(int,long,int);
 extern const char *mach_error_string(int);
 extern int mach_port_allocate(unsigned,int,unsigned *), mach_port_extract_right(unsigned,unsigned,unsigned,unsigned *,unsigned *);
 extern int mach_port_deallocate(unsigned,unsigned), mach_port_mod_refs(unsigned,unsigned,int,int);
+extern int mach_port_insert_member(unsigned,unsigned,unsigned), mach_port_extract_member(unsigned,unsigned,unsigned);
+extern int mach_msg(void *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+struct kev { U ident; short filter; unsigned short flags; unsigned fflags; long data; U udata; };
+extern int kqueue(void), kevent(int,const struct kev *,int,struct kev *,int,const void *);
+extern const char *bootstrap_strerror(int);
+extern unsigned bootstrap_port;
+extern U vm_page_size, vm_page_mask, vm_kernel_page_size, vm_kernel_page_mask;
+extern int vm_page_shift, vm_kernel_page_shift;
+extern int mach_make_memory_entry_64(unsigned,U *,U,int,unsigned *,unsigned);
+extern int mach_vm_allocate(unsigned,U *,U,int),mach_vm_deallocate(unsigned,U,U);
+extern int mach_vm_map(unsigned,U *,U,U,int,unsigned,U,int,int,int,int);
+extern int bootstrap_check_in(unsigned,const char *,unsigned *), bootstrap_look_up(unsigned,const char *,unsigned *);
 extern int mach_port_request_notification(unsigned,unsigned,int,unsigned,unsigned,int,unsigned *);
 
 extern void stream_init(void *) __asm__("__ZNSt3__115basic_streambufIcNS_11char_traitsIcEEEC2Ev");
@@ -23,9 +37,20 @@ extern long stream_put(void *,const char *,long) __asm__("__ZNSt3__115basic_stre
 extern void *stream_int(void *,int) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi");
 extern void *stream_uint64(void *,U) __asm__("__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEy");
 extern void ios_clear(void *,unsigned) __asm__("__ZNSt3__18ios_base5clearEj");
+extern int fork(void), pipe(int *), waitpid(int,int *,int), close(int), fcntl(int,int,...);
+struct getopt_option { const char *name; int has_arg; int *flag; int val; };
+extern int getopt_long(int,char *const *,const char *,const struct getopt_option *,int *);
+extern int optind, optreset, optopt; extern char *optarg;
+extern long read(int,void *,U), write(int,const void *,U);
+extern void sort_int(int *,int *,void *) __asm__("__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_");
 struct cfrange { long location,length; };
 extern void *CFArrayCreateMutable(void *,long,const void *);
 extern void CFArrayAppendValue(void *,const void *), CFArrayAppendArray(void *,const void *,struct cfrange);
+extern void *CFNumberCreate(void *,int,const void *);
+extern void *kCFPreferencesCurrentApplication,*kCFPreferencesCurrentUser,*kCFPreferencesAnyHost,*kCFPreferencesCurrentHost,*kCFPreferencesAnyApplication,*kCFPreferencesAnyUser;
+extern void CFPreferencesSetValue(void *,void *,void *,void *,void *);
+extern void *CFPreferencesCopyValue(void *,void *,void *,void *);
+extern int CFPreferencesSynchronize(void *,void *,void *);
 extern long CFArrayGetCount(const void *);
 extern const void *CFArrayGetValueAtIndex(const void *,long);
 static char stream_capture[32]; static int stream_n;
@@ -67,13 +92,18 @@ extern U wrfind(void *,unsigned,U) __asm__("__ZNKSt3__112basic_stringIwNS_11char
 extern int wcompare(void *,const unsigned *) __asm__("__ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw");
 extern int __cxa_atexit(void (*)(void *),void *,void *);
 static void finalizer(void *p) { (void)p; }
+extern int wcscasecmp(const unsigned *,const unsigned *);
+extern unsigned *wcscpy(unsigned *,const unsigned *);
 extern U malloc_size(const void *);
+extern void *malloc_default_zone(void), *malloc_zone_malloc(void *,U);
+extern void malloc_zone_free(void *,void *);
+extern void *malloc_zone_realloc(void *,void *,U);
 extern int posix_memalign(void **,U,U);
 extern const char *zlibVersion(void);
 extern U crc32(U,const unsigned char *,unsigned int);
 extern float logf(float);
 extern double exp(double), fmod(double,double);
-extern int __fpclassifyd(double);
+extern int __fpclassifyd(double), __fpclassifyf(float);
 struct zs { const unsigned char *next_in; unsigned avail_in; U total_in;
   unsigned char *next_out; unsigned avail_out; U total_out;
   void *msg,*state,*zalloc,*zfree,*opaque; int data_type; U adler,reserved; };
@@ -82,6 +112,7 @@ struct rect { double x,y,w,h; };
 extern struct rect CTFontGetBoundingRectsForGlyphs(void *,int,const unsigned short *,struct rect *,long);
 extern void *kCGColorSpaceGenericRGB,*kCGColorSpaceSRGB;
 extern void *CGColorSpaceCreateWithName(void *), *CGBitmapContextCreate(void *,U,U,U,U,void *,unsigned);
+extern U CGBitmapContextGetWidth(void *), CGBitmapContextGetHeight(void *), CGBitmapContextGetBytesPerRow(void *), CGBitmapContextGetAlphaInfo(void *), CGBitmapContextGetBitmapInfo(void *);
 extern void *CGBitmapContextGetData(void *);
 extern void *bitmap_flags_upper(void *,U,U,U,U,void *,unsigned);
 __asm__(".globl _bitmap_flags_upper\n_bitmap_flags_upper:\n movabsq $0x400000006, %rax\n movq %rax, 8(%rsp)\n jmp _CGBitmapContextCreate\n");
@@ -90,6 +121,8 @@ extern void *objc_getClass(const char *), *sel_registerName(const char *);
 extern void *objc_msgSend(void *,void *,...);
 extern void *objc_retain(void *);
 extern void objc_release(void *);
+extern void *objc_autoreleasePoolPush(void), *objc_autorelease(void *);
+extern void objc_autoreleasePoolPop(void *);
 extern int pthread_mutex_init(void *,void *), pthread_mutex_lock(void *),
            pthread_mutex_trylock(void *), pthread_mutex_unlock(void *),
            pthread_mutex_destroy(void *), pthread_create(U *,void *,void *(*)(void *),void *),
@@ -148,6 +181,9 @@ extern int guest_statfs(const char *,struct guest_statfs *) __asm__("_statfs$INO
 extern char *getcwd(char *,U);
 extern int execve(const char *,char *const *,char *const *);
 extern int *__error(void);
+extern int ftok(const char *,int), shmget(int,U,int), semget(int,int,int), semop(int,const void *,U), semctl(int,int,int,...);
+extern void *shmat(int,const void *,int);
+extern int shmdt(const void *), shmctl(int,int,void *);
 extern int setjmp(void *) __attribute__((returns_twice));
 extern void longjmp(void *,int) __attribute__((noreturn));
 extern int sigprocmask(int,const void *,void *), pthread_sigmask(int,const void *,void *);
@@ -180,6 +216,34 @@ int main(int argc, char **argv) {
     execve(path,av,env);
     return 56;
   }
+  if (argc>1 && argv[1][0]=='i') {
+    if (mkdir("/Users/guest/fork-exec-volume",0700)) return 190;
+    int fds[2],status=0; if (pipe(fds)) return 185;
+    int child=fork(); if (child<0) return 186;
+    if (!child) {
+      char path[1024]; U n=0,last=0; while(argv[0][n] && n<1020) { path[n]=argv[0][n]; if(path[n]=='/') last=n; n++; }
+      path[last+1]='N'; path[last+2]='e'; path[last+3]='x'; path[last+4]='t'; path[last+5]=0;
+      close(fds[0]); char fdname[4]={(char)('0'+fds[1]),0}; char *av[]={"pipe-write",fdname,0}; char *env[]={"YX_TEST=abc",0};
+      execve(path,av,env); return 187;
+    }
+    close(fds[1]); char ch=0; if (read(fds[0],&ch,1)!=1 || ch!='K') return 188;
+    close(fds[0]); if (waitpid(child,&status,0)!=child || status!=(56<<8)) return 189;
+    int signalpipe[2], resultpipe[2]; if (pipe(signalpipe) || pipe(resultpipe)) return 212;
+    child=fork(); if (child<0) return 213;
+    if (!child) {
+      int grand=fork(); if (grand<0) return 214;
+      if (!grand) { char b=0; close(signalpipe[1]); close(resultpipe[0]); if (write(resultpipe[1],"R",1)!=1) return 229; if (read(signalpipe[0],&b,1)!=1 || b!='S') return 215; return write(resultpipe[1],"G",1)==1 ? 0 : 216; }
+      return 0;
+    }
+    close(signalpipe[0]); close(resultpipe[1]);
+    if (read(resultpipe[0],&ch,1)!=1 || ch!='R') return 230;
+    if (waitpid(child,&status,0)!=child || status) return 217;
+    if (write(signalpipe[1],"S",1)!=1) return 224;
+    long got=read(resultpipe[0],&ch,1); if (got!=1) return got==0 ? 225 : 231;
+    if (ch!='G') return 226;
+    close(signalpipe[1]); close(resultpipe[0]);
+    return 0;
+  }
   if (argc>1 && argv[1][0]=='p') { void *cs=CGColorSpaceCreateWithName(kCGColorSpaceSRGB); for (int i=0;i<513;i++) CGBitmapContextCreate(0,1,1,8,4,cs,6); return 118; }
   if (argc>1 && argv[1][0]=='g') { U s[3]={0}; wgrow(s,4,1,0,1,0,0); return 114; }
   if (argc>1 && argv[1][0]=='n') { CFStringNormalize((void *)0,2); return 112; }
@@ -197,6 +261,50 @@ int main(int argc, char **argv) {
   if (argc>1 && argv[1][0]=='x') { U t; if (!_setjmp(jumpbuf)) { pthread_create(&t,0,crossjump,0); pthread_join(t,0); } return 93; }
   if (argc>1 && argv[1][0]=='r') { objc_retain((void *)0x172239b4); return 90; }
   if (argc>1 && argv[1][0]=='d') { objc_release((void *)0x172239b4); return 91; }
+  /* Real guest ABI: popping an outer boundary also drains its nested pool. */
+  void *outer=objc_autoreleasePoolPush();
+  void *inner=objc_autoreleasePoolPush();
+  void *pooled=objc_msgSend(objc_getClass("NSObject"),sel_registerName("alloc"));
+  pooled=objc_msgSend(pooled,sel_registerName("init"));
+  if (!outer || !inner || !pooled || objc_autorelease(pooled)!=pooled) return 232;
+  objc_autoreleasePoolPop(outer);
+  void *again=objc_autoreleasePoolPush();
+  if (!again) return 233;
+  objc_autoreleasePoolPop(again);
+  if (vm_page_size!=4096 || vm_page_mask!=4095 || vm_page_shift!=12 ||
+      vm_kernel_page_size!=4096 || vm_kernel_page_mask!=4095 || vm_kernel_page_shift!=12) return 234;
+  U vm_addr=0, vm_again=0, vm_bad=0;
+  if (mach_vm_allocate(1,&vm_addr,8192,1) || !vm_addr || (vm_addr&4095)) return 237;
+  ((volatile unsigned char *)vm_addr)[0]=0x5a;
+  ((volatile unsigned char *)vm_addr)[8191]=0xa5;
+  if (((volatile unsigned char *)vm_addr)[0]!=0x5a || ((volatile unsigned char *)vm_addr)[8191]!=0xa5) return 238;
+  vm_again=vm_addr;
+  if (mach_vm_allocate(1,&vm_again,4096,0)!=3 || vm_again!=vm_addr) return 239;
+  if (mach_vm_allocate(2,&vm_bad,4096,1)!=16 || vm_bad) return 240;
+  if (mach_vm_map(1,&vm_bad,4096,0,1,0,0,0,3,3,0)!=15 || vm_bad) return 241;
+  if (mach_vm_deallocate(1,vm_addr,8192) || mach_vm_deallocate(1,vm_addr,8192)!=1) return 242;
+  U entry_size=4096; unsigned entry_port=0x12345678;
+  if (mach_make_memory_entry_64(1,&entry_size,0,3,&entry_port,0)!=46 ||
+      entry_size!=4096 || entry_port!=0x12345678) return 235;
+  if (mach_make_memory_entry_64(2,&entry_size,0,3,&entry_port,0)!=16) return 236;
+  entry_size=4095; entry_port=0;
+  if (mach_make_memory_entry_64(1,&entry_size,0,0x20003,&entry_port,0) || entry_size!=4096 || !entry_port) return 243;
+  U map1=0,map2=0;
+  if (mach_vm_map(1,&map1,4096,0,1,entry_port,0,0,3,3,2) || !map1) return 244;
+  if (mach_vm_map(1,&map2,4096,0,1,entry_port,0,0,3,3,2) || !map2 || map1==map2) return 245;
+  ((volatile unsigned char *)map1)[7]=0x5a;
+  if (((volatile unsigned char *)map2)[7]!=0x5a) return 246;
+  ((volatile unsigned char *)map2)[8]=0xa5;
+  if (((volatile unsigned char *)map1)[8]!=0xa5) return 247;
+  if (mach_port_deallocate(1,entry_port)) return 248;
+  if (mach_vm_deallocate(1,map1,4096) || ((volatile unsigned char *)map2)[8]!=0xa5 || mach_vm_deallocate(1,map2,4096)) return 249;
+  int ft1=ftok("/Users/guest",1), ft2=ftok("/Users/guest",2);
+  if (ft1==-1 || ft1!=ftok("/Users/guest",257) || ft1==ft2 ||
+      ftok("/Users/guest/no-such-ftok-file",1)!=-1 || *__error()!=2) return 231;
+  if (shmget(1,4,0)!=-1 || *__error()!=78 ||
+      shmat(1,0,0)!=(void *)-1 || *__error()!=78 || shmdt(0)!=-1 || *__error()!=78 ||
+      shmctl(1,0,0)!=-1 || *__error()!=78 || semget(1,1,0)!=-1 || *__error()!=78 ||
+      semop(1,0,0)!=-1 || *__error()!=78 || semctl(1,0,0)!=-1 || *__error()!=78) return 230;
   if (open("",0)!=-1 || *__error()!=2 || open("",0x200,0600)!=-1 || *__error()!=2) return 71;
   int noctl=open("/Users/guest/open-noctty-test",0x1020a02,0600);
   if (noctl<0 || ftruncate(noctl,20) || lseek(noctl,0,2)!=20 || ftruncate(noctl,5) || lseek(noctl,0,2)!=5) return 139;
@@ -206,6 +314,12 @@ int main(int argc, char **argv) {
   if (vformat(pf,sizeof(pf),"%s.%s","org","name")!=8 || pf[0]!='o' || pf[3]!='.' || pf[7]!='e' || pf[8]) return 153;
   if (vformat(pf,4,"%s", "hello")!=5 || pf[2]!='l' || pf[3] || vformat(0,0,"%s", "hello")!=5) return 154;
   if (snprintf(pf,sizeof(pf),"%s %d", "x",42)!=4 || pf[0]!='x' || pf[2]!='4' || pf[3]!='2' || pf[4]) return 155;
+  int wf[32]={0};
+  if (wformat(wf,32,L"%ls:%s:%d",L"wide","abc",42)!=11 || wf[0]!='w' || wf[4]!=':' || wf[8]!=':' || wf[9]!='4' || wf[10]!='2' || wf[11]) return 157;
+  if (wformat(wf,3,L"%ls",L"wide")!=-1 || wformat(0,0,L"test")!=-1) return 158;
+  int randomfd=open("/dev/urandom",0x1000000); unsigned char randomdata[32]={0};
+  if (randomfd<0 || fcntl(randomfd,1)!=1 || read(randomfd,randomdata,32)!=32 || close(randomfd)) return 191;
+  if (open("/dev/urandom",1)!=-1 || *__error()!=13) return 192;
   char *const exargs[]={(char *)"outside",0};
   if (execvp("",exargs)!=-1 || *__error()!=2 || execvp("outside",exargs)!=-1 || *__error()!=45 || execvp("/bin/sh",exargs)!=-1 || *__error()!=13) return 156;
   unsigned char uuid[16]={0}; uuid_generate(uuid);
@@ -311,10 +425,16 @@ int main(int argc, char **argv) {
   CGColorSpaceRelease(srgb);
   void *space=CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB);
   void *bitmap=CGBitmapContextCreate(pixels,2,2,8,12,space,6);
-  if (!bitmap || CGBitmapContextGetData(bitmap)!=pixels) return 87;
+  if (!bitmap || CGBitmapContextGetData(bitmap)!=pixels || CGBitmapContextGetWidth(bitmap)!=2 || CGBitmapContextGetHeight(bitmap)!=2 || CGBitmapContextGetBytesPerRow(bitmap)!=12 || CGBitmapContextGetAlphaInfo(bitmap)!=6 || CGBitmapContextGetBitmapInfo(bitmap)!=6) return 87;
   CGContextSetRGBFillColor(bitmap,1,0,0,1);
   CGContextFillRect(bitmap,(struct rect){0,0,2,2});
   if (pixels[0]!=1 || pixels[1]!=255 || pixels[2] || pixels[3] || pixels[5]!=255 || pixels[9]!=9 || pixels[12]!=3 || pixels[13]!=255 || pixels[21]!=8) return 88;
+  CGContextRelease(bitmap);
+  unsigned char argb[4]={0,0,0,0};
+  bitmap=CGBitmapContextCreate(argb,1,1,8,4,space,2);
+  if (!bitmap || CGBitmapContextGetAlphaInfo(bitmap)!=2) return 227;
+  CGContextSetRGBFillColor(bitmap,1,0,0,1); CGContextFillRect(bitmap,(struct rect){0,0,1,1});
+  if (argb[0]!=255 || argb[1]!=255 || argb[2] || argb[3]) return 228;
   CGContextRelease(bitmap);
   unsigned char bgrx[4]={1,2,3,77};
   bitmap=CGBitmapContextCreate(bgrx,1,1,8,4,space,0x2006);
@@ -353,6 +473,87 @@ int main(int argc, char **argv) {
   if (mach_port_extract_right(1,port,99,&extracted,&right)!=17 || extracted!=99 || right!=99) return 142;
   if (mach_port_allocate(1,1,&notify) || mach_port_request_notification(1,port,69,0,notify,21,&previous)!=46 || previous!=99) return 143;
   if (mach_port_deallocate(1,port) || mach_port_mod_refs(1,port,1,-1) || mach_port_mod_refs(1,notify,1,-1)) return 144;
+  if (!bootstrap_strerror(1102) || !strstr(bootstrap_strerror(1102),"Unknown service") || !bootstrap_strerror(-1)) return 211;
+  unsigned service=0, found=0, unchanged=99;
+  const char *service_name="org.yunx.abi011.checkin";
+  if (bootstrap_check_in(bootstrap_port,service_name,&service) || !service) return 197;
+  if (bootstrap_check_in(bootstrap_port,service_name,&unchanged)!=1103 || unchanged!=99) return 198;
+  if (bootstrap_look_up(bootstrap_port,service_name,&found) || found!=service) return 199;
+  if (mach_port_deallocate(1,found) || mach_port_mod_refs(1,service,1,-1)) return 200;
+  if (bootstrap_look_up(bootstrap_port,service_name,&unchanged)!=1102 || unchanged!=99) return 201;
+  unsigned ps=0, pp=0, sx=0, st=0; unsigned msg[8]={0};
+  if (mach_port_allocate(1,3,&ps) || mach_port_allocate(1,1,&pp) || mach_port_extract_right(1,pp,20,&sx,&st)) return 202;
+  if (mach_port_insert_member(1,pp,ps) || mach_port_insert_member(1,pp,ps)!=11) return 203;
+  int q=kqueue(); struct kev changes={ps,-8,33,0,0,0}, event={0}; long timeout[2]={0,0};
+  if (q<0 || kevent(q,&changes,1,0,0,0) || mach_port_extract_member(1,pp,ps)!=46) return 208;
+  msg[0]=19; msg[1]=24; msg[2]=pp; msg[5]=1234;
+  if (mach_msg(msg,1,24,0,0,0,0)) return 204;
+  if (kevent(q,0,0,&event,1,timeout)!=1 || event.ident!=ps || event.filter!=-8 || event.data!=pp) return 209;
+  changes.flags=2; if (kevent(q,&changes,1,0,0,0) || close(q)) return 210;
+  if (mach_msg(msg,0x102,0,32,pp,0,0)!=0x1000400a) return 205;
+  if (mach_msg(msg,0x102,0,32,ps,0,0) || msg[3]!=pp || msg[5]!=1234) return 206;
+  if (mach_port_extract_member(1,pp,ps) || mach_port_extract_member(1,pp,ps)!=12 || mach_port_deallocate(1,pp) || mach_port_mod_refs(1,pp,1,-1) || mach_port_mod_refs(1,ps,3,-1)) return 207;
+  unsigned dest=0, carried=0, ds=0, dr=0, cs2=0, cr=0;
+  struct { unsigned h[6], count, name, pad; unsigned short pad2; unsigned char disposition, type; unsigned trailer[2]; } move={0};
+  if (mach_port_allocate(1,1,&dest) || mach_port_allocate(1,1,&carried) || mach_port_extract_right(1,dest,20,&ds,&dr) || mach_port_extract_right(1,carried,20,&cs2,&cr)) return 219;
+  move.h[0]=0x80000013; move.h[1]=6; move.h[2]=dest; move.count=1; move.name=carried; move.disposition=16;
+  if (mach_msg(&move,1,40,0,0,0,0) || mach_msg(&move,0x102,0,sizeof(move),dest,0,0)) return 220;
+  unsigned received=move.name; if (!received || received==carried || move.disposition!=16 || move.h[1]!=40) return 221;
+  unsigned ping[8]={19,24,carried,0,0,456};
+  if (mach_msg(ping,1,24,0,0,0,0) || mach_msg(ping,0x102,0,sizeof(ping),received,0,0) || ping[5]!=456) return 222;
+  if (mach_port_deallocate(1,carried) || mach_port_mod_refs(1,received,1,-1) || mach_port_deallocate(1,dest) || mach_port_mod_refs(1,dest,1,-1)) return 223;
+  int optflag=0, optindex=-1;
+  struct getopt_option options[]={{"database",1,0,300},{"handshake-fd",1,0,301},{"enable",0,&optflag,7},{0,0,0,0}};
+  char *optargv[]={"app","--database=abc","--handshake-fd","4","--enable","-abvalue","--", "tail",0};
+  optind=1; optreset=1;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!=300 || optindex!=0 || !optarg || optarg[0]!='a' || optarg[2]!='c') return 190;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!=301 || optindex!=1 || !optarg || optarg[0]!='4') return 191;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!=0 || optflag!=7 || optarg) return 192;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!='a' || getopt_long(8,optargv,"ab:",options,&optindex)!='b' || !optarg || optarg[0]!='v') return 193;
+  if (getopt_long(8,optargv,"ab:",options,&optindex)!=-1 || optind!=7) return 194;
+  char *perm[]={"app","first","--handshake-fd","4","second","--database=abc",0}; optind=1; optreset=1;
+  if (getopt_long(6,perm,"ab:",options,&optindex)!=301 || !optarg || optarg[0]!='4' || getopt_long(6,perm,"ab:",options,&optindex)!=300 || getopt_long(6,perm,"ab:",options,&optindex)!=-1 || optind!=4 || perm[4][0]!='f' || perm[5][0]!='s') return 196;
+  char *badargv[]={"app","--database",0}; optind=1; optreset=1;
+  if (getopt_long(2,badargv,":",options,&optindex)!=':' || optopt!=300) return 195;
+  int nums[]={4,-1,0,-2147483647-1,4,2147483647,3}; char cmp=0;
+  sort_int(nums,nums+7,&cmp); sort_int(nums,nums,&cmp);
+  if (nums[0]!=(-2147483647-1) || nums[1]!=-1 || nums[2]!=0 || nums[3]!=3 || nums[4]!=4 || nums[5]!=4 || nums[6]!=2147483647) return 178;
+  long input_number=-123456789, number_out=0; double input_double=3.25, double_out=0;
+  void *number=CFNumberCreate(0,4,&input_number), *number2=CFNumberCreate(0,6,&input_double);
+  if (!number || !number2 || !CFNumberGetValue(number,4,&number_out) || number_out!=input_number || !CFNumberGetValue(number2,6,&double_out) || double_out!=input_double) return 176;
+  unsigned short prefchars[]={'y','u','n','x','_','p','r','o','b','e'};
+  void *prefkey=CFStringCreateWithCharacters(0,prefchars,10);
+  CFPreferencesSetValue(prefkey,number,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesAnyHost);
+  void *stored=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesAnyHost); long saved=0;
+  if (!stored || !CFNumberGetValue(stored,4,&saved) || saved!=input_number || !CFPreferencesSynchronize(kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesAnyHost)) return 179;
+  CFPreferencesSetValue(prefkey,number2,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  void *hostval=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost); double hostnumber=0; saved=0;
+  void *anyval=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesAnyHost);
+  if (!hostval || !CFNumberGetValue(hostval,6,&hostnumber) || hostnumber!=input_double || !anyval || !CFNumberGetValue(anyval,4,&saved) || saved!=input_number) return 181;
+  unsigned short suitechars[]={'s','u','i','t','e','.','p','r','o','b','e'};
+  void *suite=CFStringCreateWithCharacters(0,suitechars,11);
+  CFPreferencesSetValue(prefkey,number,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  CFPreferencesSetValue(prefkey,number2,suite,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  void *suiteval=CFPreferencesCopyValue(prefkey,suite,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  void *ownval=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  saved=0; hostnumber=0;
+  if (!suiteval || !ownval || !CFNumberGetValue(suiteval,6,&hostnumber) || hostnumber!=input_double || !CFNumberGetValue(ownval,4,&saved) || saved!=input_number || !CFPreferencesSynchronize(suite,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost)) return 182;
+  CFPreferencesSetValue(prefkey,0,suite,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  CFPreferencesSetValue(prefkey,number2,kCFPreferencesAnyApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  void *globalval=CFPreferencesCopyValue(prefkey,kCFPreferencesAnyApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  hostnumber=0; if (!globalval || !CFNumberGetValue(globalval,6,&hostnumber) || hostnumber!=input_double) return 183;
+  CFPreferencesSetValue(prefkey,0,kCFPreferencesAnyApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  CFPreferencesSetValue(prefkey,number2,kCFPreferencesCurrentApplication,kCFPreferencesAnyUser,kCFPreferencesCurrentHost);
+  void *anyuser=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesAnyUser,kCFPreferencesCurrentHost);
+  saved=0; void *currentuser=CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  hostnumber=0; if (!anyuser || !currentuser || !CFNumberGetValue(anyuser,6,&hostnumber) || hostnumber!=input_double || !CFNumberGetValue(currentuser,4,&saved) || saved!=input_number) return 184;
+  CFPreferencesSetValue(prefkey,0,kCFPreferencesCurrentApplication,kCFPreferencesAnyUser,kCFPreferencesCurrentHost);
+  CFRelease(anyuser); CFRelease(currentuser); CFRelease(globalval); CFRelease(suiteval); CFRelease(ownval); CFRelease(suite);
+  CFRelease(hostval); CFRelease(anyval);
+  CFPreferencesSetValue(prefkey,0,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesCurrentHost);
+  CFPreferencesSetValue(prefkey,0,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesAnyHost);
+  if (CFPreferencesCopyValue(prefkey,kCFPreferencesCurrentApplication,kCFPreferencesCurrentUser,kCFPreferencesAnyHost)) return 180;
+  CFRelease(stored); CFRelease(prefkey); CFRelease(number); CFRelease(number2);
   void *ar=CFArrayCreateMutable(0,0,0), *br=CFArrayCreateMutable(0,0,0);
   CFArrayAppendValue(ar,(void *)11); CFArrayAppendValue(ar,(void *)22); CFArrayAppendValue(ar,(void *)33);
   CFArrayAppendArray(br,ar,(struct cfrange){1,2});
@@ -465,6 +666,33 @@ int main(int argc, char **argv) {
   union { U bits; double d; } nan = { .bits=0x7ff8000000000001UL }, tiny = { .bits=1 };
   if (logf(1.0f)!=0.0f || exp(0.0)!=1.0 || fmod(5.5,2.0)!=1.5) return 32;
   if (__fpclassifyd(nan.d)!=1 || __fpclassifyd(0.0)!=3 || __fpclassifyd(1.0)!=4 || __fpclassifyd(tiny.d)!=5) return 33;
+  union { unsigned bits; float f; } fnan={.bits=0x7fc00001U}, ftiny={.bits=1U}, finf={.bits=0x7f800000U}, fnegzero={.bits=0x80000000U};
+  if (__fpclassifyf(fnan.f)!=1 || __fpclassifyf(finf.f)!=2 || __fpclassifyf(fnegzero.f)!=3 || __fpclassifyf(1.0f)!=4 || __fpclassifyf(ftiny.f)!=5) return 177;
+  unsigned wa[]={65,98,0}, wb[]={97,66,0}, wc[]={97,67,0}, wd[4]={0};
+  if (wcscasecmp(wa,wb) || wcscasecmp(wa,wc)>=0 || wcscasecmp(wc,wa)<=0 || wcscpy(wd,wa)!=wd || wd[0]!=65 || wd[1]!=98 || wd[2]) return 229;
+  void *zone_allocation=malloc_zone_malloc(malloc_default_zone(), 37);
+  if (!zone_allocation || malloc_size(zone_allocation)!=37) return 227;
+  U (*zone_size)(void *,const void *)=*(U (**)(void *,const void *))((char *)malloc_default_zone()+16);
+  if (!zone_size || zone_size(malloc_default_zone(),zone_allocation)!=37) return 232;
+  ((unsigned char *)zone_allocation)[36]=42;
+  void *zone_larger=malloc_zone_realloc(malloc_default_zone(),zone_allocation,80);
+  if (!zone_larger || ((unsigned char *)zone_larger)[36]!=42 || zone_size(malloc_default_zone(),zone_larger)!=80) return 233;
+  malloc_zone_free(malloc_default_zone(),zone_larger);
+  if (malloc_size(zone_larger)) return 228;
+  void *zone=malloc_default_zone();
+  void *(*zone_malloc)(void *,U)=*(void *(**)(void *,U))((char *)zone+24);
+  void *(*zone_calloc)(void *,U,U)=*(void *(**)(void *,U,U))((char *)zone+32);
+  void (*zone_free)(void *,void *)=*(void (**)(void *,void *))((char *)zone+48);
+  void *(*zone_realloc)(void *,void *,U)=*(void *(**)(void *,void *,U))((char *)zone+56);
+  if (!zone_malloc || !zone_calloc || !zone_free || !zone_realloc) return 234;
+  unsigned char *indirect=zone_malloc(zone,11);
+  if (!indirect || zone_size(zone,indirect)!=11) return 235;
+  indirect[10]=91; indirect=zone_realloc(zone,indirect,20);
+  if (!indirect || indirect[10]!=91 || zone_size(zone,indirect)!=20) return 236;
+  zone_free(zone,indirect); if (zone_size(zone,indirect)) return 237;
+  indirect=zone_calloc(zone,4,7);
+  if (!indirect || zone_size(zone,indirect)!=28 || indirect[0] || indirect[27]) return 238;
+  zone_free(zone,indirect);
   unsigned char *large=malloc(3UL<<20);
   if (!large || malloc_size(large)!=(3UL<<20)) return 34;
   large[0]=17; large[(3UL<<20)-1]=43;

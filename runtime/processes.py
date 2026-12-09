@@ -1,6 +1,6 @@
 """Bundle-scoped guest posix_spawn. Only the fixed Yunex worker is exec'd on Linux; a selected, immutable Mach-O snapshot is data. No PATH lookup, guest shell, or guest-to-host exec."""
 
-import os, sys, json, tempfile, subprocess, struct
+import os, sys, json, tempfile, subprocess, struct, time
 from pathlib import Path as P
 from macho import need, Unsupported, SYS
 from catalog import scan
@@ -18,6 +18,7 @@ class Processes:
         self.actions = {}
         self.attrs = {}
         self.children = {}
+        self.orphan_supervisors = []
         self.spawned = 0
         self.log = []
         services = "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices"
@@ -187,9 +188,17 @@ class Processes:
         # standard descriptors. Never execute arbitrary host paths, silently
         # discard live guest state, or pretend that spawn is process replacement.
         live = [t for t in k.threads.ts.values() if t.id != 1 and t.state not in ("returned", "joined")]
-        if (not getattr(g, "allow_gui", False) or k.threads.running.id != 1 or live
-                or k.fds != {0: "in", 1: "out", 2: "err"} or self.children
-                or k.exceptions.actions or k.code_hooks):
+        child = getattr(g, "fork_child", False)
+        # Fork-child replacement carries only pipe/socket endpoints and
+        # send-only Mach capabilities; arbitrary open files and receive
+        # rights remain explicitly unsupported, never silently discarded.
+        if (k.threads.running.id != 1 or live or self.children
+                or k.exceptions.actions or k.code_hooks
+                or (not child and (not getattr(g, "allow_gui", False) or k.fds != {0: "in", 1: "out", 2: "err"}))
+                or (child and (any(not isinstance(v, (str, End)) for v in k.fds.values())
+                    or any(p.recv or p.once or p.kernel_send or p.watch or p.dead or p.queue
+                           or (p.send and n not in k.ports.tx)
+                           for n, p in k.ports.names.items())))):
             return k.fail(45)
         try:
             rel = g.files.local(name)
@@ -359,14 +368,46 @@ class Processes:
 
     def collect(self, pid, wait):
         p, r = self.children[pid]
-        try:
-            rc = p.wait(timeout=15 if wait else 0)
-        except subprocess.TimeoutExpired:
-            if not wait:
-                return None
-            p.kill()
-            rc = p.wait()
-        v = self.result(pid, p, r)
+        from fork_guest import Child
+        if isinstance(p, Child):
+            # A fork supervisor may still be keeping an orphaned grandchild
+            # alive after publishing the logical guest exit. Reap the guest
+            # immediately without destroying its live descendants.
+            end = time.monotonic() + (15 if wait else 0)
+            while True:
+                try:
+                    raw = os.pread(r.fileno(), 65537, 0)
+                    v = json.loads(raw) if 0 < len(raw) <= 65536 else None
+                    if not isinstance(v, dict) or v.get("pid") != pid:
+                        v = None
+                except (OSError, ValueError):
+                    v = None
+                rc = p.poll()
+                if v is not None:
+                    if rc is None:
+                        self.orphan_supervisors.append(p)
+                        rc = 0
+                    break
+                if rc is not None:
+                    v = self.result(pid, p, r)
+                    break
+                if time.monotonic() >= end:
+                    if not wait:
+                        return None
+                    p.kill()
+                    rc = p.wait()
+                    v = self.result(pid, p, r)
+                    break
+                time.sleep(0.005)
+        else:
+            try:
+                rc = p.wait(timeout=15 if wait else 0)
+            except subprocess.TimeoutExpired:
+                if not wait:
+                    return None
+                p.kill()
+                rc = p.wait()
+            v = self.result(pid, p, r)
         self.log.append(v)
         del self.children[pid]
         r.close()
@@ -419,6 +460,11 @@ class Processes:
         return v
 
     def close(self):
+        for p in self.orphan_supervisors:
+            if p.poll() is None:
+                p.kill()
+            p.wait()
+        self.orphan_supervisors.clear()
         for pid, (p, r) in list(self.children.items()):
             if p.poll() is None:
                 p.kill()

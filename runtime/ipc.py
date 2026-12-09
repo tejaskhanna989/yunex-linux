@@ -132,6 +132,8 @@ class IPC:
         elif isinstance(e, Member):
             b = e.read(e.offset, n)
             e.offset += len(b)
+        elif e == "urandom":
+            b = os.urandom(n)
         elif e in ("null", "in"):
             return 0
         else:

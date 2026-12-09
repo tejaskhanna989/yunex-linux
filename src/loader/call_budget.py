@@ -87,6 +87,15 @@ class Sample:
             ),
             None,
         )
+        def selector(n, a):
+            if not n.endswith("_objc_msgSend"):
+                return None
+            ptr = next((y for s, b, x, y in rows if (s, b) == (n, a)), 0)
+            raw = peek(self.cpu, ptr, 128).split(b"\0", 1)[0]
+            if not raw or any(v < 32 or v > 126 for v in raw):
+                return None
+            return raw.decode("ascii")
+
         self.owner.windows.append(
             dict(
                 entry=hex(self.entry),
@@ -105,6 +114,8 @@ class Sample:
                         distinct_arg01=len(
                             {(x, y) for s, b, x, y in rows if (s, b) == (n, a)}
                         ),
+                        nil_receiver=all(not x for s, b, x, y in rows if (s, b) == (n, a)) if n.endswith("_objc_msgSend") else None,
+                        selector=selector(n, a),
                     )
                     for (n, a), v in counts.most_common(8)
                 ],

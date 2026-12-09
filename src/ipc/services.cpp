@@ -152,7 +152,11 @@ void init(const std::filesystem::path &p) {
     throw std::runtime_error("cannot open private settings");
   exec("PRAGMA trusted_schema=OFF; PRAGMA max_page_count=2048; CREATE TABLE IF "
        "NOT EXISTS prefs(domain TEXT NOT NULL,k TEXT NOT NULL,v BLOB NOT NULL, "
-       "PRIMARY KEY(domain,k)) WITHOUT ROWID;");
+       "PRIMARY KEY(domain,k)) WITHOUT ROWID; CREATE TABLE IF NOT EXISTS "
+       "host_prefs(domain TEXT NOT NULL,k TEXT NOT NULL,v BLOB NOT NULL, "
+       "PRIMARY KEY(domain,k)) WITHOUT ROWID; CREATE TABLE IF NOT EXISTS "
+       "suite_prefs(owner TEXT NOT NULL,domain TEXT NOT NULL,host TEXT NOT NULL, "
+       "k TEXT NOT NULL,v BLOB NOT NULL, PRIMARY KEY(owner,domain,host,k)) WITHOUT ROWID;");
 }
 void leave(int fd) {
   notices.leave(fd);
@@ -271,11 +275,48 @@ static std::string run(int fd, pid_t peer, const char *data, size_t n,
     }
     if (svc == "com.apple.cfprefsd.xpc.agent") {
       auto domain = str(d, "domain"), key = str(d, "key");
-      if (domain != ss.domain &&
+      const bool suite = d.contains("private_suite") && number(d, "private_suite") == 1;
+      if (d.contains("private_suite") && number(d, "private_suite") != 1)
+        return finish(22);
+      if (domain != ss.domain && !suite &&
           !(domain == "com.apple.universalaccess" && op == "get"))
         return finish(1);
+      if (suite && (domain.empty() || domain.size() > 255 ||
+          !std::all_of(domain.begin(), domain.end(), [](unsigned char c) {
+            return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+                   (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_';
+          })))
+        return finish(22);
+      const auto host = d.contains("host") ? str(d, "host") : "any";
+      if (host != "any" && host != "current" &&
+          !(suite && (host == "any_user_any" || host == "any_user_current")))
+        return finish(22);
+      if (host == "current" && domain != ss.domain && !suite)
+        return finish(1);
+      if (suite) {
+        if (op != "get" && op != "set" && op != "delete") return finish(45);
+        bool set = op == "set";
+        Sql s(op == "get" ? "SELECT v FROM suite_prefs WHERE owner=? AND domain=? AND host=? AND k=?"
+              : set ? "INSERT OR REPLACE INTO suite_prefs(owner,domain,host,k,v) VALUES(?,?,?,?,?)"
+                    : "DELETE FROM suite_prefs WHERE owner=? AND domain=? AND host=? AND k=?");
+        s.txt(1, ss.domain); s.txt(2, domain); s.txt(3, host); s.txt(4, key);
+        if (set) {
+          const auto &v = d.at("value");
+          if (v.kind != 1 || v.bytes.empty() || v.bytes.size() > 16384) return finish(22);
+          if (sqlite3_bind_blob(s.s, 5, v.bytes.data(), int(v.bytes.size()), SQLITE_TRANSIENT) != SQLITE_OK) return finish(5);
+        }
+        int rc = sqlite3_step(s.s);
+        if (op != "get") return finish(rc == SQLITE_DONE ? 0 : 5);
+        if (rc == SQLITE_DONE) return finish(2);
+        if (rc != SQLITE_ROW) return finish(5);
+        int len = sqlite3_column_bytes(s.s, 0);
+        if (len < 1 || len > 16384) return finish(5);
+        reply["value"] = {1, std::string(static_cast<const char *>(sqlite3_column_blob(s.s, 0)), static_cast<size_t>(len))};
+        return finish(0);
+      }
       if (op == "get") {
-        Sql s("SELECT v FROM prefs WHERE domain=? AND k=?");
+        Sql s(host == "current" ? "SELECT v FROM host_prefs WHERE domain=? AND k=?"
+                                : "SELECT v FROM prefs WHERE domain=? AND k=?");
         s.txt(1, domain);
         s.txt(2, key);
         int rc = sqlite3_step(s.s);
@@ -293,8 +334,11 @@ static std::string run(int fd, pid_t peer, const char *data, size_t n,
       }
       if (op == "set" || op == "delete") {
         auto set = op == "set";
-        Sql s(set ? "INSERT OR REPLACE INTO prefs(domain,k,v) VALUES(?,?,?)"
-                  : "DELETE FROM prefs WHERE domain=? AND k=?");
+        Sql s(host == "current"
+                  ? (set ? "INSERT OR REPLACE INTO host_prefs(domain,k,v) VALUES(?,?,?)"
+                         : "DELETE FROM host_prefs WHERE domain=? AND k=?")
+                  : (set ? "INSERT OR REPLACE INTO prefs(domain,k,v) VALUES(?,?,?)"
+                         : "DELETE FROM prefs WHERE domain=? AND k=?"));
         s.txt(1, domain);
         s.txt(2, key);
         if (set) {

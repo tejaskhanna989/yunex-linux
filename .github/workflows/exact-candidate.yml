@@ -1,0 +1,133 @@
+name: Exact candidate package replay (unqualified)
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/18773d09-yunex-linux]
+    paths: [.github/workflows/exact-candidate.yml]
+permissions:
+  contents: read
+  checks: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: archlinux:base-devel
+    outputs:
+      sha256: ${{ steps.freeze.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install build dependencies
+        run: pacman -Syu --noconfirm --needed cmake capstone sqlite libglvnd libx11 vulkan-headers vulkan-icd-loader python 7zip cairo pango tk mesa fontconfig ttf-dejavu
+      - name: Build unqualified candidate as an unprivileged user
+        run: |
+          set -euo pipefail
+          useradd -m yunxtest
+          mkdir -p /tmp/candidate-src /tmp/candidate-build /tmp/candidate-stage candidate-logs
+          cp -a "$GITHUB_WORKSPACE/." /tmp/candidate-src/
+          chown -R yunxtest:yunxtest /tmp/candidate-src /tmp/candidate-build /tmp/candidate-stage "$GITHUB_WORKSPACE/candidate-logs"
+          runuser -u yunxtest -- bash -c 'set -euo pipefail; cmake -S /tmp/candidate-src -B /tmp/candidate-build -DCMAKE_BUILD_TYPE=Release -DYUNX_VULKAN=ON; cmake --build /tmp/candidate-build --parallel 2; cmake --install /tmp/candidate-build --prefix /tmp/candidate-stage' > candidate-logs/build.txt 2>&1
+      - name: Freeze exact archive and digest
+        id: freeze
+        run: |
+          set -euo pipefail
+          cd /tmp/candidate-stage
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          tar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner -czf "$GITHUB_WORKSPACE/candidate-logs/YunX-0.1.1-unqualified-arch-x86_64.tar.gz" .
+          hash=$(sha256sum "$GITHUB_WORKSPACE/candidate-logs/YunX-0.1.1-unqualified-arch-x86_64.tar.gz" | cut -d' ' -f1)
+          echo "sha256=$hash" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$hash" > "$GITHUB_WORKSPACE/candidate-logs/archive.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unqualified-candidate-archive
+          path: candidate-logs/
+          retention-days: 14
+          if-no-files-found: error
+  replay:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: unqualified-candidate-archive
+          path: candidate-input
+      - name: Install replay dependencies
+        run: pacman -Syu --noconfirm --needed python 7zip cairo pango tk mesa fontconfig ttf-dejavu libx11 libglvnd capstone sqlite openssl-3 vulkan-icd-loader vulkan-swrast xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xdotool openbox
+      - name: Verify exact archive and safely extract
+        env:
+          EXPECTED: ${{ needs.package.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p candidate-replay /tmp/candidate-exact /tmp/candidate-work /tmp/replay-source
+          echo "$EXPECTED  candidate-input/YunX-0.1.1-unqualified-arch-x86_64.tar.gz" | sha256sum -c - | tee candidate-replay/archive-hash.txt
+          printf 'Archive SHA-256: %s\n' "$EXPECTED" | tee -a candidate-replay/archive-hash.txt
+          python - <<'PYCODE'
+          import tarfile
+          with tarfile.open('candidate-input/YunX-0.1.1-unqualified-arch-x86_64.tar.gz','r:gz') as tar:
+              tar.extractall('/tmp/candidate-exact',filter='data')
+          PYCODE
+          (cd /tmp/candidate-exact && sha256sum -c SHA256SUMS) > candidate-replay/package-hashes.txt
+          cp -a "$GITHUB_WORKSPACE/." /tmp/replay-source/
+          useradd -m yunxtest
+          chown -R yunxtest:yunxtest /tmp/candidate-exact /tmp/candidate-work /tmp/replay-source "$GITHUB_WORKSPACE/candidate-replay"
+      - name: Replay original publisher interactions and Firefox
+        run: |
+          set -euo pipefail
+          export LOGDIR="$GITHUB_WORKSPACE/candidate-replay"
+          cat >/tmp/candidate-replay.sh <<'SCRIPT'
+          set -euo pipefail
+          cd /tmp/candidate-work
+          curl -fkL --retry 2 --connect-timeout 30 --max-time 600 https://www.edenwaith.com/downloads/edenmath.dmg -o /tmp/replay-source/examples/EdenMath-1.2.2.dmg
+          echo 'd171214b7b8d8e07cc855cb78b094064bd440d826243170afac3c11b89a6cf7a  /tmp/replay-source/examples/EdenMath-1.2.2.dmg' | sha256sum -c -
+          curl -fL --retry 2 --connect-timeout 30 --max-time 600 https://archive.org/download/puzzles-20200610/Puzzles.dmg -o /tmp/replay-source/examples/Puzzles-20200610.dmg
+          echo 'b2e639f3570797de727b306f6617e3685127d2a14b154aabf44708ec33065125  /tmp/replay-source/examples/Puzzles-20200610.dmg' | sha256sum -c -
+          curl -fL --retry 2 --connect-timeout 30 --max-time 600 'https://archive.mozilla.org/pub/firefox/releases/161.0/mac/en-US/Firefox%20161.0.dmg' -o firefox.dmg
+          echo '18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83  firefox.dmg' | sha256sum -c -
+          export HOME="$PWD/home" XDG_RUNTIME_DIR="$PWD/runtime" YUNX_BIN=/tmp/candidate-exact/bin YUNX_OUT="$LOGDIR" YUNX_FIREFOX="$PWD/firefox.dmg" DISPLAY=:97
+          mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
+          "$YUNX_BIN/yunx" --version > "$LOGDIR/version.txt" 2>&1
+          Xvfb :97 -nolisten tcp -screen 0 1024x768x24 > "$LOGDIR/xvfb.txt" 2>&1 & xv=$!
+          wm= broker=
+          trap 'kill "$xv" "$wm" "$broker" 2>/dev/null || :' EXIT
+          for i in {1..100}; do xprop -root >/dev/null 2>&1 && break; sleep .05; done
+          openbox > "$LOGDIR/openbox.txt" 2>&1 & wm=$!
+          for i in {1..100}; do xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id' && break; sleep .05; done
+          "$YUNX_BIN/yunxd" > "$LOGDIR/broker.txt" 2>&1 & broker=$!
+          cd /tmp/replay-source
+          tier1=0; firefox=0
+          python -uIB tests/tier1.py "$YUNX_BIN/yunx" "$LOGDIR" /tmp/candidate-work/tier1 > "$LOGDIR/tier1.txt" 2>&1 || tier1=$?
+          python -uIB tests/firefox_gui.py > "$LOGDIR/firefox-test.txt" 2>&1 || firefox=$?
+          printf 'tier1_exit=%s\nfirefox_exit=%s\n' "$tier1" "$firefox" > "$LOGDIR/status.txt"
+          test "$tier1" = 0 && test "$firefox" = 0
+          SCRIPT
+          runuser -u yunxtest --preserve-environment -- bash /tmp/candidate-replay.sh > "$LOGDIR/replay.txt" 2>&1
+      - name: Upload replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-candidate-replay
+          path: candidate-replay/
+          if-no-files-found: warn
+      - name: Publish replay transcript
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PYCODE'
+          import json, os, pathlib, urllib.request
+          root=pathlib.Path('candidate-replay'); parts=[]
+          for name in ('archive-hash.txt','package-hashes.txt','version.txt','replay.txt','tier1.txt','status.txt','tier2.json','firefox-test.txt'):
+              p=root/name
+              if p.exists(): parts.append('### '+name+'\n```\n'+p.read_text(errors='replace')[:6000]+'\n```')
+          data=json.dumps({'name':'Exact candidate replay transcript','head_sha':os.environ['HEAD_SHA'],'status':'completed','conclusion':'neutral','output':{'title':'Unqualified candidate replay; see job result','summary':('\n\n'.join(parts) or 'No replay evidence produced.')[:60000]}}).encode()
+          req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GH_REPOSITORY']+'/check-runs',data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+          with urllib.request.urlopen(req) as response: print(response.status)
+          PYCODE
