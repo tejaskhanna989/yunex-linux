@@ -91,6 +91,18 @@ try:
     data, _ = mach_wire.receive(receiver, 2, 128, False)
     moved = receiver.names[struct.unpack_from("<I", data, 28)[0]]
     assert os.pread(moved.memory_fd, 6, 0) == b"alias!"
+    # Incoming memory entries are accounted before any names are installed.
+    from machports import MEMORY_ENTRY_BUDGET
+    receiver.names[99] = Port(recv=False, send=1, memory_fd=os.dup(imported.memory_fd),
+                              memory_size=MEMORY_ENTRY_BUDGET)
+    count = len(receiver.names)
+    sender.msg = message(1, 0, 19)
+    import array
+    tx.sendmsg([sender.msg], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
+                              array.array("i", [imported.memory_fd]))])
+    assert mach_wire.receive(receiver, 2, 128, False) == (None, 0)
+    assert len(receiver.names) == count
+    os.close(receiver.names.pop(99).memory_fd)
     # A raw unsealed FD sent by an untrusted peer must be rejected and closed.
     import array
     bad = makefd(False)

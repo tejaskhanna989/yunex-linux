@@ -144,7 +144,7 @@ def send(t, at, n):
 
 
 def receive(t, rcv, capacity, large):
-    from machports import Port
+    from machports import Port, MEMORY_ENTRY_BUDGET
 
     sock = t.rx[rcv]
     if large:
@@ -204,6 +204,10 @@ def receive(t, rcv, capacity, large):
                             s.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) != socket.SOCK_DGRAM):
                         return None, 0
                     s.getpeername()
+        retained = sum(p.memory_size for p in t.names.values() if p.memory_fd is not None)
+        incoming = sum(size for typ, _, size in resources if typ == "memory")
+        if retained + incoming > MEMORY_ENTRY_BUDGET:
+            return None, 0
         bits = struct.unpack_from("<I", b)[0]
         rd = 18 if bits & 255 in (18, 21) else 17
         outbits = bits & COMPLEX | rd << 8

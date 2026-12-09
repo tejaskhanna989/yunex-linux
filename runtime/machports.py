@@ -6,6 +6,9 @@ import collections, struct, socket, os, select, fcntl
 from macho import need, SYS, Unsupported
 
 
+MEMORY_ENTRY_BUDGET = 768 << 20
+
+
 @dataclass
 class Port:
     recv: bool = True
@@ -151,6 +154,8 @@ class Ports:
         if not n or n > 64 << 20 or len(self.names) + len(self.sets) >= 512:
             return 4
         n = (n + 4095) & -4096
+        if sum(p.memory_size for p in self.names.values() if p.memory_fd is not None) + n > MEMORY_ENTRY_BUDGET:
+            return 6  # KERN_RESOURCE_SHORTAGE; bound retained capabilities
         fd = -1
         try:
             fd = os.memfd_create("yunx-mach-memory", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
