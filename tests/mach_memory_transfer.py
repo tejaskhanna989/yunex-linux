@@ -1,5 +1,5 @@
 """Capability transfer regression: independent Mach port tables over SCM_RIGHTS."""
-import collections, fcntl, mmap, os, pathlib, socket, struct, sys
+import collections, fcntl, os, pathlib, socket, struct, subprocess, sys
 from types import SimpleNamespace
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "runtime"))
 import mach_wire
@@ -34,6 +34,41 @@ def makefd(sealed=True):
     if sealed:
         fcntl.fcntl(fd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_SEAL | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK)
     return fd
+
+if len(sys.argv) > 1 and sys.argv[1] == "child":
+    # This process inherits only the datagram endpoint, not the memory FD.
+    child = Task()
+    child.names[2] = Port()
+    child.rx[2] = socket.socket(fileno=int(sys.argv[2]))
+    try:
+        data, _ = mach_wire.receive(child, 2, 128, False)
+        entry = child.names[struct.unpack_from("<I", data, 28)[0]]
+        assert os.pread(entry.memory_fd, 6, 0) == b"before"
+        os.pwrite(entry.memory_fd, b"after!", 0)
+        print("child transferred", flush=True)
+    finally:
+        child.close()
+    sys.exit(0)
+
+# Cross-process test: only SCM_RIGHTS delivers the memory entry to child.
+parent = Task()
+rx, tx = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
+parent.names[1] = Port(recv=False, send=1); parent.tx[1] = tx
+fd = makefd(); parent.names[3] = Port(recv=False, send=1, memory_fd=fd, memory_size=4096)
+os.pwrite(fd, b"before", 0)
+try:
+    proc = subprocess.Popen([sys.executable, __file__, "child", str(rx.fileno())],
+                            pass_fds=(rx.fileno(),), stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True)
+    rx.close()
+    parent.msg = message(1, 3, 19)
+    assert mach_wire.send(parent, 0, 40) == 0
+    stdout, stderr = proc.communicate(timeout=10)
+    assert proc.returncode == 0, stderr
+    assert stdout.strip() == "child transferred"
+    assert os.pread(fd, 6, 0) == b"after!"
+finally:
+    parent.close()
 
 sender, receiver = Task(), Task()
 rx, tx = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
